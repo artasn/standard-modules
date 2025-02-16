@@ -1,0 +1,29 @@
+Top-Syntax {iso(1) org(3) dod(6) internet(1) mgmt(1) mib(1)
+                oim(9) misc(4) 2}
+DEFINITIONS ::=
+BEGIN
+
+-- from ISO/IEC DIS 10165-2:Definition of Management Information
+
+Allomorphs ::=  SET OF OBJECT IDENTIFIER
+
+NameBindings ::=        SET OF OBJECT IDENTIFIER
+
+Packages ::=    SET OF OBJECT IDENTIFIER
+
+-- From Directory InformationFramework
+
+RelativeDistinguishedName ::= SET OF AttributeValueAssertion
+
+AttributeValueAssertion ::= SEQUENCE {AttributeType,
+                                      AttributeValue}
+
+AttributeType ::= OBJECT IDENTIFIER
+
+AttributeValue ::= ANY
+
+-- From CMIP-1
+
+ObjectClass ::= CHOICE {globalForm      [0] OBJECT IDENTIFIER,
+                                   localForm    [1] INTEGER }
+END

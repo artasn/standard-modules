@@ -1,0 +1,33 @@
+ContentCollectionModule
+  { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+    pkcs-9(9) smime(16) modules(0) 26 }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+IMPORTS
+  Attribute, ContentInfo
+    FROM CryptographicMessageSyntax2004 -- [CMS]
+      { iso(1) member-body(2) us(840) rsadsi(113549)
+        pkcs(1) pkcs-9(9) smime(16) modules(0) cms-2001(14) };
+
+
+-- Content Collection Content Type and Object Identifier
+
+id-ct-contentCollection OBJECT IDENTIFIER ::= {
+        iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+        pkcs9(9) smime(16) ct(1) 19 }
+
+ContentCollection ::= SEQUENCE SIZE (1..MAX) OF ContentInfo
+
+-- Content With Attributes Content Type and Object Identifier
+
+id-ct-contentWithAttrs OBJECT IDENTIFIER ::= {
+        iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+        pkcs9(9) smime(16) ct(1) 20 }
+
+ContentWithAttributes ::= SEQUENCE {
+    content     ContentInfo,
+    attrs       SEQUENCE SIZE (1..MAX) OF Attribute }
+
+END

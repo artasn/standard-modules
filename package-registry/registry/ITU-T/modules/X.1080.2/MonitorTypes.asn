@@ -1,0 +1,29 @@
+-- ASN module extracted from ITU-T X.1080.2 (10/2021)
+
+MonitorTypes { joint-iso-itu-t(2) telebiometrics(42) thprot(10) part2(2)
+   modules(0) monitor-types(1) monitors(0) version1(1)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+IMPORTS
+
+  id-mt, MONITOR-TYPE
+    FROM Biology-to-Machine 
+    {joint-iso-itu-t(2) telebiometrics(42) thprot(10) part2(2) modules(0) b2m(0) version1(1)}
+
+  MotionPDU
+    FROM Moving-detection 
+      {joint-iso-itu-t(2) telebiometrics(42) thprot(10) part2(2)
+      modules(0) monitor-types(1) moving-detect(1) version1(1)}
+
+ ;
+
+moving-detect MONITOR-TYPE ::= {
+  MotionPDU
+  IDENTIFIED BY id-moving-detect }
+
+
+id-moving-detect  OBJECT IDENTIFIER ::= { id-mt moving-detect(1) }
+
+END

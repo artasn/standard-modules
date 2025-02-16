@@ -1,0 +1,58 @@
+GostR3410-2001-ParamSetSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3410-2001-ParamSetSyntax(12) 1 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        gostR3410-2001-PKISyntax, ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        id-GostR3410-2001,
+        id-GostR3410-2001-TestParamSet,
+        id-GostR3410-2001-CryptoPro-A-ParamSet,
+        id-GostR3410-2001-CryptoPro-B-ParamSet,
+        id-GostR3410-2001-CryptoPro-C-ParamSet,
+        id-GostR3410-2001-CryptoPro-XchA-ParamSet,
+        id-GostR3410-2001-CryptoPro-XchB-ParamSet
+        FROM GostR3410-2001-PKISyntax gostR3410-2001-PKISyntax
+    ;
+    GostR3410-2001-ParamSetParameters ::=
+        SEQUENCE {
+            a INTEGER,  -- 0 < a < p < 2^256
+            b INTEGER,  -- 0 < b < p < 2^256
+            p INTEGER,  -- 2^254 < p < 2^256
+            q INTEGER,  -- 2^254 < q < 2^256
+
+            x INTEGER,  -- 0 < x < p < 2^256
+            y INTEGER   -- 0 < y < p < 2^256
+        }
+  -- GOST R 34.10-2001 public key parameter set:
+  -- OIDs for parameter sets are imported from
+  -- GostR3410-2001-PKISyntax
+    GostR3410-2001-ParamSetAlgorithm ALGORITHM-IDENTIFIER ::= {
+        { GostR3410-2001-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-2001-TestParamSet } |
+        { GostR3410-2001-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-2001-CryptoPro-A-ParamSet  } |
+        { GostR3410-2001-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-2001-CryptoPro-B-ParamSet  } |
+        { GostR3410-2001-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-2001-CryptoPro-C-ParamSet  } |
+        { GostR3410-2001-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-2001-CryptoPro-XchA-ParamSet  } |
+        { GostR3410-2001-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-2001-CryptoPro-XchB-ParamSet  }
+    }
+END -- GostR3410-2001-ParamSetSyntax

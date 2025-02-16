@@ -1,0 +1,50 @@
+MultipleSignatures-2008
+
+  { iso(1) member-body(2) us(840) rsadsi(113549)
+    pkcs(1) pkcs9(9) smime(16) modules(0)
+    id-mod-multipleSig-2008(34) }
+
+   DEFINITIONS IMPLICIT TAGS ::=
+
+   BEGIN
+
+-- EXPORTS All
+
+-- The types and values defined in this module are exported for use
+-- in the other ASN.1 modules.  Other applications may use them for
+-- their own purposes.
+
+IMPORTS
+
+-- Imports from RFC 5652 [CMS], 12.1
+
+     DigestAlgorithmIdentifier, SignatureAlgorithmIdentifier
+     FROM CryptographicMessageSyntax2004
+       { iso(1) member-body(2) us(840) rsadsi(113549)
+         pkcs(1) pkcs9(9) smime(16) modules(0) cms-2004(24) }
+
+-- Imports from RFC 5035 [ESSCertID], Appendix A
+
+     ESSCertIDv2
+     FROM ExtendedSecurityServices-2006
+       { iso(1) member-body(2) us(840) rsadsi(113549)
+         pkcs(1) pkcs9(9) smime(16) modules(0) id-mod-ess-2006(30) }
+
+;
+
+-- Section 3.0
+
+id-aa-multipleSignatures OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+us(840) rsadsi(113549) pkcs(1) pkcs9(9) id-aa(2) 51 }
+
+MultipleSignatures ::= SEQUENCE {
+  bodyHashAlg     DigestAlgorithmIdentifier,
+  signAlg         SignatureAlgorithmIdentifier,
+  signAttrsHash   SignAttrsHash,
+  cert            ESSCertIDv2 OPTIONAL }
+
+SignAttrsHash ::= SEQUENCE {
+  algID            DigestAlgorithmIdentifier,
+  hash             OCTET STRING }
+
+END -- of MultipleSignatures-2008

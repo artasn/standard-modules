@@ -1,0 +1,689 @@
+KMAttributes2012
+  { joint-iso-itu-t(2) country(16) us(840) organization(1)
+    gov(101) dod(2) infosec(1) modules(0) 39 }
+
+DEFINITIONS IMPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORT ALL
+
+IMPORTS
+
+-- From [RFC5911]
+
+aa-communityIdentifiers, CommunityIdentifier
+  FROM CMSFirmwareWrapper-2009
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      smime(16) modules(0) id-mod-cms-firmware-wrap-02(40) }
+
+-- From [RFC5911]
+
+aa-contentHint, ESSSecurityLabel, id-aa-securityLabel
+  FROM ExtendedSecurityServices-2009
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      smime(16) modules(0) id-mod-ess-2006-02(42) }
+
+-- From [RFC5911] [RFC5912]
+
+AlgorithmIdentifier{}, SMIME-CAPS, ParamOptions, KEY-WRAP
+  FROM AlgorithmInformation-2009
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-algorithmInformation-02(58) }
+
+-- From [RFC5912]
+
+Name, Certificate
+  FROM PKIX1Explicit-2009
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-pkix1-explicit-02(51) }
+
+-- From [RFC5912]
+
+GeneralNames, SubjectInfoAccessSyntax, id-pe-subjectInfoAccess
+  FROM PKIX1Implicit-2009
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-pkix1-implicit-02(59) }
+
+-- FROM [RFC5912]
+
+ATTRIBUTE
+  FROM PKIX-CommonTypes-2009
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-pkixCommon-02(57) }
+
+-- From [RFC6010]
+
+CMSContentConstraints
+  FROM CMSContentConstraintsCertExtn
+    { iso(1) identified-organization(3) dod(6) internet(1)
+       security(5) mechanisms(5) pkix(7) id-mod(0)
+       cmsContentConstr-93(42) }
+
+-- From [RFC6268]
+
+aa-binarySigningTime, BinaryTime
+  FROM BinarySigningTimeModule-2010
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      smime(16) modules(0) id-mod-binSigningTime-2009(55) }
+
+-- From [RFC6268]
+
+CertificateChoices, CertificateSet, Attribute {},
+aa-contentType, aa-messageDigest
+  FROM CryptographicMessageSyntax-2010
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      smime(16) modules(0) id-mod-cms-2009(58) }
+
+-- From [RFC7191]
+
+aa-keyPackageIdentifierAndReceiptRequest, SIREntityName
+  FROM KeyPackageReceiptAndErrorModuleV2
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+      smime(16) modules(0) id-mod-keyPkgReceiptAndErrV2(63) }
+
+-- From [X.509]
+
+certificateExactMatch
+  FROM CertificateExtensions
+    { joint-iso-itu-t ds(5) module(1) certificateExtensions(26) 4 }
+
+;
+
+-- ATTRIBUTES
+
+-- Replaces SignedAttributesSet information object set from
+-- [RFC6268].
+
+SignedAttributesSet ATTRIBUTE ::= {
+  aa-contentType                           |
+  aa-messageDigest                         |
+  aa-contentHint                           |
+  aa-communityIdentifiers                  |
+  aa-binarySigningTime                     |
+  aa-keyProvince-v2                        |
+  aa-keyPackageIdentifierAndReceiptRequest |
+  aa-manifest                              |
+  aa-keyAlgorithm                          |
+  aa-userCertificate                       |
+  aa-keyPackageReceivers-v2                |
+  aa-tsecNomenclature                      |
+  aa-keyPurpose                            |
+  aa-keyUse                                |
+  aa-transportKey                          |
+  aa-keyDistributionPeriod                 |
+  aa-keyValidityPeriod                     |
+  aa-keyDurationPeriod                     |
+  aa-classificationAttribute               |
+  aa-keyPackageType                        |
+  aa-pkiPath                               |
+  aa-usefulCertificates,
+  ... }
+
+-- Replaces UnsignedAttributes from [RFC6268].
+
+UnsignedAttributes ATTRIBUTE ::= {
+   ...
+   }
+
+-- Replaces UnprotectedEnvAttributes from [RFC6268].
+
+UnprotectedEnvAttributes ATTRIBUTE ::= {
+  aa-contentDecryptKeyIdentifier |
+  aa-certificatePointers         |
+  aa-cRLDistributionPoints,
+  ...
+  }
+
+-- Replaces UnprotectedEncAttributes from [RFC6268].
+
+UnprotectedEncAttributes ATTRIBUTE ::= {
+  aa-certificatePointers |
+  aa-cRLDistributionPoints,
+  ...
+  }
+
+-- Replaces AuthAttributeSet from [RFC6268]
+
+AuthAttributeSet ATTRIBUTE ::= {
+  aa-contentType                           |
+  aa-messageDigest                         |
+  aa-contentHint                           |
+  aa-communityIdentifiers                  |
+  aa-keyProvince-v2                        |
+  aa-binarySigningTime                     |
+  aa-keyPackageIdentifierAndReceiptRequest |
+  aa-manifest                              |
+  aa-keyAlgorithm                          |
+  aa-userCertificate                       |
+  aa-keyPackageReceivers-v2                |
+  aa-tsecNomenclature                      |
+  aa-keyPurpose                            |
+  aa-keyUse                                |
+  aa-transportKey                          |
+  aa-keyDistributionPeriod                 |
+  aa-keyValidityPeriod                     |
+  aa-keyDurationPeriod                     |
+  aa-classificationAttribute               |
+  aa-keyPackageType                        |
+  aa-pkiPath                               |
+  aa-usefulCertificates,
+  ... }
+
+-- Replaces UnauthAttributeSet from [RFC6268]
+
+UnauthAttributeSet ATTRIBUTE ::= {
+  ...
+  }
+
+-- Replaces AuthEnvDataAttributeSet from [RFC6268]
+
+AuthEnvDataAttributeSet ATTRIBUTE ::= {
+  aa-certificatePointers |
+  aa-cRLDistributionPoints,
+  ...
+  }
+
+ -- Replaces UnauthEnvDataAttributeSet from [RFC6268]
+
+UnauthEnvDataAttributeSet ATTRIBUTE ::= {
+  ...
+  }
+
+-- Replaces OneAsymmetricKeyAttributes from [RFC5958]
+
+OneAsymmetricKeyAttributes ATTRIBUTE ::= {
+  aa-userCertificate            |
+  aa-tsecNomenclature           |
+  aa-keyPurpose                 |
+  aa-keyUse                     |
+  aa-transportKey               |
+  aa-keyDistributionPeriod      |
+  aa-keyValidityPeriod          |
+  aa-keyDurationPeriod          |
+  aa-classificationAttribute    |
+  aa-splitIdentifier            |
+  aa-signatureUsage-v3          |
+  aa-otherCertificateFormats    |
+  aa-pkiPath                    |
+  aa-usefulCertificates,
+  ... }
+
+-- Replaces SKeyPkgAttributes from [RFC6031]
+
+SKeyPkgAttributes ATTRIBUTE ::= {
+  aa-keyAlgorithm                |
+  aa-tsecNomenclature            |
+  aa-keyPurpose                  |
+  aa-keyUse                      |
+  aa-keyDistributionPeriod       |
+  aa-keyValidityPeriod           |
+  aa-keyDurationPeriod           |
+  aa-classificationAttribute     |
+  aa-keyWrapAlgorithm            |
+  aa-contentDecryptKeyIdentifier,
+  ... }
+
+-- Replaces SKeyAttributes from [RFC6031]
+
+SKeyAttributes ATTRIBUTE ::= {
+  aa-keyAlgorithm                |
+  aa-tsecNomenclature            |
+  aa-keyPurpose                  |
+  aa-keyUse                      |
+  aa-keyDistributionPeriod       |
+  aa-keyValidityPeriod           |
+  aa-keyDurationPeriod           |
+  aa-classificationAttribute     |
+  aa-splitIdentifier             |
+  aa-keyWrapAlgorithm            |
+  aa-contentDecryptKeyIdentifier,
+  ... }
+
+-- Replaces ContentAttributeSet from [RFC6268]
+
+ContentAttributeSet ATTRIBUTE ::= {
+  aa-communityIdentifiers                  |
+  aa-keyPackageIdentifierAndReceiptRequest |
+  aa-keyAlgorithm                          |
+  aa-keyPackageReceivers-v2                |
+  aa-tsecNomenclature                      |
+  aa-keyPurpose                            |
+  aa-keyUse                                |
+  aa-transportKey                          |
+  aa-keyDistributionPeriod                 |
+  aa-transportKey                          |
+  aa-keyDistributionPeriod                 |
+  aa-keyValidityPeriod                     |
+  aa-keyDurationPeriod                     |
+  aa-classificationAttribute               |
+  aa-keyPackageType                        |
+  aa-pkiPath                               |
+  aa-usefulCertificates,
+  ... }
+
+-- Content Type, Message Digest, Content Hint, and Binary Signing
+-- Time are imported from [RFC6268].
+-- Community Identifiers is imported from [RFC5911].
+
+-- Key Province
+
+aa-keyProvince-v2 ATTRIBUTE ::= {
+  TYPE KeyProvinceV2
+  IDENTIFIED BY id-aa-KP-keyProvinceV2 }
+
+id-aa-KP-keyProvinceV2 OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) attributes(5) 71 }
+
+KeyProvinceV2 ::= OBJECT IDENTIFIER
+
+-- Manifest Attribute
+
+aa-manifest ATTRIBUTE ::= {
+  TYPE Manifest
+  IDENTIFIED BY id-aa-KP-manifest }
+
+id-aa-KP-manifest OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) attributes(5) 72 }
+
+Manifest ::= SEQUENCE SIZE (1..MAX) OF ShortTitle
+
+-- Key Algorithm Attribute
+
+aa-keyAlgorithm ATTRIBUTE ::= {
+  TYPE KeyAlgorithm
+  IDENTIFIED BY id-kma-keyAlgorithm }
+
+id-kma-keyAlgorithm  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 1 }
+
+KeyAlgorithm ::= SEQUENCE {
+  keyAlg            OBJECT IDENTIFIER,
+  checkWordAlg  [1] OBJECT IDENTIFIER OPTIONAL,
+  crcAlg        [2] OBJECT IDENTIFIER OPTIONAL }
+
+-- User Certificate Attribute
+
+aa-userCertificate ATTRIBUTE ::= {
+  TYPE Certificate
+  EQUALITY MATCHING RULE certificateExactMatch
+  IDENTIFIED BY id-at-userCertificate }
+
+id-at-userCertificate OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) ds(5) attributes(4) 36 }
+
+-- Key Package Receivers Attribute
+
+aa-keyPackageReceivers-v2 ATTRIBUTE ::= {
+  TYPE KeyPkgReceiversV2
+  IDENTIFIED BY id-kma-keyPkgReceiversV2 }
+
+id-kma-keyPkgReceiversV2  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 16 }
+
+KeyPkgReceiversV2 ::= SEQUENCE SIZE (1..MAX) OF KeyPkgReceiver
+
+KeyPkgReceiver ::= CHOICE {
+  sirEntity  [0] SIREntityName,
+  community  [1] CommunityIdentifier }
+
+-- TSEC Nomenclature Attribute
+
+aa-tsecNomenclature ATTRIBUTE ::= {
+  TYPE TSECNomenclature
+  IDENTIFIED BY id-kma-TSECNomenclature }
+
+id-kma-TSECNomenclature  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 3 }
+
+TSECNomenclature ::= SEQUENCE {
+  shortTitle  ShortTitle,
+  editionID   EditionID OPTIONAL,
+  registerID  RegisterID OPTIONAL,
+  segmentID   SegmentID OPTIONAL }
+
+ShortTitle ::= PrintableString
+
+EditionID ::= CHOICE {
+  char CHOICE {
+    charEdition      [1] CharEdition,
+    charEditionRange [2] CharEditionRange },
+  num CHOICE {
+    numEdition       [3] NumEdition,
+    numEditionRange  [4] NumEditionRange } }
+
+CharEdition ::= PrintableString
+
+CharEditionRange ::= SEQUENCE {
+  firstCharEdition  CharEdition,
+  lastCharEdition   CharEdition }
+
+NumEdition ::= INTEGER (0..308915776)
+
+NumEditionRange ::= SEQUENCE {
+  firstNumEdition  NumEdition,
+  lastNumEdition   NumEdition }
+
+RegisterID ::= CHOICE {
+  register       [5] Register,
+  registerRange  [6] RegisterRange }
+
+Register ::= INTEGER (0..2147483647)
+
+RegisterRange ::= SEQUENCE {
+  firstRegister  Register,
+  lastRegister   Register }
+
+SegmentID ::= CHOICE {
+  segmentNumber  [7] SegmentNumber,
+  segmentRange   [8] SegmentRange }
+
+SegmentNumber ::= INTEGER (1..127)
+
+SegmentRange ::= SEQUENCE {
+  firstSegment  SegmentNumber,
+  lastSegment   SegmentNumber }
+
+-- Key Purpose Attribute
+
+aa-keyPurpose ATTRIBUTE ::= {
+  TYPE KeyPurpose
+  IDENTIFIED BY id-kma-keyPurpose }
+
+id-kma-keyPurpose  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 13 }
+
+KeyPurpose ::= ENUMERATED {
+  n-a    (0),   -- Not Applicable
+  a     (65),   -- Operational
+  b     (66),   -- Compatible Multiple Key
+  l     (76),   -- Logistics Combinations
+  m     (77),   -- Maintenance
+  r     (82),   -- Reference
+  s     (83),   -- Sample
+  t     (84),   -- Training
+  v     (86),   -- Developmental
+  x     (88),   -- Exercise
+  z     (90),   -- "On the Air" Testing
+  ... -- Expect additional key purpose values -- }
+
+-- Key Use Attribute
+
+aa-keyUse ATTRIBUTE ::= {
+  TYPE KeyUse
+  IDENTIFIED BY id-kma-keyUse }
+
+id-kma-keyUse  OBJECT IDENTIFIER ::=
+   { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+     dod(2) infosec(1) keying-material-attributes(13) 14 }
+
+KeyUse ::= ENUMERATED {
+  n-a    (0),    -- Not Applicable
+  ffk    (1),    -- FIREFLY/CROSSTALK Key (Basic Format)
+  kek    (2),    -- Key Encryption Key
+  kpk    (3),    -- Key Production Key
+  msk    (4),    -- Message Signature Key
+  qkek   (5),    -- QUADRANT Key Encryption Key
+  tek    (6),    -- Traffic Encryption Key
+  tsk    (7),    -- Transmission Security Key
+  trkek  (8),    -- Transfer Key Encryption Key
+  nfk    (9),    -- Netted FIREFLY Key
+  effk  (10),    -- FIREFLY Key (Enhanced Format)
+  ebfk  (11),    -- FIREFLY Key (Enhanceable Basic Format)
+  aek   (12),    -- Algorithm Encryption Key
+  wod   (13),    -- Word of Day
+  kesk (246),    -- Key Establishment Key
+  eik  (247),    -- Entity Identification Key
+  ask  (248),    -- Authority Signature Key
+  kmk  (249),    -- Key Modifier Key
+  rsk  (250),    -- Revocation Signature Key
+  csk  (251),    -- Certificate Signature Key
+  sak  (252),    -- Symmetric Authentication Key
+  rgk  (253),    -- Random Generation Key
+  cek  (254),    -- Certificate Encryption Key
+  exk  (255),    -- Exclusion Key
+  ... -- Expect additional key use values -- }
+
+-- Transport Key Attribute
+
+aa-transportKey ATTRIBUTE ::= {
+  TYPE TransOp
+  IDENTIFIED BY id-kma-transportKey }
+
+id-kma-transportKey  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 15 }
+
+TransOp ::= ENUMERATED {
+  transport    (1),
+  operational  (2) }
+
+-- Key Distribution Period Attribute
+
+aa-keyDistributionPeriod ATTRIBUTE ::= {
+  TYPE KeyDistPeriod
+  IDENTIFIED BY id-kma-keyDistPeriod }
+
+id-kma-keyDistPeriod  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 5 }
+
+KeyDistPeriod ::= SEQUENCE {
+  doNotDistBefore  [0] BinaryTime OPTIONAL,
+  doNotDistAfter       BinaryTime }
+
+-- Key Validity Period Attribute
+
+aa-keyValidityPeriod ATTRIBUTE ::= {
+  TYPE KeyValidityPeriod
+  IDENTIFIED BY id-kma-keyValidityPeriod }
+
+id-kma-keyValidityPeriod  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 6 }
+
+KeyValidityPeriod ::= SEQUENCE {
+  doNotUseBefore  BinaryTime,
+  doNotUseAfter   BinaryTime OPTIONAL }
+
+-- Key Duration Attribute
+
+aa-keyDurationPeriod ATTRIBUTE ::= {
+  TYPE KeyDuration
+  IDENTIFIED BY id-kma-keyDuration }
+
+id-kma-keyDuration  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 7 }
+
+KeyDuration ::= CHOICE {
+  hours   [0] INTEGER (1..ub-KeyDuration-hours),
+  days        INTEGER (1..ub-KeyDuration-days),
+  weeks   [1] INTEGER (1..ub-KeyDuration-weeks),
+  months  [2] INTEGER (1..ub-KeyDuration-months),
+  years   [3] INTEGER (1..ub-KeyDuration-years) }
+
+ub-KeyDuration-hours  INTEGER ::=  96
+ub-KeyDuration-days   INTEGER ::= 732
+ub-KeyDuration-weeks  INTEGER ::= 104
+ub-KeyDuration-months INTEGER ::=  72
+ub-KeyDuration-years  INTEGER ::= 100
+
+-- Classification Attribute
+
+-- The attribute syntax is imported from [RFC6268].  The term
+-- "classification" is used in this document, but the term "security
+-- label" is used in [RFC2634].  The terms have the same meaning.
+
+aa-classificationAttribute ATTRIBUTE ::= {
+  TYPE Classification
+  IDENTIFIED BY id-aa-KP-classification }
+
+id-aa-KP-classification OBJECT IDENTIFIER ::= id-aa-securityLabel
+
+Classification ::= ESSSecurityLabel
+
+id-enumeratedRestrictiveAttributes OBJECT IDENTIFIER ::=
+  { 2 16 840 1 101 2 1 8 3 4 }
+
+id-enumeratedPermissiveAttributes OBJECT IDENTIFIER ::=
+  { 2 16 840 1 101 2 1 8 3 1 }
+
+EnumeratedTag ::= SEQUENCE {
+  tagName          OBJECT IDENTIFIER,
+  attributeList    SET OF SecurityAttribute }
+
+SecurityAttribute ::= INTEGER (0..MAX)
+
+-- Split Identifier Attribute
+
+aa-splitIdentifier ATTRIBUTE ::= {
+  TYPE SplitID
+  IDENTIFIED BY id-kma-splitID }
+
+id-kma-splitID  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 11 }
+
+SplitID ::= SEQUENCE {
+  half        ENUMERATED { a(0), b(1) },
+  combineAlg  AlgorithmIdentifier
+                {COMBINE-ALGORITHM, {CombineAlgorithms}}  OPTIONAL }
+
+COMBINE-ALGORITHM ::= CLASS {
+  &id                OBJECT IDENTIFIER UNIQUE,
+  &Params            OPTIONAL,
+  &paramPresence     ParamOptions DEFAULT absent,
+  &smimeCaps         SMIME-CAPS OPTIONAL
+}
+WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [SMIME-CAPS &smimeCaps]
+}
+
+CombineAlgorithms COMBINE-ALGORITHM ::= {
+  ...
+  }
+
+-- Key Package Type Attribute
+
+aa-keyPackageType ATTRIBUTE ::= {
+  TYPE KeyPkgType
+  IDENTIFIED BY id-kma-keyPkgType }
+
+id-kma-keyPkgType  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 12 }
+
+KeyPkgType ::= OBJECT IDENTIFIER
+
+-- Signature Usage Attribute
+
+aa-signatureUsage-v3 ATTRIBUTE ::= {
+  TYPE SignatureUsage
+  IDENTIFIED BY id-kma-sigUsageV3 }
+
+id-kma-sigUsageV3  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 22 }
+
+SignatureUsage ::= CMSContentConstraints
+
+-- Other Certificate Format Attribute
+
+aa-otherCertificateFormats ATTRIBUTE ::= {
+  TYPE CertificateChoices
+  IDENTIFIED BY id-kma-otherCertFormats }
+
+id-kma-otherCertFormats OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 19 }
+
+-- PKI Path Attribute
+
+aa-pkiPath ATTRIBUTE ::= {
+  TYPE PkiPath
+  IDENTIFIED BY id-at-pkiPath }
+
+id-at-pkiPath OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) ds(5) attributes(4) 70 }
+
+PkiPath ::= SEQUENCE SIZE (1..MAX) OF Certificate
+
+-- Useful Certificates Attribute
+
+aa-usefulCertificates ATTRIBUTE ::= {
+  TYPE CertificateSet
+  IDENTIFIED BY id-kma-usefulCerts }
+
+id-kma-usefulCerts OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 20 }
+
+-- Key Wrap Attribute
+
+aa-keyWrapAlgorithm ATTRIBUTE ::= {
+  TYPE AlgorithmIdentifier{KEY-WRAP, {KeyEncryptionAlgorithmSet}}
+  IDENTIFIED BY id-kma-keyWrapAlgorithm }
+
+id-kma-keyWrapAlgorithm OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) keying-material-attributes(13) 21 }
+
+KeyEncryptionAlgorithmSet KEY-WRAP ::= { ... }
+
+-- Content Decryption Key Identifier Attribute
+
+aa-contentDecryptKeyIdentifier ATTRIBUTE ::= {
+  TYPE ContentDecryptKeyID
+  IDENTIFIED BY id-aa-KP-contentDecryptKeyID }
+
+id-aa-KP-contentDecryptKeyID OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) attributes(5) 66 }
+
+ContentDecryptKeyID::= OCTET STRING
+
+-- Certificate Pointers Attribute
+
+aa-certificatePointers ATTRIBUTE ::= {
+  TYPE SubjectInfoAccessSyntax
+  IDENTIFIED BY id-pe-subjectInfoAccess }
+
+-- CRL Pointers Attribute
+
+aa-cRLDistributionPoints ATTRIBUTE ::= {
+  TYPE GeneralNames
+  IDENTIFIED BY id-aa-KP-crlPointers }
+
+id-aa-KP-crlPointers  OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) attributes (5) 70 }
+
+-- ExtendedErrorCodes
+
+id-errorCodes OBJECT IDENTIFIER ::=
+  { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
+    dod(2) infosec(1) errorCodes(22) }
+
+id-missingKeyType OBJECT IDENTIFIER ::= {
+  id-errorCodes 1 }
+
+id-privacyMarkTooLong OBJECT IDENTIFIER ::= {
+  id-errorCodes 2 }
+
+id-unrecognizedSecurityPolicy OBJECT IDENTIFIER ::= {
+  id-errorCodes 3 }
+
+END

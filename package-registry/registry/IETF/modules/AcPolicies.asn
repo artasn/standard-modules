@@ -1,0 +1,60 @@
+AcPolicies { iso(1) identified-organization(3) dod(6)
+     internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
+     id-mod-ac-policies(26) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORTS ALL --
+
+IMPORTS
+
+-- Imports from RFC 3280 [RFC3280], Appendix A
+
+       UserNotice
+          FROM PKIX1Implicit88 { iso(1) identified-organization(3)
+          dod(6) internet(1) security(5) mechanisms(5) pkix(7)
+          id-mod(0) 19 }
+
+       id-pkix, id-pe
+          FROM PKIX1Explicit88 { iso(1) identified-organization(3)
+          dod(6) internet(1) security(5) mechanisms(5) pkix(7)
+          id-mod(0) 18 };
+
+-- Locally defined OIDs
+
+    -- policyQualifierIds for Internet policy qualifiers
+
+   id-qt                    OBJECT IDENTIFIER ::=  { id-pkix 2 }
+   id-qt-acps               OBJECT IDENTIFIER ::=  { id-qt 4 }
+   id-qt-acunotice          OBJECT IDENTIFIER ::=  { id-qt 5 }
+
+-- Attributes
+
+   id-pe-acPolicies         OBJECT IDENTIFIER ::= { id-pe 15 }
+
+   AcPoliciesSyntax ::=     SEQUENCE SIZE (1..MAX) OF PolicyInformation
+
+   PolicyInformation ::=    SEQUENCE {
+      policyIdentifier         AcPolicyId,
+      policyQualifiers         SEQUENCE SIZE (1..MAX) OF
+                               PolicyQualifierInfo OPTIONAL }
+
+   AcPolicyId ::=           OBJECT IDENTIFIER
+
+   PolicyQualifierInfo ::=  SEQUENCE {
+      policyQualifierId        PolicyQualifierId,
+      qualifier                ANY DEFINED BY policyQualifierId }
+
+   PolicyQualifierId ::=
+      OBJECT IDENTIFIER               ( id-qt-acps | id-qt-acunotice )
+   -- ACPS pointer qualifier
+
+   ACPSuri ::=         IA5String
+   -- ACP statement user notice qualifier
+
+   ACUserNotice ::=    UserNotice
+   -- UserNotice is defined in [RFC3280]
+
+END

@@ -1,0 +1,65 @@
+PKIXSIM {iso(1) identified-organization(3) dod(6) internet(1)
+   security(5) mechanisms(5) pkix(7) id-mod(0) id-mod-sim2005(38) }
+
+DEFINITIONS EXPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORTS ALL
+
+ IMPORTS
+
+ AlgorithmIdentifier, AttributeTypeAndValue FROM PKIX1Explicit88
+   {iso(1) identified-organization(3) dod(6) internet(1) security(5)
+    mechanisms(5) pkix(7) id-mod(0) id-pkix1-explicit(18)}
+
+-- SIM
+
+-- SIM certificate OID
+
+    id-pkix    OBJECT IDENTIFIER  ::=
+         { iso(1) identified-organization(3) dod(6) internet(1)
+           security(5) mechanisms(5) pkix(7) }
+
+   id-on       OBJECT IDENTIFIER ::= { id-pkix 8 }
+    id-on-SIM  OBJECT IDENTIFIER ::= { id-on 6 }
+
+-- Certificate Syntax
+
+    SIM ::= SEQUENCE {
+          hashAlg          AlgorithmIdentifier,
+          authorityRandom  OCTET STRING,   -- RA-chosen random number
+                                           -- used in computation of
+                                           -- pEPSI
+          pEPSI            OCTET STRING    -- hash of HashContent
+                                           -- with algorithm hashAlg
+      }
+
+-- PEPSI
+
+    UTF8String ::= [UNIVERSAL 12] IMPLICIT OCTET STRING
+    -- The content of this type conforms to RFC 2279
+
+    HashContent ::= SEQUENCE {
+         userPassword     UTF8String,
+                          -- user-supplied password
+         authorityRandom  OCTET STRING,
+
+                          -- RA-chosen random number
+         identifierType   OBJECT IDENTIFIER,  -- SIItype
+         identifier       UTF8String          -- SII
+      }
+
+-- Encrypted PEPSI
+
+-- OID for encapsulated content type
+
+    id-regEPEPSI OBJECT IDENTIFIER ::= { id-pkip 3 }
+
+      EncryptedPEPSI ::= SEQUENCE {
+         identifierType  OBJECT IDENTIFIER, -- SIItype
+         identifier      UTF8String,        -- SII
+         sIM             SIM                -- Value of the SIM
+      }
+
+END

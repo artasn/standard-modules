@@ -1,0 +1,43 @@
+RPKISignedTrustAnchorList-2021
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+      pkcs9(9) smime(16) mod(0) 74 }
+
+DEFINITIONS EXPLICIT TAGS ::=
+BEGIN
+
+IMPORTS
+
+CONTENT-TYPE
+    FROM CryptographicMessageSyntax-2009 -- in [RFC5911]
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+      pkcs-9(9) smime(16) modules(0) id-mod-cms-2004-02(41) }
+
+SubjectPublicKeyInfo
+    FROM PKIX1Explicit-2009 -- in [RFC5912]
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-pkix1-explicit-02(51) } ;
+
+ct-signedTAL CONTENT-TYPE ::=
+    { TYPE TAK IDENTIFIED BY
+      id-ct-signedTAL }
+
+id-ct-signedTAL OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+    us(840) rsadsi(113549) pkcs(1) pkcs9(9) smime(16) ct(1) 50 }
+
+CertificateURI ::= IA5String
+
+TAKey ::= SEQUENCE {
+    comments  SEQUENCE SIZE (0..MAX) OF UTF8String,
+    certificateURIs  SEQUENCE SIZE (1..MAX) OF CertificateURI,
+    subjectPublicKeyInfo  SubjectPublicKeyInfo
+}
+
+TAK ::= SEQUENCE {
+    version     INTEGER DEFAULT 0,
+    current     TAKey,
+    predecessor [0] TAKey OPTIONAL,
+    successor   [1] TAKey OPTIONAL
+}
+
+END

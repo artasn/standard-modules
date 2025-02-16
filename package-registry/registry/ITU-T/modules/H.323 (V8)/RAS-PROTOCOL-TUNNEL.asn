@@ -1,0 +1,21 @@
+-- ASN module extracted from ITU-T H.323 (03/2022)
+
+RAS-PROTOCOL-TUNNEL DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+IMPORTS
+	TunnelledProtocol,
+	NonStandardParameter
+	FROM H323-MESSAGES {itu-t(0) recommendation(0) h(8) h225-0(2250) version(0) 8 h323-messages(0)};
+
+RasTunnelledSignallingMessage ::=		SEQUENCE
+{
+	tunnelledProtocolID	TunnelledProtocol,		-- tunnelled signalling protocol ID
+	messageContent		SEQUENCE OF OCTET STRING,	-- sequence of entire message(s)
+	tunnellingRequired	NULL OPTIONAL,	
+	nonStandardData		NonStandardParameter OPTIONAL,
+	...
+}
+
+
+END

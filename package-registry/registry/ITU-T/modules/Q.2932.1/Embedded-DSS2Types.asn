@@ -1,0 +1,9 @@
+Embedded-DSS2Types {itu-t recommendation q 2932 embedded-dSS2-types(7)}
+DEFINITIONS EXPLICIT TAGS ::=
+BEGIN
+
+EXPORTS DSS2InformationElement;
+
+DSS2InformationElement ::= [APPLICATION 0] IMPLICIT OCTET STRING
+
+END -- of Embedded-dSS2Types

@@ -1,0 +1,29 @@
+ResourceRecord
+  { iso(1) identified-organization(3) dod(6) internet(1) security(5)
+    mechanisms(5) pkix(7) id-mod(0) id-mod-dns-resource-record(70) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORTS ALL --
+
+IMPORTS
+
+caseIgnoreMatch FROM SelectedAttributeTypes
+    { joint-iso-itu-t ds(5) module(1) selectedAttributeTypes(5) 4 }
+
+;
+
+iana OBJECT IDENTIFIER ::= { iso(1) identified-organization(3)
+    dod(6) internet(1) private(4) enterprise(1) 1000 }
+
+iana-dns OBJECT IDENTIFIER ::= { iana 53 }
+
+resourceRecord ATTRIBUTE ::= {
+    WITH SYNTAX IA5String
+    EQUALITY MATCHING RULE caseIgnoreMatch
+    ID iana-dns
+}
+
+END

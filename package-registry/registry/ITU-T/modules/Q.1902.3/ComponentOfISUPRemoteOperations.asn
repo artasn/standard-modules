@@ -1,0 +1,22 @@
+ComponentOfISUPRemoteOperations {itu-t recommendation q 763 moduleB(1)}
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+-- EXPORTS everything
+IMPORTS
+  ROS{}, InvokeId
+    FROM Remote-Operations-Generic-ROS-PDUs {joint-iso-itu-t
+      remote-operations(4) generic-ROS-PDUs(6) version1(0)}
+  OPERATION
+    FROM Remote-Operations-Information-Objects {joint-iso-itu-t
+      remote-operations(4) informationObjects(5) version1(0)};
+
+Component{OPERATION:Invokable, OPERATION:Returnable} ::= CHOICE {
+  basicROS  ROS{{ISUPROSInvokeIDSet}, {Invokable}, {Returnable}}
+}
+
+ISUPROSInvokeIDSet ::= InvokeId(WITH COMPONENTS {
+                                  present  (-128..127)
+                                })
+
+END -- end of ComponentOfISUPRemoteOperations Module.

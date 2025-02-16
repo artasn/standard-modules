@@ -1,0 +1,100 @@
+CMS-RSAES-OAEP
+   { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+     pkcs-9(9) smime(16) modules(0) cms-rsaes-oaep(20) }
+
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+-- EXPORTS ALL --
+
+IMPORTS
+   AlgorithmIdentifier
+       FROM PKIX1Explicit88 -- RFC 3280
+       { iso(1) identified-organization(3) dod(6) internet(1)
+         security(5) mechanisms(5) pkix(7) id-mod(0)
+         id-pkix1-explicit(18) };
+
+pkcs-1  OBJECT IDENTIFIER  ::=  { iso(1) member-body(2) us(840)
+                      rsadsi(113549) pkcs(1) pkcs-1(1) }
+
+rsaEncryption  OBJECT IDENTIFIER  ::=  { pkcs-1 1 }
+
+id-RSAES-OAEP  OBJECT IDENTIFIER  ::=  { pkcs-1 7 }
+
+RSAES-OAEP-params  ::=  SEQUENCE  {
+   hashFunc    [0] AlgorithmIdentifier DEFAULT sha1Identifier,
+   maskGenFunc [1] AlgorithmIdentifier DEFAULT mgf1SHA1Identifier,
+   pSourceFunc [2] AlgorithmIdentifier DEFAULT
+
+                      pSpecifiedEmptyIdentifier }
+
+sha1Identifier  AlgorithmIdentifier  ::=  { id-sha1, NULL }
+
+sha256Identifier  AlgorithmIdentifier  ::=  { id-sha256, NULL }
+
+sha384Identifier  AlgorithmIdentifier  ::=  { id-sha384, NULL }
+
+sha512Identifier  AlgorithmIdentifier  ::=  { id-sha512, NULL }
+
+mgf1SHA1Identifier  AlgorithmIdentifier  ::=
+                      { id-mgf1, sha1Identifier }
+
+mgf1SHA256Identifier  AlgorithmIdentifier  ::=
+                      { id-mgf1, sha256Identifier }
+
+mgf1SHA384Identifier  AlgorithmIdentifier  ::=
+                      { id-mgf1, sha384Identifier }
+
+mgf1SHA512Identifier  AlgorithmIdentifier  ::=
+                      { id-mgf1, sha512Identifier }
+
+pSpecifiedEmptyIdentifier  AlgorithmIdentifier ::=
+                      { id-pSpecified, nullOctetString }
+
+nullOctetString  OCTET STRING (SIZE (0))  ::=  { ''H }
+
+id-sha1  OBJECT IDENTIFIER  ::=  { iso(1)
+                      identified-organization(3) oiw(14)
+                      secsig(3) algorithms(2) 26 }
+
+id-sha256  OBJECT IDENTIFIER  ::=  { joint-iso-itu-t(2)
+                      country(16) us(840) organization(1) gov(101)
+                      csor(3) nistalgorithm(4) hashalgs(2) 1 }
+
+id-sha384  OBJECT IDENTIFIER  ::=  { joint-iso-itu-t(2)
+                      country(16) us(840) organization(1) gov(101)
+                      csor(3) nistalgorithm(4) hashalgs(2) 2 }
+
+id-sha512  OBJECT IDENTIFIER  ::=  { joint-iso-itu-t(2)
+                      country(16) us(840) organization(1) gov(101)
+                      csor(3) nistalgorithm(4) hashalgs(2) 3 }
+
+id-mgf1  OBJECT IDENTIFIER  ::=  { pkcs-1 8 }
+
+id-pSpecified  OBJECT IDENTIFIER  ::=  { pkcs-1 9 }
+
+rSAES-OAEP-Default-Identifier  AlgorithmIdentifier  ::=
+                      { id-RSAES-OAEP,
+                         { sha1Identifier,
+                           mgf1SHA1Identifier,
+                           pSpecifiedEmptyIdentifier } }
+
+rSAES-OAEP-SHA256-Identifier  AlgorithmIdentifier  ::=
+                      { id-RSAES-OAEP,
+                         { sha256Identifier,
+                           mgf1SHA256Identifier,
+                           pSpecifiedEmptyIdentifier } }
+
+rSAES-OAEP-SHA384-Identifier  AlgorithmIdentifier  ::=
+                      { id-RSAES-OAEP,
+                         { sha384Identifier,
+                           mgf1SHA384Identifier,
+                           pSpecifiedEmptyIdentifier } }
+
+rSAES-OAEP-SHA512-Identifier  AlgorithmIdentifier  ::=
+                      { id-RSAES-OAEP,
+
+                         { sha512Identifier,
+                           mgf1SHA512Identifier,
+                           pSpecifiedEmptyIdentifier } }
+
+END

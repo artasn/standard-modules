@@ -1,0 +1,27 @@
+CIRCUIT-STATUS-MAP DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+IMPORTS CircuitIdentifier
+          FROM H323-MESSAGES;
+
+CircuitStatus ::= SEQUENCE -- root for Circuit Status Map ASN.1
+                   {
+  circuitStatusMap  SEQUENCE OF CircuitStatusMap OPTIONAL,
+  ...
+}
+
+CircuitStatusMap ::= SEQUENCE {
+  statusType     CircuitStatusType,
+  baseCircuitID  CircuitIdentifier,
+  range          INTEGER(0..4095),
+  status         OCTET STRING,
+  ...
+}
+
+CircuitStatusType ::= CHOICE {
+  serviceStatus  NULL, -- status: 0 = out-of-service, 1 = in-service
+  busyStatus     NULL, -- status: 0 = free, 1 = in-use
+  ...
+}
+
+END

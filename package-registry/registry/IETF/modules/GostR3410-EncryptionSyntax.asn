@@ -1,0 +1,94 @@
+GostR3410-EncryptionSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3410-EncryptionSyntax(5) 2 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications which will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        id-CryptoPro-algorithms,
+        gost28147-89-EncryptionSyntax,
+        gostR3410-94-PKISyntax,
+        gostR3410-2001-PKISyntax,
+        ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+
+        FROM Cryptographic-Gost-Useful-Definitions -- in [CPALGS]
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        id-GostR3410-94
+        FROM GostR3410-94-PKISyntax -- in [CPALGS]
+            gostR3410-94-PKISyntax
+        id-GostR3410-2001
+        FROM GostR3410-2001-PKISyntax -- in [CPALGS]
+            gostR3410-2001-PKISyntax
+        Gost28147-89-ParamSet,
+        Gost28147-89-EncryptedKey
+        FROM Gost28147-89-EncryptionSyntax -- in [CPALGS]
+             gost28147-89-EncryptionSyntax
+        SubjectPublicKeyInfo
+        FROM PKIX1Explicit88 {iso(1) identified-organization(3)
+        dod(6) internet(1) security(5) mechanisms(5) pkix(7)
+        id-mod(0) id-pkix1-explicit-88(1)}
+    ;
+  -- CMS/PKCS#7 key agreement algorithms & parameters
+    Gost28147-89-KeyWrapParameters ::=
+      SEQUENCE {
+        encryptionParamSet Gost28147-89-ParamSet,
+        ukm                OCTET STRING (SIZE (8)) OPTIONAL
+      }
+    id-Gost28147-89-CryptoPro-KeyWrap OBJECT IDENTIFIER ::=
+      { id-CryptoPro-algorithms keyWrap(13) cryptoPro(1) }
+    id-Gost28147-89-None-KeyWrap OBJECT IDENTIFIER ::=
+      { id-CryptoPro-algorithms keyWrap(13) none(0) }
+    Gost28147-89-KeyWrapAlgorithms  ALGORITHM-IDENTIFIER ::= {
+      { Gost28147-89-KeyWrapParameters IDENTIFIED BY
+        id-Gost28147-89-CryptoPro-KeyWrap } |
+      { Gost28147-89-KeyWrapParameters IDENTIFIED BY
+        id-Gost28147-89-None-KeyWrap }
+    }
+    id-GostR3410-2001-CryptoPro-ESDH OBJECT IDENTIFIER ::=
+      { id-CryptoPro-algorithms
+        gostR3410-2001-CryptoPro-ESDH(96) }
+    id-GostR3410-94-CryptoPro-ESDH OBJECT IDENTIFIER ::=
+      { id-CryptoPro-algorithms
+        gostR3410-94-CryptoPro-ESDH(97) }
+  -- CMS/PKCS#7 key transport algorithms & parameters
+    -- OID for CMS/PKCS#7 Key transport is id-GostR3410-94 from
+    --      GostR3410-94-PKISyntax or id-GostR3410-2001 from
+    --      GostR3410-2001-PKISyntax
+    -- Algorithms for CMS/PKCS#7 Key transport are
+    --      GostR3410-94-PublicKeyAlgorithms from
+    --      GostR3410-94-PKISyntax or
+
+    --      GostR3410-2001-PublicKeyAlgorithms from
+    --      GostR3410-2001-PKISyntax
+    -- SMIMECapability for CMS/PKCS#7 Key transport are
+    --      id-GostR3410-94 from GostR3410-94-PKISyntax or
+    --      id-GostR3410-2001 from GostR3410-2001-PKISyntax
+    id-GostR3410-94-KeyTransportSMIMECapability
+        OBJECT IDENTIFIER ::= id-GostR3410-94
+    id-GostR3410-2001-KeyTransportSMIMECapability
+        OBJECT IDENTIFIER ::= id-GostR3410-2001
+    GostR3410-KeyTransport ::=
+        SEQUENCE {
+            sessionEncryptedKey Gost28147-89-EncryptedKey,
+            transportParameters [0]
+                IMPLICIT GostR3410-TransportParameters OPTIONAL
+        }
+    GostR3410-TransportParameters ::=
+        SEQUENCE {
+            encryptionParamSet Gost28147-89-ParamSet,
+            ephemeralPublicKey [0]
+                IMPLICIT SubjectPublicKeyInfo OPTIONAL,
+            ukm                OCTET STRING ( SIZE(8) )
+        }
+END -- GostR3410-EncryptionSyntax

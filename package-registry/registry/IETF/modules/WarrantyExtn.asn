@@ -1,0 +1,58 @@
+WarrantyExtn
+  { iso(1) identified-organization(3) dod(6) internet(1)
+    security(5) mechanisms(5) pkix(7) id-mod(0)
+    id-mod-warranty-extn(27) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+
+-- OID Arcs
+
+id-pe  OBJECT IDENTIFIER  ::=
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) 1 }
+
+-- Warranty Extension
+
+id-pe-warranty-extn  OBJECT IDENTIFIER  ::=  { id-pe 16 }
+
+Warranty ::= CHOICE  {
+    none                 NULL,            -- No warranty provided
+    wData                WarrantyData  }  -- Explicit warranty
+
+WarrantyData ::= SEQUENCE  {
+    base                 WarrantyInfo,
+    extended             WarrantyInfo OPTIONAL,
+    tcURL                TermsAndConditionsURL OPTIONAL  }
+
+WarrantyInfo ::= SEQUENCE  {
+    validity             WarrantyValidityPeriod,
+    amount               CurrencyAmount,
+    wType                WarrantyType  }
+
+WarrantyValidityPeriod ::= CHOICE  {
+    sameAsCertificate    NULL,
+    explicitPeriod       ValidityPeriod  }
+
+ValidityPeriod ::= SEQUENCE  {
+    notBefore            GeneralizedTime,
+    notAfter             GeneralizedTime  }
+
+-- CurrencyAmount specifies the currency and a monetary value.
+-- Currency codes are defined in [ISO4217].  The monetary value
+-- is: amount / (10 ** amtExp10), and the exponent MUST be the
+-- minor unit of currency specified in [ISO4217].
+
+CurrencyAmount ::= SEQUENCE  {
+    currency             INTEGER (1..999),
+    amount               INTEGER (0..MAX),
+    amtExp10             INTEGER (0..MAX)  }
+
+WarrantyType ::= INTEGER {
+    aggregated           (0),
+    perTransaction       (1)  }
+
+TermsAndConditionsURL ::= IA5String
+
+END

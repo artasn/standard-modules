@@ -1,0 +1,14 @@
+CALL-PARTY-CATEGORY DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+CallPartyCategoryInfo ::= SEQUENCE {
+  callPartyCategory    CallPartyCategory OPTIONAL,
+  originatingLineInfo  OriginatingLineInfo OPTIONAL,
+  ...
+}
+
+CallPartyCategory ::= INTEGER(0..255)
+
+OriginatingLineInfo ::= INTEGER(0..255)
+
+END

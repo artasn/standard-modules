@@ -1,0 +1,89 @@
+Gost28147-89-EncryptionSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gost28147-89-EncryptionSyntax(4) 1 }
+DEFINITIONS EXPLICIT TAGS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        id-CryptoPro-algorithms, id-CryptoPro-encrypts,
+        ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+    ;
+  -- GOST 28147-89 OID
+    id-Gost28147-89 OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms gost28147-89(21) }
+    id-Gost28147-89-MAC OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms gost28147-89-MAC(22) }
+  -- GOST 28147-89 cryptographic parameter sets OIDs
+    id-Gost28147-89-TestParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts test(0) }
+    id-Gost28147-89-CryptoPro-A-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-A(1) }
+    id-Gost28147-89-CryptoPro-B-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-B(2) }
+    id-Gost28147-89-CryptoPro-C-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-C(3) }
+    id-Gost28147-89-CryptoPro-D-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-D(4) }
+    id-Gost28147-89-CryptoPro-Oscar-1-1-ParamSet
+      OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-Oscar-1-1(5) }
+    id-Gost28147-89-CryptoPro-Oscar-1-0-ParamSet
+      OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-Oscar-1-0(6) }
+    id-Gost28147-89-CryptoPro-RIC-1-ParamSet
+      OBJECT IDENTIFIER ::=
+        { id-CryptoPro-encrypts cryptopro-RIC-1(7) }
+  -- GOST 28147-89 Types
+    Gost28147-89-UZ ::= OCTET STRING (SIZE (64))
+    Gost28147-89-IV ::= OCTET STRING (SIZE (8))
+    Gost28147-89-Key ::= OCTET STRING (SIZE (32))
+    Gost28147-89-MAC ::= OCTET STRING (SIZE (1..4))
+    Gost28147-89-EncryptedKey ::=
+        SEQUENCE {
+            encryptedKey Gost28147-89-Key,
+            maskKey      [0] IMPLICIT Gost28147-89-Key OPTIONAL,
+            macKey       Gost28147-89-MAC (SIZE (4))
+        }
+    Gost28147-89-ParamSet ::=
+        OBJECT IDENTIFIER (
+            id-Gost28147-89-TestParamSet |
+                -- Only for testing purposes
+            id-Gost28147-89-CryptoPro-A-ParamSet |
+            id-Gost28147-89-CryptoPro-B-ParamSet |
+            id-Gost28147-89-CryptoPro-C-ParamSet |
+
+            id-Gost28147-89-CryptoPro-D-ParamSet |
+            id-Gost28147-89-CryptoPro-Oscar-1-1-ParamSet |
+            id-Gost28147-89-CryptoPro-Oscar-1-0-ParamSet |
+            id-Gost28147-89-CryptoPro-RIC-1-ParamSet
+        )
+    Gost28147-89-BlobParameters ::=
+        SEQUENCE {
+            encryptionParamSet Gost28147-89-ParamSet,
+            ...
+        }
+  -- GOST 28147-89 encryption algorithm parameters
+    Gost28147-89-Parameters ::=
+        SEQUENCE {
+            iv                   Gost28147-89-IV,
+            encryptionParamSet   Gost28147-89-ParamSet
+        }
+    Gost28147-89-Algorithms ALGORITHM-IDENTIFIER ::= {
+        { Gost28147-89-Parameters IDENTIFIED BY
+                        id-Gost28147-89 }
+    }
+END -- Gost28147-89-EncryptionSyntax

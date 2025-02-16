@@ -1,0 +1,21 @@
+SIGNEDOPERATIONS DEFINITIONS ::=
+BEGIN
+
+SignedOperation ::= CHOICE {
+     signbyServer   NULL,
+     signatureIncluded   OCTET STRING
+ }
+
+Changes ::= SEQUENCE {
+     sequenceNumber [0] INTEGER (0 .. maxInt),
+     signedOperation [1] OCTET STRING }
+
+DemandSignedResult ::=  LDAPSigType
+
+LDAPSigType ::= BOOLEAN
+
+SignedResult ::= CHOICE {
+     signature     OCTET STRING }
+
+
+END

@@ -1,0 +1,48 @@
+GSER-EncodingInstructionNotation
+    { iso(1) identified-organization(3) dod(6)
+      internet(1) private(4) enterprise(1)
+      xmled(21472) asnx(1) module(0) gser-ei-notation(2) }
+
+-- Copyright (C) The IETF Trust (2007).  This version of
+-- this ASN.1 module is part of RFC 4913; see the RFC itself
+-- for full legal notices.
+--
+-- Regarding this ASN.1 module or any portion of it, the author
+-- makes no guarantees and is not responsible for any damage
+-- resulting from its use.  The author grants irrevocable permission
+-- to anyone to use, modify, and distribute it in any way that does
+-- not diminish the rights of anyone else to use, modify, and
+-- distribute it, provided that redistributed derivative works do
+-- not contain misleading author or version information.
+-- Derivative works need not be licensed under similar terms.
+
+DEFINITIONS
+RXER INSTRUCTIONS
+AUTOMATIC TAGS
+EXTENSIBILITY IMPLIED ::= BEGIN
+
+IMPORTS
+    PrecedenceList
+        FROM AbstractSyntaxNotation-X
+            { iso(1) identified-organization(3) dod(6)
+              internet(1) private(4) enterprise(1)
+              xmled(21472) asnx(1) module(0) notation(1) }
+    ;
+
+GSER-EncodingInstruction ::= [SINGULAR-INSERTIONS] CHOICE {
+    choiceOfStrings  GSER-ChoiceOfStringsInstruction
+}
+
+GSER-EncodingInstructionAssignmentList ::= SEQUENCE { }
+
+GSER-ChoiceOfStringsInstruction ::= SEQUENCE {
+    precedence  [ATTRIBUTE] PrecedenceList OPTIONAL
+}
+
+ENCODING-CONTROL RXER
+
+    SCHEMA-IDENTITY  "urn:oid:1.3.6.1.4.1.21472.1.0.2"
+
+    TARGET-NAMESPACE "urn:ietf:params:xml:ns:asnx" PREFIX "asnx"
+
+END

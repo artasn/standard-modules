@@ -1,0 +1,93 @@
+GostR3410-94-PKISyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3410-94-PKISyntax(2) 1 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        id-CryptoPro-algorithms,
+        id-CryptoPro-signs, id-CryptoPro-exchanges,
+        gost28147-89-EncryptionSyntax,
+        gostR3411-94-DigestSyntax, ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        Gost28147-89-ParamSet
+        FROM Gost28147-89-EncryptionSyntax
+             gost28147-89-EncryptionSyntax
+        id-GostR3411-94-TestParamSet,
+        id-GostR3411-94-CryptoProParamSet
+        FROM GostR3411-94-DigestSyntax gostR3411-94-DigestSyntax
+    ;
+  -- GOST R 34.10-94 OIDs
+    id-GostR3410-94 OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms gostR3410-94(20) }
+    id-GostR3410-94DH OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms gostR3410-94DH(99) }
+    id-GostR3411-94-with-GostR3410-94 OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms
+          gostR3411-94-with-gostR3410-94(4) }
+  -- GOST R 34.10-94 public key parameter set OIDs
+    id-GostR3410-94-TestParamSet OBJECT IDENTIFIER ::=
+
+        { id-CryptoPro-signs test(0) }
+    id-GostR3410-94-CryptoPro-A-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-signs cryptopro-A(2) }
+    id-GostR3410-94-CryptoPro-B-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-signs cryptopro-B(3) }
+    id-GostR3410-94-CryptoPro-C-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-signs cryptopro-C(4) }
+    id-GostR3410-94-CryptoPro-D-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-signs cryptopro-D(5) }
+    id-GostR3410-94-CryptoPro-XchA-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-exchanges cryptopro-XchA(1) }
+    id-GostR3410-94-CryptoPro-XchB-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-exchanges cryptopro-XchB(2) }
+    id-GostR3410-94-CryptoPro-XchC-ParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-exchanges cryptopro-XchC(3) }
+  -- GOST R 34.10-94 data types
+    GostR3410-94-CertificateSignature ::=
+        BIT STRING ( SIZE(256..512) )
+    GostR3410-94-PublicKey ::=
+        OCTET STRING ( SIZE(
+                        64 |    -- Only for testing purposes
+                        128
+                        ) )
+    GostR3410-94-PublicKeyParameters ::=
+        SEQUENCE {
+            publicKeyParamSet
+                OBJECT IDENTIFIER (
+                    id-GostR3410-94-TestParamSet |
+                        -- Only for testing purposes
+                    id-GostR3410-94-CryptoPro-A-ParamSet |
+                    id-GostR3410-94-CryptoPro-B-ParamSet |
+                    id-GostR3410-94-CryptoPro-C-ParamSet |
+                    id-GostR3410-94-CryptoPro-D-ParamSet |
+                    id-GostR3410-94-CryptoPro-XchA-ParamSet |
+                    id-GostR3410-94-CryptoPro-XchB-ParamSet |
+                    id-GostR3410-94-CryptoPro-XchC-ParamSet
+                ),
+            digestParamSet
+                OBJECT IDENTIFIER (
+                    id-GostR3411-94-TestParamSet |
+                        -- Only for testing purposes
+                    id-GostR3411-94-CryptoProParamSet
+                ),
+            encryptionParamSet Gost28147-89-ParamSet OPTIONAL
+        }
+    GostR3410-94-PublicKeyAlgorithms  ALGORITHM-IDENTIFIER ::= {
+        { GostR3410-94-PublicKeyParameters IDENTIFIED BY
+                        id-GostR3410-94 }
+
+    }
+END -- GostR3410-94-PKISyntax

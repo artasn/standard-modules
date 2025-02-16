@@ -1,0 +1,8 @@
+Audio-Document-Profile-Attributes {2 8 1 9 1} DEFINITIONS ::=
+BEGIN
+
+EXPORTS Reference-recording-level;
+
+Reference-recording-level ::= REAL
+
+END

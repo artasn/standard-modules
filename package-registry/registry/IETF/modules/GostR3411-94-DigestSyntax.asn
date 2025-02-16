@@ -1,0 +1,48 @@
+GostR3411-94-DigestSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3411-94-DigestSyntax(1) 1 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        id-CryptoPro-algorithms, id-CryptoPro-hashes,
+        ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+    ;
+  -- GOST R 34.11-94 OID
+    id-GostR3411-94 OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms gostR3411-94(9) }
+  -- GOST R 34.11-94 cryptographic parameter set OIDs
+    id-GostR3411-94-TestParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-hashes test(0) }
+    id-GostR3411-94-CryptoProParamSet OBJECT IDENTIFIER ::=
+        { id-CryptoPro-hashes cryptopro(1) }
+  -- GOST R 34.11-94 data types
+    GostR3411-94-Digest ::= OCTET STRING (SIZE (32))
+  -- GOST R 34.11-94 digest algorithm & parameters
+    GostR3411-94-DigestParameters ::=
+        OBJECT IDENTIFIER (
+                id-GostR3411-94-TestParamSet |
+                    -- Only for testing purposes
+                id-GostR3411-94-CryptoProParamSet
+        )
+    GostR3411-94-DigestAlgorithms ALGORITHM-IDENTIFIER ::= {
+        { NULL IDENTIFIED BY id-GostR3411-94 } |
+                -- Assume id-GostR3411-94-CryptoProParamSet
+        { GostR3411-94-DigestParameters
+                IDENTIFIED BY id-GostR3411-94 }
+    }
+
+END -- GostR3411-94-DigestSyntax

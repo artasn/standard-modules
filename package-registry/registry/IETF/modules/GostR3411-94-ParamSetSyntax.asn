@@ -1,0 +1,49 @@
+GostR3411-94-ParamSetSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3411-94-ParamSetSyntax(7) 1 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        gost28147-89-EncryptionSyntax,
+        gostR3411-94-DigestSyntax,
+        ALGORITHM-IDENTIFIER
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        Gost28147-89-UZ
+        FROM Gost28147-89-EncryptionSyntax
+             gost28147-89-EncryptionSyntax
+        id-GostR3411-94-TestParamSet,
+        id-GostR3411-94-CryptoProParamSet,
+        GostR3411-94-Digest
+        FROM GostR3411-94-DigestSyntax
+             gostR3411-94-DigestSyntax
+    ;
+  -- GOST R 34.11-94 cryptographic parameter sets:
+  -- OIDs for parameter sets are imported from
+  -- GostR3411-94-DigestSyntax
+    GostR3411-94-ParamSetParameters ::=
+        SEQUENCE {
+            hUZ Gost28147-89-UZ,    -- S-Box for digest
+            h0  GostR3411-94-Digest -- initial digest value
+        }
+    GostR3411-94-ParamSetAlgorithms ALGORITHM-IDENTIFIER ::= {
+        { GostR3411-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3411-94-TestParamSet
+        } |
+        { GostR3411-94-ParamSetParameters IDENTIFIED BY
+
+                id-GostR3411-94-CryptoProParamSet
+        }
+    }
+END -- GostR3411-94-ParamSetSyntax

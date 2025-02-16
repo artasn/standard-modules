@@ -1,0 +1,15 @@
+ProtocolDefinitions
+DEFINITIONS
+AUTOMATIC TAGS ::=
+BEGIN
+
+IMPORTS
+    CollectionOfThings{}
+        FROM Templates
+    ;
+
+CollectionOfIntegers ::= CollectionOfThings { INTEGER }
+    -- the right-hand side of the assignment is
+    -- a ParameterizedType
+
+END

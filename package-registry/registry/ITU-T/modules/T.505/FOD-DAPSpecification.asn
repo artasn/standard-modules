@@ -1,0 +1,11 @@
+FOD-DAPSpecification DEFINITIONS ::=
+BEGIN
+
+EXPORTS Appl-Comm-Encoding;
+
+Appl-Comm-Encoding ::= SEQUENCE {
+  constraint-name  [0] IMPLICIT PrintableString OPTIONAL,
+  external-data    [1] IMPLICIT OCTET STRING OPTIONAL
+}
+
+END

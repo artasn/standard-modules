@@ -1,0 +1,51 @@
+CamelliaEncryptionAlgorithmInCMS
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+      pkcs9(9) smime(16) modules(0) id-mod-cms-camellia(23) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+-- Camellia using CBC-chaining mode for key sizes of 128, 192, 256
+
+id-camellia128-cbc OBJECT IDENTIFIER ::=
+    { iso(1) member-body(2) 392 200011 61 security(1)
+      algorithm(1) symmetric-encryption-algorithm(1)
+      camellia128-cbc(2) }
+
+id-camellia192-cbc OBJECT IDENTIFIER ::=
+   { iso(1) member-body(2) 392 200011 61 security(1)
+     algorithm(1) symmetric-encryption-algorithm(1)
+     camellia192-cbc(3) }
+
+id-camellia256-cbc OBJECT IDENTIFIER ::=
+   { iso(1) member-body(2) 392 200011 61 security(1)
+     algorithm(1) symmetric-encryption-algorithm(1)
+     camellia256-cbc(4) }
+
+-- Camellia-IV is the parameter for all the above object identifiers.
+
+Camellia-IV ::= OCTET STRING (SIZE(16))
+
+-- Camellia S/MIME Capabilty parameter for all the above object
+-- identifiers.
+
+CamelliaSMimeCapability ::= NULL
+
+-- Camellia Key Wrap Algorithm identifiers - Parameter is absent.
+
+id-camellia128-wrap OBJECT IDENTIFIER ::=
+    { iso(1) member-body(2) 392 200011 61 security(1)
+      algorithm(1) key-wrap-algorithm(3)
+      camellia128-wrap(2) }
+
+id-camellia192-wrap OBJECT IDENTIFIER ::=
+    { iso(1) member-body(2) 392 200011 61 security(1)
+      algorithm(1) key-wrap-algorithm(3)
+      camellia192-wrap(3) }
+
+id-camellia256-wrap OBJECT IDENTIFIER ::=
+    { iso(1) member-body(2) 392 200011 61 security(1)
+      algorithm(1) key-wrap-algorithm(3)
+      camellia256-wrap(4) }
+
+END

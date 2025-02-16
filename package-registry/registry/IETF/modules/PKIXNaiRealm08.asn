@@ -1,0 +1,42 @@
+PKIXNaiRealm08 {iso(1) identified-organization(3) dod(6)
+     internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
+     id-mod-nai-realm-08(85) }
+
+ DEFINITIONS EXPLICIT TAGS ::=
+
+ BEGIN
+
+ -- EXPORTS ALL --
+
+ IMPORTS
+
+    id-pkix
+    FROM PKIX1Explicit-2009
+        {iso(1) identified-organization(3) dod(6) internet(1)
+         security(5) mechanisms(5) pkix(7) id-mod(0)
+         id-mod-pkix1-explicit-02(51)}
+           -- from RFCs 5280 and 5912
+
+    OTHER-NAME
+    FROM PKIX1Implicit-2009
+       {iso(1) identified-organization(3) dod(6) internet(1) security(5)
+       mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-implicit-02(59)}
+             -- from RFCs 5280 and 5912
+ ;
+
+
+ -- Service Name Object Identifier
+
+ id-on   OBJECT IDENTIFIER ::= { id-pkix 8 }
+
+ id-on-naiRealm OBJECT IDENTIFIER ::= { id-on 8 }
+
+ -- Service Name
+
+ naiRealm OTHER-NAME ::= { NAIRealm IDENTIFIED BY { id-on-naiRealm }}
+
+ ub-naiRealm-length INTEGER ::= 255
+
+ NAIRealm ::= UTF8String (SIZE (1..ub-naiRealm-length))
+
+ END

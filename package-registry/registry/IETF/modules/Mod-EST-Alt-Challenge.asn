@@ -1,0 +1,53 @@
+Mod-EST-Alt-Challenge {
+   iso(1) identified-organization(3) dod(6) internet(1) security(5)
+      mechanisms(5) pkix(7) id-mod(0) 87
+}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+IMPORTS
+
+DirectoryString{}
+FROM PKIX1Explicit-2009 {
+   iso(1) identified-organization(3) dod(6) internet(1) security(5)
+   mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-explicit-02(51)
+}
+
+ATTRIBUTE
+FROM PKIX-CommonTypes-2009 {
+   iso(1) identified-organization(3) dod(6) internet(1) security(5)
+   mechanisms(5) pkix(7) id-mod(0) id-mod-pkixCommon-02(57)
+};
+
+ub-aa-otpChallenge INTEGER ::= 255
+id-aa-otpChallenge OBJECT IDENTIFIER ::= {
+   iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)
+   smime(16) aa(2) 56
+}
+otpChallenge ATTRIBUTE ::= {
+   TYPE DirectoryString {ub-aa-otpChallenge}
+   COUNTS MIN 1 MAX 1
+   IDENTIFIED BY id-aa-otpChallenge
+}
+ub-aa-revocationChallenge INTEGER ::= 255
+id-aa-revocationChallenge OBJECT IDENTIFIER ::= {
+   iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)
+   smime(16) aa(2) 57
+}
+revocationChallenge ATTRIBUTE ::= {
+   TYPE DirectoryString {ub-aa-revocationChallenge}
+   COUNTS MIN 1 MAX 1
+   IDENTIFIED BY id-aa-revocationChallenge
+}
+
+ub-aa-est-identity-linking INTEGER ::= 255
+id-aa-estIdentityLinking OBJECT IDENTIFIER ::= {
+   iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)
+   smime(16) aa(2) 58
+}
+estIdentityLinking ATTRIBUTE ::= {
+   TYPE DirectoryString {ub-aa-est-identity-linking}
+   COUNTS MIN 1 MAX 1
+   IDENTIFIED BY id-aa-estIdentityLinking
+}
+END

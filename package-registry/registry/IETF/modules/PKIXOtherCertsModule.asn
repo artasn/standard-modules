@@ -1,0 +1,27 @@
+PKIXOtherCertsModule
+     { iso(1) identified-organization(3) dod(6) internet(1)
+       security(5) mechanisms(5) pkix(7) id-mod(0) 44 }
+
+DEFINITIONS EXPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORTS ALL
+
+IMPORTS
+
+-- From [RFC5055]
+SCVPCertID
+FROM SCVP { iso(1) identified-organization(3) dod(6) internet(1)
+               security(5) mechanisms(5) pkix(7) id-mod(0) 21 } ;
+
+-- The one and only new thing, a new certificate extension
+
+id-pe-otherCerts OBJECT IDENTIFIER ::=
+          { iso(1) identified-organization(3) dod(6) internet(1)
+               security(5) mechanisms(5) pkix(7) id-pe(1) 19 }
+
+-- The value is a sequence of cert ids.
+OtherCertificates ::= SEQUENCE OF SCVPCertID
+
+END

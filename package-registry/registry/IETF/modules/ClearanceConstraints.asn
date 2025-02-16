@@ -1,0 +1,84 @@
+ClearanceConstraints { iso(1) identified-organization(3) dod(6)
+internet(1) security(5) mechanisms(5) pkix(7) mod(0) 46 }
+
+DEFINITIONS IMPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORTS ALL --
+
+IMPORTS
+
+-- IMPORTS from [RFC5912]
+
+id-at-clearance, Clearance
+   FROM PKIXAttributeCertificate-2009
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) id-mod(0)
+     id-mod-attribute-cert-02(47)
+   }
+
+-- IMPORTS from [RFC5912]
+
+EXTENSION, SECURITY-CATEGORY
+  FROM PKIX-CommonTypes-2009
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) id-mod(0)
+     id-mod-pkixCommon-02(57)
+   }
+;
+
+-- Clearance attribute OID and syntax
+
+-- The following is a 2002 ASN.1 version for clearance.
+-- It is included for convenience.
+
+-- id-at-clearance OBJECT IDENTIFIER ::=
+--  { joint-iso-ccitt(2) ds(5) attributeTypes(4) clearance (55) }
+
+-- Clearance  ::=  SEQUENCE {
+--   policyId            OBJECT IDENTIFIER,
+--   classList           ClassList DEFAULT {unclassified},
+--   securityCategories  SET OF SecurityCategory
+
+--                         {{SupportSecurityCategories }} OPTIONAL
+-- }
+
+-- ClassList  ::=  BIT STRING {
+--   unmarked      (0),
+--   unclassified  (1),
+--   restricted    (2),
+--   confidential  (3),
+--   secret        (4),
+--   topSecret     (5)
+-- }
+
+-- SECURITY-CATEGORY ::= TYPE-IDENTIFIER
+
+-- NOTE that the module SecurityCategory is taken from a module
+-- that uses EXPLICIT tags [RFC5912].  If Clearance was not imported
+-- from [RFC5912] and the comments were removed from the ASN.1
+-- contained herein, then the IMPLICIT in type could also be removed
+-- with no impact on the encoding.
+
+-- SecurityCategory { SECURITY-CATEGORY:Supported } ::= SEQUENCE {
+--   type  [0] IMPLICIT SECURITY-CATEGORY.&id({Supported}),
+--   value [1] EXPLICIT SECURITY-CATEGORY.&Type
+--                                    ({Supported}{@type})
+-- }
+
+-- Authority Clearance Constraints certificate extension OID
+-- and syntax
+
+id-pe-clearanceConstraints OBJECT IDENTIFIER ::=
+  { iso(1) identified-organization(3) dod(6) internet(1) security(5)
+    mechanisms(5) pkix(7) pe(1) 21 }
+
+authorityClearanceConstraints EXTENSION ::= {
+  SYNTAX         AuthorityClearanceConstraints
+  IDENTIFIED BY  id-pe-clearanceConstraints
+}
+
+AuthorityClearanceConstraints ::= SEQUENCE SIZE (1..MAX) OF Clearance
+
+END

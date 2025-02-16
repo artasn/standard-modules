@@ -1,0 +1,26 @@
+ACE-88
+      {iso(1) member-body(2) se(752) e-legnamnden(201)
+       id-mod(0) id-mod-auth-context-88(1)}
+
+DEFINITIONS EXPLICIT TAGS ::=
+
+BEGIN
+
+-- EXPORTS ALL --
+
+-- Authentication Context Extension
+
+AuthenticationContexts ::= SEQUENCE SIZE (1..MAX) OF
+                           AuthenticationContext
+
+AuthenticationContext ::= SEQUENCE {
+    contextType     UTF8String,
+    contextInfo     UTF8String OPTIONAL
+}
+
+e-legnamnden      OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+                                          se(752) 201 }
+id-eleg-ce        OBJECT IDENTIFIER ::= { e-legnamnden 5 }
+id-ce-authContext OBJECT IDENTIFIER ::= { id-eleg-ce 1 }
+
+END

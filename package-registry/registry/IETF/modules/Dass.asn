@@ -1,0 +1,309 @@
+Dass DEFINITIONS ::=
+
+BEGIN
+
+--CCITT Definitions:
+
+joint-iso-ccitt      OBJECT IDENTIFIER ::= {2}
+
+ds                   OBJECT IDENTIFIER ::= {joint-iso-ccitt 5}
+algorithm            OBJECT IDENTIFIER ::= {ds 8}
+encryptionAlgorithm  OBJECT IDENTIFIER ::= {algorithm 1}
+hashAlgorithm        OBJECT IDENTIFIER ::= {algorithm 2}
+signatureAlgorithm   OBJECT IDENTIFIER ::= {algorithm 3}
+rsa                  OBJECT IDENTIFIER ::= {encryptionAlgorithm 1}
+
+iso                  OBJECT IDENTIFIER ::= {1}
+identified-organization OBJECT IDENTIFIER ::= {iso 3}
+ecma               OBJECT IDENTIFIER ::= {identified-organization 12}
+member-company       OBJECT IDENTIFIER ::= {ecma 2}
+digital              OBJECT IDENTIFIER ::= {member-company 1011}
+
+
+--1989 OSI Implementors Workshop "Stable" Agreements
+
+oiw                OBJECT IDENTIFIER ::= {identified-organization 14}
+dssig                  OBJECT IDENTIFIER ::= {oiw 7}
+oiwAlgorithm           OBJECT IDENTIFIER ::= {dssig 2}
+oiwEncryptionAlgorithm OBJECT IDENTIFIER ::= {oiwAlgorithm 1}
+oiwHashAlgorithm       OBJECT IDENTIFIER ::= {oiwAlgorithm 2}
+oiwSignatureAlgorithm  OBJECT IDENTIFIER ::= {oiwAlgorithm 3}
+oiwMD2                 OBJECT IDENTIFIER ::= {oiwHashAlgorithm 1}
+                                               --null parameter
+oiwMD2withRSA          OBJECT IDENTIFIER ::= {oiwSignatureAlgorithm 1}
+                                               --null parameter
+
+--X.501 definitions
+
+AttributeType ::= OBJECT IDENTIFIER
+AttributeValue ::= ANY
+AttributeValueAssertion ::= SEQUENCE {AttributeType,AttributeValue}
+
+Name ::= CHOICE {       --only one for now
+                RDNSequence
+                    }
+RDNSequence ::= SEQUENCE OF RelativeDistinguishedName
+DistinguishedName ::= RDNSequence
+
+RelativeDistinguishedName ::= SET OF AttributeValueAssertion
+
+--X.509 definitions (with proposed 1992 extensions presumed)
+
+ENCRYPTED MACRO ::=
+BEGIN
+TYPE NOTATION   ::= type(ToBeEnciphered)
+VALUE NOTATION  ::= value(VALUE BIT STRING)
+END     -- of ENCRYPTED
+
+SIGNED MACRO    ::=
+BEGIN
+TYPE NOTATION   ::= type (ToBeSigned)
+VALUE NOTATION  ::= value (VALUE
+SEQUENCE{
+        ToBeSigned,
+        AlgorithmIdentifier,    --of the algorithm used to
+                                --generate the signature
+        ENCRYPTED OCTET STRING  --where the octet string is the
+                                --result of the hashing of the
+                                --value of "ToBeSigned"
+        }
+                        )
+END     -- of SIGNED
+
+
+SIGNATURE MACRO ::=
+BEGIN
+TYPE NOTATION   ::= type (OfSignature)
+VALUE NOTATION  ::= value (VALUE
+SEQUENCE {
+        AlgorithmIdentifier,    --of the algorithm used to compute
+        ENCRYPTED OCTET STRING  -- the signature where the octet
+                                -- string is a function (e.g., a
+                                -- compressed or hashed version)
+                                -- of the value 'OfSignature',
+                                -- which may include the
+                                -- identifier of the algorithm
+                                -- used to compute the signature
+        }
+                        )
+END     -- of SIGNATURE
+
+
+
+Certificate ::= SIGNED SEQUENCE {
+        version [0]             Version DEFAULT v1988,
+        serialNumber    CertificateSerialNumber,
+        signature               AlgorithmIdentifier,
+        issuer          Name,
+        valid           Validity,
+        subject         Name,
+        subjectPublicKey        SubjectPublicKeyInfo,
+        issuerUID [1]   IMPLICIT UID OPTIONAL,  -- v1992
+        subjectUID [2]  IMPLICIT UID OPTIONAL   -- v1992
+        }
+
+        --The Algorithm Identifier for both the signature field
+
+        --and in the signature itself is:
+        --      oiwMD2withRSA (1.3.14.7.2.3.1)
+
+Version ::= INTEGER {v1988(0), v1992(1)}
+
+CertificateSerialNumber ::= INTEGER
+
+Validity ::= SEQUENCE {
+        NotBefore       UTCTime,
+        NotAfter        UTCTime
+        }
+
+
+AlgorithmIdentifier ::= SEQUENCE {
+        algorithm       OBJECT IDENTIFIER,
+        parameter       ANY DEFINED BY algorithm OPTIONAL
+        }
+
+--The algorithms we support in one context or another are:
+        --oiwMD2withRSA (1.3.14.7.2.3.1) with parameter NULL
+        --rsa (2.5.8.1.1) with parameter keysize INTEGER which is
+        --           the keysize in bits
+        --decDEA (1.3.12.1001.7.1.2) with optional parameter
+        --           missing
+        --decDEAMAC (1.3.12.2.1011.7.3.3) with optional parameter
+        --           missing
+
+SubjectPublicKeyInfo  ::=  SEQUENCE {
+        algorithm       AlgorithmIdentifier,     -- rsa (2.5.8.1.1)
+        subjectPublicKey        BIT STRING
+                -- the "bits" further decode into a DASS public key
+        }
+
+UID ::= BIT STRING
+
+-- the following definitions are for Digital specified Algorithms
+
+cryptoAlgorithm OBJECT IDENTIFIER ::= {digital 7}
+
+decEncryptionAlgorithm  OBJECT IDENTIFIER ::= {cryptoAlgorithm 1}
+decHashAlgorithm        OBJECT IDENTIFIER ::= {cryptoAlgorithm 2}
+decSignatureAlgorithm   OBJECT IDENTIFIER ::= {cryptoAlgorithm 3}
+decDASSLessness         OBJECT IDENTIFIER ::= {cryptoAlgorithm 6}
+
+decMD2withRSA   OBJECT IDENTIFIER ::= {decSignatureAlgorithm 1}
+decMD4withRSA   OBJECT IDENTIFIER ::= {decSignatureAlgorithm 2}
+decDEAMAC       OBJECT IDENTIFIER ::= {decSignatureAlgorithm 3}
+
+decDEA          OBJECT IDENTIFIER ::= {decEncryptionAlgorithm 2}
+decMD2          OBJECT IDENTIFIER ::= {decHashAlgorithm 1}
+decMD4          OBJECT IDENTIFIER ::= {decHashAlgorithm 2}
+
+
+ShortPosixTime ::= INTEGER   -- number of seconds since base time
+
+LongPosixTime ::= SEQUENCE {
+        INTEGER,             -- number of seconds since base time
+        INTEGER              -- number of nanoseconds since second
+        }
+
+
+ShortPosixValidity ::=  SEQUENCE {
+        notBefore       ShortPosixTime,
+        notAfter        ShortPosixTime }
+
+-- Note: Annex C of X.509 prescribes the following format for the
+-- representation of a public key, but does not give the structure
+-- a name.
+
+DASSPublicKey ::=  SEQUENCE {
+        modulus         INTEGER,
+        exponent        INTEGER
+        }
+
+DASSPrivateKey ::= SEQUENCE {
+        p       INTEGER ,                      -- prime p
+        q [0]   IMPLICIT INTEGER OPTIONAL ,    -- prime q
+        mod[1]  IMPLICIT INTEGER OPTIONAL,     -- modulus
+        exp [2] IMPLICIT INTEGER OPTIONAL,     -- public exponent
+        dp [3]  IMPLICIT INTEGER OPTIONAL ,    -- exponent mod p
+        dq [4]  IMPLICIT INTEGER OPTIONAL ,    -- exponent mod q
+        cr [5]  IMPLICIT INTEGER OPTIONAL ,    -- Chinese
+                                           --remainder coefficient
+        uid[6]  IMPLICIT UID OPTIONAL,
+        more[7] IMPLICIT BIT STRING OPTIONAL   --Reserved for
+                                               --future use
+        }
+
+
+LocalUserName   ::= OCTET STRING
+ChannelId               ::= OCTET STRING
+VersionNumber           ::= OCTET STRING (SIZE(3))
+                        -- first octet is major version
+                        -- second octet is minor version
+                        -- third octet is ECO rev.
+versionZero  VersionNumber ::= '000000'H
+
+Authenticator ::= SIGNED SEQUENCE {
+        type            BIT STRING,
+                 -- first bit `delegation required'
+                 -- second bit `Mutual Authentication Requested'
+        whenSigned      LongPosixTime ,
+        channelId  [3]  IMPLICIT ChannelId OPTIONAL
+                -- channel bindings are included when doing the
+                -- signature, but excluded when transmitting the
+                -- Authenticator
+        }
+                -- uses decDEAMAC (1.3.12.2.1011.7.3.3)
+
+
+EncryptedKey ::= SEQUENCE {
+        algorithm               AlgorithmIdentifier,
+                        -- uses rsa (2.5.8.1.1)
+        encryptedAuthKey        BIT STRING
+                        -- as defined in section 4.4.5
+        }
+
+SignatureOnEncryptedKey ::=  SIGNATURE EncryptedKey
+             -- uses oiwMD2withRSA (1.3.14.7.2.3.1)
+             -- Signature bits computed over EncryptedKey structure
+
+
+LoginTicket ::= SIGNED SEQUENCE {
+        version [0]         IMPLICIT VersionNumber DEFAULT versionZero,
+        validity            ShortPosixValidity ,
+        subjectUID          UID ,
+        delegatingPublicKey SubjectPublicKeyInfo
+        }
+        -- uses oiwMD2withRSA (1.3.14.7.2.3.1)
+
+Delegator ::= SEQUENCE {
+        algorithm               AlgorithmIdentifier
+                        -- decDEA encryption (1.3.12.1001.7.1.2)
+        encryptedPrivKey        ENCRYPTED  DASSPrivateKey,
+                        -- (only p is included)
+        }
+
+UserClaimant ::=  SEQUENCE {
+        userTicket [0]  IMPLICIT LoginTicket,
+        evidence  CHOICE {
+                delegator [1]   IMPLICIT Delegator ,
+                             -- encrypted delegation private key
+                             -- under DES authenticating key
+                             -- present if delegating
+                sharedKeyTicketSignature [2]
+
+                        IMPLICIT SignatureOnEncryptedKey
+                             -- present if not delegating
+                } ,
+        userName [3]    IMPLICIT Name OPTIONAL
+                             -- name of user principal
+        }
+
+
+EncryptedKeyandUserName ::= SEQUENCE {
+        encryptedKey    EncryptedKey ,
+        username                LocalUserName
+        }
+
+SignatureOnEncryptedKeyandUserName ::=
+        SIGNATURE EncryptedKeyandUserName
+                -- uses oiwMD2withRSA (1.3.14.7.2.3.1)
+                -- Signature bits computed over
+                -- EncryptedKeyandUserName structure
+                -- using node private key
+        }
+
+NodeClaimant ::= SEQUENCE {
+        nodeTicket Signature[0] IMPLICIT
+                SignatureOnEncryptedKeyandUserName,
+        nodeName  [1]   IMPLICIT Name OPTIONAL,
+        username  [2]   IMPLICIT LocalUserName OPTIONAL
+        }
+
+AuthenticationToken ::= SEQUENCE {
+        version [0]    IMPLICIT VersionNumber DEFAULT versionZero,
+        authenticator [1]       IMPLICIT Authenticator ,
+        encryptedKey  [2]       IMPLICIT EncryptedKey OPTIONAL ,
+                 -- required if initiating token
+        userclaimant  [3]       IMPLICIT UserClaimant OPTIONAL ,
+                 -- missing if only doing node authentication
+                 -- required if not doing node authentication
+        nodeclaimant [4]        IMPLICIT NodeClaimant OPTIONAL
+                 -- missing if only doing principal authentication
+                 -- required if not doing principal authentication
+        }
+
+MutualAuthenticationToken ::= CHOICE {
+        v1Response [0] IMPLICIT  OCTET STRING (SIZE(6))
+              -- Constructed as follows:  A single DES block
+              -- of eight octets is constructed from the two
+              -- integers in the timestamp.  First four bytes
+              -- are the high order integer encoded MSB
+              -- first; Last four bytes are the low order
+
+              -- integer encoded MSB first.  The block is
+              -- encrypted using the shared DES key, and
+              -- the first six bytes are the OCTET STRING.
+              -- With the [0] type and 6-byte length, the
+              -- MutualAuthenticationToken has a fixed
+              -- length of eight bytes.
+        }
+END

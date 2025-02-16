@@ -1,0 +1,10 @@
+IDUP-GSS-API DEFINITIONS ::=
+BEGIN
+MechType ::= OBJECT IDENTIFIER
+
+Token ::= [APPLICATION 0] IMPLICIT SEQUENCE {
+        thisMech MechType,
+        token ANY DEFINED BY thisMech
+           -- contents mechanism-specific
+        }
+END

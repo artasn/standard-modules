@@ -1,0 +1,16 @@
+AuditASN1FileModule {itu-t recommendation x(24) configAud(792)
+  informationModel(0) fileDefinition(3)} DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+-- EXPORT Everything
+IMPORTS
+  ObjectClass, ObjectInstance, Attribute
+    FROM CMIP-1 {joint-iso-itu-t ms(9) cmip(1) modules(0) protocol(3)};
+
+AuditFile ::=
+  SET OF
+    SEQUENCE {managedObjectClass     ObjectClass OPTIONAL,
+              managedObjectInstance  ObjectInstance,
+              attributeList          SET OF Attribute}
+
+END -- of AuditASN1FileModule

@@ -1,0 +1,55 @@
+IBECMS-module {
+  joint-iso-itu-t(2) country(16) us(840)
+  organization(1) identicrypt(114334)
+  ibcs(1) cms(4) module(5) version(1)
+}
+
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+IMPORTS IBEIdentityInfo, uriPPSOID FROM
+
+   IBEARCH-module { joint-iso-itu-t(2) country(16)
+     us(840) organization(1) identicrypt(114334) ibcs(1)
+     ibearch(5) module(5) version(1)
+   };
+
+IBEOtherRecipientInfo ::= SEQUENCE {
+  oriType   OBJECT IDENTIFIER,
+  oriValue  IBERecipientInfo
+}
+
+ibeORIType OBJECT IDENTIFIER ::= {
+  joint-iso-itu-t(2) country(16) us(840)
+  organization(1) identicrypt(114334)
+  ibcs(1) cms(4) ori-oid(1) version(1)
+}
+
+IBERecipientInfo ::= SEQUENCE {
+  cmsVersion         INTEGER { v3(3) },
+  keyFetchMethod     OBJECT IDENTIFIER,
+  recipientIdentity  IBEIdentityInfo,
+  serverInfo         SEQUENCE SIZE (1..MAX) OF
+    OIDValuePairs OPTIONAL,
+  encryptedKey       EncryptedKey
+}
+
+
+OIDValuePairs ::= SEQUENCE {
+  fieldID     OBJECT IDENTIFIER,
+  fieldData   OCTET STRING
+}
+
+EncryptedKey ::= OCTET STRING
+
+EmailIdentityData ::= SEQUENCE {
+  rfc822Name   IA5String,
+  time         GeneralizedTime
+}
+
+cmsIdentityOID OBJECT IDENTIFIER ::= {
+  joint-iso-itu-t(2) country(16) us(840)
+  organization(1) identicrypt(114334)
+  keyschemas(2) icschemas(1) email(1) version(1)
+}
+
+END

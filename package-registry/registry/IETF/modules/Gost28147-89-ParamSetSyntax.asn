@@ -1,0 +1,72 @@
+Gost28147-89-ParamSetSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gost28147-89-ParamSetSyntax(6) 1 }
+DEFINITIONS EXPLICIT TAGS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        id-CryptoPro-algorithms, id-CryptoPro-encrypts,
+        gost28147-89-EncryptionSyntax, ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        Gost28147-89-UZ,
+        Gost28147-89-ParamSet,
+
+        id-Gost28147-89-TestParamSet,
+        id-Gost28147-89-CryptoPro-A-ParamSet,
+        id-Gost28147-89-CryptoPro-B-ParamSet,
+        id-Gost28147-89-CryptoPro-C-ParamSet,
+        id-Gost28147-89-CryptoPro-D-ParamSet
+        FROM Gost28147-89-EncryptionSyntax
+             gost28147-89-EncryptionSyntax
+        AlgorithmIdentifier
+        FROM PKIX1Explicit88 {iso(1) identified-organization(3)
+        dod(6) internet(1) security(5) mechanisms(5) pkix(7)
+        id-mod(0) id-pkix1-explicit-88(1)}
+    ;
+  -- GOST 28147-89 cryptographic parameter sets:
+  -- OIDs for parameter sets are imported from
+  -- Gost28147-89-EncryptionSyntax
+  Gost28147-89-ParamSetParameters ::=
+    SEQUENCE {
+        eUZ             Gost28147-89-UZ,
+        mode            INTEGER {
+                            gost28147-89-CNT(0),
+                            gost28147-89-CFB(1),
+                            cryptoPro-CBC(2)
+                        },
+        shiftBits       INTEGER { gost28147-89-block(64) },
+        keyMeshing      AlgorithmIdentifier
+    }
+  Gost28147-89-ParamSetAlgorithms ALGORITHM-IDENTIFIER ::= {
+    { Gost28147-89-ParamSetParameters IDENTIFIED BY
+                id-Gost28147-89-TestParamSet  } |
+    { Gost28147-89-ParamSetParameters IDENTIFIED BY
+                id-Gost28147-89-CryptoPro-A-ParamSet  } |
+    { Gost28147-89-ParamSetParameters IDENTIFIED BY
+                id-Gost28147-89-CryptoPro-B-ParamSet  } |
+    { Gost28147-89-ParamSetParameters IDENTIFIED BY
+                id-Gost28147-89-CryptoPro-C-ParamSet  } |
+    { Gost28147-89-ParamSetParameters IDENTIFIED BY
+                id-Gost28147-89-CryptoPro-D-ParamSet  }
+  }
+  id-Gost28147-89-CryptoPro-KeyMeshing  OBJECT IDENTIFIER ::=
+    { id-CryptoPro-algorithms keyMeshing(14) cryptoPro(1) }
+  id-Gost28147-89-None-KeyMeshing OBJECT IDENTIFIER ::=
+    { id-CryptoPro-algorithms keyMeshing(14) none(0) }
+  Gost28147-89-KeyMeshingAlgorithms  ALGORITHM-IDENTIFIER ::= {
+    { NULL IDENTIFIED BY id-Gost28147-89-CryptoPro-KeyMeshing } |
+    { NULL IDENTIFIED BY id-Gost28147-89-None-KeyMeshing }
+  }
+END -- Gost28147-89-ParamSetSyntax

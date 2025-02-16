@@ -1,0 +1,7 @@
+H225-generic-parameters-definition {itu-t recommendation h 450 1 version2(1)
+  h225-generic-parameters(6)} DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+H225InformationElement ::= OCTET STRING
+
+END -- of H225 Generic parameters definition

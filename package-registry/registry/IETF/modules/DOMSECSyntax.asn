@@ -1,0 +1,28 @@
+DOMSECSyntax
+ { iso(1) member-body(2) us(840) rsadsi(113549)
+       pkcs(1) pkcs-9(9) smime(16) modules(0) domsec(10) }
+
+ DEFINITIONS IMPLICIT TAGS ::=
+ BEGIN
+
+ -- EXPORTS All
+ -- The types and values defined in this module are exported for
+ -- use in the other ASN.1 modules.  Other applications may use
+ -- them for their own purposes.
+
+ SignatureType ::= SEQUENCE OF OBJECT IDENTIFIER
+
+ id-smime OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+          us(840) rsadsi(113549) pkcs(1) pkcs-9(9) 16 }
+
+ id-sti  OBJECT IDENTIFIER ::= { id-smime 9 }   -- signature type
+ identifier
+
+ -- Signature Type Identifiers
+
+ id-sti-originatorSig       OBJECT IDENTIFIER ::= { id-sti 1 }
+ id-sti-domainSig           OBJECT IDENTIFIER ::= { id-sti 2 }
+ id-sti-addAttribSig        OBJECT IDENTIFIER ::= { id-sti 3 }
+ id-sti-reviewSig           OBJECT IDENTIFIER ::= { id-sti 4 }
+
+ END -- of DOMSECSyntax

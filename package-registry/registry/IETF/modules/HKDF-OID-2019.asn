@@ -1,0 +1,56 @@
+HKDF-OID-2019
+  { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+    smime(16) modules(0) id-mod-hkdf-oid-2019(68) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+-- EXPORTS All
+
+IMPORTS
+
+AlgorithmIdentifier{}, KEY-DERIVATION
+  FROM AlgorithmInformation-2009  -- [RFC5912]
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-algorithmInformation-02(58) } ;
+
+--
+-- Object Identifiers
+--
+
+id-alg-hkdf-with-sha256 OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+    us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) alg(3) 28 }
+
+id-alg-hkdf-with-sha384 OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+    us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) alg(3) 29 }
+
+id-alg-hkdf-with-sha512 OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+    us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) alg(3) 30 }
+
+--
+-- Key Derivation Algorithm Identifiers
+--
+
+KeyDevAlgs KEY-DERIVATION ::= {
+  kda-hkdf-with-sha256 |
+  kda-hkdf-with-sha384 |
+  kda-hkdf-with-sha512,
+  ... }
+
+kda-hkdf-with-sha256 KEY-DERIVATION ::= {
+    IDENTIFIER id-alg-hkdf-with-sha256
+    PARAMS ARE absent
+    SMIME-CAPS { IDENTIFIED BY id-alg-hkdf-with-sha256 } }
+
+kda-hkdf-with-sha384 KEY-DERIVATION ::= {
+    IDENTIFIER id-alg-hkdf-with-sha384
+    PARAMS ARE absent
+    SMIME-CAPS { IDENTIFIED BY id-alg-hkdf-with-sha384 } }
+
+kda-hkdf-with-sha512 KEY-DERIVATION ::= {
+    IDENTIFIER id-alg-hkdf-with-sha512
+    PARAMS ARE absent
+    SMIME-CAPS { IDENTIFIED BY id-alg-hkdf-with-sha512 } }
+
+END

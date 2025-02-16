@@ -1,0 +1,72 @@
+SMIMERcek
+   { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+     smime(16) modules(0) rcek(13) }
+
+  -- This module contains the definitions of the attributes
+  -- used for re-using the content encryption key from a
+  -- message in further messages.
+
+  DEFINITIONS IMPLICIT TAGS ::=
+
+  BEGIN
+  -- EXPORTS ALL --
+
+  IMPORTS
+
+    AlgorithmIdentifier FROM
+         AuthenticationFramework { joint-iso-itu-t ds(5)
+               module(1) authenticationFramework(7) 3 } ;
+
+    -- [RFC2898] uses 1993 ASN.1 to define PBKDF2-params.  Since
+    -- this specification only uses 1988 ASN.1, the definition is
+    -- repeated here for completeness.
+
+    -- The DEFAULT prf field value, MUST be used for this
+    -- specification
+    digestAlgorithm OBJECT IDENTIFIER ::=
+         { iso(1) member-body(2) us(840) rsadsi(113549) 2}
+    id-hmacWithSHA1 OBJECT IDENTIFIER ::= {digestAlgorithm 7}
+
+    -- [RFC2898] defines PBKDF2-params using 1993 ASN.1, which
+    -- results in the same encoding as produced by the definition
+    -- below.  See [RFC2898] for that definition.
+
+    PBKDF2-params ::= SEQUENCE {
+      salt CHOICE {
+          specified OCTET STRING, -- MUST BE USED
+          otherSource AlgorithmIdentifier -- DO NOT USE THIS FIELD
+      },
+      iterationCount INTEGER (1..MAX),
+      keyLength INTEGER (1..MAX) OPTIONAL
+    }
+
+     -- id-aa is the arc with all new authenticated and
+     -- unauthenticated attributes produced the by S/MIME
+     -- Working Group.  It is also defined in [CMS-MSG]
+
+     id-aa OBJECT IDENTIFIER ::=
+             {iso(1) member-body(2) usa(840) rsadsi(113549)
+              pkcs(1) pkcs-9(9) smime(16) attributes(2)}
+
+     -- This attribute contains what will be the key identifier
+     -- for subsequent messages
+     id-aa-CEKReference OBJECT IDENTIFIER ::= { id-aa 30 }
+     CEKReference ::= OCTET STRING
+
+     -- This attribute contains a "hint" to the recipient
+     -- indicating how many times the originator will use
+     -- the re-used CEK
+     id-aa-CEKMaxDecrypts      OBJECT IDENTIFIER ::= { id-aa 31 }
+     CEKMaxDecrypts ::= INTEGER
+
+     -- This attribute specifies the key derivation function
+     -- to be used when the default byte reversal operation cannot
+     -- be used.
+
+     id-aa-KEKDerivationAlg     OBJECT IDENTIFIER ::= { id-aa 32 }
+     KEKDerivationAlgorithm ::= SEQUENCE {
+         kekAlg          AlgorithmIdentifier,
+         pbkdf2Param     PBKDF2-params }
+
+
+  END

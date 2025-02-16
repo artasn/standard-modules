@@ -1,0 +1,251 @@
+SMIMESymmetricKeyDistribution
+  { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+    pkcs-9(9) smime(16) modules(0) symkeydist(12) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+-- EXPORTS All --
+-- The types and values defined in this module are exported for use
+-- in the other ASN.1 modules.  Other applications may use them for
+-- their own purposes.
+
+IMPORTS
+
+-- PKIX Part 1 - Implicit [PROFILE]
+   GeneralName
+     FROM PKIX1Implicit88 { iso(1) identified-organization(3) dod(6)
+          internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
+          id-pkix1-implicit(19) }
+
+-- PKIX Part 1 - Explicit [PROFILE]
+   AlgorithmIdentifier, Certificate
+     FROM PKIX1Explicit88 { iso(1) identified-organization(3) dod(6)
+          internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
+          id-pkix1-explicit(18) }
+
+-- Cryptographic Message Syntax [CMS]
+   RecipientInfos, KEKIdentifier, CertificateSet
+     FROM CryptographicMessageSyntax2004 {iso(1) member-body(2)
+       us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) modules(0)
+       cms-2004(24) }
+
+-- Advanced Encryption Standard (AES) with CMS [CMSAES]
+   id-aes128-wrap
+     FROM CMSAesRsaesOaep { iso(1) member-body(2) us(840)
+       rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) modules(0)
+       id-mod-cms-aes(19) }
+
+-- Attribute Certificate Profile [ACPROF]
+   AttributeCertificate FROM
+      PKIXAttributeCertificate { iso(1) identified-organization(3)
+      dod(6) internet(1) security(5) mechanisms(5) pkix(7)
+      id-mod(0) id-mod-attribute-cert(12) };
+
+-- This defines the GL symmetric key distribution object identifier
+-- arc.
+
+id-skd OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
+  rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) skd(8) }
+
+-- This defines the GL Use KEK control attribute.
+
+id-skd-glUseKEK OBJECT IDENTIFIER ::= { id-skd 1 }
+
+GLUseKEK ::= SEQUENCE {
+  glInfo                GLInfo,
+  glOwnerInfo           SEQUENCE SIZE (1..MAX) OF GLOwnerInfo,
+  glAdministration      GLAdministration DEFAULT 1,
+  glKeyAttributes       GLKeyAttributes OPTIONAL }
+
+GLInfo ::= SEQUENCE {
+  glName     GeneralName,
+  glAddress  GeneralName }
+
+GLOwnerInfo ::= SEQUENCE {
+  glOwnerName     GeneralName,
+  glOwnerAddress  GeneralName,
+  certificates    Certificates OPTIONAL }
+
+GLAdministration ::= INTEGER {
+  unmanaged  (0),
+  managed    (1),
+  closed     (2) }
+
+GLKeyAttributes ::= SEQUENCE {
+  rekeyControlledByGLO       [0] BOOLEAN DEFAULT FALSE,
+  recipientsNotMutuallyAware [1] BOOLEAN DEFAULT TRUE,
+  duration                   [2] INTEGER DEFAULT 0,
+  generationCounter          [3] INTEGER DEFAULT 2,
+  requestedAlgorithm         [4] AlgorithmIdentifier
+                              DEFAULT { id-aes128-wrap } }
+
+-- This defines the Delete GL control attribute.
+-- It has the simple type GeneralName.
+
+id-skd-glDelete OBJECT IDENTIFIER ::= { id-skd 2 }
+
+DeleteGL ::= GeneralName
+
+-- This defines the Add GL Member control attribute.
+
+id-skd-glAddMember OBJECT IDENTIFIER ::= { id-skd 3 }
+
+GLAddMember ::= SEQUENCE {
+  glName    GeneralName,
+  glMember  GLMember }
+
+GLMember ::= SEQUENCE {
+  glMemberName     GeneralName,
+  glMemberAddress  GeneralName OPTIONAL,
+  certificates     Certificates OPTIONAL }
+
+Certificates ::= SEQUENCE {
+   pKC                [0] Certificate OPTIONAL,
+                               -- See [PROFILE]
+   aC                 [1] SEQUENCE SIZE (1.. MAX) OF
+                          AttributeCertificate OPTIONAL,
+                               -- See [ACPROF]
+   certPath           [2] CertificateSet OPTIONAL }
+                               -- From [CMS]
+
+-- This defines the Delete GL Member control attribute.
+
+id-skd-glDeleteMember OBJECT IDENTIFIER ::= { id-skd 4 }
+
+GLDeleteMember ::= SEQUENCE {
+  glName            GeneralName,
+  glMemberToDelete  GeneralName }
+
+-- This defines the Delete GL Member control attribute.
+
+id-skd-glRekey OBJECT IDENTIFIER ::= { id-skd 5 }
+
+GLRekey ::= SEQUENCE {
+  glName              GeneralName,
+  glAdministration    GLAdministration OPTIONAL,
+  glNewKeyAttributes  GLNewKeyAttributes OPTIONAL,
+  glRekeyAllGLKeys    BOOLEAN OPTIONAL }
+
+GLNewKeyAttributes ::= SEQUENCE {
+  rekeyControlledByGLO       [0] BOOLEAN OPTIONAL,
+  recipientsNotMutuallyAware [1] BOOLEAN OPTIONAL,
+  duration                   [2] INTEGER OPTIONAL,
+  generationCounter          [3] INTEGER OPTIONAL,
+  requestedAlgorithm         [4] AlgorithmIdentifier OPTIONAL }
+
+-- This defines the Add and Delete GL Owner control attributes.
+
+id-skd-glAddOwner OBJECT IDENTIFIER ::= { id-skd 6 }
+id-skd-glRemoveOwner OBJECT IDENTIFIER ::= { id-skd 7 }
+
+GLOwnerAdministration ::= SEQUENCE {
+  glName       GeneralName,
+  glOwnerInfo  GLOwnerInfo }
+
+-- This defines the GL Key Compromise control attribute.
+-- It has the simple type GeneralName.
+
+id-skd-glKeyCompromise OBJECT IDENTIFIER ::= { id-skd 8 }
+
+GLKCompromise ::= GeneralName
+
+-- This defines the GL Key Refresh control attribute.
+
+id-skd-glkRefresh OBJECT IDENTIFIER ::= { id-skd 9 }
+
+GLKRefresh ::= SEQUENCE {
+   glName  GeneralName,
+   dates   SEQUENCE SIZE (1..MAX) OF Date }
+
+Date ::= SEQUENCE {
+  start GeneralizedTime,
+  end   GeneralizedTime OPTIONAL }
+
+-- This defines the GLA Query Request control attribute.
+
+id-skd-glaQueryRequest OBJECT IDENTIFIER ::= { id-skd 11 }
+
+GLAQueryRequest ::= SEQUENCE {
+  glaRequestType   OBJECT IDENTIFIER,
+  glaRequestValue  ANY DEFINED BY glaRequestType }
+
+
+-- This defines the GLA Query Response control attribute.
+
+id-skd-glaQueryResponse OBJECT IDENTIFIER ::= { id-skd 12 }
+
+GLAQueryResponse ::= SEQUENCE {
+  glaResponseType   OBJECT IDENTIFIER,
+  glaResponseValue  ANY DEFINED BY glaResponseType }
+
+-- This defines the GLA Request/Response (glaRR) arc for
+-- glaRequestType/glaResponseType.
+
+id-cmc-glaRR OBJECT IDENTIFIER ::= { iso(1)
+  identified-organization(3) dod(6) internet(1) security(5)
+  mechanisms(5) pkix(7) cmc(7) glaRR(99) }
+
+-- This defines the Algorithm Request.
+
+id-cmc-gla-skdAlgRequest OBJECT IDENTIFIER ::= { id-cmc-glaRR 1 }
+
+SKDAlgRequest ::= NULL
+
+-- This defines the Algorithm Response.
+
+id-cmc-gla-skdAlgResponse OBJECT IDENTIFIER ::= { id-cmc-glaRR 2 }
+
+-- Note that the response for algorithmSupported request is the
+-- smimeCapabilities attribute as defined in MsgSpec [MSG].
+-- This defines the control attribute to request an updated
+-- certificate to the GLA.
+
+id-skd-glProvideCert OBJECT IDENTIFIER ::= { id-skd 13 }
+
+GLManageCert ::= SEQUENCE {
+  glName    GeneralName,
+  glMember  GLMember }
+
+-- This defines the control attribute to return an updated
+-- certificate to the GLA.  It has the type GLManageCert.
+
+id-skd-glManageCert OBJECT IDENTIFIER ::= { id-skd 14 }
+
+-- This defines the control attribute to distribute the GL shared
+-- KEK.
+
+id-skd-glKey OBJECT IDENTIFIER ::= { id-skd 15 }
+
+GLKey ::= SEQUENCE {
+  glName        GeneralName,
+  glIdentifier  KEKIdentifier,  -- See [CMS]
+  glkWrapped    RecipientInfos,      -- See [CMS]
+  glkAlgorithm  AlgorithmIdentifier,
+  glkNotBefore  GeneralizedTime,
+  glkNotAfter   GeneralizedTime }
+
+-- This defines the CMC error types.
+
+id-cet-skdFailInfo  OBJECT IDENTIFIER ::= { iso(1)
+  identified-organization(3) dod(6) internet(1) security(5)
+  mechanisms(5) pkix(7) cet(15) skdFailInfo(1) }
+
+SKDFailInfo ::= INTEGER {
+  unspecified           (0),
+  closedGL              (1),
+  unsupportedDuration   (2),
+  noGLACertificate      (3),
+  invalidCert           (4),
+  unsupportedAlgorithm  (5),
+  noGLONameMatch        (6),
+  invalidGLName         (7),
+  nameAlreadyInUse      (8),
+  noSpam                (9),
+-- obsolete             (10),
+  alreadyAMember        (11),
+  notAMember            (12),
+  alreadyAnOwner        (13),
+  notAnOwner            (14) }
+
+END -- SMIMESymmetricKeyDistribution

@@ -1,0 +1,10 @@
+Parameter-ASN1Module {joint-iso-itu-t ms(9) smi(3) part2(2) asn1Module(2) 3}
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+smi2Parameter OBJECT IDENTIFIER ::=
+  {joint-iso-itu-t ms(9) smi(3) part2(2) parameter(5)}
+
+MiscellaneousError ::= NULL
+
+END

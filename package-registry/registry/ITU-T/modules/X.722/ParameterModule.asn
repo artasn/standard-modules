@@ -1,0 +1,13 @@
+ParameterModule {joint-iso-itu-t ms(9) smi(3) part4(4) asn1Module(2)
+  parameters(3)} DEFINITIONS ::=
+BEGIN
+
+ErrorInfo1 ::= INTEGER
+
+ServiceProviderErrorResponseReason ::= ENUMERATED {
+  insufficientResources(0), providerDoesNotExist(1), providerNotAvailable(2),
+  requiredServiceNotAvailable(3)}
+
+PDUString ::= OCTET STRING
+
+END

@@ -1,0 +1,46 @@
+WLANCertExtn
+  { iso(1) identified-organization(3) dod(6) internet(1)
+    security(5) mechanisms(5) pkix(7) id-mod(0)
+    id-mod-wlan-extns2005(37) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+
+-- OID Arcs
+
+id-pe  OBJECT IDENTIFIER  ::=
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) 1 }
+
+id-kp  OBJECT IDENTIFIER  ::=
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) 3 }
+
+id-aca  OBJECT IDENTIFIER  ::=
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) 10 }
+
+
+-- Extended Key Usage Values
+
+id-kp-eapOverPPP  OBJECT IDENTIFIER  ::=  { id-kp 13 }
+
+id-kp-eapOverLAN  OBJECT IDENTIFIER  ::=  { id-kp 14 }
+
+
+-- Wireless LAN SSID Extension
+
+id-pe-wlanSSID  OBJECT IDENTIFIER  ::=  { id-pe 13 }
+
+SSIDList  ::=  SEQUENCE SIZE (1..MAX) OF SSID
+
+SSID  ::=  OCTET STRING (SIZE (1..32))
+
+
+-- Wireless LAN SSID Attribute Certificate Attribute
+-- Uses same syntax as the certificate extension: SSIDList
+
+id-aca-wlanSSID  OBJECT IDENTIFIER ::= { id-aca 7 }
+
+END

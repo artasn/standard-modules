@@ -1,0 +1,201 @@
+XER-EncodingInstructionNotation
+    { iso(1) identified-organization(3) dod(6)
+      internet(1) private(4) enterprise(1)
+      xmled(21472) asnx(1) module(0) xer-ei-notation(3) }
+
+-- Copyright (C) The IETF Trust (2007).  This version of
+-- this ASN.1 module is part of RFC 4914; see the RFC itself
+-- for full legal notices.
+--
+-- Regarding this ASN.1 module or any portion of it, the author
+-- makes no guarantees and is not responsible for any damage
+-- resulting from its use.  The author grants irrevocable permission
+-- to anyone to use, modify, and distribute it in any way that does
+-- not diminish the rights of anyone else to use, modify, and
+-- distribute it, provided that redistributed derivative works do
+-- not contain misleading author or version information.
+-- Derivative works need not be licensed under similar terms.
+
+DEFINITIONS
+RXER INSTRUCTIONS
+AUTOMATIC TAGS
+EXTENSIBILITY IMPLIED ::= BEGIN
+
+IMPORTS
+    AnyURI,
+    NCName
+        FROM AdditionalBasicDefinitions
+            { iso(1) identified-organization(3) dod(6)
+              internet(1) private(4) enterprise(1)
+              xmled(21472) asnx(1) module(0) basic(0) }
+    Annotation,
+    Value
+        FROM AbstractSyntaxNotation-X
+            { iso(1) identified-organization(3) dod(6)
+              internet(1) private(4) enterprise(1)
+              xmled(21472) asnx(1) module(0) notation(1) }
+    TargetList
+        FROM TargetListNotation
+            { iso(1) identified-organization(3) dod(6)
+              internet(1) private(4) enterprise(1)
+              xmled(21472) asnx(1) module(0)
+              target-list-notation(4) }
+    ;
+
+XER-EncodingInstructionAssignmentList ::= SEQUENCE {
+    annotation    Annotation OPTIONAL,
+    instructions  [GROUP] XER-TargettedEncodingInstructions
+}
+
+XER-TargettedEncodingInstructions ::= SEQUENCE SIZE (1..MAX) OF
+    targettedInstruction XER-TargettedEncodingInstruction
+
+XER-TargettedEncodingInstruction ::= SEQUENCE {
+    instruction  [GROUP] XER-GeneralEncodingInstruction,
+    targetList   [GROUP] TargetList OPTIONAL
+}
+
+XER-EncodingInstruction ::= XER-GeneralEncodingInstruction
+    (WITH COMPONENTS { ..., globalDefaults ABSENT })
+
+XER-GeneralEncodingInstruction ::= [SINGULAR-INSERTIONS] CHOICE {
+    anyAttributes        XER-WildcardInstruction,
+    not-anyAttributes    XER-NegatingInstruction,
+    anyElement           XER-WildcardInstruction,
+    not-anyElement       XER-NegatingInstruction,
+    attribute            XER-SimpleInstruction,
+    not-attribute        XER-NegatingInstruction,
+    base64               XER-SimpleInstruction,
+    not-base64           XER-NegatingInstruction,
+    decimal              XER-SimpleInstruction,
+    not-decimal          XER-NegatingInstruction,
+    defaultForEmpty      XER-DefaultForEmptyInstruction,
+    not-defaultForEmpty  XER-NegatingInstruction,
+    embedValues          XER-SimpleInstruction,
+    not-embedValues      XER-NegatingInstruction,
+    globalDefaults       XER-GlobalDefaultsInstruction,
+    list                 XER-SimpleInstruction,
+    not-list             XER-NegatingInstruction,
+    name                 XER-NameInstruction,
+    not-name             XER-NegatingInstruction,
+    namespace            XER-NamespaceInstruction,
+    not-namespace        XER-NegatingInstruction,
+    piOrComment          XER-PIOrCommentInstruction,
+    not-piOrComment      XER-NegatingInstruction,
+    text                 XER-TextInstruction,
+    not-text             XER-NegatingInstruction,
+    untagged             XER-SimpleInstruction,
+    not-untagged         XER-NegatingInstruction,
+    element              XER-NegatingInstruction,
+    useNil               XER-SimpleInstruction,
+    not-useNil           XER-NegatingInstruction,
+    useNumber            XER-SimpleInstruction,
+
+    not-useNumber        XER-NegatingInstruction,
+    useOrder             XER-SimpleInstruction,
+    not-useOrder         XER-NegatingInstruction,
+    useQName             XER-SimpleInstruction,
+    not-useQName         XER-NegatingInstruction,
+    useType              XER-SimpleInstruction,
+    not-useType          XER-NegatingInstruction,
+    useUnion             XER-SimpleInstruction,
+    not-useUnion         XER-NegatingInstruction,
+    whiteSpace           XER-WhiteSpaceInstruction,
+    not-whiteSpace       XER-NegatingInstruction
+}
+
+XER-SimpleInstruction ::= SEQUENCE { }
+
+XER-NegatingInstruction ::= XER-SimpleInstruction
+
+XER-WildcardInstruction ::= SEQUENCE {
+    namespaceRestriction  [GROUP] XER-NamespaceRestriction OPTIONAL
+}
+
+XER-NamespaceRestriction ::= [NO-INSERTIONS] CHOICE {
+    from    XER-URIList,
+    except  XER-URIList
+}
+
+XER-URIList ::= SEQUENCE SIZE(1..MAX) OF
+    uriOrAbsent [GROUP] XER-QuotedURIorAbsent
+
+XER-QuotedURIorAbsent ::= [SINGULAR-INSERTIONS] CHOICE {
+    namespace  AnyURI,
+    local      NULL
+}
+
+XER-DefaultForEmptyInstruction ::= SEQUENCE {
+    value  [GROUP] Value
+}
+
+XER-GlobalDefaultsInstruction ::= SEQUENCE {
+    defaultSetting  [GROUP] [SINGULAR-INSERTIONS] CHOICE {
+        modifiedEncodings  NULL,
+        controlNamespace   XER-ControlNamespace
+    }
+}
+
+XER-ControlNamespace ::= SEQUENCE {
+    name    [ATTRIBUTE] AnyURI,
+    prefix  [ATTRIBUTE] NCName OPTIONAL
+
+}
+
+XER-NameInstruction ::= SEQUENCE {
+    newNameOrKeyword  [GROUP] XER-NewNameOrKeyword
+}
+
+XER-NewNameOrKeyword ::= [NO-INSERTIONS] CHOICE {
+    newName     [ATTRIBUTE] UTF8String,
+    conversion  [ATTRIBUTE] XER-Conversion
+}
+
+XER-Conversion ::= ENUMERATED {
+    capitalized   (0),
+    uncapitalized (1),
+    uppercased    (2),
+    lowercased    (3)
+}
+
+XER-NamespaceInstruction ::= SEQUENCE {
+    namespace  [GROUP] XER-NamespaceSpecification OPTIONAL
+}
+
+XER-NamespaceSpecification ::= [HOLLOW-INSERTIONS] SEQUENCE {
+    name    [ATTRIBUTE] AnyURI,
+    prefix  [ATTRIBUTE] NCName OPTIONAL
+}
+
+XER-PIOrCommentInstruction ::= SEQUENCE {
+    text      [ATTRIBUTE] UTF8String,
+    position  [ATTRIBUTE] XER-Position
+}
+
+XER-Position ::= ENUMERATED {
+    beforeTag   (0),
+    beforeValue (1),
+    afterValue  (2),
+    afterTag    (3)
+}
+
+XER-TextInstruction ::= SEQUENCE {
+    newNameOrKeyword  [GROUP] XER-NewNameOrKeyword OPTIONAL
+}
+
+XER-WhiteSpaceInstruction ::= SEQUENCE {
+    action  [ATTRIBUTE] XER-WhiteSpaceAction
+}
+
+XER-WhiteSpaceAction ::= ENUMERATED {
+
+    replace  (0),
+    collapse (1)
+}
+
+ENCODING-CONTROL RXER
+
+    SCHEMA-IDENTITY  "urn:oid:1.3.6.1.4.1.21472.1.0.3"
+    TARGET-NAMESPACE "urn:ietf:params:xml:ns:asnx" PREFIX "asnx"
+
+END

@@ -1,0 +1,74 @@
+IBEARCH-module { joint-iso-itu-t(2) country(16) us(840)
+  organization(1) identicrypt(114334) ibcs(1) ibearch(5)
+  module(5) version(1)
+}
+
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+IBESysParams ::= SEQUENCE {
+  version               INTEGER { v2(2) },
+  districtName          IA5String,
+  districtSerial        INTEGER,
+  validity              ValidityPeriod,
+  ibePublicParameters   IBEPublicParameters,
+  ibeIdentityType       OBJECT IDENTIFIER,
+  ibeParamExtensions    IBEParamExtensions OPTIONAL
+}
+
+ValidityPeriod ::= SEQUENCE {
+  notBefore     GeneralizedTime,
+  notAfter      GeneralizedTime
+}
+
+IBEPublicParameters ::= SEQUENCE (1..MAX) OF
+  IBEPublicParameter
+
+IBEPublicParameter  ::= SEQUENCE {
+  ibeAlgorithm          OBJECT IDENTIFIER,
+  publicParameterData   OCTET STRING
+}
+
+IBEParamExtensions ::= SEQUENCE OF IBEParamExtension
+
+IBEParamExtension ::= SEQUENCE {
+  ibeParamExtensionOID     OBJECT IDENTIFIER,
+  ibeParamExtensionValue   OCTET STRING
+}
+
+ibcs OBJECT IDENTIFIER ::= {
+  joint-iso-itu-t(2) country(16) us(840)
+  organization(1) identicrypt(114334) ibcs(1)
+}
+
+ibeParamExt OBJECT IDENTIFIER ::= {
+  ibcs ibcs3(3) parameter-extensions(2)
+}
+
+pkgURI OBJECT IDENTIFIER ::= { ibeParamExt pkgURI(1) }
+
+IBEPrivateKeyReply ::= SEQUENCE {
+  pkgIdentity  IBEIdentityInfo,
+  pgkAlgorithm OBJECT IDENTIFIER,
+  pkgKeyData   OCTET STRING,
+  pkgOptions   SEQUENCE SIZE (1..MAX) OF PKGOption
+}
+
+PKGOption  ::=  SEQUENCE  {
+  optionID    OBJECT IDENTIFIER,
+  optionValue OCTET STRING
+}
+
+uriPPSOID OBJECT IDENTIFIER ::= {
+  joint-iso-itu-t(2) country(16) us(840)
+  organization(1) identicrypt(114334)
+  pps-schemas(3) ic-schemas(1) pps-uri(1) version(1)
+}
+
+IBEIdentityInfo ::= SEQUENCE {
+  district        IA5String,
+  serial          INTEGER,
+  identityType    OBJECT IDENTIFIER,
+  identityData    OCTET STRING
+}
+
+END

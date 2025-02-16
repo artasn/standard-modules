@@ -1,0 +1,15 @@
+MyModule DEFINITIONS
+IMPLICIT TAGS
+EXTENSIBILITY IMPLIED ::=
+BEGIN
+
+MyType ::= INTEGER
+
+ENCODING-CONTROL RXER
+
+    SCHEMA-IDENTITY  "http://example.com/id/MyModule"
+    TARGET-NAMESPACE "http://example.com/ns/MyModule"
+
+    COMPONENT myElement INTEGER
+
+END

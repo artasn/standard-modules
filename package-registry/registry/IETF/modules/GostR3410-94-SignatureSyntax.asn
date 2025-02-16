@@ -1,0 +1,37 @@
+GostR3410-94-SignatureSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3410-94-SignatureSyntax(3) 1 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications which will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        gostR3410-94-PKISyntax, ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+        FROM Cryptographic-Gost-Useful-Definitions -- in [CPALGS]
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        id-GostR3410-94,
+
+        GostR3410-94-PublicKeyParameters
+        FROM GostR3410-94-PKISyntax -- in [CPALGS]
+            gostR3410-94-PKISyntax
+    ;
+  -- GOST R 34.10-94 signature data type
+    GostR3410-94-Signature ::=
+        OCTET STRING (SIZE (64))
+  -- GOST R 34.10-94 signature algorithm & parameters
+    GostR3410-94-CMSSignatureAlgorithms  ALGORITHM-IDENTIFIER ::= {
+        { GostR3410-94-PublicKeyParameters IDENTIFIED BY
+                        id-GostR3410-94 }
+    }
+
+END -- GostR3410-94-SignatureSyntax

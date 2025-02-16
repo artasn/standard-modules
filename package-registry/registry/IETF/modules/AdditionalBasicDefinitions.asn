@@ -1,0 +1,54 @@
+AdditionalBasicDefinitions
+    { iso(1) identified-organization(3) dod(6)
+      internet(1) private(4) enterprise(1)
+      xmled(21472) asnx(1) module(0) basic(0) }
+
+-- Copyright (C) The IETF Trust (2007).  This version of
+-- this ASN.1 module is part of RFC 4910; see the RFC itself
+-- for full legal notices.
+--
+-- Regarding this ASN.1 module or any portion of it, the authors
+-- make no guarantees and are not responsible for any damage
+-- resulting from its use.  The authors grant irrevocable permission
+-- to anyone to use, modify, and distribute it in any way that does
+-- not diminish the rights of anyone else to use, modify, and
+-- distribute it, provided that redistributed derivative works do
+-- not contain misleading author or version information.
+-- Derivative works need not be licensed under similar terms.
+
+DEFINITIONS
+RXER INSTRUCTIONS
+AUTOMATIC TAGS
+EXTENSIBILITY IMPLIED ::= BEGIN
+
+Markup ::= CHOICE {
+    text    SEQUENCE {
+        prolog      UTF8String (SIZE(1..MAX)) OPTIONAL,
+        prefix      NCName OPTIONAL,
+        attributes  UTF8String (SIZE(1..MAX)) OPTIONAL,
+        content     UTF8String (SIZE(1..MAX)) OPTIONAL
+    }
+}
+
+AnyURI ::= UTF8String (CONSTRAINED BY
+               { -- conforms to the format of a URI -- })
+
+NCName ::= UTF8String (CONSTRAINED BY
+               { -- conforms to the NCName production of
+                 -- Namespaces in XML 1.0 -- })
+
+Name ::= UTF8String (CONSTRAINED BY
+               { -- conforms to the Name production of XML -- })
+
+QName ::= SEQUENCE {
+    namespace-name  AnyURI OPTIONAL,
+    local-name      NCName
+}
+
+ENCODING-CONTROL RXER
+
+    TARGET-NAMESPACE "urn:ietf:params:xml:ns:asnx" PREFIX "asnx"
+
+    COMPONENT context [ATTRIBUTE] [LIST] SEQUENCE OF prefix NCName
+
+END

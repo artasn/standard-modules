@@ -1,0 +1,39 @@
+GSS-API DEFINITIONS ::=
+
+BEGIN
+
+MechType ::= OBJECT IDENTIFIER
+-- data structure definitions
+
+-- callers must be able to distinguish among
+-- InitialContextToken, SubsequentContextToken,
+-- PerMsgToken, and SealedMessage data elements
+-- based on the usage in which they occur
+
+InitialContextToken ::=
+-- option indication (delegation, etc.) indicated within
+-- mechanism-specific token
+[APPLICATION 0] IMPLICIT SEQUENCE {
+        thisMech MechType,
+        innerContextToken ANY DEFINED BY thisMech
+           -- contents mechanism-specific
+           -- ASN.1 structure not required
+        }
+
+SubsequentContextToken ::= innerContextToken ANY
+-- interpretation based on predecessor InitialContextToken
+-- ASN.1 structure not required
+
+PerMsgToken ::=
+-- as emitted by GSS_GetMIC and processed by GSS_VerifyMIC
+-- ASN.1 structure not required
+        innerMsgToken ANY
+
+SealedMessage ::=
+-- as emitted by GSS_Wrap and processed by GSS_Unwrap
+-- includes internal, mechanism-defined indicator
+-- of whether or not encrypted
+-- ASN.1 structure not required
+        sealedUserData ANY
+
+END

@@ -1,0 +1,10 @@
+Templates
+DEFINITIONS
+AUTOMATIC TAGS ::=
+BEGIN
+
+CollectionOfThings { Thing } ::= SEQUENCE OF thing Thing
+    -- the Thing on the right-hand side of the assignment is
+    -- a DummyReference
+
+END

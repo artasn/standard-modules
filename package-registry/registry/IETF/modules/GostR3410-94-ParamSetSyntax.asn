@@ -1,0 +1,111 @@
+GostR3410-94-ParamSetSyntax
+    { iso(1) member-body(2) ru(643) rans(2) cryptopro(2)
+      other(1) modules(1) gostR3410-94-ParamSetSyntax(8) 1 }
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+    IMPORTS
+        id-CryptoPro-algorithms,
+        id-CryptoPro-signs, id-CryptoPro-exchanges,
+        gostR3410-94-PKISyntax, ALGORITHM-IDENTIFIER,
+        cryptographic-Gost-Useful-Definitions
+        FROM Cryptographic-Gost-Useful-Definitions
+            { iso(1) member-body(2) ru(643) rans(2)
+              cryptopro(2) other(1) modules(1)
+              cryptographic-Gost-Useful-Definitions(0) 1 }
+        id-GostR3410-94,
+        id-GostR3410-94-TestParamSet,
+        id-GostR3410-94-CryptoPro-A-ParamSet,
+        id-GostR3410-94-CryptoPro-B-ParamSet,
+        id-GostR3410-94-CryptoPro-C-ParamSet,
+        id-GostR3410-94-CryptoPro-D-ParamSet,
+        id-GostR3410-94-CryptoPro-XchA-ParamSet,
+        id-GostR3410-94-CryptoPro-XchB-ParamSet,
+        id-GostR3410-94-CryptoPro-XchC-ParamSet
+        FROM GostR3410-94-PKISyntax gostR3410-94-PKISyntax
+        AlgorithmIdentifier
+        FROM PKIX1Explicit88 {iso(1) identified-organization(3)
+        dod(6) internet(1) security(5) mechanisms(5) pkix(7)
+        id-mod(0) id-pkix1-explicit-88(1)}
+    ;
+  -- GOST R 34.10-94 public key parameter sets:
+  -- OIDs for parameter sets are imported from
+  -- GostR3410-94-PKISyntax
+    GostR3410-94-ParamSetParameters-t ::= INTEGER (512 | 1024)
+                -- 512 - only for testing purposes
+
+    GostR3410-94-ParamSetParameters ::=
+        SEQUENCE {
+            t GostR3410-94-ParamSetParameters-t,
+            p INTEGER,  -- 2^1020 < p < 2^1024 or 2^509 < p < 2^512
+            q INTEGER,  --  2^254 < q < 2^256
+            a INTEGER,  --      1 < a < p-1 < 2^1024-1
+            validationAlgorithm
+                AlgorithmIdentifier OPTIONAL
+                -- {{ GostR3410-94-ValidationAlgorithms }}
+        }
+    GostR3410-94-ParamSetAlgorithm ALGORITHM-IDENTIFIER ::= {
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-TestParamSet } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-A-ParamSet  } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-B-ParamSet  } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-C-ParamSet  } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-D-ParamSet  } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-XchA-ParamSet  } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-XchB-ParamSet  } |
+        { GostR3410-94-ParamSetParameters IDENTIFIED BY
+                id-GostR3410-94-CryptoPro-XchC-ParamSet  }
+    }
+  -- GOST R 34.10-94 validation/constructor
+    id-GostR3410-94-a           OBJECT IDENTIFIER ::=
+        { id-GostR3410-94 a(1) }
+    id-GostR3410-94-aBis        OBJECT IDENTIFIER ::=
+        { id-GostR3410-94 aBis(2) }
+    id-GostR3410-94-b           OBJECT IDENTIFIER ::=
+        { id-GostR3410-94 b(3) }
+    id-GostR3410-94-bBis        OBJECT IDENTIFIER ::=
+        { id-GostR3410-94 bBis(4) }
+    GostR3410-94-ValidationParameters-c ::=
+        INTEGER (0 ..  65535)
+    GostR3410-94-ValidationParameters ::=
+        SEQUENCE {
+            x0   GostR3410-94-ValidationParameters-c,
+            c    GostR3410-94-ValidationParameters-c,
+            d    INTEGER OPTIONAL -- 1 < d < p-1 < 2^1024-1
+
+        }
+    GostR3410-94-ValidationBisParameters-c ::=
+        INTEGER (0 ..  4294967295)
+
+    GostR3410-94-ValidationBisParameters ::=
+        SEQUENCE {
+            x0   GostR3410-94-ValidationBisParameters-c,
+            c    GostR3410-94-ValidationBisParameters-c,
+            d    INTEGER OPTIONAL -- 1 < d < p-1 < 2^1024-1
+
+        }
+    GostR3410-94-ValidationAlgorithms  ALGORITHM-IDENTIFIER ::= {
+        { GostR3410-94-ValidationParameters IDENTIFIED BY
+              id-GostR3410-94-a } |
+        { GostR3410-94-ValidationBisParameters IDENTIFIED BY
+                        id-GostR3410-94-aBis } |
+        { GostR3410-94-ValidationParameters IDENTIFIED BY
+                        id-GostR3410-94-b } |
+        { GostR3410-94-ValidationBisParameters IDENTIFIED BY
+                        id-GostR3410-94-bBis }
+    }
+END -- GostR3410-94-ParamSetSyntax

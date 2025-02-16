@@ -1,0 +1,18 @@
+scrypt-0 {1 3 6 1 4 1 11591 4 10}
+
+DEFINITIONS ::= BEGIN
+
+id-scrypt OBJECT IDENTIFIER ::= {1 3 6 1 4 1 11591 4 11}
+
+scrypt-params ::= SEQUENCE {
+    salt OCTET STRING,
+    costParameter INTEGER (1..MAX),
+    blockSize INTEGER (1..MAX),
+    parallelizationParameter INTEGER (1..MAX),
+    keyLength INTEGER (1..MAX) OPTIONAL
+}
+
+PBES2-KDFs ALGORITHM-IDENTIFIER ::=
+       { {scrypt-params IDENTIFIED BY id-scrypt}, ... }
+
+END

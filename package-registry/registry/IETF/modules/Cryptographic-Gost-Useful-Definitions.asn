@@ -1,0 +1,121 @@
+Cryptographic-Gost-Useful-Definitions
+    { iso(1) member-body(2) ru(643) rans(2)
+      cryptopro(2) other(1) modules(1)
+      cryptographic-Gost-Useful-Definitions(0) 1 }
+
+DEFINITIONS ::=
+BEGIN
+-- EXPORTS All --
+-- The types and values defined in this module are exported for
+-- use in the other ASN.1 modules contained within the Russian
+-- Cryptography "GOST" & "GOST R" Specifications, and for the use
+-- of other applications that will use them to access Russian
+-- Cryptography services.  Other applications may use them for
+-- their own purposes, but this will not constrain extensions and
+-- modifications needed to maintain or improve the Russian
+-- Cryptography service.
+  -- Crypto-Pro OID branch
+    id-CryptoPro OBJECT IDENTIFIER ::=
+        { iso(1) member-body(2) ru(643) rans(2) cryptopro(2) }
+    id-CryptoPro-algorithms OBJECT IDENTIFIER ::=
+        id-CryptoPro
+    id-CryptoPro-modules OBJECT IDENTIFIER ::=
+        { id-CryptoPro other(1) modules(1) }
+    id-CryptoPro-hashes OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms hashes(30) }
+    id-CryptoPro-encrypts OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms encrypts(31) }
+    id-CryptoPro-signs OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms signs(32) }
+    id-CryptoPro-exchanges OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms exchanges(33) }
+    id-CryptoPro-extensions OBJECT IDENTIFIER ::=
+        { id-CryptoPro extensions(34) }
+    id-CryptoPro-ecc-signs OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms ecc-signs(35) }
+    id-CryptoPro-ecc-exchanges OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms ecc-exchanges(36) }
+    id-CryptoPro-private-keys OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms private-keys(37) }
+    id-CryptoPro-policyIds OBJECT IDENTIFIER ::=
+      { id-CryptoPro policyIds(38) }
+    id-CryptoPro-policyQt OBJECT IDENTIFIER ::=
+        { id-CryptoPro policyQt(39) }
+    id-CryptoPro-pkixcmp-infos OBJECT IDENTIFIER ::=
+
+        { id-CryptoPro-algorithms pkixcmp-infos(41) }
+    id-CryptoPro-audit-service-types OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms audit-service-types(42) }
+    id-CryptoPro-audit-record-types OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms audit-record-types(43) }
+    id-CryptoPro-attributes OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms attributes(44) }
+    id-CryptoPro-name-service-types OBJECT IDENTIFIER ::=
+        { id-CryptoPro-algorithms name-service-types(45) }
+
+  -- ASN.1 modules of Russian Cryptography "GOST" & "GOST R"
+  -- Specifications
+    cryptographic-Gost-Useful-Definitions OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules
+          cryptographic-Gost-Useful-Definitions(0) 1 }
+  -- GOST R 34.11-94
+
+    gostR3411-94-DigestSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gostR3411-94-DigestSyntax(1) 1 }
+    gostR3411-94-ParamSetSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gostR3411-94-ParamSetSyntax(7) 1 }
+  -- GOST R 34.10-94
+
+    gostR3410-94-PKISyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules  gostR3410-94-PKISyntax(2) 1 }
+    gostR3410-94-SignatureSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gostR3410-94-SignatureSyntax(3) 1 }
+    gostR3410-EncryptionSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gostR3410-EncryptionSyntax(5) 2 }
+    gostR3410-94-ParamSetSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules  gostR3410-94-ParamSetSyntax(8) 1 }
+  -- GOST R 34.10-2001
+
+    gostR3410-2001-PKISyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules  gostR3410-2001-PKISyntax(9) 1 }
+    gostR3410-2001-SignatureSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules
+          gostR3410-2001-SignatureSyntax(10) 1 }
+    gostR3410-2001-ParamSetSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules
+          gostR3410-2001-ParamSetSyntax(12) 1 }
+  -- GOST 28147-89
+
+    gost28147-89-EncryptionSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost28147-89-EncryptionSyntax(4) 1 }
+    gost28147-89-ParamSetSyntax OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost28147-89-ParamSetSyntax(6) 1 }
+  -- Extended Key Usage for Crypto-Pro
+
+    gost-CryptoPro-ExtendedKeyUsage OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules
+          gost-CryptoPro-ExtendedKeyUsage(13) 1 }
+  -- Crypto-Pro Private keys
+
+    gost-CryptoPro-PrivateKey OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost-CryptoPro-PrivateKey(14) 1 }
+  -- Crypto-Pro PKIXCMP structures
+
+    gost-CryptoPro-PKIXCMP OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost-CryptoPro-PKIXCMP(15) 1 }
+  -- Crypto-Pro Transport Layer Security structures
+    gost-CryptoPro-TLS OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost-CryptoPro-TLS(16) 1 }
+
+  -- Crypto-Pro Policy
+    gost-CryptoPro-Policy OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost-CryptoPro-Policy(17) 1 }
+    gost-CryptoPro-Constants OBJECT IDENTIFIER ::=
+        { id-CryptoPro-modules gost-CryptoPro-Constants(18) 1 }
+  -- Useful types
+    ALGORITHM-IDENTIFIER ::= CLASS {
+        &id    OBJECT IDENTIFIER UNIQUE,
+        &Type  OPTIONAL
+    }
+    WITH SYNTAX { [&Type] IDENTIFIED BY &id }
+END -- Cryptographic-Gost-Useful-Definitions

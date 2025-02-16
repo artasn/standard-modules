@@ -1,0 +1,139 @@
+PUBLIC-KEY-SMIME-CAPABILITIES
+   { iso(1) identified-organization(3) dod(6) internet(1)
+     security(5) mechanisms(5) pkix(7) id-mod(0)
+     id-mod-pubKeySMIMECaps-08(78) }
+DEFINITIONS ::=
+BEGIN
+   IMPORTS
+   SMIME-CAPS, PUBLIC-KEY, SMIMECapability
+   FROM AlgorithmInformation-2009
+      { iso(1) identified-organization(3) dod(6) internet(1)
+        security(5) mechanisms(5) pkix(7) id-mod(0)
+        id-mod-algorithmInformation-02(58)}
+
+   pk-rsa, pk-dsa, pk-dh, pk-ec, pk-ecDH, pk-ecMQV, ECParameters
+   FROM PKIXAlgs-2009
+      { iso(1) identified-organization(3) dod(6) internet(1)
+        security(5) mechanisms(5) pkix(7) id-mod(0)
+        id-mod-pkix1-algorithms2008-02(56) }
+
+   pk-rsaSSA-PSS, pk-rsaES-OAEP, sa-rsaSSA-PSS,
+   HashAlgorithms, id-mgf1
+   FROM PKIX1-PSS-OAEP-Algorithms-2009
+      { iso(1) identified-organization(3) dod(6) internet(1)
+        security(5) mechanisms(5) pkix(7) id-mod(0)
+        id-mod-pkix1-rsa-pkalgs-02(54)}
+   ;
+
+   --
+   --  Define a set containing all of the S/MIME capabilities defined
+   --  by this document.
+   --
+
+   SMimeCaps SMIME-CAPS ::= {
+      PubKeys-SMimeCaps |
+      scap-sa-rsaSSA-PSS
+   }
+
+   PubKeys-SMimeCaps SMIME-CAPS ::= {
+      scap-pk-rsa | scap-pk-rsaSSA-PSS |
+      scap-pk-dsa |
+      scap-pk-ec | scap-pk-ecDH | scap-pk-ecMQV
+
+   }
+
+   --
+   --  We defined RSA keys from the modules in RFC 3279 and RFC 4055.
+   --
+
+   scap-pk-rsa SMIME-CAPS ::= {
+     TYPE RSAKeyCapabilities
+     IDENTIFIED BY pk-rsa.&id
+   }
+
+   RSAKeyCapabilities ::= SEQUENCE {
+      minKeySize        RSAKeySize,
+      maxKeySize        RSAKeySize OPTIONAL
+   }
+
+   RSAKeySize ::= INTEGER (1024 | 2048 | 3072 | 4096 | 7680 |
+                           8192 | 15360, ...)
+
+
+   scap-pk-rsaES-OAEP SMIME-CAPS ::= {
+     TYPE RSAKeyCapabilities
+     IDENTIFIED BY pk-rsaES-OAEP.&id
+   }
+
+   scap-pk-rsaSSA-PSS SMIME-CAPS ::= {
+     TYPE RSAKeyCapabilities
+     IDENTIFIED BY pk-rsaSSA-PSS.&id
+   }
+
+   scap-sa-rsaSSA-PSS SMIME-CAPS ::= {
+      TYPE RsaSsa-Pss-sig-caps
+      IDENTIFIED BY sa-rsaSSA-PSS.&id
+   }
+
+   RsaSsa-Pss-sig-caps ::= SEQUENCE {
+      hashAlg  SMIMECapability{{ MaskAlgorithmSet }},
+      maskAlg  SMIMECapability{{ ... }} OPTIONAL,
+      trailerField INTEGER DEFAULT 1
+   }
+
+   scap-mf-mgf1 SMIME-CAPS ::= {
+      TYPE SMIMECapability{{ ... }}
+      IDENTIFIED BY id-mgf1
+   }
+
+   MaskAlgorithmSet SMIME-CAPS ::= {scap-mf-mgf1, ...}
+
+   --
+   --  We define DH/DSA keys from the module in RFC 3279.
+   --
+
+   scap-pk-dsa SMIME-CAPS ::= {
+     TYPE DSAKeyCapabilities
+     IDENTIFIED BY pk-dsa.&id
+   }
+
+   DSAKeyCapabilities ::= CHOICE {
+       keySizes         [0] SEQUENCE {
+          minKeySize            DSAKeySize,
+          maxKeySize            DSAKeySize OPTIONAL,
+          maxSizeP              [1] INTEGER OPTIONAL,
+          maxSizeQ              [2] INTEGER OPTIONAL,
+          maxSizeG              [3] INTEGER OPTIONAL
+       },
+       keyParams        [1] pk-dsa.&Params
+   }
+
+   DSAKeySize ::= INTEGER (1024 | 2048 | 3072 | 7680 | 15360 )
+
+   scap-pk-dh SMIME-CAPS ::= {
+     TYPE DSAKeyCapabilities
+     IDENTIFIED BY pk-dh.&id
+   }
+
+   --
+   --  We define Elliptic Curve keys from the module in RFC 3279.
+   --
+
+   scap-pk-ec SMIME-CAPS ::= {
+      TYPE EC-SMimeCaps
+      IDENTIFIED BY pk-ec.&id
+   }
+
+   EC-SMimeCaps ::= SEQUENCE (SIZE (1..MAX)) OF ECParameters
+
+   scap-pk-ecDH SMIME-CAPS ::= {
+     TYPE EC-SMimeCaps
+     IDENTIFIED BY pk-ecDH.&id
+   }
+
+   scap-pk-ecMQV SMIME-CAPS ::= {
+     TYPE EC-SMimeCaps
+     IDENTIFIED BY pk-ecMQV.&id
+   }
+
+END

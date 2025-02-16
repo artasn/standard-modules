@@ -1,0 +1,54 @@
+EnhancedJWTClaimConstraints-2021
+  { iso(1) identified-organization(3) dod(6) internet(1)
+    security(5) mechanisms(5) pkix(7) id-mod(0)
+    id-mod-eJWTClaimConstraints-2021(101) }
+
+DEFINITIONS EXPLICIT TAGS ::= BEGIN
+
+IMPORTS
+
+id-pe
+FROM PKIX1Explicit-2009  -- From RFC 5912
+  { iso(1) identified-organization(3) dod(6) internet(1)
+    security(5) mechanisms(5) pkix(7) id-mod(0)
+    id-mod-pkix1-explicit-02(51) }
+
+EXTENSION
+FROM PKIX-CommonTypes-2009  -- From RFC 5912
+  { iso(1) identified-organization(3) dod(6) internet(1)
+    security(5) mechanisms(5) pkix(7) id-mod(0)
+    id-mod-pkixCommon-02(57) } ;
+
+-- Enhanced JWT Claim Constraints Certificate Extension
+
+ext-eJWTClaimConstraints EXTENSION ::= {
+  SYNTAX EnhancedJWTClaimConstraints
+  IDENTIFIED BY id-pe-eJWTClaimConstraints }
+
+id-pe-eJWTClaimConstraints OBJECT IDENTIFIER ::= { id-pe 33 }
+
+EnhancedJWTClaimConstraints ::= SEQUENCE {
+  mustInclude [0] JWTClaimNames OPTIONAL,
+    -- The listed claim names MUST appear in the PASSporT
+    -- in addition to iat, orig, and dest.  If absent, iat, orig,
+    -- and dest MUST appear in the PASSporT.
+  permittedValues [1] JWTClaimValuesList OPTIONAL,
+    -- If the claim name is present, the claim MUST contain one
+    -- of the listed values.
+  mustExclude [2] JWTClaimNames OPTIONAL }
+    -- The listed claim names MUST NOT appear in the PASSporT.
+( WITH COMPONENTS { ..., mustInclude PRESENT } |
+  WITH COMPONENTS { ..., permittedValues PRESENT } |
+  WITH COMPONENTS { ..., mustExclude PRESENT } )
+
+JWTClaimValuesList ::= SEQUENCE SIZE (1..MAX) OF JWTClaimValues
+
+JWTClaimValues ::= SEQUENCE {
+  claim JWTClaimName,
+  values SEQUENCE SIZE (1..MAX) OF UTF8String }
+
+JWTClaimNames ::= SEQUENCE SIZE (1..MAX) OF JWTClaimName
+
+JWTClaimName ::= IA5String
+
+END

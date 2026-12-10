@@ -172,7 +172,7 @@ PARAMS TYPE NULL ARE preferredAbsent
 --   Constants
 -- =============
 EncodingParameters ::= OCTET STRING(SIZE(0..MAX))
-nullOctetString  EncodingParameters  ::=  ''''H
+nullOctetString  EncodingParameters  ::=  ''H
 nullParameters NULL  ::=  NULL
 -- =========================
 --   Algorithm Identifiers

@@ -1,6 +1,6 @@
 # standard-modules
 
-This repository uses GitHub Pages to statically server an ASN.1 module package registry used by [ASN1Chef](https://github.com/asn1chef/asn1chef).
+This repository uses GitHub Pages to statically server an ASN.1 module package registry used by [Artasn](https://github.com/artasn/artasn).
 
 ## Acknowledgements
 

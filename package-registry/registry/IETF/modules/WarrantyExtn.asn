@@ -34,7 +34,6 @@ WarrantyInfo ::= SEQUENCE  {
 WarrantyValidityPeriod ::= CHOICE  {
     sameAsCertificate    NULL,
     explicitPeriod       ValidityPeriod  }
-
 ValidityPeriod ::= SEQUENCE  {
     notBefore            GeneralizedTime,
     notAfter             GeneralizedTime  }

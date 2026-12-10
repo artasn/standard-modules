@@ -11,7 +11,6 @@ vpnTcMIB MODULE-IDENTITY
     LAST-UPDATED "200511150000Z"  -- 15 November 2005
     ORGANIZATION
         "Layer 3 Virtual Private Networks (L3VPN) Working Group."
-
     CONTACT-INFO
         "Benson Schliesser
          bensons@savvis.net
@@ -60,7 +59,6 @@ VPNIdOrZero ::= TEXTUAL-CONVENTION
          VPNId textual convention that defines a non-zero-length
          OCTET STRING to identify a physical entity.  This extension
          permits the additional value of a zero-length OCTET STRING.
-
          The semantics of the value zero-length OCTET STRING are
          object-specific and must therefore be defined
          as part of the description of any object that uses this

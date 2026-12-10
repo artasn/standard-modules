@@ -28,7 +28,6 @@ ATTRIBUTE
 ContentInfo, DigestInfo
     FROM PKCS-7 {iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
                  pkcs-7(7) modules(0) pkcs-7(1)}
-
 PrivateKeyInfo, EncryptedPrivateKeyInfo
     FROM PKCS-8 {iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
                  pkcs-8(8) modules(1) pkcs-8(1)}
@@ -73,7 +72,6 @@ MacData ::= SEQUENCE {
     -- Note: The default is for historical reasons and its use is
     -- deprecated.
 }
-
 AuthenticatedSafe ::= SEQUENCE OF ContentInfo
     -- Data if unencrypted
     -- EncryptedData if password-encrypted
@@ -121,7 +119,6 @@ KeyBag ::= PrivateKeyInfo
 
 -- Shrouded KeyBag
 PKCS8ShroudedKeyBag ::= EncryptedPrivateKeyInfo
-
 -- CertBag
 CertBag ::= SEQUENCE {
     certId    BAG-TYPE.&id   ({CertTypes}),
@@ -170,7 +167,6 @@ SecretTypes BAG-TYPE ::= {
 -- ============================
 -- Attributes
 -- ============================
-
 PKCS12Attribute ::= SEQUENCE {
     attrId      ATTRIBUTE.&id ({PKCS12AttrSet}),
     attrValues  SET OF ATTRIBUTE.&Type ({PKCS12AttrSet}{@attrId})

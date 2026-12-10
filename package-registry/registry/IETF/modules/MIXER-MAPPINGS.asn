@@ -44,7 +44,6 @@ reference,
 -- not a BP15 data OID.
 id-mime-ftbp-data OBJECT IDENTIFIER ::=
                    { mixer-bp-data 5 }
-
 -- The following heading extensions are defined
 id-hex-partial-message OBJECT IDENTIFIER ::=
            { mixer-headings 1 }

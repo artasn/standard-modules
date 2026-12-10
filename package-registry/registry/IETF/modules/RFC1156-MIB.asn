@@ -44,7 +44,6 @@ IMPORTS
 
   ifNumber OBJECT-TYPE
           SYNTAX  INTEGER
-
           ACCESS  read-only
           STATUS  mandatory
           ::= { interfaces 1 }
@@ -93,7 +92,6 @@ IMPORTS
       ifInErrors
           Counter,
       ifInUnknownProtos
-
           Counter,
       ifOutOctets
           Counter,
@@ -142,7 +140,6 @@ IMPORTS
                   sdlc(17),
                   t1-carrier(18),
                   cept(19),
-
                   basicIsdn(20),
                   primaryIsdn(21),
                                    -- proprietary serial
@@ -191,7 +188,6 @@ IMPORTS
           ::= { ifEntry 8 }
 
   ifLastChange OBJECT-TYPE
-
           SYNTAX  TimeTicks
           ACCESS  read-only
           STATUS  mandatory
@@ -240,7 +236,6 @@ IMPORTS
           ::= { ifEntry 16 }
 
   ifOutUcastPkts OBJECT-TYPE
-
           SYNTAX  Counter
           ACCESS  read-only
           STATUS  mandatory
@@ -289,7 +284,6 @@ IMPORTS
           INTEGER,
       atPhysAddress
           OCTET STRING,
-
       atNetAddress
           NetworkAddress
   }
@@ -338,7 +332,6 @@ IMPORTS
   ipInHdrErrors OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only
-
           STATUS  mandatory
           ::= { ip 4 }
 
@@ -387,7 +380,6 @@ IMPORTS
   ipOutNoRoutes OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only
-
           STATUS  mandatory
           ::= { ip 12 }
 
@@ -436,7 +428,6 @@ IMPORTS
   -- the IP Interface table
 
   ipAddrTable OBJECT-TYPE
-
           SYNTAX  SEQUENCE OF IpAddrEntry
           ACCESS  read-only
           STATUS  mandatory
@@ -482,7 +473,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { ipAddrEntry 4 }
-
   -- the IP Routing table
 
   ipRoutingTable OBJECT-TYPE
@@ -531,7 +521,6 @@ IMPORTS
           ACCESS  read-write
           STATUS  mandatory
           ::= { ipRouteEntry 2 }
-
   ipRouteMetric1 OBJECT-TYPE
           SYNTAX  INTEGER
           ACCESS  read-write
@@ -580,7 +569,6 @@ IMPORTS
 
   ipRouteProto OBJECT-TYPE
           SYNTAX  INTEGER {
-
             other(1),     -- none of the following
 
                           -- non-protocol information
@@ -628,7 +616,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { icmp 2 }
-
   icmpInDestUnreachs OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only
@@ -676,7 +663,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { icmp 10 }
-
   icmpInTimestampReps OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only
@@ -724,7 +710,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { icmp 18 }
-
   icmpOutSrcQuenchs OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only
@@ -772,7 +757,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { icmp 26 }
-
   -- the TCP group
 
   tcpRtoAlgorithm OBJECT-TYPE
@@ -821,7 +805,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { tcp 7 }
-
   tcpEstabResets OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only
@@ -870,7 +853,6 @@ IMPORTS
       tcpConnState
           INTEGER,
       tcpConnLocalAddress
-
           IpAddress,
       tcpConnLocalPort
           INTEGER (0..65535),
@@ -919,7 +901,6 @@ IMPORTS
   tcpConnRemPort OBJECT-TYPE
           SYNTAX  INTEGER (0..65535)
           ACCESS  read-only
-
           STATUS  mandatory
           ::= { tcpConnEntry 5 }
 
@@ -968,7 +949,6 @@ IMPORTS
           ACCESS  read-only
           STATUS  mandatory
           ::= { egp 3 }
-
   egpOutErrors OBJECT-TYPE
           SYNTAX  Counter
           ACCESS  read-only

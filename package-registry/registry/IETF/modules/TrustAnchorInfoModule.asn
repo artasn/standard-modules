@@ -37,7 +37,6 @@ CertPathControls ::= SEQUENCE {
   taName           Name,
   certificate      [0] Certificate OPTIONAL,
   policySet        [1] CertificatePolicies OPTIONAL,
-
   policyFlags      [2] CertPolicyFlags OPTIONAL,
   nameConstr       [3] NameConstraints OPTIONAL,
   pathLenConstraint[4] INTEGER (0..MAX) OPTIONAL}

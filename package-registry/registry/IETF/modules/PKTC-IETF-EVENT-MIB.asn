@@ -41,7 +41,6 @@ pktcIetfEventMib MODULE-IDENTITY
              9000 Gent, Belgium
              +32 9 269 22 90
              deketelaere@tComLabs.com
-
              Eugene Nechamkin
              Broadcom Corporation
              200 - 13711 International Place
@@ -90,7 +89,6 @@ pktcIetfEventMib MODULE-IDENTITY
          PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
          OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
          INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-
          (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
          GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
          BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
@@ -138,7 +136,6 @@ SyslogSeverityMask ::= TEXTUAL-CONVENTION
                info(6),
                debug(7)
                }
-
 --
 --
 pktcEventNotifications OBJECT IDENTIFIER ::= { pktcIetfEventMib 0 }
@@ -187,7 +184,6 @@ pktcEventReset  OBJECT-TYPE
 
               Bit resetEventLogTable(0) set to a value of '1'
                - delete all entries in pktcEventLogTable;
-
                - reset the value of pktcEventLogIndex to '0'.
 
               Bit resetEventTable(1) set to a value of '1'
@@ -236,7 +232,6 @@ pktcEventSyslogCapabilities  OBJECT-TYPE
                 formatBSDSyslog(0),
                 formatSyslogProtocol(1),
                 transportUDP(2),
-
                 transportTLS(3),
                 transportBEEP(4)
                 }
@@ -285,7 +280,6 @@ pktcEventSyslogAddress  OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "This MIB object contains the IP address of the
-
             syslog server to which the MTA can transmit a syslog
             message upon the generation of a management event.
             The type of address this object represents is defined
@@ -334,7 +328,6 @@ pktcEventSyslogTransport OBJECT-TYPE
 
              If the MTA does not support the transport
              specified in a SET operation, then the
-
              MTA MUST return an appropriate error
              response, such as 'inconsistentValue'."
     REFERENCE
@@ -383,7 +376,6 @@ pktcEventClassEntry OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
             "Each entry in this table specifies an event class, a
              grouping of events, as identified by the MTA
              manufacturer.  Any event associated with an event class
@@ -432,7 +424,6 @@ pktcEventClassIndex OBJECT-TYPE
 pktcEventClassName OBJECT-TYPE
     SYNTAX      SnmpAdminString (SIZE (1..100))
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "This MIB object contains the name of the
@@ -481,7 +472,6 @@ pktcEventClassSeverity OBJECT-TYPE
     DESCRIPTION
         "This MIB object defines the severity level
          of events belonging to a specific event class
-
          that are enabled for event reporting.
 
          This MIB object has no effect on the event
@@ -530,7 +520,6 @@ pktcEventThrottleAdminStatus  OBJECT-TYPE
             of events.
 
             A value of unconstrained(1) causes event messages
-
             to be transmitted without regard to the threshold
             settings.
 
@@ -579,7 +568,6 @@ pktcEventThrottleInterval  OBJECT-TYPE
     SYNTAX      Unsigned32(0..604800)
     UNITS       "seconds"
     MAX-ACCESS  read-write
-
     STATUS      current
     DESCRIPTION
             "This MIB object contains the interval over which
@@ -627,7 +615,6 @@ pktcEventTransmissionStatus OBJECT-TYPE
 
             'Server/Manager' indicators are based on the
             availability of valid syslog server/SNMP Managers.
-
             Transmit errors are reported when detected.  If an
             MTA cannot detect an error situation, the value of
             the BIT will be set '0'.
@@ -675,7 +662,6 @@ PktcEventEntry::= SEQUENCE {
     pktcEventText            SnmpAdminString,
     pktcEventClass           SnmpAdminString
     }
-
 pktcEventOrganization OBJECT-TYPE
     SYNTAX      Unsigned32(1..4294967295)
     MAX-ACCESS  not-accessible
@@ -724,7 +710,6 @@ pktcEventFacility OBJECT-TYPE
 
 pktcEventSeverityLevel OBJECT-TYPE
     SYNTAX      SyslogSeverity
-
     MAX-ACCESS  read-write
     STATUS      current
     DESCRIPTION
@@ -773,7 +758,6 @@ pktcEventReporting OBJECT-TYPE
                 alert(1), crit(2), or err(3), set the bits for
                 local(0), syslog(1), and snmpInform(3) to a value
                 of '1' and set the remaining bits to a value of '0'.
-
                 - For an event with any other severity level, set
                 the bits for local(0) and syslog(1) to a value
                 of '1' and set the rest of the bits to a value
@@ -822,7 +806,6 @@ pktcEventClass OBJECT-TYPE
 
 pktcEventLogTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF PktcEventLogEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -871,7 +854,6 @@ PktcEventLogEntry ::= SEQUENCE {
 pktcEventLogIndex OBJECT-TYPE
     SYNTAX      Unsigned32(1..4294967295)
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "This MIB object provides relative ordering of the
@@ -920,7 +902,6 @@ pktcEventLogOrganization OBJECT-TYPE
 
 pktcEventLogIdentifier OBJECT-TYPE
     SYNTAX      Unsigned32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -969,7 +950,6 @@ pktcEventLogEndpointName OBJECT-TYPE
 
 pktcEventLogType OBJECT-TYPE
     SYNTAX      BITS {
-
                 local(0),
                 syslog(1),
                 snmpTrap(2),
@@ -1018,7 +998,6 @@ pktcEventLogTargetInfo OBJECT-TYPE
              multiple message types sent to the same IP (syslog and
              SNMP sent to the same IP address), they need to be
              reported individually.
-
              It is to be noted that this MIB object may not be able
              to store all the data in some cases (e.g., multiple
              IPv6 addresses), in which case some actions may not be
@@ -1066,7 +1045,6 @@ pktcEventLogAdditionalInfo OBJECT-TYPE
 
             If the MTA cannot provide any additional information for
             the particular event generated, it MUST populate this
-
             MIB object with a zero-length OCTET-STRING.  Vendors
             providing this information need to observe the
             SnmpAdminString definition requirements, such as the
@@ -1115,7 +1093,6 @@ pktcEventBasicCompliance MODULE-COMPLIANCE
 
 MANDATORY-GROUPS {
                  pktcEventGroup,
-
                  pktcEventNotificationGroup
                  }
 
@@ -1164,7 +1141,6 @@ pktcEventGroup OBJECT-GROUP
             pktcEventClassStatus,
             pktcEventClassSeverity
          }
-
     STATUS      current
     DESCRIPTION
             "Group of MIB objects for PacketCable Management Event

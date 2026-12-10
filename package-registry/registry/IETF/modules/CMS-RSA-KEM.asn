@@ -11,7 +11,6 @@ BEGIN
 -- IMPORTS None
 
 -- Useful types and definitions
-
 OID ::= OBJECT IDENTIFIER  -- alias
 
 -- Unless otherwise stated, if an object identifier has associated
@@ -57,7 +56,6 @@ id-rsa-kem OID ::= {
    iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
    pkcs-9(9) smime(16) alg(3) 14
 }
-
 GenericHybridParameters ::= SEQUENCE {
    kem  KeyEncapsulationMechanism,
    dem  DataEncapsulationMechanism
@@ -102,7 +100,6 @@ X9-SymmetricKeyWrappingSchemes ALGORITHM ::= {
 
 X9-SymmetricKeyWrappingScheme ::=
             AlgorithmIdentifier {{ X9-SymmetricKeyWrappingSchemes }}
-
 Camellia-KeyWrappingSchemes ALGORITHM ::= {
    camellia128-Wrap | camellia192-Wrap | camellia256-Wrap,
    ... -- allows for future expansion
@@ -150,7 +147,6 @@ X9-HashFunctions ALGORITHM ::= {
    sha1 | sha224 | sha256 | sha384 | sha512,
    ...  -- allows for future expansion
 }
-
 id-sha1 OID ::= {
    iso(1) identified-organization(3) oiw(14) secsig(3)
    algorithms(2) sha1(26)
@@ -199,7 +195,6 @@ id-camellia128-Wrap OBJECT IDENTIFIER ::=
    { iso(1) member-body(2) 392 200011 61 security(1)
      algorithm(1) key-wrap-algorithm(3)
      camellia128-wrap(2) }
-
 id-camellia192-Wrap OBJECT IDENTIFIER ::=
    { iso(1) member-body(2) 392 200011 61 security(1)
      algorithm(1) key-wrap-algorithm(3)

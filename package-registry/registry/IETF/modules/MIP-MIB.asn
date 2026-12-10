@@ -44,7 +44,6 @@
     faSystem   OBJECT IDENTIFIER ::= { mipFA 1 }
     faAdvertisement   OBJECT IDENTIFIER ::= { mipFA 2 }
     faRegistration    OBJECT IDENTIFIER ::= { mipFA 3 }
-
     haRegistration    OBJECT IDENTIFIER ::= { mipHA 3 }
 
     -- Textual convention
@@ -93,7 +92,6 @@
                 Agent (HA). Therefore, bit 1 and bit 2 are set to 1
                 for this object."
         ::= { mipSystem 1 }
-
     mipEnable OBJECT-TYPE
         SYNTAX      INTEGER { enabled(1), disabled(2) }
         MAX-ACCESS  read-write
@@ -142,7 +140,6 @@
                 "One particular Mobility Security Association."
         INDEX   { mipSecPeerAddress, mipSecSPI }
         ::= { mipSecAssocTable 1 }
-
     MipSecAssocEntry ::=
         SEQUENCE {
             mipSecPeerAddress IpAddress,
@@ -191,7 +188,6 @@
                             prefixSuffix(2)
                     }
         MAX-ACCESS  read-create
-
         STATUS      current
         DESCRIPTION
                 "Security mode used by this algorithm."
@@ -240,7 +236,6 @@
                 "A table containing information about security
                 violations."
         ::= { mipSecurity 3 }
-
     mipSecViolationEntry  OBJECT-TYPE
         SYNTAX      MipSecViolationEntry
         MAX-ACCESS  not-accessible
@@ -289,7 +284,6 @@
                 Mobile-Home Authentication Extension.  If the security
                 violation is due to an invalid authenticator, then
                 this is the SPI from the offending authentication
-
                 extension.  In all other cases, it should be set to
                 zero."
         ::= { mipSecViolationEntry 3 }
@@ -338,7 +332,6 @@
                 "Reason for the most recent security violation for
                 this peer."
         ::= { mipSecViolationEntry 7 }
-
     -- mipMN Group
     -- mipSystem Group
 
@@ -385,7 +378,6 @@
         MAX-ACCESS  not-accessible
         STATUS      current
         DESCRIPTION
-
                 "A table containing all of the mobile node's potential
                 home agents."
         ::= { mnSystem 3 }
@@ -434,7 +426,6 @@
                 for a home agent. If the status is set to 'destroy',
                 then the mobile node should delete this row, and
                 deregister from that home agent."
-
         ::= { mnHAEntry 3 }
 
     mnFATable OBJECT-TYPE
@@ -483,7 +474,6 @@
                 "A care-of address being offered by this foreign agent
                 or a co-located care-of address which the mobile node
                 has associated with one of its own network
-
                 interfaces."
         ::= { mnFAEntry 2 }
 
@@ -532,7 +522,6 @@
                 advertisement:
                     vjCompression
                         -- Agent supports Van Jacobson compression
-
                     gre
                         -- Agent offers Generice Routing Encapsulation
                     minEnc,
@@ -580,7 +569,6 @@
         ::= { mnRecentAdvReceived 6 }
 
    -- Mobile Node Discovery Group Counter
-
     mnSolicitationsSent OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -629,7 +617,6 @@
         ::= { mnDiscovery 7 }
 
     mnMoveFromFAToFA OBJECT-TYPE
-
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
@@ -678,7 +665,6 @@
         DESCRIPTION
                 "A table containing information about the mobile
                 node's attempted registration(s).  The mobile node
-
                 updates this table based upon Registration Requests
                 sent and Registration Replies received in response to
                 these requests.  Certain variables within this table
@@ -727,7 +713,6 @@
         ::= { mnRegistrationEntry 2 }
 
     mnRegFlags OBJECT-TYPE
-
         SYNTAX      RegistrationFlags
         MAX-ACCESS  read-only
         STATUS      current
@@ -776,7 +761,6 @@
         DESCRIPTION
                 "The number of seconds remaining until this
                 registration expires.  It has the same initial value
-
                 as mnRegTimeRequested and is only valid if
                 mnRegIsAccepted is TRUE."
         ::= { mnRegistrationEntry 7 }
@@ -825,7 +809,6 @@
     mnDeRegRequestsSent OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
-
         STATUS      current
         DESCRIPTION
                 "Total number of deregistration requests sent by the
@@ -874,7 +857,6 @@
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
-
         DESCRIPTION
                 "Total number of replies with unknown foreign agents if
                 replies relayed through foreign agent."
@@ -923,7 +905,6 @@
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
-
         DESCRIPTION
                 "Total number of replies without a valid Foreign Agent
                 to Mobile Node authenticator."
@@ -972,7 +953,6 @@
         STATUS      current
         DESCRIPTION
                 "Total number of Registration Requests sent by mobile
-
                 node with a directed broadcast address in the home
                 agent field."
         ::= { mnRegistration 18 }
@@ -1020,7 +1000,6 @@
         DESCRIPTION
                 "IP address for advertisement interface."
         ::= { maAdvConfigEntry 1 }
-
     maAdvMaxRegLifetime OBJECT-TYPE
         SYNTAX      Integer32 (0..65535)
         UNITS       "seconds"
@@ -1068,7 +1047,6 @@
         REFERENCE
                 "MaxAdvertisementInterval in RFC1256."
         ::= { maAdvConfigEntry 5 }
-
     maAdvMinInterval OBJECT-TYPE
         SYNTAX      Integer32 (3..1800)
         UNITS       "seconds"
@@ -1117,7 +1095,6 @@
         ::= { maAdvConfigEntry 9 }
 
    -- MA Advertisement Group Counters
-
     maAdvertisementsSent OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1166,7 +1143,6 @@
         MAX-ACCESS  not-accessible
         STATUS      current
         DESCRIPTION
-
                 "Entry of COA"
         INDEX { faSupportedCOA }
         ::= { faCOATable 1 }
@@ -1215,7 +1191,6 @@
                 "Whether or not this foreign agent requires
                 registration even from those mobile nodes that have
                 acquired their own, colocated care-of address.  If
-
                 true(1), registration is required and any Agent
                 Advertisements sent from this agent should have the
                 'R' bit set to 1."
@@ -1263,7 +1238,6 @@
         DESCRIPTION
                 "Source IP address of visitor's Registration Request."
         ::= { faVisitorEntry 1 }
-
     faVisitorHomeAddress OBJECT-TYPE
         SYNTAX      IpAddress
         MAX-ACCESS  read-only
@@ -1312,7 +1286,6 @@
         ::= { faVisitorEntry 6 }
 
     faVisitorRegIDLow OBJECT-TYPE
-
         SYNTAX      Integer32
         MAX-ACCESS  read-only
         STATUS      current
@@ -1361,7 +1334,6 @@
         ::= { faRegistration 3 }
 
     faReasonUnspecified OBJECT-TYPE
-
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
@@ -1410,7 +1382,6 @@
         ::= { faRegistration 8 }
 
     faPoorlyFormedRequests OBJECT-TYPE
-
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
@@ -1459,7 +1430,6 @@
         ::= { faRegistration 13 }
 
     faRegRepliesRelayed OBJECT-TYPE
-
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
@@ -1508,7 +1478,6 @@
         MAX-ACCESS  not-accessible
         STATUS      current
         DESCRIPTION
-
                 "An entry on the mobility binding list."
         INDEX   { haMobilityBindingMN, haMobilityBindingCOA }
         ::= { haMobilityBindingTable 1 }
@@ -1557,7 +1526,6 @@
         SYNTAX      RegistrationFlags
         MAX-ACCESS  read-only
         STATUS      current
-
         DESCRIPTION
                 "Registration flags sent by mobile node."
         ::= { haMobilityBindingEntry 4 }
@@ -1605,7 +1573,6 @@
    -- Home Agent Registration Group Counters
 
    -- Home agent registration Counters per node
-
     haCounterTable OBJECT-TYPE
         SYNTAX      SEQUENCE OF HaCounterEntry
         MAX-ACCESS  not-accessible
@@ -1654,7 +1621,6 @@
 
     haOverallServiceTime   OBJECT-TYPE
         SYNTAX      Gauge32
-
         UNITS       "seconds"
         MAX-ACCESS  read-only
         STATUS      current
@@ -1703,7 +1669,6 @@
                 Registration Request for this mobile node was rejected
                 by the home agent."
         ::= { haCounterEntry 7 }
-
    -- Home agent registration Counters for all mobile nodes.
 
     haRegistrationAccepted   OBJECT-TYPE
@@ -1751,7 +1716,6 @@
                 "Total number of Registration Requests denied by home
                 agent -- insufficient resources (Code 130)."
         ::= { haRegistration 7 }
-
     haMNAuthenticationFailure OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1799,7 +1763,6 @@
                 agent -- too many simultaneous mobility bindings (Code
                 135)."
         ::= { haRegistration 12 }
-
     haUnknownHA   OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1848,7 +1811,6 @@
 
     haRegRepliesSent  OBJECT-TYPE
         SYNTAX      Counter32
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -1897,7 +1859,6 @@
     mipCompliance    MODULE-COMPLIANCE
         STATUS    current
         DESCRIPTION
-
                 "The compliance statement for SNMPv2 entities which
                 implement the Mobile IP MIB."
         MODULE
@@ -1946,7 +1907,6 @@
             GROUP     faRegistrationGroup
             DESCRIPTION
                 "This group is mandatory for foreign agents."
-
             GROUP    haRegistrationGroup
             DESCRIPTION
                 "This group is mandatory for home agents."
@@ -1994,7 +1954,6 @@
         STATUS    current
         DESCRIPTION
                 "A collection of objects providing the management
-
                 information for security violation logging of Mobile
                 IP entities."
         ::= { mipGroups 3 }
@@ -2043,7 +2002,6 @@
         STATUS    current
         DESCRIPTION
                 "A collection of objects providing management
-
                 information for the registration function within a
                 mobile node."
         ::= { mipGroups 6 }
@@ -2092,7 +2050,6 @@
                      faPoorlyFormedRequests,
                      faEncapsulationUnavailable,
                      faVJCompressionUnavailable, faHAUnreachable,
-
                      faRegRepliesRecieved, faRegRepliesRelayed,
                      faHAAuthenticationFailure, faPoorlyFormedReplies }
         STATUS    current
@@ -2141,7 +2098,6 @@
 
     mipSecNotifcationsGroup NOTIFICATION-GROUP
         NOTIFICATIONS { mipAuthFailure }
-
         STATUS      current
         DESCRIPTION
                 "The notification related to security violations."

@@ -35,7 +35,6 @@ lapbAdmnTable   OBJECT-TYPE
         SYNTAX  SEQUENCE OF LapbAdmnEntry
         ACCESS  not-accessible
         STATUS  mandatory
-
         DESCRIPTION
                 "This table contains objects that can be
                 changed to manage a LAPB interface.
@@ -84,7 +83,6 @@ LapbAdmnEntry ::= SEQUENCE {
         lapbAdmnN2RxmitCount
         INTEGER,
         lapbAdmnT1AckTimer
-
                 PositiveInteger,
         lapbAdmnT2AckDelayTimer
                 PositiveInteger,
@@ -133,7 +131,6 @@ lapbAdmnControlField OBJECT-TYPE
                 used to number frames."
         REFERENCE "ISO 8885 Table 3, Name: HDLC Option - 10"
         DEFVAL { modulo8 }
-
         ::= { lapbAdmnEntry 3 }
 
 lapbAdmnTransmitN1FrameSize OBJECT-TYPE
@@ -182,7 +179,6 @@ lapbAdmnReceiveKWindowSize OBJECT-TYPE
         DESCRIPTION
                 "The default receive window size for this
                 Interface.  This is the maximum number of
-
                 unacknowledged sequenced PDUs that may be
                 outstanding from the DCE/remote DTE at any
                 one time."
@@ -231,7 +227,6 @@ lapbAdmnT2AckDelayTimer         OBJECT-TYPE
                 of zero means there will be no delay in
                 acknowledgement generation."
         REFERENCE "ISO 8885 Table 3,
-
                 Name: Reply delay timer"
         DEFVAL { 0 }
         ::= { lapbAdmnEntry 10 }
@@ -280,7 +275,6 @@ lapbAdmnActionInitiate OBJECT-TYPE
                 to initiate link set-up."
         DEFVAL { sendSABM }
         ::= { lapbAdmnEntry 13 }
-
 lapbAdmnActionRecvDM OBJECT-TYPE
         SYNTAX  INTEGER {
                 sendSABM (1),
@@ -329,7 +323,6 @@ LapbOperEntry ::= SEQUENCE {
         lapbOperIndex
                 IfIndexType,
         lapbOperStationType
-
                 INTEGER,
         lapbOperControlField
                 INTEGER,
@@ -378,7 +371,6 @@ lapbOperStationType     OBJECT-TYPE
                 type of this interface.  A value of dxe (3)
                 indicates XID negotiation has not yet taken
                 place."
-
         REFERENCE "ISO 7776 section 3.1"
         ::= { lapbOperEntry 2 }
 
@@ -427,7 +419,6 @@ lapbOperTransmitKWindowSize OBJECT-TYPE
         DESCRIPTION
                 "The current PDU window size this Interface
                 uses to transmit.  This is the maximum
-
                 number of unacknowledged sequenced PDUs that
                 may be outstanding from this DTE at any one
                 time."
@@ -476,7 +467,6 @@ lapbOperT2AckDelayTimer         OBJECT-TYPE
         SYNTAX  PositiveInteger
         ACCESS  read-only
         STATUS  mandatory
-
         DESCRIPTION
                 "The current T2 timer for this interface.
                 This specifies the maximum time in
@@ -525,7 +515,6 @@ lapbOperPortId OBJECT-TYPE
                 index object in the first group of objects
                 in the MIB specific to the physical device
                 or interface used to send and receive
-
                 frames.  If an agent does not support any
                 such objects, it should return nullSpec
                 OBJECT IDENTIFIER {0 0}."
@@ -574,7 +563,6 @@ LapbFlowEntry ::= SEQUENCE {
                 IfIndexType,
         lapbFlowStateChanges
                 Counter,
-
         lapbFlowChangeReason
                 INTEGER,
         lapbFlowCurrentMode
@@ -623,7 +611,6 @@ lapbFlowChangeReason OBJECT-TYPE
                 dmSent (7),        -- DM sent
                 discReceived (8),  -- DISC Response
                 discSent (9),      -- DISC Sent
-
                 frmrReceived (10), -- FRMR Received
                 frmrSent (11),     -- FRMR Sent
                 n2Timeout (12),    -- N2 Timer Expired
@@ -672,7 +659,6 @@ lapbFlowCurrentMode OBJECT-TYPE
                         -- invalid NS received and REJ sent
 
                 waitingAcknowledgement (7),
-
                         -- T1 expired and RR sent
 
                 stationBusy (8),
@@ -721,7 +707,6 @@ lapbFlowBusyDefers OBJECT-TYPE
                 "The number of times this device was unable
                 to transmit a frame due to a perceived
                 remote busy condition.  Busy conditions can
-
                 result from the receipt of an RNR from the
                 remote device, the lack of valid sequence
                 number space (window saturation), or other
@@ -770,7 +755,6 @@ lapbFlowFrmrSent OBJECT-TYPE
 
 lapbFlowFrmrReceived OBJECT-TYPE
         SYNTAX  OCTET STRING (SIZE (0..7))
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
@@ -819,7 +803,6 @@ lapbXidTable    OBJECT-TYPE
 
 lapbXidEntry    OBJECT-TYPE
         SYNTAX  LapbXidEntry
-
    ACCESS       not-accessible
         STATUS  mandatory
         DESCRIPTION
@@ -868,7 +851,6 @@ lapbXidAdRIdentifier OBJECT-TYPE
 
 lapbXidAdRAddress OBJECT-TYPE
         SYNTAX  OCTET STRING (SIZE (0..255))
-
         ACCESS  read-write
         STATUS  mandatory
         DESCRIPTION
@@ -917,7 +899,6 @@ lapbXidPortNumber OBJECT-TYPE
         ::= { lapbXidEntry 6 }
 
 lapbXidUserDataSubfield OBJECT-TYPE
-
         SYNTAX  OCTET STRING (SIZE (0..8206))
         ACCESS  read-write
         STATUS  mandatory
@@ -965,7 +946,6 @@ lapbProtocolCcittV1984 OBJECT IDENTIFIER
 -- pass to this interface as a single frame.
 
 -- ifSpeed:
-
 -- ifAdminStatus:
 
 -- ifOperStatus:
@@ -1013,7 +993,6 @@ lapbProtocolCcittV1984 OBJECT IDENTIFIER
 -- due to errors or were considered invalid by the receiver.
 -- This does not have any relationship with the number REJ,
 -- or RNR frames sent or received.
-
 -- ifOutQLen: number of frames waiting to be transmitted.
 
 

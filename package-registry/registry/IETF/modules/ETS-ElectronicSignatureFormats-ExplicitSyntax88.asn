@@ -34,8 +34,7 @@ IMPORTS
 -- Profile: RFC 3280
 
    Certificate, AlgorithmIdentifier, CertificateList, Name,
-   DirectoryString, Attribute, BMPString, UTF8String
-
+   DirectoryString, Attribute
       FROM PKIX1Explicit88
       {iso(1) identified-organization(3) dod(6) internet(1)
       security(5) mechanisms(5) pkix(7) id-mod(0) id-pkix1-explicit(18)}
@@ -83,7 +82,6 @@ IMPORTS
 
 -- Basic ES CMS Attributes Defined in the present document
 -- =======================================================
-
 -- OtherSigningCertificate - deprecated
 
     id-aa-ets-otherSigCert OBJECT IDENTIFIER ::=
@@ -132,7 +130,6 @@ IMPORTS
    }
 
    SignaturePolicyImplied ::= NULL
-
    SigPolicyId ::= OBJECT IDENTIFIER
 
    SigPolicyHash ::= OtherHashAlgAndValue
@@ -181,7 +178,6 @@ id-aa-ets-commitmentType OBJECT IDENTIFIER ::= { iso(1) member-body(2)
 us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 16}
 
    CommitmentTypeIndication ::= SEQUENCE {
-
      commitmentTypeId CommitmentTypeIdentifier,
      commitmentTypeQualifier SEQUENCE SIZE (1..MAX) OF
             CommitmentTypeQualifier OPTIONAL}
@@ -229,7 +225,6 @@ us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 17}
    PostalAddress ::= SEQUENCE SIZE(1..6) OF DirectoryString
 
 -- Signer-attributes attribute
-
 id-aa-ets-signerAttr OBJECT IDENTIFIER ::= { iso(1) member-body(2)
 us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 18}
 
@@ -277,7 +272,6 @@ us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 22}
       ocspids         [1] OcspListID  OPTIONAL,
       otherRev        [2] OtherRevRefs OPTIONAL
    }
-
    CRLListID ::=  SEQUENCE {
       crls        SEQUENCE OF CrlValidatedID}
 
@@ -326,7 +320,6 @@ member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
 smime(16) id-aa(2) 24}
 
    RevocationValues ::=  SEQUENCE {
-
       crlVals           [0] SEQUENCE OF CertificateList OPTIONAL,
       ocspVals          [1] SEQUENCE OF BasicOCSPResponse OPTIONAL,
       otherRevVals      [2] OtherRevVals OPTIONAL}
@@ -375,5 +368,4 @@ member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
 smime(16) id-aa(2) 45}
 
 AttributeRevocationRefs ::=  SEQUENCE OF CrlOcspRef
-
 END

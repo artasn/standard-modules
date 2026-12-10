@@ -32,7 +32,12 @@ IMPORTS
 */
   ORAddress
     FROM PkiPmiExternalDataTypes
-      {joint-iso-itu-t ds(5) module(1) pkiPmiExternalDataTypes(40) 10} WITH SUCCESSORS ;
+      {joint-iso-itu-t ds(5) module(1) pkiPmiExternalDataTypes(40) 10} WITH SUCCESSORS
+
+  -- X.509 (2019) Cor.3 (2026) DR 445
+  SupportedAltPublicKeyAlgorithms, SupportedAltSignatureAlgorithms, SupportedAttributes
+    FROM SupportedInformationObjects
+      {joint-iso-itu-t ds(5) module(1) supportedInformationObjects(49) 10} WITH SUCCESSORS ;
 
 
 -- Unless explicitly noted otherwise, there is no significance to the ordering
@@ -475,14 +480,15 @@ subjectAltPublicKeyInfo EXTENSION ::= {
   IDENTIFIED BY    id-ce-subjectAltPublicKeyInfo }
 
 SubjectAltPublicKeyInfo ::= SEQUENCE {
-  algorithm              AlgorithmIdentifier{{SupportedAlgorithms}},
+  algorithm              AlgorithmIdentifier{{SupportedAltPublicKeyAlgorithms}}, -- X.509 (2019) Cor.3 (2026) DR 445
   subjectAltPublicKey    BIT STRING }
 
 altSignatureAlgorithm EXTENSION ::= {
  SYNTAX           AltSignatureAlgorithm
  IDENTIFIED BY    id-ce-altSignatureAlgorithm }
 
-AltSignatureAlgorithm ::= AlgorithmIdentifier{{SupportedAlgorithms}}
+-- X.509 (2019) Cor.3 (2026) DR 445
+AltSignatureAlgorithm ::= AlgorithmIdentifier{{SupportedAltSignatureAlgorithms}}
 
 altSignatureValue EXTENSION ::= {
   SYNTAX           AltSignatureValue

@@ -19,7 +19,6 @@ IMPORTS
 
     SnmpAdminString
           FROM SNMP-FRAMEWORK-MIB     -- RFC 3411
-
     applIndex
           FROM NETWORK-SERVICES-MIB   -- RFC 2788
 
@@ -67,7 +66,6 @@ sipServerMIB MODULE-IDENTITY
 
         This MIB is defined for the management of SIP Proxy, Redirect,
         and Registrar Servers.
-
         A Proxy Server acts as both a client and a server.  It accepts
         requests from other clients, either responding to them or
         passing them on to other servers, possibly after modification.
@@ -116,7 +114,6 @@ sipServerCfgEntry OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
        "A row of common configuration.
 
         Each row represents those objects for a particular SIP server
@@ -165,7 +162,6 @@ sipServerCfgHostAddress OBJECT-TYPE
 -- related to SIP Proxy Servers.
 --
 sipServerProxyCfg      OBJECT IDENTIFIER ::= { sipServerMIBObjects 3 }
-
 sipServerProxyStats    OBJECT IDENTIFIER ::= { sipServerMIBObjects 4 }
 
 --
@@ -214,7 +210,6 @@ sipServerCfgProxyStatefulness OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
        "This object reflects the default mode of operation for the
         Proxy Server entity.
 
@@ -263,7 +258,6 @@ sipServerCfgProxyRecordRoute OBJECT-TYPE
     SYNTAX     TruthValue
     MAX-ACCESS read-only
     STATUS     current
-
     DESCRIPTION
        "This object reflects whether or not the proxy adds itself to
         the Record-Route header as a default action.  This header is
@@ -312,7 +306,6 @@ sipServerCfgProxyAuthDefaultRealm OBJECT-TYPE
     REFERENCE
        "RFC 3261, Section 22.1"
     ::= { sipServerProxyCfgEntry 5 }
-
 --
 -- Proxy Server Statistics
 --
@@ -361,7 +354,6 @@ sipServerProxyStatProxyReqFailures OBJECT-TYPE
         Discontinuities in the value of this counter can occur at
         re-initialization of the SIP entity or service.  A Management
         Station can detect discontinuities in this counter by
-
         monitoring the sipServerProxyStatsDisconTime object in the same
         row."
     ::= { sipServerProxyStatsEntry 1 }
@@ -410,7 +402,6 @@ sipServerRegCfgEntry OBJECT-TYPE
     ::= { sipServerRegCfgTable 1 }
 
 SipServerRegCfgEntry ::=
-
     SEQUENCE {
         sipServerRegMaxContactExpiryDuration  Unsigned32,
         sipServerRegMaxUsers                  Unsigned32,
@@ -459,7 +450,6 @@ sipServerRegDfltRegActiveInterval OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
        "This object reflects the default time interval the Registrar
         considers registrations to be active.  The value is used to
         compute the Expires header in the REGISTER response.  If a user
@@ -508,7 +498,6 @@ SipServerRegUserEntry ::=
         sipServerRegUserAuthenticationFailures Counter32,
         sipServerRegUserDisconTime             TimeStamp
     }
-
 sipServerRegUserIndex OBJECT-TYPE
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  not-accessible
@@ -557,7 +546,6 @@ sipServerRegUserDisconTime OBJECT-TYPE
 --
 sipServerRegContactTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF SipServerRegContactEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -606,7 +594,6 @@ sipServerRegContactIndex OBJECT-TYPE
        "Along with the sipServerRegUserIndex, this object uniquely
         identifies a conceptual row in the table."
     ::= { sipServerRegContactEntry 1 }
-
 sipServerRegContactDisplayName OBJECT-TYPE
     SYNTAX      SnmpAdminString
     MAX-ACCESS  read-only
@@ -655,7 +642,6 @@ sipServerRegContactExpiry OBJECT-TYPE
 sipServerRegContactPreference OBJECT-TYPE
     SYNTAX      SnmpAdminString
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
        "This object indicates a relative preference for the particular
@@ -704,7 +690,6 @@ SipServerRegStatsEntry ::=
         sipServerRegStatsRejectedRegs     Counter32,
         sipServerRegStatsDisconTime       TimeStamp
     }
-
 sipServerRegStatsAcceptedRegs OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -753,7 +738,6 @@ sipServerRegStatsDisconTime OBJECT-TYPE
 --
 sipServerMIBCompliances
          OBJECT IDENTIFIER ::= { sipServerMIBConformance 1 }
-
 sipServerMIBGroups
          OBJECT IDENTIFIER ::= { sipServerMIBConformance 2 }
 
@@ -802,7 +786,6 @@ sipServerConfigGroup OBJECT-GROUP
     OBJECTS {
             sipServerCfgHostAddressType,
             sipServerCfgHostAddress
-
     }
     STATUS      current
     DESCRIPTION
@@ -851,7 +834,6 @@ sipServerRegistrarConfigGroup OBJECT-GROUP
 sipServerRegistrarStatsGroup OBJECT-GROUP
     OBJECTS {
             sipServerRegStatsAcceptedRegs,
-
             sipServerRegStatsRejectedRegs,
             sipServerRegStatsDisconTime
     }

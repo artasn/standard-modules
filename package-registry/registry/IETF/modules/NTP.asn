@@ -24,7 +24,6 @@ BindArgument ::=
          authentication[2] Authentication OPTIONAL,
          mode[3] BindMode
  }
-
 Authentication ::= ANY
 
 BindMode ::= ENUMERATED {
@@ -73,7 +72,6 @@ ClockInfoList ::= SET OF ClockInfo
 
 ClockInfo ::= SEQUENCE {
  remoteAddress           Address,
-
  localAddress            Address,
  flags[0]                BIT STRING {
                  configured(0),
@@ -121,7 +119,6 @@ ClockIdentifier ::= CHOICE {
                  inetaddr[1] OCTET STRING,
                  psapaddr[2] OCTET STRING
  }
-
 TimeStamp ::= [APPLICATION 2] IMPLICIT SEQUENCE {
          integer INTEGER,
          fraction INTEGER

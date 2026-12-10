@@ -44,7 +44,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                    bgp4PathAttrASPathSegement.
                 4) Added additional clarification comments where
                    needed.
-
                 5) Noted where objects do not fully reflect
                    the protocol as Known Issues.
                 6) Updated the DESCRIPTION for the
@@ -93,7 +92,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         ::= { bgp 1 }
 
     bgpLocalAs OBJECT-TYPE
-
         SYNTAX     Integer32 (0..65535)
         MAX-ACCESS read-only
         STATUS     current
@@ -142,7 +140,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
             bgpPeerRemoteAddr
                 IpAddress,
             bgpPeerRemotePort
-
                 Integer32,
             bgpPeerRemoteAs
                 Integer32,
@@ -190,7 +187,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         REFERENCE
                 "RFC 4271, Section 4.2, 'BGP Identifier'."
         ::= { bgpPeerEntry 1 }
-
     bgpPeerState OBJECT-TYPE
         SYNTAX     INTEGER {
                             idle(1),
@@ -239,7 +235,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
 
                  This entry MUST be zero (0) unless the
                  bgpPeerState is in the openconfirm or the
-
                  established state.
 
                  Note that legal values for this object are
@@ -288,7 +283,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                  bgpPeerRemotePort provide the appropriate
                  reference to the standard MIB TCP
                  connection table."
-
         ::= { bgpPeerEntry 8 }
 
     bgpPeerRemoteAs OBJECT-TYPE
@@ -337,7 +331,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
 
     bgpPeerOutTotalMessages OBJECT-TYPE
         SYNTAX     Counter32
-
         MAX-ACCESS read-only
         STATUS     current
         DESCRIPTION
@@ -386,7 +379,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                  since this peer was last in the
                  established state.  It is set to zero when
                  a new peer is configured or when the router is
-
                  booted."
         REFERENCE
                 "RFC 4271, Section 8."
@@ -435,7 +427,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
 
     bgpPeerKeepAlive OBJECT-TYPE
         SYNTAX     Integer32 ( 0 | 1..21845 )
-
         UNITS      "seconds"
         MAX-ACCESS read-only
         STATUS     current
@@ -484,7 +475,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         ::= { bgpPeerEntry 20 }
 
     bgpPeerKeepAliveConfigured OBJECT-TYPE
-
         SYNTAX     Integer32 ( 0 | 1..21845 )
         UNITS      "seconds"
         MAX-ACCESS read-write
@@ -533,7 +523,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS read-write
         STATUS     current
         DESCRIPTION
-
                 "Time interval (in seconds) for the
                  MinRouteAdvertisementInterval timer.
                  The suggested value for this timer is 30
@@ -582,7 +571,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
                 "The BGP Received Path Attribute Table
                  contains information about paths to
-
                  destination networks, received from all
                  peers running BGP version 3 or less."
         ::= { bgp 5 }
@@ -630,7 +618,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         REFERENCE
                 "RFC 1267, Section 4.3."
         ::= { bgpPathAttrEntry 2 }
-
     bgpPathAttrOrigin OBJECT-TYPE
         SYNTAX     INTEGER {
                        igp(1),-- networks are interior
@@ -679,7 +666,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                 "RFC 1267, Section 4.3.
                  RFC 1267, Section 5."
         ::= { bgpPathAttrEntry 5 }
-
     bgpPathAttrInterASMetric OBJECT-TYPE
         SYNTAX     Integer32
         MAX-ACCESS read-only
@@ -728,7 +714,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
              IpAddress,
         bgp4PathAttrOrigin
              INTEGER,
-
         bgp4PathAttrASPathSegment
              OCTET STRING,
         bgp4PathAttrNextHop
@@ -777,7 +762,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
                 "An IP address prefix in the Network Layer
                  Reachability Information field.  This object
-
                  is an IP address containing the prefix with
                  length specified by
                  bgp4PathAttrIpAddrPrefixLen.
@@ -826,7 +810,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                                  has traversed.
 
                  The length is a 1-octet field containing the
-
                  number of ASes in the value field.
 
                  The value field contains one or more AS
@@ -875,7 +858,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                  Known Issues:
                  o The BGP-4 specification uses an
                    unsigned 32 bit number.  Thus, this
-
                    object cannot represent the full
                    range of the protocol."
         REFERENCE
@@ -924,7 +906,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                  informational attribute."
         REFERENCE
                 "RFC 4271, Sections 5.1.6 and 9.1.4."
-
         ::= { bgp4PathAttrEntry 9 }
 
     bgp4PathAttrAggregatorAS OBJECT-TYPE
@@ -973,7 +954,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                    unsigned 32 bit number and thus this
                    object cannot represent the full
                    range of the protocol."
-
         REFERENCE
                 "RFC 4271, Section 9.1.1."
         ::= { bgp4PathAttrEntry 12 }
@@ -1022,7 +1002,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
     -- Note that in RFC 1657, bgpTraps was incorrectly
     -- assigned a value of { bgp 7 } and each of the
     -- traps had the bgpPeerRemoteAddr object inappropriately
-
     -- removed from their OBJECTS clause.  The following
     -- definitions restore the semantics of the traps as
     -- they were initially defined in RFC 1269.
@@ -1071,7 +1050,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
 
                  This Notification has been replaced by the
                  bgpEstablishedNotification Notification."
-
         ::= { bgpTraps 1 }
 
     bgpBackwardTransition NOTIFICATION-TYPE
@@ -1120,7 +1098,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                  objects in the BGP4 mib."
         MODULE  -- this module
             GROUP bgp4MIBTrapGroup
-
             DESCRIPTION
                 "Group containing TRAP objects that were
                  improperly converted from SMIv1 in RFC 1657.
@@ -1169,7 +1146,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
                   bgpPeerLastError,
                   bgpPeerFsmEstablishedTransitions,
                   bgpPeerFsmEstablishedTime,
-
                   bgpPeerConnectRetryInterval,
                   bgpPeerHoldTime,
                   bgpPeerKeepAlive,
@@ -1218,7 +1194,6 @@ BGP4-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
                 "A collection of objects for managing
                  BGP path entries."
-
         ::= { bgp4MIBGroups 4 }
 
     bgp4MIBTrapGroup NOTIFICATION-GROUP

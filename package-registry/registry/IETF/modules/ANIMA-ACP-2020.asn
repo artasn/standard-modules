@@ -1,0 +1,36 @@
+ANIMA-ACP-2020
+  { iso(1) identified-organization(3) dod(6)
+    internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
+    id-mod-anima-acpnodename-2020(97) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+IMPORTS
+  OTHER-NAME
+  FROM PKIX1Implicit-2009
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-pkix1-implicit-02(59) }
+
+  id-pkix
+  FROM PKIX1Explicit-2009
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-pkix1-explicit-02(51) } ;
+
+  id-on OBJECT IDENTIFIER ::= { id-pkix 8 }
+
+  AcpNodeNameOtherNames OTHER-NAME ::= { on-AcpNodeName, ... }
+
+  on-AcpNodeName OTHER-NAME ::= {
+      AcpNodeName IDENTIFIED BY id-on-AcpNodeName
+  }
+
+  id-on-AcpNodeName OBJECT IDENTIFIER ::= { id-on 10 }
+
+  AcpNodeName ::= IA5String (SIZE (1..MAX))
+   -- AcpNodeName as specified in this document carries the
+   -- acp-node-name as specified in the ABNF in Section 6.2.2
+
+END

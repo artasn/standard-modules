@@ -29,7 +29,6 @@ adsl2TCMIB MODULE-IDENTITY
                         Israel.
              Email:     mbdodge@ieee.org
              Phone:     +972 3 926 8421
-
              Co-editor: Moti Morgenstern
                         ECI Telecom Ltd.
              Postal:    30 Hasivim St.
@@ -78,7 +77,6 @@ Adsl2Unit ::= TEXTUAL-CONVENTION
        an ATU-R.  An ADSL line consists of two transceivers, an ATU-C
        and an ATU-R.  Attributes with this syntax reference the two
        sides of a line.  Specified as an INTEGER, the two values
-
        are:
 
         atuc(1)  -- Central office ADSL terminal unit (ATU-C).
@@ -127,7 +125,6 @@ Adsl2TransmissionModeType ::= TEXTUAL-CONVENTION
           Bit 19 : G.992.3 POTS overlapped (F)
           Bit 20 : G.992.3 ISDN non-overlapped (F)
           Bit 21 : G.992.3 ISDN overlapped (F)
-
           Bit 22-23: Reserved
           Bit 24 : G.992.4 POTS non-overlapped (L)
           Bit 25 : G.992.4 POTS overlapped (L)
@@ -176,7 +173,6 @@ Adsl2TransmissionModeType ::= TEXTUAL-CONVENTION
                   g9921tcmIsdnSymmetric(12),
                   reserved1(13),
                   reserved2(14),
-
                   reserved3(15),
                   reserved4(16),
                   reserved5(17),
@@ -225,7 +221,6 @@ Adsl2RaMode ::= TEXTUAL-CONVENTION
    DESCRIPTION
       "Specifies the rate adaptation behavior for the line.
        The three possible behaviors are:
-
         manual(1)    - No Rate-Adaptation.  The initialization
                        process attempts to synchronize to a
                        specified rate.
@@ -273,7 +268,6 @@ Adsl2OperationModes ::= TEXTUAL-CONVENTION
        following classes of ADSL operating mode are defined.
        The notes (F) and (L) denote Full-Rate and Lite/splitterless
        respectively:
-
        +-------+--------------------------------------------------+
        | Value |         ADSL operation mode description          |
        +-------+--------------------------------------------------+
@@ -322,7 +316,6 @@ Adsl2OperationModes ::= TEXTUAL-CONVENTION
           39   - G.992.5 Annex J All-Digital overlapped (F)
           40   - G.992.5 Annex M POTS non-overlapped (F)
           41   - G.992.5 Annex M POTS overlapped (F)
-
       "
    SYNTAX      INTEGER {
                   defMode (1),
@@ -371,7 +364,6 @@ Adsl2PowerMngState ::= TEXTUAL-CONVENTION
          l3(4) - L3 - Idle power management state."
 
    SYNTAX      INTEGER {
-
                   l0(1),
                   l1(2),
                   l2(3),
@@ -420,7 +412,6 @@ Adsl2LConfProfPmMode ::= TEXTUAL-CONVENTION
      }
 
 Adsl2LineLdsf ::= TEXTUAL-CONVENTION
-
    STATUS current
    DESCRIPTION
       "Attributes with this syntax are configuration parameters
@@ -469,7 +460,6 @@ Adsl2LdsfResult ::= TEXTUAL-CONVENTION
      SYNTAX INTEGER {
           none(1),
           success(2),
-
           inProgress(3),
           unsupported(4),
           cannotRun(5),
@@ -518,7 +508,6 @@ Adsl2MaxBer ::= TEXTUAL-CONVENTION
        The possible values are:
 
          eminus3(1)   - Maximum BER=E^-3
-
          eminus5(2)   - Maximum BER=E^-5
          eminus7(3)   - Maximum BER=E^-7"
    SYNTAX      INTEGER {
@@ -567,7 +556,6 @@ Adsl2PsdMaskDs ::= TEXTUAL-CONVENTION
       (0 dBm/Hz) to 255 (-127.5 dBm/Hz) using units of
       0.5 dBm/Hz."
    SYNTAX      OCTET STRING (SIZE(0..96))
-
 Adsl2PsdMaskUs ::= TEXTUAL-CONVENTION
    STATUS      current
    DESCRIPTION
@@ -616,7 +604,6 @@ Adsl2LastTransmittedState ::= TEXTUAL-CONVENTION
        atucComb3(8),
        atucIComb2(9),
        atucMsgfmt(10),
-
        atucMsgpcb(11),
        atucQuiet4(12),
        atucReverb1(13),
@@ -665,7 +652,6 @@ Adsl2LastTransmittedState ::= TEXTUAL-CONVENTION
        aturMsg1(122),
        aturMedley(123),
        aturExchmarker(124),
-
        aturMsg2(125),
        aturReverb6(126),
        aturSegue3(127),
@@ -714,7 +700,6 @@ Adsl2ChAtmStatus ::= TEXTUAL-CONVENTION
                                   reports that no defect or failure
                                   exists.
        noCellDelineation(1)     - The link was successfully
-
                                   initialized, but cell delineation
                                   was never acquired on the
                                   associated ATM data path.

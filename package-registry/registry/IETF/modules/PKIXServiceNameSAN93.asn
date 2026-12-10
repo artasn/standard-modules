@@ -28,7 +28,6 @@ OTHER-NAME ::= TYPE-IDENTIFIER
 id-on   OBJECT IDENTIFIER ::= { id-pkix 8 }
 
 id-on-dnsSRV OBJECT IDENTIFIER ::= { id-on 7 }
-
 -- Service Name
 
 srvName OTHER-NAME ::= { SRVName IDENTIFIED BY { id-on-dnsSRV }}

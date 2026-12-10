@@ -12,7 +12,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
     MplsLsrIdentifier
        FROM MPLS-TC-STD-MIB                       -- [RFC3811]
     InetAddressType, InetAddress
-
        FROM INET-ADDRESS-MIB                      -- [RFC4001]
     mplsFrrGeneralScalarGroup, mplsFrrGeneralTunnelARHopGroup,
     mplsFrrGeneralConstraintsGroup
@@ -61,7 +60,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
  -- Revision history.
     REVISION
       "201111030000Z" -- 03 Nov 2011 00:00:00 GMT
-
     DESCRIPTION
       "Initial version.  Published as RFC 6445."
     ::= { mib-2 203 }
@@ -110,7 +108,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
     ::= { mplsFrrOne2OneObjects 4 }
 
  --
-
  -- One-to-One specific tables
  --
  -- Tables in this section pertain only to the one-to-one
@@ -159,7 +156,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
        The entries in this table will be deleted when the
        corresponding entries in the mplsTunnelTable are deleted."
     INDEX { mplsFrrOne2OnePlrTunnelIndex,     -- from MPLS-TE-STD-MIB
-
             mplsFrrOne2OnePlrTunnelDetourInstance,-- mplsTunnelTable
             mplsFrrOne2OnePlrTunnelIngressLSRId,-- Tunnels must exist
             mplsFrrOne2OnePlrTunnelEgressLSRId,  -- a priori
@@ -208,7 +204,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
        tunnel within a network.  When the MPLS signaling
        protocol is rsvp(2), this object SHOULD contain the
        same value as the Extended Tunnel ID field in the
-
        SESSION object.  When the MPLS signaling protocol
        is crldp(3), this object SHOULD contain the same
        value as the Ingress LSR Router ID field in the
@@ -256,7 +251,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
     SYNTAX        InetAddress
     MAX-ACCESS    read-write
     STATUS        current
-
     DESCRIPTION
       "The IP address of the PLR that has initiated the detour LSP.
        The type of this address is determined by the value of the
@@ -305,7 +299,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
     DESCRIPTION
       "An entry in this table represents a detour.  An entry in this
        table is only created by an SNMP engine as instructed by an
-
        MPLS signaling protocol."
     INDEX {
             mplsFrrOne2OnePlrTunnelIndex,     -- from MPLS-TE-STD-MIB
@@ -352,7 +345,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
        is mergedWithDetour(3) if this detour is merged
        with another detour protecting the same tunnel."
     ::= { mplsFrrOne2OneDetourEntry 2 }
-
  mplsFrrOne2OneDetourMergedDetourInst OBJECT-TYPE
     SYNTAX        MplsTunnelInstanceIndex
     MAX-ACCESS    read-only
@@ -401,7 +393,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
     STATUS current
     DESCRIPTION
       "Compliance statements for SNMP engines that support the
-
        MPLS-FRR-ONE2ONE-STD-MIB module."
     MODULE
         MANDATORY-GROUPS {
@@ -450,7 +441,6 @@ MPLS-FRR-ONE2ONE-STD-MIB DEFINITIONS ::= BEGIN
        information at the detour ingress, transit, and egress
        LSRs."
     ::= { mplsFrrOne2OneGroups 2 }
-
  mplsFrrOne2OnePlrGroup OBJECT-GROUP
     OBJECTS {
         mplsFrrOne2OnePlrSenderAddrType,

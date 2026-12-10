@@ -24,7 +24,6 @@ IMPORTS
    IANAipRouteProtocol, IANAipMRouteProtocol
    FROM IANA-RTPROTO-MIB
      -- http://www.iana.org/assignments/ianaiprouteprotocol-mib
-
    L2L3VpnMcastProviderTunnelType
       FROM L2L3-VPN-MULTICAST-TC-MIB;         -- RFC 8502
 
@@ -73,7 +72,6 @@ mvpnObjects       OBJECT IDENTIFIER ::= { mvpnMIB 1 }
 
 -- Conformance Information
 mvpnConformance   OBJECT IDENTIFIER ::= { mvpnMIB 2 }
-
 -- MVPN Objects
 mvpnScalars       OBJECT IDENTIFIER ::= { mvpnObjects 1 }
 
@@ -118,7 +116,6 @@ mvpnMldpMvrfs OBJECT-TYPE
         exchanging mLDP C-multicast routing information.
        "
    ::= { mvpnScalars 4 }
-
 mvpnPimV4Mvrfs OBJECT-TYPE
    SYNTAX         Gauge32
    MAX-ACCESS     read-only
@@ -167,7 +164,6 @@ mvpnSPTunnelLimit OBJECT-TYPE
    DESCRIPTION
        "The maximum number of selective provider tunnels that
         are allowed for a particular MVPN on this PE.
-
        "
    REFERENCE
        "RFC 6513, Section 13"
@@ -216,7 +212,6 @@ mvpnGenericEntry OBJECT-TYPE
    SYNTAX        MvpnGenericEntry
    MAX-ACCESS    not-accessible
    STATUS        current
-
    DESCRIPTION
        "A conceptual row that represents an MVPN on this PE.
         The MVPN represented by this entry will have one or more
@@ -264,7 +259,6 @@ mvpnGenMvrfLastAction OBJECT-TYPE
             mvpnGenMvrfLastAction equal to deletedMvrf,
             because in that case, the row itself will not exist
             in the table.
-
             This value for mvpnGenMvrfLastAction is defined
             solely for use in the mvpnMvrfActionChange
             notification.
@@ -311,7 +305,6 @@ mvpnGenCmcastRouteProtocol OBJECT-TYPE
        "The protocol used to signal C-multicast routing
         information across the provider core for the MVPN
         represented by this entry.
-
         The enumerated protocols and the corresponding
         descriptions are as follows:
 
@@ -358,7 +351,6 @@ mvpnGenUmhSelection OBJECT-TYPE
    DESCRIPTION
        "The Upstream Multicast Hop (UMH) selection method for the
         MVPN represented by this entry.
-
         The enumerated methods and the corresponding
         descriptions are as follows:
 
@@ -405,7 +397,6 @@ mvpnBgpTable OBJECT-TYPE
         with BGP-MVPN-specific information for BGP-MVPNs on this PE.
        "
    ::= { mvpnObjects 3 }
-
 mvpnBgpEntry OBJECT-TYPE
    SYNTAX           MvpnBgpEntry
    MAX-ACCESS       not-accessible
@@ -454,7 +445,6 @@ mvpnBgpMode OBJECT-TYPE
 mvpnBgpVrfRouteImportExtendedCommunity OBJECT-TYPE
    SYNTAX             MplsL3VpnRouteDistinguisher
    MAX-ACCESS         read-only
-
    STATUS             current
    DESCRIPTION
        "The VRF Route Import Extended Community added by this PE
@@ -503,7 +493,6 @@ mvpnBgpMaxSpmsiAdRoutes OBJECT-TYPE
        "The configurable upper bound for the number of S-PMSI
         auto-discovery (A-D) routes for the BGP-MVPN
         corresponding to this entry.
-
        "
    REFERENCE
        "RFC 6514, Section 17"
@@ -549,7 +538,6 @@ mvpnBgpMaxSrcActiveAdRouteFreq OBJECT-TYPE
    REFERENCE
        "RFC 6514, Section 17"
    ::= { mvpnBgpEntry 8 }
-
 -- Table of PMSI Information
 
 mvpnPmsiTable  OBJECT-TYPE
@@ -598,7 +586,6 @@ mvpnPmsiTunnelIfIndex OBJECT-TYPE
        "RFC 2863, Section 3.1.5
        "
    ::= { mvpnPmsiEntry 1 }
-
 mvpnPmsiRD OBJECT-TYPE
    SYNTAX        MplsL3VpnRouteDistinguisher
    MAX-ACCESS    read-only
@@ -644,7 +631,6 @@ mvpnPmsiTunnelPimGroupAddrType OBJECT-TYPE
         pimBidir(5), this object should be unknown(0).
        "
    ::= { mvpnPmsiEntry 6 }
-
 mvpnPmsiTunnelPimGroupAddr OBJECT-TYPE
    SYNTAX        InetAddress
    MAX-ACCESS    read-only
@@ -693,7 +679,6 @@ mvpnPmsiEncapsulationType OBJECT-TYPE
 mvpnSpmsiTable  OBJECT-TYPE
    SYNTAX        SEQUENCE OF MvpnSpmsiEntry
    MAX-ACCESS    not-accessible
-
    STATUS        current
    DESCRIPTION
        "A conceptual table containing information related
@@ -741,7 +726,6 @@ mvpnSpmsiCmcastGroupAddrType OBJECT-TYPE
    SYNTAX        InetAddressType
    MAX-ACCESS    not-accessible
    STATUS        current
-
    DESCRIPTION
        "The InetAddressType of the mvpnSpmsiCmcastGroupAddr object
         that follows.
@@ -789,7 +773,6 @@ mvpnSpmsiCmcastSourceAddr OBJECT-TYPE
         S-PMSI corresponding to this entry.
        "
    ::= { mvpnSpmsiEntry 5 }
-
 mvpnSpmsiCmcastSourcePrefixLen OBJECT-TYPE
    SYNTAX        InetAddressPrefixLength
    MAX-ACCESS    not-accessible
@@ -838,7 +821,6 @@ mvpnAdvtStatsEntry OBJECT-TYPE
         128 sub-identifiers and cannot be accessed using SNMPv1,
         SNMPv2c, or SNMPv3.
        "
-
    INDEX  {
             mplsL3VpnVrfName,
             mvpnAdvtType,
@@ -887,7 +869,6 @@ mvpnAdvtPeerAddrType OBJECT-TYPE
    SYNTAX        InetAddressType
    MAX-ACCESS    not-accessible
    STATUS        current
-
    DESCRIPTION
        "The InternetAddressType of the mvpnAdvtPeerAddr object
         that follows.
@@ -935,7 +916,6 @@ mvpnAdvtReceived OBJECT-TYPE
         mvpnAdvtCounterDiscontinuityTime object.
        "
    ::= { mvpnAdvtStatsEntry 5 }
-
 mvpnAdvtReceivedError OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
@@ -984,7 +964,6 @@ mvpnAdvtReceivedMalformedTunnelId   OBJECT-TYPE
         specified by the corresponding mvpnAdvtPeerAddr object,
         that were rejected due to a malformed Tunnel Identifier
         in the PMSI Tunnel attribute.  Discontinuities in the value
-
         of this counter can occur at re-initialization of the
         management system and at other times as indicated by the
         corresponding mvpnAdvtCounterDiscontinuityTime object.
@@ -1033,7 +1012,6 @@ mvpnAdvtCounterDiscontinuityTime OBJECT-TYPE
         'mvpnAdvtReceivedError',
         'mvpnAdvtReceivedMalformedTunnelType', or
         'mvpnAdvtReceivedMalformedTunnelId', suffered a
-
         discontinuity.
         If no such discontinuities have occurred since the
         last re-initialization of the local management
@@ -1078,7 +1056,6 @@ mvpnMrouteEntry OBJECT-TYPE
             mvpnMrouteCmcastSourcePrefixLength
           }
    ::= { mvpnMrouteTable 1 }
-
 MvpnMrouteEntry ::= SEQUENCE {
    mvpnMrouteCmcastGroupAddrType       InetAddressType,
    mvpnMrouteCmcastGroupAddr           InetAddress,
@@ -1127,7 +1104,6 @@ mvpnMrouteCmcastGroupAddr OBJECT-TYPE
         the corresponding mvpnMrouteCmcastGroupPrefixLength object,
         identifies destinations for which this entry contains
         multicast routing information.
-
         This address object is only significant up to
         mvpnMrouteCmcastGroupPrefixLength bits.  The remaining
         address bits MUST be set to zero.
@@ -1176,7 +1152,6 @@ mvpnMrouteCmcastSourceAddrs OBJECT-TYPE
    SYNTAX     InetAddress
    MAX-ACCESS not-accessible
    STATUS     current
-
    DESCRIPTION
        "The network address that, along with the
         corresponding mvpnMrouteCmcastSourcePrefixLength object,
@@ -1225,7 +1200,6 @@ mvpnMrouteUpstreamNeighborAddrType OBJECT-TYPE
         A value of unknown(0) indicates that the upstream
         neighbor is unknown, for example, in
         Bidirectional PIM (BIDIR-PIM).
-
        "
    REFERENCE
        "RFC 5015"
@@ -1274,7 +1248,6 @@ mvpnMrouteExpiryTime OBJECT-TYPE
         If the corresponding mvpnMrouteNextHopState object is
         forwarding(2), this object indicates the time after which
         this entry will be removed from the table.
-
        "
    ::= { mvpnMrouteEntry 10 }
 
@@ -1323,7 +1296,6 @@ mvpnMrouteRtAddr OBJECT-TYPE
 
         For addresses of type 'ipv4z' or 'ipv6z', the appended zone
         index is significant even though it lies beyond the prefix
-
         length.  The use of these address types indicates that this
         forwarding state applies only within the given zone.  Zone
         index zero is not valid in this table.
@@ -1372,7 +1344,6 @@ mvpnMrouteRtType OBJECT-TYPE
             Multicast Routing Protocol (DVMRP) or Multiprotocol BGP.
        "
    ::= { mvpnMrouteEntry 16 }
-
 mvpnMrouteOctets OBJECT-TYPE
    SYNTAX     Counter64
    MAX-ACCESS read-only
@@ -1421,7 +1392,6 @@ mvpnMrouteTtlDroppedOctets OBJECT-TYPE
 
         The ipMcastInterfaceTtl object is defined in IPMCAST-MIB
         (RFC 5132) and represents the datagram TTL
-
         threshold for the interface.  Any IP multicast datagrams
         with a TTL (IPv4) or Hop Limit (IPv6) less than this
         threshold will not be forwarded out of the interface.
@@ -1470,7 +1440,6 @@ mvpnMrouteTtlDroppedPackets OBJECT-TYPE
        "RFC 5132, Section 6
        "
    ::= { mvpnMrouteEntry 20 }
-
 mvpnMrouteDroppedInOctets OBJECT-TYPE
    SYNTAX     Counter64
    MAX-ACCESS read-only
@@ -1519,7 +1488,6 @@ mvpnMroutePmsiPointer OBJECT-TYPE
         in mvpnSpmsiTable that this C-multicast route is using.
        "
    ::= { mvpnMrouteEntry 23 }
-
 mvpnMrouteNumberOfLocalReplication OBJECT-TYPE
    SYNTAX        Unsigned32
    MAX-ACCESS    read-only
@@ -1564,7 +1532,6 @@ mvpnMrouteCounterDiscontinuityTime OBJECT-TYPE
         subsystem, this object will have a zero value.
        "
    ::= { mvpnMrouteEntry 26 }
-
 -- Table of Next Hops for Multicast Routes in an MVPN
 
 mvpnMrouteNextHopTable OBJECT-TYPE
@@ -1613,7 +1580,6 @@ mvpnMrouteNextHopEntry OBJECT-TYPE
 MvpnMrouteNextHopEntry ::= SEQUENCE {
    mvpnMrouteNextHopGroupAddrType            InetAddressType,
    mvpnMrouteNextHopGroupAddr                InetAddress,
-
    mvpnMrouteNextHopGroupPrefixLength        InetAddressPrefixLength,
    mvpnMrouteNextHopSourceAddrType           InetAddressType,
    mvpnMrouteNextHopSourceAddrs              InetAddress,
@@ -1661,7 +1627,6 @@ mvpnMrouteNextHopGroupAddr OBJECT-TYPE
         index zero is not valid in this table.
        "
    ::= { mvpnMrouteNextHopEntry 2 }
-
 mvpnMrouteNextHopGroupPrefixLength OBJECT-TYPE
    SYNTAX     InetAddressPrefixLength
    MAX-ACCESS not-accessible
@@ -1710,7 +1675,6 @@ mvpnMrouteNextHopSourceAddrs OBJECT-TYPE
 
         For addresses of type 'ipv4z' or 'ipv6z', the appended zone
         index is significant even though it lies beyond the prefix
-
         length.  The use of these address types indicates that this
         source address applies only within the given zone.  Zone
         index zero is not valid in this table.
@@ -1759,7 +1723,6 @@ mvpnMrouteNextHopAddrType OBJECT-TYPE
 mvpnMrouteNextHopAddr OBJECT-TYPE
    SYNTAX     InetAddress
    MAX-ACCESS not-accessible
-
    STATUS     current
    DESCRIPTION
        "The address of the next hop specific to this entry.  For
@@ -1807,7 +1770,6 @@ mvpnMrouteNextHopExpiryTime OBJECT-TYPE
         aging.
        "
    ::= { mvpnMrouteNextHopEntry 11 }
-
 mvpnMrouteNextHopClosestMemberHops OBJECT-TYPE
    SYNTAX     Unsigned32 (0..256)
    MAX-ACCESS read-only
@@ -1854,7 +1816,6 @@ mvpnMrouteNextHopOctets OBJECT-TYPE
         mvpnMrouteNextHopCounterDiscontinuityTime object.
        "
    ::= { mvpnMrouteNextHopEntry 14 }
-
 mvpnMrouteNextHopPkts OBJECT-TYPE
    SYNTAX     Counter64
    MAX-ACCESS read-only
@@ -1903,7 +1864,6 @@ mvpnMvrfActionTaken NOTIFICATION-TYPE
        "mvpnMvrfActionTaken notifies about a change
         in an MVRF on the PE.  The change itself will be given by
         mvpnGenMvrfLastAction.
-
        "
    ::= { mvpnNotifications 1 }
 
@@ -1952,7 +1912,6 @@ mvpnCompliances OBJECT IDENTIFIER ::= { mvpnConformance 2 }
                     BGP-MPLS-LAYER3-VPN-MULTICAST-MIB.  Such devices
                     can then be monitored but cannot be configured
                     using this MIB module.
-
                    "
        MODULE  -- this module
        MANDATORY-GROUPS {
@@ -2001,7 +1960,6 @@ mvpnCompliances OBJECT IDENTIFIER ::= { mvpnConformance 2 }
        DESCRIPTION "Write access is not required."
 
        OBJECT       mvpnBgpMaxSrcActiveAdRoutes
-
        MIN-ACCESS   read-only
        DESCRIPTION "Write access is not required."
 
@@ -2050,7 +2008,6 @@ mvpnCompliances OBJECT IDENTIFIER ::= { mvpnConformance 2 }
                   mvpnBgpV4Mvrfs,
                   mvpnBgpV6Mvrfs,
                   mvpnBgpCmcastRouteWithdrawalTimer,
-
                   mvpnBgpSrcSharedTreeJoinTimer
                 }
         STATUS      current
@@ -2099,7 +2056,6 @@ mvpnCompliances OBJECT IDENTIFIER ::= { mvpnConformance 2 }
         OBJECTS {
                   mvpnPmsiRD,
                   mvpnPmsiTunnelType,
-
                   mvpnPmsiTunnelAttribute,
                   mvpnPmsiTunnelPimGroupAddrType,
                   mvpnPmsiTunnelPimGroupAddr,
@@ -2148,7 +2104,6 @@ mvpnCompliances OBJECT IDENTIFIER ::= { mvpnConformance 2 }
                   mvpnMroutePkts,
                   mvpnMrouteTtlDroppedOctets,
                   mvpnMrouteTtlDroppedPackets,
-
                   mvpnMrouteDroppedInOctets,
                   mvpnMrouteDroppedInPackets,
                   mvpnMroutePmsiPointer,

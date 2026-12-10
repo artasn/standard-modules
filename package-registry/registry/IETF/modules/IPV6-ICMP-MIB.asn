@@ -19,7 +19,6 @@
 
               Tel: +1-978-916-8124
            E-mail: dhaskin@baynetworks.com
-
                    Steve Onishi
 
            Postal: Bay Networks, Inc.
@@ -67,7 +66,6 @@
       "IPv6 ICMP statistics.  This table contains statistics
       of ICMPv6 messages that are received and sourced by
       the entity.
-
       This table is obsolete because systems were found
       not to maintain these statistics per-interface."
      ::= { ipv6IcmpMIBObjects 1 }
@@ -116,7 +114,6 @@
                Counter32      ,
          ipv6IfIcmpInRouterSolicits
                Counter32      ,
-
          ipv6IfIcmpInRouterAdvertisements
                Counter32      ,
          ipv6IfIcmpInNeighborSolicits
@@ -165,7 +162,6 @@
                Counter32      ,
          ipv6IfIcmpOutGroupMembReductions
                Counter32
-
      }
 
  ipv6IfIcmpInMsgs OBJECT-TYPE
@@ -214,7 +210,6 @@
      DESCRIPTION
       "The number of ICMP destination
       unreachable/communication administratively
-
       prohibited messages received by the interface.
 
       This object has been obsoleted by IP-MIB::icmpMsgStatsInPkts
@@ -263,7 +258,6 @@
      STATUS     obsolete
      DESCRIPTION
       "The number of ICMP Echo (request) messages
-
        received by the interface.
 
        This object has been obsoleted by IP-MIB::icmpMsgStatsInPkts
@@ -312,7 +306,6 @@
      STATUS     obsolete
      DESCRIPTION
       "The number of ICMP Neighbor Solicit messages
-
        received by the interface.
 
        This object has been obsoleted by IP-MIB::icmpMsgStatsInPkts
@@ -361,7 +354,6 @@
      STATUS     obsolete
      DESCRIPTION
       "The number of ICMPv6 Group Membership Response messages
-
       received by the interface.
 
       This object has been obsoleted by IP-MIB::icmpMsgStatsInPkts
@@ -410,7 +402,6 @@
      ::= { ipv6IfIcmpEntry 19 }
 
  ipv6IfIcmpOutDestUnreachs OBJECT-TYPE
-
      SYNTAX     Counter32
      MAX-ACCESS read-only
      STATUS     obsolete
@@ -459,7 +450,6 @@
      ::= { ipv6IfIcmpEntry 23 }
 
  ipv6IfIcmpOutPktTooBigs OBJECT-TYPE
-
      SYNTAX     Counter32
      MAX-ACCESS read-only
      STATUS     obsolete
@@ -508,7 +498,6 @@
      ::= { ipv6IfIcmpEntry 27 }
 
  ipv6IfIcmpOutRouterAdvertisements OBJECT-TYPE
-
      SYNTAX     Counter32
      MAX-ACCESS read-only
      STATUS     obsolete
@@ -556,7 +545,6 @@
       This object has been obsoleted by IP-MIB::icmpMsgStatsOutPkts
       in the row corresponding to this message type."
      ::= { ipv6IfIcmpEntry 31 }
-
  ipv6IfIcmpOutGroupMembQueries OBJECT-TYPE
      SYNTAX     Counter32
      MAX-ACCESS read-only
@@ -605,7 +593,6 @@ ipv6IcmpGroups
 -- compliance statements
 
 ipv6IcmpCompliance MODULE-COMPLIANCE
-
     STATUS  obsolete
     DESCRIPTION
       "The compliance statement for SNMPv2 entities which
@@ -654,7 +641,6 @@ ipv6IcmpGroup OBJECT-GROUP
                 ipv6IfIcmpOutGroupMembResponses,
                 ipv6IfIcmpOutGroupMembReductions
               }
-
     STATUS    obsolete
     DESCRIPTION
          "The ICMPv6 group of objects providing information

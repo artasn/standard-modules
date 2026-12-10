@@ -37,7 +37,6 @@ ContentInfo, SignerInfo
 EncryptedPrivateKeyInfo
         FROM PKCS-8 {iso(1) member-body(2) us(840) rsadsi(113549)
         pkcs(1) pkcs-8(8) modules(1) pkcs-8(1)}
-
 PFX
         FROM PKCS-12 {iso(1) member-body(2) us(840) rsadsi(113549)
         pkcs(1) pkcs-12(12) modules(0) pkcs-12(1)}
@@ -85,7 +84,6 @@ pkcs-9-at-signingTime         OBJECT IDENTIFIER ::= {pkcs-9 5}
 pkcs-9-at-counterSignature    OBJECT IDENTIFIER ::= {pkcs-9 6}
 pkcs-9-at-challengePassword   OBJECT IDENTIFIER ::= {pkcs-9 7}
 pkcs-9-at-unstructuredAddress OBJECT IDENTIFIER ::= {pkcs-9 8}
-
 pkcs-9-at-extendedCertificateAttributes
                               OBJECT IDENTIFIER ::= {pkcs-9 9}
 
@@ -131,7 +129,6 @@ pkcs-9-sx-signingTime              OBJECT IDENTIFIER ::= {pkcs-9-sx 2}
   -- Matching rules
 pkcs-9-mr-caseIgnoreMatch          OBJECT IDENTIFIER ::= {pkcs-9-mr 1}
 pkcs-9-mr-signingTimeMatch         OBJECT IDENTIFIER ::= {pkcs-9-mr 2}
-
   -- Arcs with attributes defined elsewhere
 smime                              OBJECT IDENTIFIER ::= {pkcs-9 16}
 
@@ -178,7 +175,6 @@ PKCSEntityAttributeSet ATTRIBUTE ::= {
         encryptedPrivateKeyInfo,
         ... -- For future extensions
 }
-
 NaturalPersonAttributeSet ATTRIBUTE ::= {
         emailAddress |
         unstructuredName |
@@ -226,7 +222,6 @@ unstructuredName ATTRIBUTE ::= {
         EQUALITY MATCHING RULE pkcs9CaseIgnoreMatch
         ID pkcs-9-at-unstructuredName
 }
-
 unstructuredAddress ATTRIBUTE ::= {
         WITH SYNTAX DirectoryString {pkcs-9-ub-unstructuredAddress}
         EQUALITY MATCHING RULE caseIgnoreMatch
@@ -270,7 +265,6 @@ countryOfResidence ATTRIBUTE ::= {
         EQUALITY MATCHING RULE caseIgnoreMatch
         ID pkcs-9-at-countryOfResidence
 }
-
 pseudonym ATTRIBUTE ::= {
         WITH SYNTAX DirectoryString {pkcs-9-ub-pseudonym}
         EQUALITY MATCHING RULE caseExactMatch
@@ -313,7 +307,6 @@ randomNonce ATTRIBUTE ::= {
 
 RandomNonce ::= OCTET STRING (SIZE(4..MAX))
         -- At least four bytes long
-
 sequenceNumber ATTRIBUTE ::= {
         WITH SYNTAX SequenceNumber
         EQUALITY MATCHING RULE integerMatch
@@ -362,7 +355,6 @@ localKeyId ATTRIBUTE ::= {
         SINGLE VALUE TRUE
         ID pkcs-9-at-localKeyId
 }
-
 signingDescription ATTRIBUTE ::= {
         WITH SYNTAX DirectoryString {pkcs-9-ub-signingDescription}
         EQUALITY MATCHING RULE caseIgnoreMatch

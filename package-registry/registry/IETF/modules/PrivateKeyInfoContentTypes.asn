@@ -1,0 +1,42 @@
+PrivateKeyInfoContentTypes
+ { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+   pkcs-9(9) smime(16) modules(0) id-mod-pkcs8ContentType(85) }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+-- EXPORTS ALL
+
+IMPORTS
+
+CONTENT-TYPE
+ FROM CryptographicMessageSyntax-2009 -- in [RFC5911]
+   { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+     pkcs-9(9) smime(16) modules(0) id-mod-cms-2004-02(41) }
+
+PrivateKeyInfo, EncryptedPrivateKeyInfo
+ FROM AsymmetricKeyPackageModuleV1 -- in [RFC5958]
+    { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1)
+      pkcs-9(9) smime(16) modules(0)
+      id-mod-asymmetricKeyPkgV1(50) }  ;
+
+
+PrivateKeyInfoContentTypes CONTENT-TYPE ::= {
+ ct-privateKeyInfo | ct-encrPrivateKeyInfo,
+ ... -- Expect additional content types --  }
+
+ct-privateKeyInfo CONTENT-TYPE ::= { PrivateKeyInfo
+ IDENTIFIED BY id-ct-privateKeyInfo }
+
+id-ct-privateKeyInfo OBJECT IDENTIFIER ::= { iso(1)
+ member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+ smime(16) ct(1) 52 }
+
+ct-encrPrivateKeyInfo CONTENT-TYPE ::= { EncryptedPrivateKeyInfo
+ IDENTIFIED BY id-ct-encrPrivateKeyInfo }
+
+id-ct-encrPrivateKeyInfo OBJECT IDENTIFIER ::= { iso(1)
+ member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+ smime(16) ct(1) 53 }
+
+END

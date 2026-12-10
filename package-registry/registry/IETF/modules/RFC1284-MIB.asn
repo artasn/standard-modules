@@ -41,7 +41,6 @@
              particular interface to an ethernet-like medium."
      INDEX   { dot3Index }
      ::= { dot3Table 1 }
-
  Dot3Entry ::=
      SEQUENCE {
          dot3Index
@@ -90,7 +89,6 @@
              the effect of (re-)initializing the MAC and PLS
              subsystems for the associated interface. In
              particular,
-
                   all management counters pertaining to the MAC
                   and PLS subsystems for said interface are
                   reset to zero;
@@ -138,7 +136,6 @@
              transmit layer management state variables
              (receiveEnabled and transmitEnabled in [9]) to be
              true.
-
              Each alteration of an instance of this object to
              the value disabled(2) is analogous to an
              invocation of the disableMACSublayer action
@@ -187,7 +184,6 @@
  dot3TxEnabled OBJECT-TYPE
      SYNTAX  INTEGER { true(1), false(2)  }
      ACCESS  read-write
-
      STATUS  mandatory
      DESCRIPTION
              "The transmit layer management state variable
@@ -236,7 +232,6 @@
             executed, or the last TDR value is not available,
            this object has the value 0."
      ::= { dot3Entry 6 }
-
  -- the Ethernet-like Statistics group
 
  -- Implementation of this group is mandatory
@@ -285,7 +280,6 @@
              Counter,
          dot3StatsFCSErrors
              Counter,
-
          dot3StatsSingleCollisionFrames
              Counter,
          dot3StatsMultipleCollisionFrames
@@ -334,7 +328,6 @@
              "A count of frames received on a particular
              interface that are not an integral number of
              octets in length and do not pass the FCS check.
-
              The count represented by an instance of this
              object is incremented when the alignmentError
              status is returned by the MAC service to the LLC
@@ -380,7 +373,6 @@
              corresponding instance of the
              dot3StatsMultipleCollisionFrames object."
     ::= { dot3StatsEntry 4 }
-
  dot3StatsMultipleCollisionFrames OBJECT-TYPE
      SYNTAX  Counter
      ACCESS  read-only
@@ -429,7 +421,6 @@
      SYNTAX  Counter
      ACCESS  read-only
      STATUS  mandatory
-
      DESCRIPTION
              "The number of times that a collision is detected
              on a particular interface later than 512 bit-times
@@ -475,7 +466,6 @@
              errors on a particular interface that are not
              otherwise counted."
      ::= { dot3StatsEntry 10 }
-
  dot3StatsCarrierSenseErrors OBJECT-TYPE
      SYNTAX  Counter
      ACCESS  read-only
@@ -521,7 +511,6 @@
              according to the error status presented to the
              LLC."
      ::= { dot3StatsEntry 13 }
-
  dot3StatsInRangeLengthErrors OBJECT-TYPE
      SYNTAX  Counter
      ACCESS  read-only
@@ -570,7 +559,6 @@
              dot3StatsAlignmentErrors object, the
              dot3StatsFCSErrors object, the
              dot3StatsInRangeLengthErrors object, or the
-
              dot3StatsOutOfRangeLengthFields object.
 
              The precise meaning of the count represented by an
@@ -619,7 +607,6 @@
              INTEGER,
          dot3CollFrequencies
              Counter
-
      }
 
  dot3CollIndex OBJECT-TYPE
@@ -668,7 +655,6 @@
  -- defined in [11].  For ethernet-like interfaces, this test
  -- configures the MAC chip and executes an internal loopback
  -- test of memory and the MAC chip logic.  This loopback test can
-
  -- only be executed if the interface is offline.  Once the test
  -- has completed, the MAC chip should be reinitialized for network
  -- operation, but it should remain offline.
@@ -717,7 +703,6 @@
 dot3ChipSets          OBJECT IDENTIFIER ::= { dot3 8 }
 dot3ChipSetAMD        OBJECT IDENTIFIER ::= { dot3ChipSets 1 }
 dot3ChipSetAMD7990    OBJECT IDENTIFIER ::= { dot3ChipSetAMD 1 }
-
 dot3ChipSetAMD79900   OBJECT IDENTIFIER ::= { dot3ChipSetAMD 2 }
 
 dot3ChipSetIntel      OBJECT IDENTIFIER ::= { dot3ChipSets 2 }

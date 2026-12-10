@@ -42,7 +42,6 @@ pwStdMIB MODULE-IDENTITY
    ORGANIZATION "Pseudowire Edge-to-Edge Emulation (PWE3) Working
                  Group"
    CONTACT-INFO
-
       "David Zelig
        Email: davidz@oversi.com
 
@@ -91,7 +90,6 @@ pwStdMIB MODULE-IDENTITY
          the names of specific contributors, may be used to endorse or
          promote products derived from this software without specific
          prior written permission.
-
        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
        CONTRIBUTORS 'AS IS' AND ANY EXPRESS OR IMPLIED WARRANTIES,
        INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
@@ -139,7 +137,6 @@ pwIndexNext OBJECT-TYPE
         pwIndex when creating entries in the pwTable.  The value 0
         indicates that no unassigned entries are available.  To
         obtain the value of pwIndex for a new entry in the pwTable,
-
         the manager issues a management protocol retrieval
         operation.  The agent will determine through its local policy
         when this index value will be made available for reuse."
@@ -188,7 +185,6 @@ pwEntry   OBJECT-TYPE
          Signaling (or traffic) is initiated again upon setting
          the pwRowStatus to active(1) or setting the pwAdminStatus
          to up(1) or testing(3), respectively.
-
          3) Objects that MAY be changed at any time.
 
          A PW MAY have an entry in the ifTable in addition to the
@@ -237,7 +233,6 @@ PwEntry ::= SEQUENCE {
       pwRemoteGroupID       PwGroupID,
       pwCwStatus            PwCwStatusTC,
       pwRemoteIfMtu         Unsigned32,
-
       pwRemoteIfString      SnmpAdminString,
       pwRemoteCapabilities  IANAPwCapabilities,
 
@@ -286,7 +281,6 @@ pwType OBJECT-TYPE
        "This value indicates the emulated service to be carried over
         this PW.
        "
-
    ::= { pwEntry 2 }
 
 pwOwner OBJECT-TYPE
@@ -335,7 +329,6 @@ pwSetUpPriority  OBJECT-TYPE
          during set-up in a lowest-to-highest fashion, where 0
          is the highest priority.  PWs with the same priority
          are treated with equal priority.  PWs that have not yet
-
          completed setup will report 'dormant' in the
          pwOperStatus.
          This value is significant if there are competing resources
@@ -383,7 +376,6 @@ pwPeerAddr OBJECT-TYPE
          SHOULD contain a value of all zeroes if not applicable
          (pwPeerAddrType is 'unknown')."
    ::= { pwEntry 9 }
-
 pwAttachedPwIndex OBJECT-TYPE
    SYNTAX        PwIndexOrZeroType
    MAX-ACCESS    read-create
@@ -432,7 +424,6 @@ pwID OBJECT-TYPE
     REFERENCE
        "Martini, et al, 'Pseudowire Setup and Maintenance using
         the Label Distribution Protocol', RFC 4447."
-
    ::= { pwEntry 12 }
 
 pwLocalGroupID OBJECT-TYPE
@@ -478,7 +469,6 @@ pwLocalAttachmentID   OBJECT-TYPE
        "Martini, et al, 'Pseudowire Setup and Maintenance using
         the Label Distribution Protocol', RFC 4447."
    ::= { pwEntry 15 }
-
 pwRemoteAttachmentID   OBJECT-TYPE
    SYNTAX        PwAttachmentIdentifierType
    MAX-ACCESS    read-create
@@ -527,7 +517,6 @@ pwLocalIfMtu OBJECT-TYPE
        "Martini, et al, 'Pseudowire Setup and Maintenance using
         the Label Distribution Protocol', RFC 4447."
    DEFVAL { 0 }
-
    ::= { pwEntry 18 }
 
 pwLocalIfString OBJECT-TYPE
@@ -576,7 +565,6 @@ pwRemoteGroupID OBJECT-TYPE
    SYNTAX        PwGroupID
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "This object is obtained from the Group ID field as
         received via the maintenance protocol used for PW setup.
@@ -624,7 +612,6 @@ pwRemoteIfString OBJECT-TYPE
         the maintenance protocol.  It MUST be a NULL string if a
         maintenance protocol is not used or the value is not known
         yet."
-
    REFERENCE
        "Martini, et al, 'Pseudowire Setup and Maintenance using
         the Label Distribution Protocol', RFC 4447, section 5.5."
@@ -673,7 +660,6 @@ pwFcsRetentionCfg OBJECT-TYPE
    SYNTAX        INTEGER {
                  fcsRetentionDisable  (1),
                  fcsRetentionEnable   (2)
-
    }
    MAX-ACCESS    read-create
    STATUS        current
@@ -721,7 +707,6 @@ pwFcsRetentionStatus OBJECT-TYPE
 
        fcsRetentionDisabled - FCS retention is disabled (not
           configured locally or not advertised by the peer).
-
        localFcsRetentionCfgErr - set if the local node has been
           configured for FCS retention but is not capable to support
           it.
@@ -769,7 +754,6 @@ pwInboundLabel OBJECT-TYPE
         For manual configuration, this object MAY be changed only
         if the PW is not active."
    ::= { pwEntry 31 }
-
 pwName  OBJECT-TYPE
    SYNTAX        SnmpAdminString
    MAX-ACCESS    read-create
@@ -817,7 +801,6 @@ pwLastChange OBJECT-TYPE
        network management subsystem, then this object contains a
        zero value."
    ::= { pwEntry 36 }
-
 pwAdminStatus OBJECT-TYPE
    SYNTAX   INTEGER {
                 up(1),     -- ready to pass packets
@@ -866,7 +849,6 @@ pwLocalStatus OBJECT-TYPE
 pwRemoteStatusCapable OBJECT-TYPE
    SYNTAX        INTEGER {
           notApplicable    (1),
-
           notYetKnown      (2),
           remoteCapable    (3),
           remoteNotCapable (4)
@@ -915,7 +897,6 @@ pwTimeElapsed OBJECT-TYPE
 pwValidIntervals OBJECT-TYPE
     SYNTAX  HCPerfValidIntervals
     MAX-ACCESS  read-only
-
     STATUS  current
     DESCRIPTION
        "The number of previous 15-minute intervals
@@ -964,7 +945,6 @@ pwGenAGIType OBJECT-TYPE
 
 pwGenLocalAIIType OBJECT-TYPE
    SYNTAX        PwGenIdType
-
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
@@ -1013,7 +993,6 @@ pwPerfCurrentEntry OBJECT-TYPE
 PwPerfCurrentEntry ::= SEQUENCE {
       pwPerfCurrentInHCPackets         HCPerfCurrentCount,
       pwPerfCurrentInHCBytes           HCPerfCurrentCount,
-
       pwPerfCurrentOutHCPackets        HCPerfCurrentCount,
       pwPerfCurrentOutHCBytes          HCPerfCurrentCount,
       pwPerfCurrentInPackets           PerfCurrentCount,
@@ -1062,7 +1041,6 @@ pwPerfCurrentOutHCPackets OBJECT-TYPE
 pwPerfCurrentOutHCBytes OBJECT-TYPE
    SYNTAX        HCPerfCurrentCount
    MAX-ACCESS    read-only
-
    STATUS        current
    DESCRIPTION
         "High-capacity counter for number of bytes forwarded by
@@ -1111,7 +1089,6 @@ pwPerfCurrentOutPackets OBJECT-TYPE
 
 pwPerfCurrentOutBytes OBJECT-TYPE
    SYNTAX        PerfCurrentCount
-
    MAX-ACCESS    read-only
    STATUS        current
    DESCRIPTION
@@ -1160,7 +1137,6 @@ PwPerfIntervalEntry ::= SEQUENCE {
                         }
 
 pwPerfIntervalNumber OBJECT-TYPE
-
    SYNTAX  Integer32 (1..96)
    MAX-ACCESS  not-accessible
    STATUS  current
@@ -1209,7 +1185,6 @@ pwPerfIntervalInHCPackets OBJECT-TYPE
 
 pwPerfIntervalInHCBytes OBJECT-TYPE
    SYNTAX        HCPerfIntervalCount
-
    MAX-ACCESS    read-only
    STATUS        current
    DESCRIPTION
@@ -1258,7 +1233,6 @@ pwPerfIntervalInPackets OBJECT-TYPE
    ::= { pwPerfIntervalEntry 8 }
 
 pwPerfIntervalInBytes OBJECT-TYPE
-
    SYNTAX        PerfIntervalCount
    MAX-ACCESS    read-only
    STATUS        current
@@ -1307,7 +1281,6 @@ pwPerf1DayIntervalTable  OBJECT-TYPE
    DESCRIPTION
         "This table provides per-PW performance information for
          the current day's measurement and the previous day's
-
          interval."
    ::= { pwObjects 5 }
 
@@ -1356,7 +1329,6 @@ pwPerf1DayIntervalTimeElapsed OBJECT-TYPE
    SYNTAX       HCPerfTimeElapsed
    UNITS        "seconds"
    MAX-ACCESS   read-only
-
    STATUS       current
    DESCRIPTION
      "The number of seconds in the 1-day interval over which the
@@ -1404,7 +1376,6 @@ pwPerf1DayIntervalOutHCBytes OBJECT-TYPE
    ::= { pwPerf1DayIntervalEntry 7 }
 
 -- End of the PW Performance 1-day Interval Table
-
 -- Error counter scalar
 
 pwPerfTotalErrorPackets OBJECT-TYPE
@@ -1453,7 +1424,6 @@ PwIndexMappingEntry ::= SEQUENCE {
       pwIndexMappingPwType        IANAPwTypeTC,
       pwIndexMappingPwID          PwIDType,
       pwIndexMappingPeerAddrType  InetAddressType,
-
       pwIndexMappingPeerAddr      InetAddress,
       pwIndexMappingPwIndex       PwIndexType
                        }
@@ -1502,7 +1472,6 @@ pwIndexMappingPwIndex  OBJECT-TYPE
 -- End of the PW ID mapping table
 
 -- The peer mapping table
-
 pwPeerMappingTable  OBJECT-TYPE
    SYNTAX        SEQUENCE OF PwPeerMappingEntry
    MAX-ACCESS    not-accessible
@@ -1551,7 +1520,6 @@ pwPeerMappingPeerAddrType OBJECT-TYPE
 pwPeerMappingPeerAddr OBJECT-TYPE
    SYNTAX        InetAddress
    MAX-ACCESS    not-accessible
-
    STATUS        current
    DESCRIPTION
         "IP address of the peer node."
@@ -1600,7 +1568,6 @@ pwUpDownNotifEnable  OBJECT-TYPE
        notifications are under the ultimate control of the
        MIB module in this document."
    DEFVAL { false }
-
    ::= { pwObjects 9 }
 
 pwDeletedNotifEnable  OBJECT-TYPE
@@ -1648,7 +1615,6 @@ pwGenFecIndexMappingEntry OBJECT-TYPE
         "An entry in this table MUST be created by the agent for
          every PW created by the pwTable for which pwOwner
          equals genFecSignaling.
-
          Implementers need to be aware that if the combined value
          of pwGenFecIndexMappingAGI, pwGenFecIndexMappingLocalAII,
          and pwGenFecIndexMappingRemoteAII (OIDs) has more than
@@ -1697,7 +1663,6 @@ pwGenFecIndexMappingLocalAIIType OBJECT-TYPE
    SYNTAX        PwGenIdType
    MAX-ACCESS    not-accessible
    STATUS        current
-
    DESCRIPTION
         "This object is the type of the local forwarder
          attachment individual identifier (AII) to be used
@@ -1745,7 +1710,6 @@ pwGenFecIndexMappingPwIndex  OBJECT-TYPE
    DESCRIPTION
         "The value that represents the PW in the pwTable."
    ::= { pwGenFecIndexMappingEntry 7 }
-
 -- End of the Gen Fec PW ID mapping table
 
 -- Notifications - PW
@@ -1794,7 +1758,6 @@ pwUp NOTIFICATION-TYPE
        "This notification is generated when the pwOperStatus
         object for one or more contiguous entries in the pwTable are
         about to enter the up(1) state from some other state
-
         except the notPresent(5) state and given that the pwDown
         notification been issued for these entries.  The included
         values of pwOperStatus MUST both be set equal to this
@@ -1843,7 +1806,6 @@ pwModuleFullCompliance MODULE-COMPLIANCE
             "The compliance statement for agents that provide full
              support for the PW MIB module.  Such devices can
              then be monitored and configured using
-
              this MIB module."
 
     MODULE  -- this module
@@ -1891,7 +1853,6 @@ pwModuleFullCompliance MODULE-COMPLIANCE
    DESCRIPTION "This group is only mandatory for implementations
                 that support the controlling the PW setup and
                 holding priority."
-
    GROUP        pwAttachmentGroup
    DESCRIPTION "This group is only mandatory for implementations
                 that support attachment of two PWs (PW stitching)."
@@ -1940,7 +1901,6 @@ pwModuleFullCompliance MODULE-COMPLIANCE
    SYNTAX       INTEGER { up(1), down(2), notPresent(5),
                 lowerLayerDown(6) }
    DESCRIPTION "Support of the values testing(3) and dormant(4)
-
                 is not required."
 
    OBJECT       pwRowStatus
@@ -1988,7 +1948,6 @@ pwModuleReadOnlyCompliance MODULE-COMPLIANCE
              only support for the PW MIB module.  Such devices can
              then be monitored but cannot be configured using this
              MIB module."
-
     MODULE  -- this module
         MANDATORY-GROUPS { pwBasicGroup
                          }
@@ -2036,7 +1995,6 @@ pwModuleReadOnlyCompliance MODULE-COMPLIANCE
    GROUP        pwAttachmentGroup
    DESCRIPTION "This group is only mandatory for implementations
                 that support attachment of two PWs (PW stitching)."
-
    GROUP        pwPeformance1DayIntervalGroup
    DESCRIPTION "This group is only mandatory for implementations
                 that support PW performance gathering in 1-day
@@ -2085,7 +2043,6 @@ pwModuleReadOnlyCompliance MODULE-COMPLIANCE
    DESCRIPTION "Write access is not required."
 
    OBJECT       pwSetUpPriority
-
    MIN-ACCESS   read-only
    DESCRIPTION "Write access is not required."
 
@@ -2134,7 +2091,6 @@ pwModuleReadOnlyCompliance MODULE-COMPLIANCE
    DESCRIPTION "Write access is not required."
 
    OBJECT       pwCwPreference
-
    MIN-ACCESS   read-only
    DESCRIPTION "Write access is not required."
 
@@ -2183,7 +2139,6 @@ pwModuleReadOnlyCompliance MODULE-COMPLIANCE
    OBJECT       pwOperStatus
    SYNTAX       INTEGER { up(1), down(2), notPresent(5),
                 lowerLayerDown(6) }
-
    DESCRIPTION "The support of the values testing(3) and dormant(4)
                 is not required."
 
@@ -2232,7 +2187,6 @@ pwBasicGroup   OBJECT-GROUP
    OBJECTS {
             pwType,
             pwOwner,
-
             pwPsnType,
             pwIfIndex,
             pwCwPreference,
@@ -2281,7 +2235,6 @@ pwGeneralizedFecGroup   OBJECT-GROUP
    STATUS  current
    DESCRIPTION
        "Collection of objects required for generalized FEC
-
         configuration and signaling."
    ::= { pwGroups 3 }
 
@@ -2330,7 +2283,6 @@ pwGetNextGroup   OBJECT-GROUP
    STATUS  current
    DESCRIPTION
        "Collection of objects for getting the next available
-
         index."
    ::= { pwGroups 7 }
 
@@ -2379,7 +2331,6 @@ pwPeformance1DayIntervalGroup OBJECT-GROUP
    STATUS  current
    DESCRIPTION
        "Collection of objects needed for a PW running 1-day
-
         interval performance collection."
    ::= { pwGroups 11 }
 
@@ -2428,7 +2379,6 @@ pwHCPeformanceIntervalGroup OBJECT-GROUP
             pwPerfIntervalOutHCPackets,
             pwPerfIntervalOutHCBytes
           }
-
    STATUS  current
    DESCRIPTION
        "Collection of HC objects needed for PW performance
@@ -2477,7 +2427,6 @@ pwSignalingGroup OBJECT-GROUP
    OBJECTS {
             pwPeerAddrType,
             pwPeerAddr,
-
             pwLocalGroupID,
             pwLocalIfString,
             pwLocalCapabAdvert,

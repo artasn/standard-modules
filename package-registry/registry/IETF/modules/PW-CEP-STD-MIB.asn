@@ -11,7 +11,6 @@ IMPORTS
    TEXTUAL-CONVENTION, TruthValue, RowStatus, StorageType,
    TimeStamp
       FROM SNMPv2-TC              -- [RFC2579]
-
    SnmpAdminString
       FROM SNMP-FRAMEWORK-MIB     -- [RFC3411]
 
@@ -58,7 +57,6 @@ pwCepStdMIB MODULE-IDENTITY
         A., Prayson, P., Cohen, R., and D. Zelig. 'Synchronous
         Optical Network/Synchronous Digital Hierarchy (SONET/SDH)
         Circuit Emulation over Packet (CEP)', RFC 4842.
-
         Copyright (c) 2011 IETF Trust and the persons identified as
         authors of the code.  All rights reserved.
 
@@ -107,7 +105,6 @@ PwCepSonetVtgMap ::= TEXTUAL-CONVENTION
         The relevant bits are the 28 least significant bits out of
         the 32-bit value."
    SYNTAX  Unsigned32
-
 PwCepFracAsyncMap ::= TEXTUAL-CONVENTION
    STATUS      current
    DESCRIPTION
@@ -156,7 +153,6 @@ pwCepEntry OBJECT-TYPE
         time; however, change of some objects (for example
         pwCepCfgIndex) during PW forwarding state may cause
         traffic disruption.
-
         Manual entries in this table SHOULD be preserved after a
         reboot.  The agent MUST ensure the integrity of those
         entries.  If the set of entries of a specific row are found
@@ -203,7 +199,6 @@ pwCepType OBJECT-TYPE
        { spe }
 
    ::= { pwCepEntry 1 }
-
 pwCepSonetIfIndex OBJECT-TYPE
    SYNTAX        InterfaceIndexOrZero
    MAX-ACCESS    read-write
@@ -252,7 +247,6 @@ pwCepSonetConfigErrorOrStatus OBJECT-TYPE
         'timeslotInUse'(1) is set when another CEP PW has already
         reserved a timeslot (or timeslots) that this CEP PW is
         attempting to reserve.
-
         'timeslotMisuse'(2) is set when the stated timeslot this
         PW is trying to use is not legal, for example, if
         specifying a starting timeslot of 45 for a SONET path of
@@ -300,7 +294,6 @@ pwCepTimeElapsed OBJECT-TYPE
         current interval exceeds the maximum value, the
         agent will return the maximum value."
     ::= { pwCepEntry 5 }
-
 pwCepValidIntervals OBJECT-TYPE
     SYNTAX  HCPerfValidIntervals
     MAX-ACCESS  read-only
@@ -346,7 +339,6 @@ pwCepIndications OBJECT-TYPE
         an already occupied buffer within range.  Whether or not
         packet reordering is supported by the implementation, this
         indication MUST be supported.
-
         'jtrBfrUnder'(2) - The jitter buffer underflowed because
         not enough packets arrived as packets were being
         played out.
@@ -387,7 +379,6 @@ pwCepIndications OBJECT-TYPE
         is implementation specific."
 
     ::= { pwCepEntry 7 }
-
 pwCepLastEsTimeStamp OBJECT-TYPE
    SYNTAX      TimeStamp
    MAX-ACCESS  read-only
@@ -433,7 +424,6 @@ pwCepCfgIndexNext OBJECT-TYPE
         available for reuse."
 
    ::= { pwCepObjects 2 }
-
 -- CEP PW Configuration Table
 
 pwCepCfgTable   OBJECT-TYPE
@@ -482,7 +472,6 @@ PwCepCfgEntry ::= SEQUENCE {
       pwCepSonetPayloadLength       Unsigned32,
       pwCepCfgMinPktLength          Unsigned32,
       pwCepCfgPktReorder            TruthValue,
-
       pwCepCfgEnableDBA             BITS,
       pwCepCfgRtpHdrSuppress        TruthValue,
 
@@ -529,7 +518,6 @@ pwCepSonetPayloadLength OBJECT-TYPE
         payload.  Although there is no control over inbound packets,
         those of illegal length are discarded and accounted for (see
         pwCepPerf...Malformed.)
-
         The default values are determined by the pwCepType:
         783 for pwCepType equal to spe(2) or fracSpe(3).
         For vt(3) modes, the applicable super-frame payload size
@@ -578,7 +566,6 @@ pwCepCfgPktReorder OBJECT-TYPE
         SHOULD be set to 'false'."
 
    ::= { pwCepCfgEntry 4 }
-
 pwCepCfgEnableDBA OBJECT-TYPE
    SYNTAX BITS {
          ais        (0),
@@ -627,7 +614,6 @@ pwCepCfgRtpHdrSuppress OBJECT-TYPE
        { true }
 
    ::= { pwCepCfgEntry 6 }
-
 pwCepCfgJtrBfrDepth OBJECT-TYPE
    SYNTAX        Unsigned32
    UNITS         "micro-seconds"
@@ -675,7 +661,6 @@ pwCepCfgConsecPktsInsync      OBJECT-TYPE
        { 2 }
 
    ::= { pwCepCfgEntry 8 }
-
 pwCepCfgConsecMissingOutSync  OBJECT-TYPE
    SYNTAX        Unsigned32
    MAX-ACCESS    read-create
@@ -721,7 +706,6 @@ pwCepCfgMissingPktsToSes OBJECT-TYPE
    DEFVAL
        { 3 }
    ::= { pwCepCfgEntry 11 }
-
 pwCepCfgSesToUas OBJECT-TYPE
    SYNTAX        Unsigned32
    UNITS         "seconds"
@@ -767,7 +751,6 @@ pwCepCfgName OBJECT-TYPE
    SYNTAX        SnmpAdminString
    MAX-ACCESS    read-create
    STATUS        current
-
    DESCRIPTION
        "This variable contains the name of the Configuration entry.
         This name may be used to help the NMS to display the
@@ -812,7 +795,6 @@ pwCepCfgStorageType  OBJECT-TYPE
    ::= { pwCepCfgEntry 16 }
 
 -- End of CEP PW Configuration Parameter Table
-
 -- CEP Fractional Table
 
 pwCepFracTable   OBJECT-TYPE
@@ -861,7 +843,6 @@ PwCepFracEntry ::= SEQUENCE {
       pwCepFracSdhVc4Tug2Map1       PwCepSonetVtgMap,
       pwCepFracSdhVc4Tug2Map2       PwCepSonetVtgMap,
       pwCepFracSdhVc4Tug2Map3       PwCepSonetVtgMap,
-
       pwCepFracSdhVc4Ebm1           PwCepSdhVc4Ebm,
       pwCepFracSdhVc4Ebm2           PwCepSdhVc4Ebm,
       pwCepFracSdhVc4Ebm3           PwCepSdhVc4Ebm,
@@ -910,7 +891,6 @@ pwCepFracMode OBJECT-TYPE
                   VTs defined in the EBM are carried within the
                   payload.
         staticAsync - Asynchronous E3/T3 fixed byte removal only."
-
    DEFVAL
        { dynamic }
 
@@ -959,7 +939,6 @@ pwCepFracVtgMap OBJECT-TYPE
    SYNTAX        PwCepSonetVtgMap
    MAX-ACCESS    read-create
    STATUS        current
-
    DESCRIPTION
        "This object defines the VT/VC types of the seven
         VTG/TUG-2 within the STS-1/VC-3.
@@ -1008,7 +987,6 @@ pwCepFracSdhVc4Mode OBJECT-TYPE
             staticWithEbm ( 4)
    }
    MAX-ACCESS    read-create
-
    STATUS        current
    DESCRIPTION
        "Fractional mode for VC-4 circuits:
@@ -1056,7 +1034,6 @@ pwCepFracSdhVc4Tu3Map3 OBJECT-TYPE
    DESCRIPTION
        "If the third TUG-3 within the VC-4 contains a TU-3, this
         variable must be set."
-
    DEFVAL { other }
 
    ::= { pwCepFracEntry 11 }
@@ -1103,7 +1080,6 @@ pwCepFracSdhVc4Ebm1 OBJECT-TYPE
         This variable should be set when 'static' or
         'staticWithEbm' fractional VC-4 pwCepFracMode is
         selected.
-
         It is possible that the EBM that would be used is
         available based on configuration of other MIB modules.
         In these cases, this object is read-only and reflects the
@@ -1152,7 +1128,6 @@ pwCepFracSdhVc4Ebm3 OBJECT-TYPE
 pwCepFracSdhVc4PeerEbm1 OBJECT-TYPE
    SYNTAX        PwCepSdhVc4Ebm
    MAX-ACCESS    read-only
-
    STATUS        current
    DESCRIPTION
        "Equipped Bit Mask (EBM) for the first TUG-3 within
@@ -1200,7 +1175,6 @@ pwCepFracStorageType OBJECT-TYPE
    DESCRIPTION
        "This variable indicates the storage type for this
         object."
-
    DEFVAL { nonVolatile }
    ::= { pwCepFracEntry 22 }
 
@@ -1249,7 +1223,6 @@ PwCepPerfCurrentEntry ::= SEQUENCE {
 
       pwCepPerfCurrentInNegPtrAdjust     PerfCurrentCount,
       pwCepPerfCurrentInPosPtrAdjust     PerfCurrentCount,
-
       pwCepPerfCurrentInPtrAdjustSecs    PerfCurrentCount,
       pwCepPerfCurrentOutNegPtrAdjust    PerfCurrentCount,
       pwCepPerfCurrentOutPosPtrAdjust    PerfCurrentCount,
@@ -1296,7 +1269,6 @@ pwCepPerfCurrentInNegPtrAdjust OBJECT-TYPE
        "Number of negative pointer adjustments sent on the
         SONET path based on CEP pointer adjustments received."
    ::= { pwCepPerfCurrentEntry 3 }
-
 pwCepPerfCurrentInPosPtrAdjust OBJECT-TYPE
    SYNTAX        PerfCurrentCount
    MAX-ACCESS    read-only
@@ -1343,7 +1315,6 @@ pwCepPerfCurrentOutPtrAdjustSecs OBJECT-TYPE
        "Number of seconds in which a positive or negative pointer
         adjustment was seen on the SONET path."
    ::= { pwCepPerfCurrentEntry 8 }
-
 pwCepPerfCurrentAbsPtrAdjust OBJECT-TYPE
    SYNTAX        Integer32
    MAX-ACCESS    read-only
@@ -1391,7 +1362,6 @@ pwCepPerfCurrentJtrBfrUnderruns OBJECT-TYPE
    SYNTAX        PerfCurrentCount
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "Number of times a packet needed to be played out and the
         jitter buffer was empty."
@@ -1440,7 +1410,6 @@ pwCepPerfCurrentUASs OBJECT-TYPE
     UNITS         "seconds"
     MAX-ACCESS    read-only
     STATUS        current
-
     DESCRIPTION
        "The counter associated with the number of
         Unavailable Seconds encountered."
@@ -1487,7 +1456,6 @@ pwCepPerfIntervalEntry OBJECT-TYPE
        "An entry in this table is created by the agent for
         every pwCepPerfCurrentEntry that is 15 minutes old.
         The contents of the Current entry are copied to the new
-
         entry here.  The Current entry then resets its counts
         to zero for the next current 15-minute interval.
         pwCepIndex is found in the pwCepCfg table."
@@ -1536,7 +1504,6 @@ pwCepPerfIntervalNumber OBJECT-TYPE
         period) that identifies the interval for which the set
         of statistics is available.  The interval identified by 1
         is the most recently completed 15-minute interval, and
-
         the interval identified by N is the interval immediately
         preceding the one identified by N-1.  The minimum range of
         N is 1 through 4.  The default range is 1 through 32.  The
@@ -1584,7 +1551,6 @@ pwCepPerfIntervalDbaInPacketsHC OBJECT-TYPE
    SYNTAX        HCPerfIntervalCount
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "Number of DBA packets received."
    ::= { pwCepPerfIntervalEntry 5 }
@@ -1633,7 +1599,6 @@ pwCepPerfIntervalOutNegPtrAdjust OBJECT-TYPE
    DESCRIPTION
        "Number of negative pointer adjustments seen on the
         SONET path and encoded onto sent CEP packets."
-
    ::= { pwCepPerfIntervalEntry 10 }
 
 pwCepPerfIntervalOutPosPtrAdjust OBJECT-TYPE
@@ -1681,7 +1646,6 @@ pwCepPerfIntervalPktsOoseq OBJECT-TYPE
    SYNTAX        PerfIntervalCount
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "Number of packets detected out of sequence (via CEP
         header sequence numbers) but successfully reordered.
@@ -1730,7 +1694,6 @@ pwCepPerfIntervalESs OBJECT-TYPE
    SYNTAX       PerfIntervalCount
    UNITS        "seconds"
    MAX-ACCESS   read-only
-
    STATUS       current
    DESCRIPTION
        "The counter associated with the number of Errored
@@ -1778,7 +1741,6 @@ pwCepPerf1DayIntervalTable OBJECT-TYPE
    SYNTAX        SEQUENCE OF PwCepPerf1DayIntervalEntry
    MAX-ACCESS    not-accessible
    STATUS        current
-
    DESCRIPTION
        "This table provides per CEP PW performance information,
         the current day's measurement, and the previous day's
@@ -1826,7 +1788,6 @@ PwCepPerf1DayIntervalEntry ::= SEQUENCE {
       pwCepPerf1DayIntervalJtrBfrUnderruns        Counter32,
       pwCepPerf1DayIntervalPktsMalformed          Counter32,
       pwCepPerf1DayIntervalSummaryErrors          Counter32,
-
       pwCepPerf1DayIntervalESs                    Counter32,
       pwCepPerf1DayIntervalSESs                   Counter32,
       pwCepPerf1DayIntervalUASs                   Counter32,
@@ -1873,7 +1834,6 @@ pwCepPerf1DayIntervalDbaInPacketsHC OBJECT-TYPE
    DESCRIPTION
        "Number of DBA packets received."
    ::= { pwCepPerf1DayIntervalEntry 4 }
-
 pwCepPerf1DayIntervalDbaOutPacketsHC OBJECT-TYPE
    SYNTAX        Counter64
    MAX-ACCESS    read-only
@@ -1920,7 +1880,6 @@ pwCepPerf1DayIntervalOutNegPtrAdjust OBJECT-TYPE
        "Number of negative pointer adjustments seen on the
         SONET path and encoded onto sent CEP packets."
    ::= { pwCepPerf1DayIntervalEntry 9 }
-
 pwCepPerf1DayIntervalOutPosPtrAdjust OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
@@ -1965,7 +1924,6 @@ pwCepPerf1DayIntervalPktsOoseq OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "Number of packets detected out of sequence (via CEP
         header sequence numbers) but successfully reordered.
@@ -2014,7 +1972,6 @@ pwCepPerf1DayIntervalESs OBJECT-TYPE
    SYNTAX       Counter32
    UNITS        "seconds"
    MAX-ACCESS   read-only
-
    STATUS       current
    DESCRIPTION
        "The counter associated with the number of Errored
@@ -2063,7 +2020,6 @@ pwCepPerf1DayIntervalFC OBJECT-TYPE
    ::= { pwCepPerf1DayIntervalEntry 22 }
 
 -- End of CEP Performance 1-Day Table
-
 -- Conformance information
 
 pwCepGroups      OBJECT IDENTIFIER ::= { pwCepConformance 1 }
@@ -2108,7 +2064,6 @@ pwCepModuleFullCompliance MODULE-COMPLIANCE
    DESCRIPTION  "The support of the value vt(2) or fracSpe(3) is
                  optional.  If either of these options are
                  supported, read-write access is not required."
-
    OBJECT       pwCepSonetPayloadLength
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required for implementations
@@ -2157,7 +2112,6 @@ pwCepModuleFullCompliance MODULE-COMPLIANCE
                  that support only a single predefined value."
 
    OBJECT       pwCepCfgSecsToExitUas
-
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required for implementations
                  that support only a single predefined value."
@@ -2206,7 +2160,6 @@ pwCepModuleFullCompliance MODULE-COMPLIANCE
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required for implementations
                  that support only a single predefined value."
-
    OBJECT       pwCepFracSdhVc4Tu3Map2
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required for implementations
@@ -2249,7 +2202,6 @@ pwCepModuleFullCompliance MODULE-COMPLIANCE
    DESCRIPTION  "Write access is not required for implementations
                  where the EBM is derived from configuration in
                  other MIB modules."
-
    OBJECT       pwCepFracRowStatus
    SYNTAX       RowStatus { active(1), notInService(2),
                             notReady(3) }
@@ -2297,7 +2249,6 @@ pwCepModuleReadOnlyCompliance MODULE-COMPLIANCE
    OBJECT       pwCepType
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required."
-
    OBJECT       pwCepSonetIfIndex
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required."
@@ -2345,7 +2296,6 @@ pwCepModuleReadOnlyCompliance MODULE-COMPLIANCE
    OBJECT       pwCepCfgSesToUas
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required."
-
    OBJECT       pwCepCfgSecsToExitUas
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required."
@@ -2393,7 +2343,6 @@ pwCepModuleReadOnlyCompliance MODULE-COMPLIANCE
    OBJECT       pwCepFracSdhVc4Tug2Map1
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required."
-
    OBJECT       pwCepFracSdhVc4Tug2Map2
    MIN-ACCESS   read-only
    DESCRIPTION  "Write access is not required."
@@ -2442,7 +2391,6 @@ pwCepGroup OBJECT-GROUP
        "Collection of objects for basic CEP PW config and
         status."
    ::= { pwCepGroups 1 }
-
 pwCepSignalingGroup OBJECT-GROUP
    OBJECTS {
             pwCepPeerCepOption
@@ -2491,7 +2439,6 @@ pwCepPerfCurrentGroup OBJECT-GROUP
    OBJECTS {
             pwCepPerfCurrentDbaInPacketsHC,
             pwCepPerfCurrentDbaOutPacketsHC,
-
             pwCepPerfCurrentInNegPtrAdjust,
             pwCepPerfCurrentInPosPtrAdjust,
             pwCepPerfCurrentInPtrAdjustSecs,
@@ -2539,7 +2486,6 @@ pwCepPerfIntervalGroup OBJECT-GROUP
             pwCepPerfIntervalJtrBfrUnderruns,
             pwCepPerfIntervalPktsMalformed,
             pwCepPerfIntervalSummaryErrors,
-
             pwCepPerfIntervalESs,
             pwCepPerfIntervalSESs,
             pwCepPerfIntervalUASs,
@@ -2583,7 +2529,6 @@ pwCepPerf1DayIntervalGroup OBJECT-GROUP
    DESCRIPTION
        "Collection of statistics objects for CEP PWs."
    ::= { pwCepGroups 6 }
-
 pwCepFractionalGroup OBJECT-GROUP
    OBJECTS {
             pwCepFracRowStatus,
@@ -2631,7 +2576,6 @@ pwCepFractionalVc4Group OBJECT-GROUP
             pwCepFracSdhVc4PeerEbm3
    }
    STATUS  current
-
    DESCRIPTION
        "Collection of fractional VC4 objects.  These objects
         are optional and should be supported only if

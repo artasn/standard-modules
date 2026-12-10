@@ -39,7 +39,6 @@ BEGIN
       scap-pk-rsa | scap-pk-rsaSSA-PSS |
       scap-pk-dsa |
       scap-pk-ec | scap-pk-ecDH | scap-pk-ecMQV
-
    }
 
    --
@@ -87,7 +86,6 @@ BEGIN
    }
 
    MaskAlgorithmSet SMIME-CAPS ::= {scap-mf-mgf1, ...}
-
    --
    --  We define DH/DSA keys from the module in RFC 3279.
    --
@@ -135,5 +133,4 @@ BEGIN
      TYPE EC-SMimeCaps
      IDENTIFIED BY pk-ecMQV.&id
    }
-
 END

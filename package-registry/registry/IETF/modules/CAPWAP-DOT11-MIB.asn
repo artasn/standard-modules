@@ -43,7 +43,6 @@ capwapDot11MIB MODULE-IDENTITY
          USA
          Phone: +1 919-308-1216
          Email: chelliot@pobox.com
-
          Yong Zhang (editor)
          Fortinet, Inc.
          1090 Kifer Road
@@ -92,7 +91,6 @@ CapwapDot11WlanIdProfileTC ::= TEXTUAL-CONVENTION
 -- Top level components of this MIB module
 
 -- Tables, Scalars
-
 capwapDot11Objects OBJECT IDENTIFIER
     ::= { capwapDot11MIB 1 }
 -- Conformance
@@ -140,7 +138,6 @@ capwapDot11WlanProfileId OBJECT-TYPE
         "Represents the identifier of a WLAN profile that has a
          corresponding capwapDot11WlanProfileIfIndex."
     ::= { capwapDot11WlanEntry 1 }
-
 capwapDot11WlanProfileIfIndex OBJECT-TYPE
     SYNTAX      InterfaceIndex
     MAX-ACCESS  read-only
@@ -189,7 +186,6 @@ capwapDot11WlanTunnelMode OBJECT-TYPE
          the failed variable binding."
     REFERENCE
         "Section 6.1 of CAPWAP Protocol Binding for IEEE 802.11,
-
          RFC 5416."
     ::= { capwapDot11WlanEntry 4 }
 
@@ -238,7 +234,6 @@ capwapDot11WlanBindTable OBJECT-TYPE
          Values of all objects in this table are persistent at
          restart/reboot."
     REFERENCE
-
         "Section 6.1 of CAPWAP Protocol Binding for IEEE 802.11,
          RFC 5416."
     ::= { capwapDot11Objects 2 }
@@ -287,7 +282,6 @@ capwapDot11WlanBindBssIfIndex OBJECT-TYPE
          WLAN BSS Interface.  The interface identified by a
          particular value of this index is the same interface as
          identified by the same value of the ifIndex.
-
          The ifIndex here is for a WLAN BSS Interface.
          The creation of a row object in the capwapDot11WlanBindTable
          triggers the AC to automatically create a WLAN BSS Interface
@@ -336,7 +330,6 @@ capwapDot11Compliance MODULE-COMPLIANCE
     STATUS current
     DESCRIPTION
         "Describes the requirements for conformance to the
-
          CAPWAP-DOT11-MIB module."
 
     MODULE -- this module

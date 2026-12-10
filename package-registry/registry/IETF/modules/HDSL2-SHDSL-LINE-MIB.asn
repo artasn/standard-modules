@@ -41,7 +41,6 @@ hdsl2ShdslMIB MODULE-IDENTITY
 
       Co-Chair    Bob Ray
                   PESA Switching Systems, Inc.
-
       Postal      330-A Wynn Drive
                   Huntsville, AL 35805 USA
       Phone       +1 256 726 9200 ext. 142
@@ -88,7 +87,6 @@ DESCRIPTION "This version, published as RFC 4319.
         2.  Modified all rates such that their rates are only
             constrained by an unsigned 32-bit value and not by
             what today's perceived technology limitations are.
-
         3.  Clarified that the rates from RFC 3276 include
             payload and any applicable framing and added
             objects for payload-only rates.
@@ -137,7 +135,6 @@ Hdsl2ShdslPerfCurrDayCount ::= TEXTUAL-CONVENTION
 
 Hdsl2Shdsl1DayIntervalCount ::= TEXTUAL-CONVENTION
    DISPLAY-HINT "d"
-
    STATUS    current
    DESCRIPTION
      "A counter associated with interface performance measurements
@@ -186,7 +183,6 @@ Hdsl2ShdslUnitId ::= TEXTUAL-CONVENTION
       HDSL2/SHDSL span.  It is based on the EOC unit addressing
       scheme with reference to the xtuC."
    SYNTAX    INTEGER
-
            {
            xtuC(1),
            xtuR(2),
@@ -235,7 +231,6 @@ Hdsl2ShdslTransmissionModeType ::= TEXTUAL-CONVENTION
      "Contains the regional setting of the HDSL2/SHDSL span,
       represented as a bit-map of possible settings.  The various
       bit positions are as follows:
-
       Bit   Meaning      Description
       1     region 1     Indicates ITU-T G.991.2 Annex A.
       2     region 2     Indicates ITU-T G.991.2 Annex B."
@@ -283,7 +278,6 @@ hdsl2ShdslSpanConfEntry OBJECT-TYPE
       line."
    INDEX { ifIndex }
    ::= { hdsl2ShdslSpanConfTable 1 }
-
 Hdsl2ShdslSpanConfEntry ::=
    SEQUENCE
    {
@@ -332,7 +326,6 @@ hdsl2ShdslSpanConfAlarmProfile OBJECT-TYPE
       this object is the index of the referenced profile in the
       hdsl2ShdslEndpointAlarmConfProfileTable.  The alarm
       threshold configuration in the referenced profile will be
-
       used by default for all segment endpoints in this span.
       Individual endpoints may override this profile by explicitly
       specifying some other profile in the
@@ -381,7 +374,6 @@ Hdsl2ShdslSpanStatusEntry ::=
    hdsl2ShdslStatusMaxAttainablePayloadRate Unsigned32,
    hdsl2ShdslStatusActualPayloadRate        Unsigned32
    }
-
 hdsl2ShdslStatusNumAvailRepeaters OBJECT-TYPE
    SYNTAX      Unsigned32(0..8)
    MAX-ACCESS  read-only
@@ -430,7 +422,6 @@ hdsl2ShdslStatusMaxAttainablePayloadRate OBJECT-TYPE
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
-
      "Contains the maximum attainable payload (user data)
       line rate in this HDSL2/SHDSL span.  This object provides
       the maximum rate the line is capable of achieving.  This
@@ -479,7 +470,6 @@ hdsl2ShdslInventoryEntry OBJECT-TYPE
    STATUS      current
    DESCRIPTION
      "An entry in the hdsl2ShdslInventoryTable.  Each entry
-
       represents inventory information for a single unit in an
       HDSL2/SHDSL line.  It is indexed by the ifIndex of the
       HDSL2/SHDSL line and the Hdsl2ShdslUnitId of the
@@ -528,7 +518,6 @@ hdsl2ShdslInvVendorID OBJECT-TYPE
 
 hdsl2ShdslInvVendorModelNumber OBJECT-TYPE
    SYNTAX      OCTET STRING(SIZE(12))
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -577,7 +566,6 @@ hdsl2ShdslInvStandardVersion OBJECT-TYPE
 
 hdsl2ShdslInvVendorListNumber OBJECT-TYPE
    SYNTAX      OCTET STRING(SIZE(3))
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -626,7 +614,6 @@ hdsl2ShdslInvEquipmentCode OBJECT-TYPE
 
 hdsl2ShdslInvVendorOther OBJECT-TYPE
    SYNTAX      OCTET STRING(SIZE(12))
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -675,7 +662,6 @@ hdsl2ShdslEndpointConfEntry OBJECT-TYPE
 Hdsl2ShdslEndpointConfEntry ::=
    SEQUENCE
    {
-
    hdsl2ShdslEndpointSide                   Hdsl2ShdslUnitSide,
    hdsl2ShdslEndpointWirePair               Hdsl2ShdslWirePair,
    hdsl2ShdslEndpointAlarmConfProfile       SnmpAdminString
@@ -724,7 +710,6 @@ hdsl2ShdslEndpointAlarmConfProfile OBJECT-TYPE
 
 -- Segment Endpoint Current Status/Performance Group
 --
-
 hdsl2ShdslEndpointCurrTable OBJECT-TYPE
    SYNTAX      SEQUENCE OF Hdsl2ShdslEndpointCurrEntry
    MAX-ACCESS  not-accessible
@@ -773,7 +758,6 @@ Hdsl2ShdslEndpointCurrEntry ::=
    hdsl2ShdslEndpointCurr1DayES
                                   Hdsl2ShdslPerfCurrDayCount,
    hdsl2ShdslEndpointCurr1DaySES
-
                                   Hdsl2ShdslPerfCurrDayCount,
    hdsl2ShdslEndpointCurr1DayCRCanomalies
                                   Hdsl2ShdslPerfCurrDayCount,
@@ -822,7 +806,6 @@ hdsl2ShdslEndpointCurrStatus OBJECT-TYPE
                noNeighborPresent(9),
                loopbackActive(10)
                }
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -871,7 +854,6 @@ hdsl2ShdslEndpointCurrStatus OBJECT-TYPE
       object and the notification thresholds defined elsewhere in
       this MIB module."
    REFERENCE   "HDSL2 Section 7.5.3.7; SHDSL Section 9.5.5.7"
-
    ::= { hdsl2ShdslEndpointCurrEntry 3 }
 
 hdsl2ShdslEndpointES OBJECT-TYPE
@@ -920,7 +902,6 @@ hdsl2ShdslEndpointLOSWS OBJECT-TYPE
 
 hdsl2ShdslEndpointUAS OBJECT-TYPE
    SYNTAX       Counter32
-
    UNITS        "seconds"
    MAX-ACCESS   read-only
    STATUS       current
@@ -969,7 +950,6 @@ hdsl2ShdslEndpointCurr15MinCRCanomalies OBJECT-TYPE
    DESCRIPTION
      "Count of CRC anomalies in the current 15-minute interval."
    REFERENCE   "HDSL2 Section 7.5.3.7; SHDSL Section 9.5.5.7"
-
    ::= { hdsl2ShdslEndpointCurrEntry 12 }
 
 hdsl2ShdslEndpointCurr15MinLOSWS OBJECT-TYPE
@@ -1018,7 +998,6 @@ hdsl2ShdslEndpointCurr1DayES OBJECT-TYPE
 hdsl2ShdslEndpointCurr1DaySES OBJECT-TYPE
    SYNTAX       Hdsl2ShdslPerfCurrDayCount
    UNITS        "seconds"
-
    MAX-ACCESS   read-only
    STATUS       current
    DESCRIPTION
@@ -1067,7 +1046,6 @@ hdsl2ShdslEndpointCurrTipRingReversal OBJECT-TYPE
                reversed(2)
                }
    MAX-ACCESS  read-only
-
    STATUS      current
    DESCRIPTION
      "This object indicates the state of the tip/ring for the
@@ -1116,7 +1094,6 @@ Hdsl2Shdsl15MinIntervalEntry ::=
    SEQUENCE
    {
    hdsl2Shdsl15MinIntervalNumber         Unsigned32,
-
    hdsl2Shdsl15MinIntervalES             PerfIntervalCount,
    hdsl2Shdsl15MinIntervalSES            PerfIntervalCount,
    hdsl2Shdsl15MinIntervalCRCanomalies   PerfIntervalCount,
@@ -1165,7 +1142,6 @@ hdsl2Shdsl15MinIntervalCRCanomalies OBJECT-TYPE
    ::= { hdsl2Shdsl15MinIntervalEntry 4 }
 
 hdsl2Shdsl15MinIntervalLOSWS OBJECT-TYPE
-
    SYNTAX      PerfIntervalCount
    UNITS       "seconds"
    MAX-ACCESS  read-only
@@ -1214,7 +1190,6 @@ Hdsl2Shdsl1DayIntervalEntry ::=
    {
    hdsl2Shdsl1DayIntervalNumber         Unsigned32,
    hdsl2Shdsl1DayIntervalMoniSecs       Hdsl2ShdslPerfTimeElapsed,
-
    hdsl2Shdsl1DayIntervalES             Hdsl2Shdsl1DayIntervalCount,
    hdsl2Shdsl1DayIntervalSES            Hdsl2Shdsl1DayIntervalCount,
    hdsl2Shdsl1DayIntervalCRCanomalies   Hdsl2Shdsl1DayIntervalCount,
@@ -1263,7 +1238,6 @@ hdsl2Shdsl1DayIntervalSES OBJECT-TYPE
    STATUS       current
    DESCRIPTION
      "Count of Severely Errored Seconds (SES) during the 1-day
-
       interval as measured by hdsl2Shdsl1DayIntervalMoniSecs."
    REFERENCE   "HDSL2 Section 7.5.3.7; SHDSL Section 9.5.5.7"
    ::= { hdsl2Shdsl1DayIntervalEntry 4 }
@@ -1312,7 +1286,6 @@ hdsl2ShdslEndpointMaintTable OBJECT-TYPE
      "This table supports maintenance operations (e.g., loopbacks)
       to be performed on HDSL2/SHDSL segment endpoints.  This table
       contains live data from equipment.  As such, it is NOT
-
       persistent."
    ::= { hdsl2ShdslMibObjects 8 }
 
@@ -1361,7 +1334,6 @@ hdsl2ShdslMaintTipRingReversal OBJECT-TYPE
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
-
      "This object indicates the state of the tip/ring pair at the
       associated segment endpoint."
    ::= { hdsl2ShdslEndpointMaintEntry 2 }
@@ -1410,7 +1382,6 @@ hdsl2ShdslUnitMaintTable OBJECT-TYPE
 
 hdsl2ShdslUnitMaintEntry OBJECT-TYPE
    SYNTAX      Hdsl2ShdslUnitMaintEntry
-
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
@@ -1459,7 +1430,6 @@ hdsl2ShdslSpanConfProfileTable OBJECT-TYPE
    SYNTAX      SEQUENCE OF Hdsl2ShdslSpanConfProfileEntry
    MAX-ACCESS  not-accessible
    STATUS      current
-
    DESCRIPTION
      "This table supports definitions of span configuration
       profiles for SHDSL lines.  HDSL2 does not support these
@@ -1508,7 +1478,6 @@ Hdsl2ShdslSpanConfProfileEntry ::=
    }
 
 hdsl2ShdslSpanConfProfileName OBJECT-TYPE
-
    SYNTAX      SnmpAdminString (SIZE(1..32))
    MAX-ACCESS  not-accessible
    STATUS      current
@@ -1557,7 +1526,6 @@ hdsl2ShdslSpanConfMaxLineRate OBJECT-TYPE
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
-
      "This object configures the maximum transmission rate for
       the associated SHDSL Line in bits-per-second (bps) and includes
       both payload (user data) and any applicable framing overhead.
@@ -1606,7 +1574,6 @@ hdsl2ShdslSpanConfRemoteEnabled OBJECT-TYPE
    DESCRIPTION
      "This object enables/disables support for remote management
       of the units in an SHDSL line from the STU-R via the EOC."
-
    DEFVAL      { enabled }
    ::= { hdsl2ShdslSpanConfProfileEntry 7 }
 
@@ -1655,7 +1622,6 @@ hdsl2ShdslSpanConfCurrCondTargetMarginUp OBJECT-TYPE
    SYNTAX      Integer32(-10..21)
    UNITS       "dB"
    MAX-ACCESS  read-create
-
    STATUS      current
    DESCRIPTION
      "This object specifies the upstream current-condition target
@@ -1704,7 +1670,6 @@ hdsl2ShdslSpanConfUsedTargetMargins OBJECT-TYPE
 
       worstCaseUp    - worst-case upstream target SNR margin
                        enabled."
-
    DEFVAL      { { currCondDown } }
    ::= { hdsl2ShdslSpanConfProfileEntry 13 }
 
@@ -1753,7 +1718,6 @@ hdsl2ShdslEndpointAlarmConfProfileTable OBJECT-TYPE
    SYNTAX      SEQUENCE OF Hdsl2ShdslEndpointAlarmConfProfileEntry
    MAX-ACCESS  not-accessible
    STATUS      current
-
    DESCRIPTION
      "This table supports definitions of alarm configuration
       profiles for HDSL2/SHDSL segment endpoints.  This table
@@ -1802,7 +1766,6 @@ hdsl2ShdslEndpointAlarmConfProfileName OBJECT-TYPE
    DESCRIPTION
      "This object is the unique index associated with this profile."
    ::= { hdsl2ShdslEndpointAlarmConfProfileEntry 1 }
-
 hdsl2ShdslEndpointThreshLoopAttenuation OBJECT-TYPE
    SYNTAX      Integer32(-127..128)
    UNITS       "dB"
@@ -1851,7 +1814,6 @@ hdsl2ShdslEndpointThreshSES OBJECT-TYPE
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
-
      "This object configures the threshold for the number of
       Severely Errored Seconds (SES) within any given 15-minute
       performance data collection interval.  If the value of
@@ -1900,7 +1862,6 @@ hdsl2ShdslEndpointThreshUAS OBJECT-TYPE
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
-
      "This object configures the threshold for the number of
       Unavailable Seconds (UAS) within any given 15-minute
       performance data collection interval.  If the value of UAS
@@ -1949,7 +1910,6 @@ hdsl2ShdslSNRMarginCrossing NOTIFICATION-TYPE
    hdsl2ShdslEndpointCurrSnrMgn,
    hdsl2ShdslEndpointThreshSNRMargin
    }
-
    STATUS     current
    DESCRIPTION
      "This notification indicates that the SNR margin threshold (as
@@ -1998,7 +1958,6 @@ hdsl2ShdslPerfCRCanomaliesThresh NOTIFICATION-TYPE
    ::= { hdsl2ShdslNotifications 5 }
 
 hdsl2ShdslPerfLOSWSThresh NOTIFICATION-TYPE
-
    OBJECTS
    {
    hdsl2ShdslEndpointCurr15MinLOSWS,
@@ -2047,7 +2006,6 @@ hdsl2ShdslLoopbackFailure NOTIFICATION-TYPE
    DESCRIPTION
      "This notification indicates that an endpoint maintenance
       loopback command failed for an HDSL2/SHDSL segment."
-
    ::= { hdsl2ShdslNotifications 9 }
 
 hdsl2ShdslpowerBackoff NOTIFICATION-TYPE
@@ -2096,7 +2054,6 @@ hdsl2ShdslconfigInitFailure NOTIFICATION-TYPE
      "This notification indicates that the bit setting for
       configInitFailure in the hdsl2ShdslEndpointCurrStatus object
       for this endpoint has changed."
-
    ::= { hdsl2ShdslNotifications 13 }
 
 hdsl2ShdslprotocolInitFailure NOTIFICATION-TYPE
@@ -2144,7 +2101,6 @@ hdsl2ShdslCompliances OBJECT IDENTIFIER ::=
              { hdsl2ShdslConformance 2 }
 
 -- agent compliance statements
-
 hdsl2ShdslLineMibCompliance MODULE-COMPLIANCE
    STATUS  deprecated
    DESCRIPTION
@@ -2193,7 +2149,6 @@ OBJECT hdsl2ShdslSpanConfWireInterface
      "An implementation only has to support the range as
      applicable for the original g.shdsl specification defined
      in RFC 3276."
-
 OBJECT hdsl2ShdslStatusMaxAttainableLineRate
    SYNTAX      Unsigned32(0..4112000)
    DESCRIPTION
@@ -2242,7 +2197,6 @@ hdsl2GshdslbisLineMibCompliance MODULE-COMPLIANCE
    hdsl2Shdsl1DayIntervalGroup,
    hdsl2ShdslMaintenanceGroup,
    hdsl2ShdslEndpointAlarmConfGroup,
-
    hdsl2ShdslNotificationGroup
    }
 
@@ -2291,7 +2245,6 @@ hdsl2ShdslSpanConfGroup OBJECT-GROUP
 
 hdsl2ShdslSpanStatusGroup OBJECT-GROUP
    OBJECTS
-
    {
    hdsl2ShdslStatusNumAvailRepeaters
    }
@@ -2340,7 +2293,6 @@ hdsl2ShdslInventoryGroup OBJECT-GROUP
    hdsl2ShdslInvVendorOther
    }
    STATUS      current
-
    DESCRIPTION
      "This group supports objects that provide unit inventory
       information about the units in HDSL2/SHDSL lines."
@@ -2389,7 +2341,6 @@ hdsl2ShdslEndpointCurrGroup OBJECT-GROUP
    ::= { hdsl2ShdslGroups 7 }
 
 hdsl2Shdsl15MinIntervalGroup OBJECT-GROUP
-
    OBJECTS
    {
    hdsl2Shdsl15MinIntervalES,
@@ -2437,7 +2388,6 @@ hdsl2ShdslMaintenanceGroup OBJECT-GROUP
      "This group supports objects that provide support for
       maintenance actions for HDSL2/SHDSL lines."
    ::= { hdsl2ShdslGroups 10 }
-
 hdsl2ShdslEndpointAlarmConfGroup OBJECT-GROUP
    OBJECTS
    {
@@ -2486,7 +2436,6 @@ hdsl2ShdslNotificationGroup NOTIFICATION-GROUP
 
 hdsl2ShdslSpanConfProfileGroup OBJECT-GROUP
    OBJECTS
-
    {
    hdsl2ShdslSpanConfWireInterface,
    hdsl2ShdslSpanConfMinLineRate,
@@ -2534,5 +2483,4 @@ hdsl2ShdslPayloadRateGroup OBJECT-GROUP
      "This group supports objects for retrieving payload rates
       that exclude any framing overhead."
    ::= { hdsl2ShdslGroups 15 }
-
 END

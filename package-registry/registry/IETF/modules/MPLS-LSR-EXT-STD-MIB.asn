@@ -26,7 +26,6 @@ mplsLsrExtStdMIB MODULE-IDENTITY
              5450 Great America Parkway,
              Santa Clara, CA 95054, USA
        Email: venkat.mahalingams@gmail.com
-
              Kannan KV Sampath
              Redeem,
              India
@@ -75,7 +74,6 @@ mplsLsrExtConformance   OBJECT IDENTIFIER
                          ::= { mplsLsrExtStdMIB 2 }
 
 -- MPLS LSR common objects
-
 mplsXCExtTable  OBJECT-TYPE
     SYNTAX        SEQUENCE OF MplsXCExtEntry
     MAX-ACCESS    not-accessible
@@ -123,7 +121,6 @@ mplsXCExtTunnelPointer OBJECT-TYPE
         the tunnel entry segment.
         The only valid value for Tunnel Pointer is
         mplsTunnelTable entry."
-
     REFERENCE
        "Multiprotocol Label Switching (MPLS) Label Switching
         Router (LSR) Management Information Base (MIB), RFC 3813."
@@ -171,7 +168,6 @@ mplsXCExtOppositeDirXCPtr OBJECT-TYPE
     mplsXCGroup,
     mplsLsrNotificationGroup
   }
-
   MODULE -- this module
 
   MANDATORY-GROUPS    {
@@ -217,7 +213,6 @@ mplsXCExtOppositeDirXCPtr OBJECT-TYPE
        ::= { mplsLsrExtCompliances 2 }
 
   -- Units of conformance.
-
   mplsXCExtGroup  OBJECT-GROUP
   OBJECTS {
       mplsXCExtTunnelPointer,

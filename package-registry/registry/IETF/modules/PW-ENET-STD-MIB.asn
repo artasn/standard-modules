@@ -27,7 +27,6 @@ pwEnetStdMIB MODULE-IDENTITY
 
     ORGANIZATION "Pseudowire Edge-to-Edge Emulation (PWE3) Working
                  Group"
-
     CONTACT-INFO
          "David Zelig
           Email: davidz@oversi.com
@@ -76,7 +75,6 @@ pwEnetStdMIB MODULE-IDENTITY
          EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
          This version of this MIB module is part of RFC 5603;
-
          see the RFC itself for full legal notices."
 
    -- Revision history
@@ -125,7 +123,6 @@ pwEnetEntry  OBJECT-TYPE
         the VLAN field value when the row is created MAY use the
         value of the VLAN itself for better readability and
         backward compatibility with older versions of this MIB
-
         module.
 
         This table provides Ethernet port mapping and VLAN
@@ -174,7 +171,6 @@ pwEnetPwInstance  OBJECT-TYPE
          for better readability and in order that the management
          application will know in advance how to access the
          first row when it was created by the agent.
-
         "
     ::= { pwEnetEntry 1 }
 
@@ -223,7 +219,6 @@ pwEnetVlanMode  OBJECT-TYPE
 
         - 'changeVlan' indicates that the VLAN field on the PW
           may be different than the VLAN field on the user's
-
           port.  The VLAN on the PE-CE link is the service-delimiting
           tag but has a different value on the PW.
 
@@ -272,7 +267,6 @@ pwEnetPortIfIndex  OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "This object is used to specify the ifIndex of the Ethernet
          port associated with this PW for point-to-point Ethernet
          service, or the ifIndex of the virtual interface of the
@@ -320,7 +314,6 @@ pwEnetStorageType  OBJECT-TYPE
 --
 -- Ethernet PW Statistics Table
 --
-
 pwEnetStatsTable  OBJECT-TYPE
     SYNTAX SEQUENCE OF PwEnetStatsEntry
     MAX-ACCESS  not-accessible
@@ -369,7 +362,6 @@ pwEnetStatsIllegalLength  OBJECT-TYPE
          defined as being greater than the value in the advertised
          MTU supported, or shorter than the allowed Ethernet packet
          size."
-
     ::= { pwEnetStatsEntry 2 }
 
 ---
@@ -417,7 +409,6 @@ pwEnetModuleFullCompliance MODULE-COMPLIANCE
                 implementations that do not support more than one
                 VLAN mapping to the same PW."
     ::= { pwEnetCompliances 1 }
-
 -- Compliance requirement for read-only compliant implementations
 
 pwEnetModuleReadOnlyCompliance MODULE-COMPLIANCE
@@ -466,7 +457,6 @@ pwEnetModuleReadOnlyCompliance MODULE-COMPLIANCE
                 do not support signaling."
 
    OBJECT       pwEnetStorageType
-
    MIN-ACCESS   read-only
    DESCRIPTION "Write access is not required."
 

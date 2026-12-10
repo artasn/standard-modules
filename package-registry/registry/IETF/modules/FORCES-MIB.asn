@@ -32,7 +32,6 @@
                         Email: dro@zurich.ibm.com
                         Jamal Hadi Salim
                         Email: hadi@mojatatu.com
-
                 Editor: Robert Haas
                         IBM
                         Email:  rha@zurich.ibm.com"
@@ -78,7 +77,6 @@
                specifications of the respective protocol:
                1 - ForCESv1, RFC 5810."
           SYNTAX      Integer32 (1..255)
-
 -- Notifications
 
       forcesAssociationEntryUp NOTIFICATION-TYPE
@@ -120,7 +118,6 @@
                throttled as the CE itself should
                throttle the setup of associations."
          ::= { forcesMibNotifications 3 }
-
        forcesAssociationEntryDownStats NOTIFICATION-TYPE
          OBJECTS     {
             forcesAssociationRunningProtocolVersion,
@@ -163,7 +160,6 @@
           DESCRIPTION
                  "The (conceptual) table of associations."
           ::= { forcesAssociations 1 }
-
       forcesAssociationEntry OBJECT-TYPE
           SYNTAX ForcesAssociationEntry
           MAX-ACCESS not-accessible
@@ -205,7 +201,6 @@
           DESCRIPTION
                  "The ForCES ID of the FE."
           ::= { forcesAssociationEntry 2 }
-
       forcesAssociationRunningProtocolVersion OBJECT-TYPE
           SYNTAX      ForcesProtocolVersion
           MAX-ACCESS  read-only
@@ -252,7 +247,6 @@
                   system, and at other times as indicated by the
                   value of forcesAssociationCounterDiscontinuityTime."
           ::= { forcesAssociationEntry 6 }
-
       forcesAssociationHBMsgReceived OBJECT-TYPE
           SYNTAX ZeroBasedCounter32
           MAX-ACCESS read-only
@@ -297,7 +291,6 @@
                   system, and at other times as indicated by the
                   value of forcesAssociationCounterDiscontinuityTime."
           ::= { forcesAssociationEntry 9 }
-
       forcesAssociationCounterDiscontinuityTime OBJECT-TYPE
           SYNTAX TimeStamp
           MAX-ACCESS read-only
@@ -340,7 +333,6 @@
               "Implementation of this group is recommended."
 
           ::= { forcesMibCompliances 1 }
-
 -- Units of conformance
 
       forcesNotificationGroup NOTIFICATION-GROUP
@@ -373,7 +365,6 @@
                   signaling important ForCES events including
                   statistics."
           ::= { forcesMibGroups 3 }
-
       forcesStatsGroup OBJECT-GROUP
           OBJECTS { forcesAssociationTimeUp,
                     forcesAssociationTimeDown,

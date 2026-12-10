@@ -38,7 +38,6 @@ ContentSet CONTENT-TYPE ::= {
  ct-asymmetric-key-package,
  ... -- Expect additional content types --
 }
-
 ct-asymmetric-key-package CONTENT-TYPE ::=
  { AsymmetricKeyPackage IDENTIFIED BY id-ct-KP-aKeyPackage }
 
@@ -87,7 +86,6 @@ Attributes ::= SET OF Attribute { { OneAsymmetricKeyAttributes } }
 OneAsymmetricKeyAttributes ATTRIBUTE ::= {
   ... -- For local profiles
 }
-
 -- An alternate representation that makes full use of ASN.1
 -- constraints follows.  Also note that PUBLIC-KEY needs to be
 -- imported from the new PKIX ASN.1 Algorithm Information module

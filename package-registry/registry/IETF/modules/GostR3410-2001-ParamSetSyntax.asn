@@ -34,7 +34,6 @@ BEGIN
             b INTEGER,  -- 0 < b < p < 2^256
             p INTEGER,  -- 2^254 < p < 2^256
             q INTEGER,  -- 2^254 < q < 2^256
-
             x INTEGER,  -- 0 < x < p < 2^256
             y INTEGER   -- 0 < y < p < 2^256
         }

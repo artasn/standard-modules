@@ -43,7 +43,6 @@ ifExtnsEntry  OBJECT-TYPE
 IfExtnsEntry ::=
         SEQUENCE {
             ifExtnsIfIndex
-
                 INTEGER,
             ifExtnsChipSet
                 OBJECT IDENTIFIER,
@@ -92,7 +91,6 @@ ifExtnsChipSet  OBJECT-TYPE
                 syntactically valid object identifier, and
                 any conformant implementation of ASN.1 and
                 the BER must be able to generate and
-
                 recognize this value."
         ::= { ifExtnsEntry 2 }
 
@@ -141,7 +139,6 @@ ifExtnsMulticastsReceivedOks OBJECT-TYPE
         DESCRIPTION
                "The count of frames successfully received
                 that are directed to an active subnetwork
-
                 or link-layer multicast address (for a MAC
                 layer protocol, this includes both Group and
                 Functional addresses). This does not include
@@ -188,7 +185,6 @@ ifExtnsPromiscuous  OBJECT-TYPE
 --
 -- This group of objects is optional, but if the table is
 -- implemented, all objects in the table must be implemented.
-
 ifExtnsTestTable   OBJECT-TYPE
 
         SYNTAX  SEQUENCE OF IfExtnsTestEntry
@@ -236,7 +232,6 @@ ifExtnsTestIfIndex  OBJECT-TYPE
                 has the same value as the ifIndex object,
                 defined in [4,6], for the same interface."
         ::= { ifExtnsTestEntry 1 }
-
 ifExtnsTestCommunity  OBJECT-TYPE
         SYNTAX  OCTET STRING
         ACCESS  read-only
@@ -285,7 +280,6 @@ ifExtnsTestType  OBJECT-TYPE
                 in progress, in which case the test is
                 aborted.  Writing any other value to this
                 object is only valid when no test is
-
                 currently in progress, in which case the
                 indicated test is initiated.
                     Note that noTest is a syntactically valid
@@ -334,7 +328,6 @@ ifExtnsTestCode  OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
-
                "This object contains a code which contains
                 more specific information on the test result,
                 for example an error-code after a failed
@@ -383,7 +376,6 @@ ifExtnsRcvAddrEntry  OBJECT-TYPE
         DESCRIPTION
                "A list of objects identifying an address
                 for which the system will accept packets/
-
                 frames on a particular interface."
         INDEX  { ifExtnsRcvAddrIfIndex, ifExtnsRcvAddress }
         ::= { ifExtnsRcvAddrTable 1 }
@@ -432,7 +424,6 @@ ifExtnsRcvAddrStatus OBJECT-TYPE
                 valid and will not be deleted by the next
                 restart of the managed system.  Entries
                 having the value volatile(3) are valid
-
                 and exist, but have not been saved, so
                 that will not exist after the next
                 restart of the managed system.  Entries

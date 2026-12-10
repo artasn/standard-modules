@@ -36,7 +36,6 @@ bfdTCStdMib MODULE-IDENTITY
 
        Redistribution and use in source and binary forms, with or
        without modification, is permitted pursuant to, and subject
-
        to the license terms contained in, the Simplified BSD License
        set forth in Section 4.c of the IETF Trust's Legal Provisions
        Relating to IETF Documents
@@ -83,7 +82,6 @@ DESCRIPTION
      1. Implementation uses non-compliant port number for
         valid proprietary reason.
      2. Potential future extension documents.
-
      The value of 0 is a special, reserved value used
      to indicate special conditions and should not be considered
      a valid port number."

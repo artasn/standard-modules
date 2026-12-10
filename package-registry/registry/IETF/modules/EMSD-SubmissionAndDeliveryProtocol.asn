@@ -41,7 +41,6 @@ ub-local-message-nu INTEGER ::= 4096;
 ----------------------
 
 submit ES-OPERATION
-
     ARGUMENT SubmitArgument
     RESULT SubmitResult
     ERRORS
@@ -90,7 +89,6 @@ SubmitResult ::= SEQUENCE
 --------------------------------
 
 deliveryControl ES-OPERATION
-
     ARGUMENT DeliveryControlArgument
     RESULT DeliveryControlResult
     ERRORS
@@ -139,7 +137,6 @@ DeliveryControlResult ::= SEQUENCE
 
   -- Types of messages queued at the EMSD-SA due to
   -- existing restrictions
-
   waiting-messages      [1]   IMPLICIT WaitingMessages DEFAULT { },
 
   -- Content Types of messages queued at the EMSD-SA
@@ -187,7 +184,6 @@ DeliveryVerifyArgument ::= SEQUENCE
   -- at the definition of EMSDMessageId.
   message-id                                      EMSDMessageId
 };
-
 DeliveryVerifyResult ::= SEQUENCE
 {
                          status  DeliveryStatus
@@ -235,7 +231,6 @@ DeliverArgument ::= SEQUENCE
 
   -- Security features
   security                [1]     IMPLICIT   SecurityElement OPTIONAL,
-
   -- SegContentTypementation features for efficient transport
   segment-info                               SegmentInfo OPTIONAL,
 
@@ -284,7 +279,6 @@ SubmissionControlArgument ::= SEQUENCE
 SubmissionControlResult ::= SEQUENCE
 {
   -- Operation types queued at the EMSD-SA due to existing
-
   -- restrictions.
   waiting-operations    [0]   IMPLICIT Operations DEFAULT { }
 
@@ -333,7 +327,6 @@ SubmissionStatus::= ENUMERATED
 --      etc.
 
 getConfiguration ES-OPERATION
-
         ARGUMENT NULL
         RESULT NULL
         ERRORS
@@ -382,7 +375,6 @@ SimpleCredentials ::= SEQUENCE
 
 -- StrongCredentials ::= NULL
 -- for now.
-
 -- ContentIntegrityCheck is a 16-bit checksum of content
 ContentIntegrityCheck ::= INTEGER (0..65535);
 
@@ -430,7 +422,6 @@ protocolViolation  ERROR PARAMETER NULL ::= 7;
 messageError  ERROR PARAMETER NULL ::= 8;
 
 SecurityProblem ::= INTEGER (0..127);
-
 --
 -- EXPORTED Definitions (for use by associated specifications) --
 --
@@ -479,7 +470,6 @@ EMSDLocalMessageId ::= SEQUENCE
 
 EMSDORAddress ::= CHOICE
 {
-
   -- This is the local-format address
   emsd-local-address-format            EMSDAddress,
 

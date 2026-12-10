@@ -44,7 +44,6 @@ BEGIN
   --
   --  Define the base OID for the algorithm identifiers
   --
-
   rsadsi OBJECT IDENTIFIER ::=
        {iso(1) member-body(2) us(840) rsadsi(113549)}
 
@@ -86,7 +85,6 @@ BEGIN
     IS-KEYED-MAC TRUE
     SMIME-CAPS {IDENTIFIED BY id-hmacWithSHA384}
   }
-
   maca-hMAC-SHA512 MAC-ALGORITHM ::= {
     IDENTIFIER id-hmacWithSHA512
     PARAMS TYPE NULL ARE preferredPresent

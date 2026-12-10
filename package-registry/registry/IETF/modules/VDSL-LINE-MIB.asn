@@ -16,7 +16,6 @@ TruthValue                      FROM SNMPv2-TC           -- [RFC2579]
 HCPerfValidIntervals,
 HCPerfInvalidIntervals,
 HCPerfTimeElapsed,
-
 HCPerfIntervalThreshold,
 HCPerfCurrentCount,
 HCPerfIntervalCount             FROM HC-PerfHist-TC-MIB  -- [RFC3705]
@@ -65,7 +64,6 @@ DESCRIPTION
     management communication between them beyond that inherent in
     the low-level VDSL line protocol.  The agent may monitor and
     control this protocol for its needs.
-
     VDSL lines may support optional Fast or Interleaved channels.
     If these are supported, additional entries corresponding to the
     supported channels must be created in the ifTable.  Thus a VDSL
@@ -113,7 +111,6 @@ vdslMibObjects OBJECT IDENTIFIER ::= { vdslLineMib 1 }
 --
 -- textual conventions used in this MIB
 --
-
 VdslLineCodingType ::= TEXTUAL-CONVENTION
     STATUS       current
     DESCRIPTION
@@ -161,7 +158,6 @@ vdslLineTable OBJECT-TYPE
         physical interfaces.  VDSL physical interfaces are
         those ifEntries where ifType is equal to vdsl(97)."
     ::= { vdslMibObjects 1 }
-
 vdslLineEntry OBJECT-TYPE
     SYNTAX       VdslLineEntry
     MAX-ACCESS   not-accessible
@@ -204,7 +200,6 @@ vdslLineType OBJECT-TYPE
     DESCRIPTION
         "Defines the type of VDSL physical line entity that exists,
         by defining whether and how the line is channelized.  If
-
         the line is channelized,  the value will be other than
         noChannel(1).  This object defines which channel type(s)
         are supported.  Defined values are:
@@ -253,7 +248,6 @@ vdslLineAlarmConfProfile OBJECT-TYPE
     ::= { vdslLineEntry 4 }
 
 vdslPhysTable OBJECT-TYPE
-
     SYNTAX       SEQUENCE OF VdslPhysEntry
     MAX-ACCESS   not-accessible
     STATUS       current
@@ -302,7 +296,6 @@ vdslPhysInvSerialNumber OBJECT-TYPE
     STATUS       current
     DESCRIPTION
         "The vendor specific string that identifies the
-
         vendor equipment."
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
     ::= { vdslPhysEntry 2 }
@@ -351,7 +344,6 @@ vdslPhysCurrAtn OBJECT-TYPE
         "Measured difference in the total power transmitted by
         the peer Vtu and the total power received by this Vtu.
         The effective range is 0 to +63.75 dB."
-
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
      ::= { vdslPhysEntry 6 }
 
@@ -399,7 +391,6 @@ vdslPhysCurrStatus OBJECT-TYPE
         6   dataInitFailure      Vtu failure during initialization
                                  due to bit errors corrupting
                                  startup exchange data.
-
         7   configInitFailure    Vtu failure during initialization
                                  due to peer Vtu not able to
                                  support requested configuration.
@@ -448,7 +439,6 @@ vdslPhysCurrLineRate OBJECT-TYPE
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
-
         "Indicates the current data rate in steps of 1000
         bits/second by the Vtu.  This value will be less than
         or equal to vdslPhysCurrAttainableRate.  Note: 1 kbps =
@@ -497,7 +487,6 @@ vdslChanInterleaveDelay OBJECT-TYPE
         Interleave delay applies only to the interleave
         (slow) channel and defines the mapping (relative
         spacing) between subsequent input bytes at the
-
         interleaver input and their placement in the bit
         stream at the interleaver output.  Larger numbers
         provide greater separation between consecutive
@@ -546,7 +535,6 @@ vdslChanCurrTxSlowBurstProtect OBJECT-TYPE
 
 vdslChanCurrTxFastFec OBJECT-TYPE
     SYNTAX       Gauge32 (0..50)
-
     UNITS        "%"
     MAX-ACCESS   read-only
     STATUS       current
@@ -595,7 +583,6 @@ VdslPerfDataEntry ::=
         vdslPerfDataCurr15MinLofs          HCPerfCurrentCount,
         vdslPerfDataCurr15MinLoss          HCPerfCurrentCount,
         vdslPerfDataCurr15MinLprs          HCPerfCurrentCount,
-
         vdslPerfDataCurr15MinLols          HCPerfCurrentCount,
         vdslPerfDataCurr15MinESs           HCPerfCurrentCount,
         vdslPerfDataCurr15MinSESs          HCPerfCurrentCount,
@@ -644,7 +631,6 @@ vdslPerfDataLofs OBJECT-TYPE
         was Loss of Framing."
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
     ::= { vdslPerfDataEntry 3 }
-
 vdslPerfDataLoss OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "seconds"
@@ -693,7 +679,6 @@ vdslPerfDataESs OBJECT-TYPE
 vdslPerfDataSESs OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "seconds"
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
@@ -742,7 +727,6 @@ vdslPerfDataCurr15MinLofs OBJECT-TYPE
         was Loss of Framing."
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
     ::= { vdslPerfDataEntry 12 }
-
 vdslPerfDataCurr15MinLoss OBJECT-TYPE
     SYNTAX       HCPerfCurrentCount
     UNITS        "seconds"
@@ -791,7 +775,6 @@ vdslPerfDataCurr15MinSESs OBJECT-TYPE
     SYNTAX       HCPerfCurrentCount
     UNITS        "seconds"
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
         "Count of Severely Errored Seconds during this interval."
@@ -840,7 +823,6 @@ vdslPerfData1DayInvalidIntervals OBJECT-TYPE
 
 vdslPerfDataCurr1DayTimeElapsed OBJECT-TYPE
     SYNTAX       HCPerfTimeElapsed
-
     UNITS        "seconds"
     MAX-ACCESS   read-only
     STATUS       current
@@ -888,7 +870,6 @@ vdslPerfDataCurr1DayLols OBJECT-TYPE
         "Count of Loss of Link (LOL) Seconds since the beginning
         of the current 1-day interval."
     ::= { vdslPerfDataEntry 26 }
-
 vdslPerfDataCurr1DayESs OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "seconds"
@@ -937,7 +918,6 @@ vdslPerfIntervalTable       OBJECT-TYPE
     DESCRIPTION
         "This table provides one row for each Vtu performance
         data collection interval.  VDSL physical interfaces are
-
         those ifEntries where ifType is equal to vdsl(97)."
     ::= { vdslMibObjects 5 }
 
@@ -986,7 +966,6 @@ vdslPerfIntervalLofs OBJECT-TYPE
         of Framing."
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
     ::= { vdslPerfIntervalEntry 2 }
-
 vdslPerfIntervalLoss OBJECT-TYPE
     SYNTAX       HCPerfIntervalCount
     UNITS        "seconds"
@@ -1035,7 +1014,6 @@ vdslPerfIntervalSESs OBJECT-TYPE
     SYNTAX       HCPerfIntervalCount
     UNITS        "seconds"
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
         "Count of Severely Errored Seconds in the interval."
@@ -1084,7 +1062,6 @@ vdslPerf1DayIntervalEntry OBJECT-TYPE
 
 VdslPerf1DayIntervalEntry ::=
     SEQUENCE
-
     {
     vdslPerf1DayIntervalNumber             Unsigned32,
     vdslPerf1DayIntervalMoniSecs           HCPerfTimeElapsed,
@@ -1133,7 +1110,6 @@ vdslPerf1DayIntervalLofs OBJECT-TYPE
     ::= { vdslPerf1DayIntervalEntry 3 }
 
 vdslPerf1DayIntervalLoss OBJECT-TYPE
-
     SYNTAX       Unsigned32
     UNITS        "seconds"
     MAX-ACCESS   read-only
@@ -1182,7 +1158,6 @@ vdslPerf1DayIntervalSESs OBJECT-TYPE
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
-
          "Count of Severely Errored Seconds (SES) during the 1-day
          interval as measured by vdslPerf1DayIntervalMoniSecs."
     ::= { vdslPerf1DayIntervalEntry 8 }
@@ -1231,7 +1206,6 @@ vdslChanPerfDataEntry OBJECT-TYPE
 
 VdslChanPerfDataEntry ::=
     SEQUENCE
-
         {
         vdslChanValidIntervals         HCPerfValidIntervals,
         vdslChanInvalidIntervals       HCPerfInvalidIntervals,
@@ -1280,7 +1254,6 @@ vdslChanFixedOctets OBJECT-TYPE
 vdslChanBadBlks OBJECT-TYPE
     SYNTAX        ZeroBasedCounter64
     UNITS         "blocks"
-
     MAX-ACCESS    read-only
     STATUS        current
     DESCRIPTION
@@ -1329,7 +1302,6 @@ vdslChan1DayValidIntervals OBJECT-TYPE
 
 vdslChan1DayInvalidIntervals OBJECT-TYPE
     SYNTAX        HCPerfInvalidIntervals
-
     MAX-ACCESS    read-only
     STATUS        current
     DESCRIPTION
@@ -1378,7 +1350,6 @@ vdslChanIntervalTable       OBJECT-TYPE
         collection interval.  VDSL channel interfaces are those
         ifEntries where ifType is equal to interleave(124) or
         fast(125)."
-
     ::= { vdslMibObjects 8 }
 
 vdslChanIntervalEntry OBJECT-TYPE
@@ -1427,7 +1398,6 @@ vdslChanIntervalBadBlks OBJECT-TYPE
     STATUS        current
     DESCRIPTION
         "Count of uncorrectable blocks in this interval."
-
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
     ::= { vdslChanIntervalEntry 3 }
 
@@ -1476,7 +1446,6 @@ vdslChan1DayIntervalMoniSecs OBJECT-TYPE
     UNITS        "seconds"
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION
         "The amount of time in the 1-day interval over which the
         performance monitoring information is actually counted.
@@ -1525,7 +1494,6 @@ vdslLineConfProfileTable OBJECT-TYPE
 
 vdslLineConfProfileEntry OBJECT-TYPE
     SYNTAX         VdslLineConfProfileEntry
-
     MAX-ACCESS     not-accessible
     STATUS         current
     DESCRIPTION
@@ -1574,7 +1542,6 @@ VdslLineConfProfileEntry ::=
         vdslLineConfApplicableStandard     INTEGER,
         vdslLineConfBandPlan               INTEGER,
         vdslLineConfBandPlanFx             Unsigned32,
-
         vdslLineConfBandOptUsage           INTEGER,
         vdslLineConfUpPsdTemplate          INTEGER,
         vdslLineConfDownPsdTemplate        INTEGER,
@@ -1623,7 +1590,6 @@ vdslLineConfDownRateMode OBJECT-TYPE
 
 vdslLineConfUpRateMode OBJECT-TYPE
     SYNTAX       INTEGER
-
                  {
                  manual(1),
                  adaptAtInit(2)
@@ -1672,7 +1638,6 @@ vdslLineConfDownMaxSnrMgn OBJECT-TYPE
         "Specifies the maximum downstream Signal/Noise Margin
         in units of 0.25 dB, for a range of 0 to 31.75 dB."
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
-
     DEFVAL       { 0 }
     ::= { vdslLineConfProfileEntry 6 }
 
@@ -1721,7 +1686,6 @@ vdslLineConfUpMinSnrMgn OBJECT-TYPE
     MAX-ACCESS   read-create
     STATUS       current
     DESCRIPTION
-
         "Specifies the minimum upstream Signal/Noise Margin
         in units of 0.25 dB, for a range of 0 to 31.75 dB."
     REFERENCE    "T1E1.4/2000-009R3, Part 1, common spec"
@@ -1770,7 +1734,6 @@ vdslLineConfDownSlowMaxDataRate OBJECT-TYPE
     UNITS        "kbps"
     MAX-ACCESS   read-create
     STATUS       current
-
     DESCRIPTION
         "Specifies the maximum downstream slow channel
         data rate in steps of 1000 bits/second.
@@ -1819,7 +1782,6 @@ vdslLineConfUpFastMinDataRate OBJECT-TYPE
     DESCRIPTION
         "Specifies the minimum upstream fast channel
         data rate in steps of 1000 bits/second.
-
         The minimum aggregate upstream transmit speed
         of the line can be derived from the sum of minimum
         upstream fast and slow channel data rates."
@@ -1868,7 +1830,6 @@ vdslLineConfUpRateRatio OBJECT-TYPE
     SYNTAX       Unsigned32 (0..100)
     UNITS        "percent"
     MAX-ACCESS   read-create
-
     STATUS       current
     DESCRIPTION
         "For dynamic rate adaptation at startup, the allocation
@@ -1917,7 +1878,6 @@ vdslLineConfDownPboControl OBJECT-TYPE
         PBO control, this object MUST be fixed at disabled(1).
         If auto(2) is selected, the transceiver will automatically
         adjust the power backoff.  If manual(3) is selected,
-
         then the transceiver will use the value from
         vdslLineConfDownPboLevel."
     DEFVAL       { disabled }
@@ -1966,7 +1926,6 @@ vdslLineConfUpPboLevel OBJECT-TYPE
     ::= { vdslLineConfProfileEntry 27 }
 
 vdslLineConfDeploymentScenario OBJECT-TYPE
-
     SYNTAX       INTEGER
                  {
                  fttCab(1),
@@ -2015,7 +1974,6 @@ vdslLineConfApplicableStandard OBJECT-TYPE
                  other(4)
                  }
     MAX-ACCESS   read-create
-
     STATUS       current
     DESCRIPTION
         "The VDSL standard to be used for the line.
@@ -2064,7 +2022,6 @@ vdslLineConfBandPlanFx OBJECT-TYPE
     SYNTAX       Unsigned32 (3750..12000)
     UNITS        "kHz"
     MAX-ACCESS   read-create
-
     STATUS       current
     DESCRIPTION
         "The frequency limit between bands D2 and U2 when
@@ -2112,7 +2069,6 @@ vdslLineConfUpPsdTemplate OBJECT-TYPE
     REFERENCE    "DSL TR-057"
     DEFVAL       { templateMask1 }
     ::= { vdslLineConfProfileEntry 34 }
-
 vdslLineConfDownPsdTemplate OBJECT-TYPE
     SYNTAX       INTEGER
                  {
@@ -2161,7 +2117,6 @@ vdslLineConfHamBandMask OBJECT-TYPE
         40m   3500 kHz            3800 kHz (ETSI); 4000 kHz (ANSI)
         80m   7000 kHz            7100 kHz (ETSI); 7300 kHz (ANSI)
         160m  10100 kHz           10150 kHz
-
         Notching for each standard band can be enabled or disabled
         via the bit mask.
 
@@ -2210,7 +2165,6 @@ vdslLineConfCustomNotch2Start OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "kHz"
     MAX-ACCESS   read-create
-
     STATUS       current
     DESCRIPTION
         "Specifies the start frequency of custom HAM (Handheld
@@ -2259,7 +2213,6 @@ vdslLineConfDownMaxFastFec OBJECT-TYPE
     SYNTAX       Unsigned32 (0..50)
     UNITS        "%"
     MAX-ACCESS   read-create
-
     STATUS       current
     DESCRIPTION
         "This parameter provisions the maximum level of Forward
@@ -2308,7 +2261,6 @@ vdslLineConfLineType OBJECT-TYPE
         according to the value of their ifOperStatus.
 
         Defined values are:
-
         noChannel(1)          -- no channels exist
         fastOnly(2)           -- only fast channel exists
         interleavedOnly(3)    -- only interleaved channel exists
@@ -2356,7 +2308,6 @@ vdslLineAlarmConfProfileTable OBJECT-TYPE
         configuration.  One entry in this table reflects a profile
         defined by a manager which can be used to configure the
         VDSL line alarm thresholds.
-
         Entries in this table MUST be maintained in a
         persistent manner."
     ::= { vdslMibObjects 20 }
@@ -2405,7 +2356,6 @@ vdslLineAlarmConfThresh15MinLofs OBJECT-TYPE
     SYNTAX       HCPerfIntervalThreshold
     UNITS        "seconds"
     MAX-ACCESS   read-create
-
     STATUS       current
     DESCRIPTION
         "This object configures the threshold for the number of
@@ -2454,7 +2404,6 @@ vdslLineAlarmConfThresh15MinLprs OBJECT-TYPE
     ::= { vdslLineAlarmConfProfileEntry 4 }
 
 vdslLineAlarmConfThresh15MinLols OBJECT-TYPE
-
     SYNTAX       HCPerfIntervalThreshold
     UNITS        "seconds"
     MAX-ACCESS   read-create
@@ -2503,7 +2452,6 @@ vdslLineAlarmConfThresh15MinSESs OBJECT-TYPE
          generated.  No more than one notification will be sent
          per interval."
     DEFVAL       { 0 }
-
     ::= { vdslLineAlarmConfProfileEntry 7 }
 
 vdslLineAlarmConfThresh15MinUASs OBJECT-TYPE
@@ -2551,7 +2499,6 @@ vdslLineAlarmConfProfRowStatus OBJECT-TYPE
 
         An 'active' profile may be modified at any time."
     ::= { vdslLineAlarmConfProfileEntry 10 }
-
 -- Notification definitions
 
 vdslNotifications OBJECT IDENTIFIER ::= { vdslLineMib 0 }
@@ -2600,7 +2547,6 @@ vdslPerfESsThreshNotification NOTIFICATION-TYPE
     OBJECTS       {
                   vdslPerfDataCurr15MinESs
                   }
-
     STATUS        current
     DESCRIPTION
         "Errored Seconds 15-minute interval threshold
@@ -2649,7 +2595,6 @@ vdslDownMinSnrMgnNotification NOTIFICATION-TYPE
         vdslLineConfDownMinSnrMgn.  The object vdslPhysCurrSnrMgn
         will contain the Signal to Noise margin as measured by
         the VTU-R."
-
     ::= { vdslNotifications 9 }
 
 vdslUpMaxSnrMgnNotification NOTIFICATION-TYPE
@@ -2697,7 +2642,6 @@ vdslLineMibCompliance MODULE-COMPLIANCE
     DESCRIPTION
         "The compliance statement for SNMP entities which
         manage VDSL interfaces."
-
     MODULE  -- this module
     MANDATORY-GROUPS
         {
@@ -2746,7 +2690,6 @@ vdslLineMibCompliance MODULE-COMPLIANCE
             vdslPerfDataCurr15MinLols,
             vdslPerfDataCurr15MinESs,
             vdslPerfDataCurr15MinSESs,
-
             vdslPerfDataCurr15MinUASs,
             vdslPerfDataCurr15MinInits,
             vdslPerfData1DayValidIntervals,
@@ -2795,7 +2738,6 @@ vdslLineMibCompliance MODULE-COMPLIANCE
             vdslChan1DayIntervalFixedOctets,
             vdslChan1DayIntervalBadBlks,
             vdslLineConfDownRateMode,
-
             vdslLineConfUpRateMode,
             vdslLineConfDownMaxPwr,
             vdslLineConfUpMaxPwr,
@@ -2844,7 +2786,6 @@ vdslLineMibCompliance MODULE-COMPLIANCE
             vdslLineAlarmConfThresh15MinLoss,
             vdslLineAlarmConfThresh15MinLprs,
             vdslLineAlarmConfThresh15MinLols,
-
             vdslLineAlarmConfThresh15MinESs,
             vdslLineAlarmConfThresh15MinSESs,
             vdslLineAlarmConfThresh15MinUASs,

@@ -29,7 +29,6 @@
      IANAbfdSessStateTC, IANAbfdSessAuthenticationTypeTC,
      IANAbfdSessAuthenticationKeyTC
          FROM IANA-BFD-TC-STD-MIB;
-
  bfdMIB MODULE-IDENTITY
      LAST-UPDATED "201408120000Z" -- 12 August 2014 00:00:00 GMT
      ORGANIZATION "IETF Bidirectional Forwarding Detection
@@ -76,7 +75,6 @@
  bfdConformance   OBJECT IDENTIFIER ::= { bfdMIB 2 }
 
  bfdScalarObjects OBJECT IDENTIFIER ::= { bfdObjects 1 }
-
 -- BFD General Variables
 -- These parameters apply globally to the system's
 -- BFD process.
@@ -122,7 +120,6 @@
           the emission of bfdSessUp and bfdSessDown
           notifications; otherwise, these notifications are not
           emitted."
-
      REFERENCE
          "See also RFC 3413, Simple Network Management Protocol (SNMP)
           Applications, for explanation that
@@ -171,7 +168,6 @@
      bfdSessVersionNumber            Unsigned32,
      bfdSessType                     IANAbfdSessTypeTC,
      bfdSessDiscriminator            Unsigned32,
-
      bfdSessRemoteDiscr              Unsigned32,
      bfdSessDestinationUdpPort       BfdCtrlDestPortNumberTC,
      bfdSessSourceUdpPort            BfdCtrlSourcePortNumberTC,
@@ -217,7 +213,6 @@
           should obtain new values for row creation in this
           table by reading bfdSessIndexNext."
      ::= { bfdSessEntry 1 }
-
  bfdSessVersionNumber OBJECT-TYPE
      SYNTAX     Unsigned32 (0..7)
      MAX-ACCESS read-create
@@ -262,7 +257,6 @@
          "Section 6.8.6 of RFC 5880, Bidirectional
           Forwarding Detection (BFD)."
      ::= { bfdSessEntry 5 }
-
  bfdSessDestinationUdpPort OBJECT-TYPE
      SYNTAX     BfdCtrlDestPortNumberTC
      MAX-ACCESS read-create
@@ -311,7 +305,6 @@
                          down(4)
                 }
      MAX-ACCESS read-create
-
      STATUS     current
      DESCRIPTION
          "Denotes the desired operational status of the BFD session.
@@ -359,7 +352,6 @@
      DESCRIPTION
          "Configured BFD session state."
      ::= { bfdSessEntry 11 }
-
  bfdSessRemoteHeardFlag OBJECT-TYPE
      SYNTAX     TruthValue
      MAX-ACCESS read-only
@@ -406,7 +398,6 @@
           Demand mode or false(2) if not."
      DEFVAL { false }
      ::= { bfdSessEntry 15 }
-
  bfdSessControlPlaneIndepFlag OBJECT-TYPE
      SYNTAX     TruthValue
      MAX-ACCESS read-create
@@ -455,7 +446,6 @@
           the outgoing interface, or when the BFD session is not
           associated with a specific interface.  If any other
           unsupported values are attempted in a set operation, the
-
           agent MUST return an inconsistentValue error."
    ::= { bfdSessEntry 19 }
 
@@ -502,7 +492,6 @@
          "Setting the value of this object to false(2) will disable
           GTSM protection of the BFD session.  GTSM MUST be enabled
           on a singleHop(1) session if no authentication is in use."
-
      REFERENCE
         "RFC 5082, The Generalized TTL Security Mechanism (GTSM).
          Section 5 of RFC 5881, Bidirectional Forwarding Detection
@@ -551,7 +540,6 @@
      SYNTAX     BfdIntervalTC
      MAX-ACCESS read-create
      STATUS     current
-
      DESCRIPTION
          "This object specifies the minimum interval, in
           microseconds, between received BFD Control packets the
@@ -600,7 +588,6 @@
      DESCRIPTION
          "This object specifies the negotiated interval, in
           microseconds, that the local system is transmitting
-
           BFD Echo packets.  The value is expected to be zero if
           the sessions are not running in Echo mode."
      ::= { bfdSessEntry 30 }
@@ -647,7 +634,6 @@
           Detection (BFD)."
      DEFVAL { noAuthentication }
      ::= { bfdSessEntry 33 }
-
  bfdSessAuthenticationKeyID OBJECT-TYPE
      SYNTAX     Integer32 (-1 | 0..255)
      MAX-ACCESS read-create
@@ -696,7 +682,6 @@
      SYNTAX     RowStatus
      MAX-ACCESS read-create
      STATUS     current
-
      DESCRIPTION
          "This variable is used to create, modify, and/or
           delete a row in this table.  When a row in this
@@ -745,7 +730,6 @@
     -- High Capacity Counters
     bfdSessPerfCtrlPktInHC         Counter64,
     bfdSessPerfCtrlPktOutHC        Counter64,
-
     bfdSessPerfCtrlPktDropHC       Counter64,
     bfdSessPerfEchoPktInHC         Counter64,
     bfdSessPerfEchoPktOutHC        Counter64,
@@ -794,7 +778,6 @@
  bfdSessPerfCtrlPktDropLastTime OBJECT-TYPE
      SYNTAX     TimeStamp
      MAX-ACCESS read-only
-
      STATUS     current
      DESCRIPTION
          "The value of sysUpTime on the most recent occasion at
@@ -841,7 +824,6 @@
           bfdSessPerfEchoPktDropHC if supported, and MUST do so
           with the rules spelled out in RFC 2863."
      ::= { bfdSessPerfEntry 7 }
-
  bfdSessPerfEchoPktDropLastTime OBJECT-TYPE
      SYNTAX     TimeStamp
      MAX-ACCESS read-only
@@ -888,7 +870,6 @@
      SYNTAX     Counter32
      MAX-ACCESS read-only
      STATUS     current
-
      DESCRIPTION
          "The number of times this session has gone into the Up
           state since the system last rebooted."
@@ -936,7 +917,6 @@
           bfdSessPerfCtrlPktOut, and MUST do so with
           the rules spelled out in RFC 2863."
      ::= { bfdSessPerfEntry 15 }
-
  bfdSessPerfCtrlPktDropHC OBJECT-TYPE
      SYNTAX     Counter64
      MAX-ACCESS read-only
@@ -985,7 +965,6 @@
          "This value represents the total number of BFD Echo
           messages received for this BFD session yet dropped
           for being invalid.
-
           The least significant 32 bits MUST be equal to
           bfdSessPerfEchoPktDrop, and MUST do so with
           the rules spelled out in RFC 2863."
@@ -1034,7 +1013,6 @@
      SYNTAX     SEQUENCE OF BfdSessIpMapEntry
      MAX-ACCESS not-accessible
      STATUS     current
-
      DESCRIPTION
          "The BFD Session IP Mapping Table maps given
           bfdSessInterface, bfdSessSrcAddrType, bfdSessSrcAddr,
@@ -1082,7 +1060,6 @@
          bfdSessDiag  -- high range value
      }
      STATUS     current
-
      DESCRIPTION
          "This notification is generated when the
           bfdSessState object for one or more contiguous
@@ -1131,7 +1108,6 @@
           issued for just a single bfdSessEntry, then
           the instance identifier (and values) of the two
           bfdSessDiag objects MUST be identical."
-
      ::= { bfdNotifications 2 }
 
 -- Module compliance.
@@ -1180,7 +1156,6 @@
      OBJECT       bfdSessDstAddrType
      SYNTAX       InetAddressType { unknown(0), ipv4(1),
                                     ipv6(2), ipv6z(4) }
-
      DESCRIPTION  "Only unknown(0), ipv4(1), ipv6(2), and ipv6z(4)
                    support are required. ipv4z(3) is not required,
                    and dns(16) is not allowed."
@@ -1227,7 +1202,6 @@
      OBJECT       bfdSessType
      MIN-ACCESS   read-only
      DESCRIPTION  "Write access is not required."
-
      OBJECT       bfdSessDiscriminator
      MIN-ACCESS   read-only
      DESCRIPTION  "Write access is not required."
@@ -1275,7 +1249,6 @@
      DESCRIPTION  "Only unknown(0), ipv4(1), ipv6(2), and ipv6z(4)
                    support are required. ipv4z(3) is not required,
                    and dns(16) is not allowed."
-
      OBJECT       bfdSessSrcAddr
      SYNTAX       InetAddress (SIZE (0|4|16|20))
      MIN-ACCESS   read-only
@@ -1323,7 +1296,6 @@
      OBJECT       bfdSessAuthPresFlag
      MIN-ACCESS   read-only
      DESCRIPTION  "Write access is not required."
-
      OBJECT       bfdSessAuthenticationType
      MIN-ACCESS   read-only
      DESCRIPTION  "Write access is not required."
@@ -1372,7 +1344,6 @@
          bfdSessSrcAddr,
          bfdSessDstAddrType,
          bfdSessDstAddr,
-
          bfdSessGTSM,
          bfdSessGTSMTTL,
          bfdSessDesiredMinTxInterval,
@@ -1421,7 +1392,6 @@
          bfdSessUpTime,
          bfdSessPerfLastSessDownTime,
          bfdSessPerfLastCommLostDiag,
-
          bfdSessPerfSessUpCount,
          bfdSessPerfDiscTime
      }

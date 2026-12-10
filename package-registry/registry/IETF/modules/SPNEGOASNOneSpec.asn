@@ -44,7 +44,6 @@ ContextFlags ::= BIT STRING {
     replayFlag      (2),
     sequenceFlag    (3),
     anonFlag        (4),
-
     confFlag        (5),
     integFlag       (6)
 } (SIZE (32))

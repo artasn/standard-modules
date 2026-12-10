@@ -39,7 +39,6 @@ revocationChallenge ATTRIBUTE ::= {
    COUNTS MIN 1 MAX 1
    IDENTIFIED BY id-aa-revocationChallenge
 }
-
 ub-aa-est-identity-linking INTEGER ::= 255
 id-aa-estIdentityLinking OBJECT IDENTIFIER ::= {
    iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)

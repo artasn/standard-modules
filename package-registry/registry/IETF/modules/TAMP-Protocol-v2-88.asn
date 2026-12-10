@@ -21,7 +21,6 @@ IMPORTS
       { iso(1) identified-organization(3) dod(6) internet(1)
         security(5) mechanisms(5) pkix(7) id-mod(0)
         id-pkix1-implicit(19) } ;
-
 -- Object Identifier Arc for TAMP Message Content Types
 
 id-tamp OBJECT IDENTIFIER ::= { joint-iso-ccitt(2) country(16)
@@ -68,7 +67,6 @@ HardwareSerialEntry ::= CHOICE {
   block           SEQUENCE {
     low             OCTET STRING,
     high            OCTET STRING } }
-
 CommunityIdentifierList ::= SEQUENCE SIZE (0..MAX) OF Community
 
 Community ::= OBJECT IDENTIFIER
@@ -112,7 +110,6 @@ TAMPSequenceNumbers ::= SEQUENCE SIZE (1..MAX) OF
 -- Trust Anchor Update Message
 
 id-ct-TAMP-update OBJECT IDENTIFIER ::= { id-tamp 3 }
-
 TAMPUpdate ::= SEQUENCE {
   version  [0] TAMPVersion DEFAULT v2,
   terse    [1] TerseOrVerbose DEFAULT verbose,
@@ -161,7 +158,6 @@ UpdateConfirm ::= CHOICE {
 TerseUpdateConfirm ::= StatusCodeList
 
 StatusCodeList ::= SEQUENCE SIZE (1..MAX) OF StatusCode
-
 VerboseUpdateConfirm ::= SEQUENCE {
   status          StatusCodeList,
   taInfo          TrustAnchorChoiceList,
@@ -205,7 +201,6 @@ VerboseApexUpdateConfirm ::= SEQUENCE {
 -- Community Update Message
 
 id-ct-TAMP-communityUpdate OBJECT IDENTIFIER ::= { id-tamp 7 }
-
 TAMPCommunityUpdate ::= SEQUENCE {
   version         [0] TAMPVersion DEFAULT v2,
   terse           [1] TerseOrVerbose DEFAULT verbose,
@@ -252,7 +247,6 @@ SequenceNumberAdjustConfirm ::= SEQUENCE {
   version         [0] TAMPVersion DEFAULT v2,
   adjust          TAMPMsgRef,
   status          StatusCode }
-
 -- TAMP Error Message
 
 id-ct-TAMP-error OBJECT IDENTIFIER ::= { id-tamp 9 }
@@ -301,7 +295,6 @@ StatusCode ::= ENUMERATED {
   missingPolicySet                  (32),
   revokedCertificate                (33),
   unsupportedTrustAnchorFormat      (34),
-
   improperTAChange                  (35),
   malformed                         (36),
   cmsError                          (37),

@@ -44,7 +44,6 @@
 
                         Tel: +81-22-217-5454
                      E-mail: koide@shiratori.riec.tohoku.ac.jp
-
                              Sri Gundavelli
                      Postal: Cisco Systems
                              170 W.Tasman Drive,
@@ -92,7 +91,6 @@
     mip6MnRegistration       OBJECT IDENTIFIER ::= { mip6Mn 3 }
 
     mip6CnSystem             OBJECT IDENTIFIER ::= { mip6Cn 1 }
-
     mip6CnStats              OBJECT IDENTIFIER ::= { mip6Cn 2 }
 
     mip6HaAdvertisement      OBJECT IDENTIFIER ::= { mip6Ha 1 }
@@ -124,7 +122,6 @@
                    expiredNonces                   (11), --(Code 138)
                    registrationTypeChangeDisallowed(12)  --(Code 139)
                   }
-
     mip6Capabilities OBJECT-TYPE
         SYNTAX      BITS {
                          mobileNode         (0),
@@ -165,7 +162,6 @@
 
 
     -- mip6BindingCache
-
      mip6BindingCacheTable OBJECT-TYPE
         SYNTAX      SEQUENCE OF Mip6BindingCacheEntry
         MAX-ACCESS  not-accessible
@@ -202,7 +198,6 @@
                 "
         INDEX  { mip6BindingHomeAddressType, mip6BindingHomeAddress }
         ::= { mip6BindingCacheTable 1 }
-
      Mip6BindingCacheEntry ::=
         SEQUENCE {
          mip6BindingHomeAddressType   InetAddressType,
@@ -246,7 +241,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.1"
         ::= { mip6BindingCacheEntry 2 }
-
     mip6BindingCOAType   OBJECT-TYPE
         SYNTAX      InetAddressType
         MAX-ACCESS  read-only
@@ -294,7 +288,6 @@
                  for this registration.
                 "
         ::= { mip6BindingCacheEntry 6 }
-
     mip6BindingTimeRemaining OBJECT-TYPE
         SYNTAX      Gauge32
         UNITS       "seconds"
@@ -334,7 +327,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.1, 9.5.1"
         ::= { mip6BindingCacheEntry 9 }
-
      mip6BindingUsageTS OBJECT-TYPE
         SYNTAX      DateAndTime
         MAX-ACCESS  read-only
@@ -382,7 +374,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.1"
         ::= { mip6BindingCacheEntry 12 }
-
     -- mip6BindingHistory
     -- Once the lifetime expires an entry will be removed from the
     -- Binding Cache.
@@ -418,7 +409,6 @@
                   mip6BindingHstHomeAddress ,
                   mip6BindingHstIndex}
         ::= { mip6BindingHistoryTable 1 }
-
      Mip6BindingHistoryEntry ::=
         SEQUENCE {
          mip6BindingHstHomeAddressType   InetAddressType,
@@ -466,7 +456,6 @@
                  HomeAddress.  It should be monotonically increasing.
                  It may wrap after reaching its max value."
         ::= { mip6BindingHistoryEntry 3 }
-
     mip6BindingHstCOAType   OBJECT-TYPE
         SYNTAX      InetAddressType
         MAX-ACCESS  read-only
@@ -509,7 +498,6 @@
                 "The timestamp when this Binding Cache entry expired.
                 "
         ::= { mip6BindingHistoryEntry 7 }
-
      mip6BindingHstHomeRegn OBJECT-TYPE
         SYNTAX      TruthValue
         MAX-ACCESS  read-only
@@ -555,7 +543,6 @@
      mip6TotalTraffic OBJECT IDENTIFIER ::= { mip6Stats 1 }
     --  REFERENCE
     --             "RFC 3775 : Section 4.1, 6.3, 6.4"
-
      mip6InOctets  OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -600,7 +587,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6TotalTraffic 2 }
-
      mip6InPkts    OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -645,7 +631,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6TotalTraffic 4 }
-
      mip6OutOctets  OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -690,7 +675,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6TotalTraffic 6 }
-
      mip6OutPkts    OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -735,7 +719,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6TotalTraffic 8 }
-
      mip6CounterDiscontinuityTime OBJECT-TYPE
         SYNTAX      TimeStamp
         MAX-ACCESS  read-only
@@ -781,7 +764,6 @@
                 "
         INDEX  { mip6BindingHomeAddressType, mip6BindingHomeAddress }
         ::= { mip6NodeTrafficTable 1 }
-
      Mip6NodeTrafficEntry ::=
         SEQUENCE {
               mip6NodeInOctets             Counter32,
@@ -816,7 +798,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6NodeTrafficEntry 1 }
-
      mip6HCNodeInOctets  OBJECT-TYPE
         SYNTAX      Counter64
         MAX-ACCESS  read-only
@@ -861,7 +842,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6NodeTrafficEntry 3 }
-
      mip6HCNodeInPkts    OBJECT-TYPE
         SYNTAX      Counter64
         MAX-ACCESS  read-only
@@ -903,7 +883,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6NodeTrafficEntry 5 }
-
      mip6HCNodeOutOctets  OBJECT-TYPE
         SYNTAX      Counter64
         MAX-ACCESS  read-only
@@ -944,7 +923,6 @@
         REFERENCE
                    "RFC 3775 : Section 6.1, 6.3, 6.4, 10.4.5"
         ::= { mip6NodeTrafficEntry 7 }
-
      mip6HCNodeOutPkts    OBJECT-TYPE
         SYNTAX      Counter64
         MAX-ACCESS  read-only
@@ -993,7 +971,6 @@
                  home addresses pertaining to the mobile node.
                 "
         ::= { mip6MnSystem 1 }
-
      mip6MnHomeAddressEntry OBJECT-TYPE
         SYNTAX      Mip6MnHomeAddressEntry
         MAX-ACCESS  not-accessible
@@ -1026,7 +1003,6 @@
                  follows.
                 "
         ::= { mip6MnHomeAddressEntry 1 }
-
     mip6MnHomeAddress OBJECT-TYPE
         SYNTAX      InetAddress
         MAX-ACCESS  not-accessible
@@ -1075,7 +1051,6 @@
                                 registration ack is pending.
                 "
         ::= { mip6MnHomeAddressEntry 3 }
-
     -- Mobile Node Discovery and Advertisement Group Counters
 
     mip6MnDiscoveryRequests OBJECT-TYPE
@@ -1109,7 +1084,6 @@
         REFERENCE
                 "RFC 3775 : Section 10.5, 11.4.1"
            ::= { mip6MnConf 2 }
-
     mip6MnDiscoveryTimeouts OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1141,7 +1115,6 @@
         REFERENCE
                 "RFC 3775 : Section 10.5, 11.4.2"
            ::= { mip6MnConf 4 }
-
     mip6MnPrefixAdvsRecd OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1175,7 +1148,6 @@
         REFERENCE
                 "RFC 3775 : Section 10.6, 11.4.3"
         ::= { mip6MnConf 6 }
-
     mip6MnMovedToFN OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1215,7 +1187,6 @@
     -- Mobile Node Registration Group
 
     -- Registration table of mobile node
-
     mip6MnBLTable OBJECT-TYPE
         SYNTAX      SEQUENCE OF Mip6MnBLEntry
         MAX-ACCESS  not-accessible
@@ -1255,7 +1226,6 @@
                 mip6MnBLNodeAddress
               }
         ::= { mip6MnBLTable 1 }
-
     Mip6MnBLEntry ::= SEQUENCE {
         mip6MnBLNodeAddressType   InetAddressType,
         mip6MnBLNodeAddress       InetAddress,
@@ -1298,7 +1268,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.1"
         ::= { mip6MnBLEntry 2 }
-
     mip6MnBLCOAType OBJECT-TYPE
         SYNTAX      InetAddressType
         MAX-ACCESS  read-only
@@ -1336,7 +1305,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.1"
         ::= { mip6MnBLEntry 5 }
-
     mip6MnBLLifeTimeGranted OBJECT-TYPE
         SYNTAX      Unsigned32
         UNITS       "seconds"
@@ -1377,7 +1345,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.1"
         ::= { mip6MnBLEntry 8 }
-
     mip6MnBLAccepted OBJECT-TYPE
         SYNTAX      TruthValue
         MAX-ACCESS  read-only
@@ -1415,7 +1382,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.1"
         ::= { mip6MnBLEntry 11 }
-
     mip6MnBLDontSendBUFlag OBJECT-TYPE
         SYNTAX      TruthValue
         MAX-ACCESS  read-only
@@ -1458,7 +1424,6 @@
         REFERENCE
                 "RFC 3775 : Section 4.2, 6.1"
         ::= {  mip6MnRegnCounters 1 }
-
     mip6MnMobilityMessagesRecd OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1494,7 +1459,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.7.1"
         ::= {  mip6MnRegnCounters 3 }
-
     mip6MnBUAcksFromHA  OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1542,7 +1506,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.7.3"
         ::= {  mip6MnRegnCounters 6 }
-
     mip6MnBindingErrorsFromCN OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1576,7 +1539,6 @@
         REFERENCE
                 "RFC 3775 : Section 11.3.5"
         ::= {  mip6MnRegnCounters 8 }
-
     mip6MnBRRequestsRecd OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1612,7 +1574,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.4.1"
         ::= { mip6CnGlobalStats 1 }
-
     mip6CnHomeTestsSent      OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1660,7 +1621,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.4.4"
         ::= { mip6CnGlobalStats 4 }
-
     mip6CnBUsRecd     OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1709,7 +1669,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.5.5"
         ::= { mip6CnGlobalStats 7 }
-
      mip6CnBindingErrors OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1744,7 +1703,6 @@
         REFERENCE
                 "RFC 3775 : Section 9.5.1, 9.5.4"
         ::= { mip6CnGlobalStats 9 }
-
     mip6CnBUsRejected   OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1783,7 +1741,6 @@
         REFERENCE
                 "RFC 3775 : Section 6.1.8"
         ::= { mip6CnGlobalStats 11 }
-
     mip6CnInsufficientResource OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1819,7 +1776,6 @@
         REFERENCE
                 "RFC 3775 : Section 10.3.1"
         ::= { mip6CnGlobalStats 13 }
-
     mip6CnSeqNumberOutOfWindow OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1855,7 +1811,6 @@
         REFERENCE
                 "RFC 3775 : Section 6.1.8, 9.5.1"
         ::= { mip6CnGlobalStats 15 }
-
     mip6CnExpiredCareOfNonceIndex OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1893,7 +1848,6 @@
         REFERENCE
                 "RFC 3775 : Section 6.1.8, 9.5.1"
         ::= { mip6CnGlobalStats 17 }
-
     mip6CnRegTypeChangeDisallowed OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -1926,7 +1880,6 @@
         DESCRIPTION
                 "A table containing each mobile ."
         ::= { mip6CnStats 2 }
-
     mip6CnCounterEntry OBJECT-TYPE
         SYNTAX      Mip6CnCounterEntry
         MAX-ACCESS  not-accessible
@@ -1973,7 +1926,6 @@
                  mip6CnCtrDiscontinuityTime.
                 "
         ::= { mip6CnCounterEntry 1 }
-
     mip6CnBURequestsRejected     OBJECT-TYPE
                                       -- (Code 128 through Code 159)
         SYNTAX      Counter32
@@ -2014,7 +1966,6 @@
                  corresponding Binding Cache entry was updated.
                 "
         ::= { mip6CnCounterEntry 4 }
-
     mip6CnBURejectionTime   OBJECT-TYPE
         SYNTAX      DateAndTime
         MAX-ACCESS  read-only
@@ -2062,7 +2013,6 @@
         ::= { mip6CnCounterEntry 7 }
 
     -- Home agent group
-
     mip6HaAdvsRecd OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2111,7 +2061,6 @@
                 home agent service is advertised.
                 It is RECOMMENDED that the last written values
                 of the objects in the conceptual rows of this
-
                 table will remain unchanged across reboots of
                 the managed entity provided that the interfaces
                 have not been renumbered after the reboot.
@@ -2154,7 +2103,6 @@
         REFERENCE
                 "RFC 3775 : Section 7.4, 8.4"
         ::= { mip6HaConfEntry 1 }
-
     mip6HaAdvLifetime   OBJECT-TYPE
         SYNTAX      Integer32 (1..65535)
         UNITS       "seconds"
@@ -2191,7 +2139,6 @@
         REFERENCE
                 "RFC 3775 : Section 8.4"
         ::= { mip6HaConfEntry 3}
-
     mip6HaPrefixSolicitation   OBJECT-TYPE
         SYNTAX      INTEGER { enabled(1), disabled(2) }
         MAX-ACCESS  read-write
@@ -2240,7 +2187,6 @@
         REFERENCE
                 "RFC 3775 : Section 10.4.3"
         ::= { mip6HaConfEntry 5}
-
     -- Registration Group counters HA
 
     mip6HaGlobalStats OBJECT IDENTIFIER ::= { mip6HaStats 1 }
@@ -2277,7 +2223,6 @@
          REFERENCE
                    "RFC 3775 : Section 5.2.5"
         ::= { mip6HaGlobalStats 2 }
-
     mip6HaBUsRecd     OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2326,7 +2271,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.1"
         ::= { mip6HaGlobalStats 5 }
-
     mip6HaBUsAccepted   OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2359,7 +2303,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.1"
         ::= { mip6HaGlobalStats 7 }
-
     mip6HaReasonUnspecified OBJECT-TYPE               -- (Code 128)
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2395,7 +2338,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.1"
         ::= { mip6HaGlobalStats 9 }
-
     mip6HaInsufficientResource OBJECT-TYPE            -- (Code 130)
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2431,7 +2373,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.1"
         ::= { mip6HaGlobalStats 11 }
-
     mip6HaNotHomeSubnet OBJECT-TYPE                   -- (Code 132)
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2467,7 +2408,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.2"
         ::= { mip6HaGlobalStats 13 }
-
     mip6HaDupAddrDetectionFailed OBJECT-TYPE       -- (Code 134)
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2503,7 +2443,6 @@
            REFERENCE
                    "RFC 3775 : Section 9.5.1"
         ::= { mip6HaGlobalStats 15 }
-
     mip6HaExpiredHomeNonceIndex OBJECT-TYPE           -- (Code 136)
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2544,7 +2483,6 @@
         ::= { mip6HaGlobalStats 17 }
 
     -- Home agent registration Counters per node
-
     mip6HaCounterTable OBJECT-TYPE
         SYNTAX      SEQUENCE OF Mip6HaCounterEntry
         MAX-ACCESS  not-accessible
@@ -2583,7 +2521,6 @@
         mip6HaRecentBURejectionCode    Mip6BURequestRejectionCode,
         mip6HaCtrDiscontinuityTime     TimeStamp
         }
-
     mip6HaBURequestsAccepted OBJECT-TYPE
         SYNTAX      Counter32
         MAX-ACCESS  read-only
@@ -2632,7 +2569,6 @@
                  accepted by the home agent for this mobile node.
                 "
         ::= { mip6HaCounterEntry 4 }
-
     mip6HaBURejectionTime  OBJECT-TYPE
         SYNTAX      DateAndTime
         MAX-ACCESS  read-only
@@ -2678,7 +2614,6 @@
         ::= { mip6HaCounterEntry 7 }
 
     -- Home Agent List Table
-
     mip6HaListTable OBJECT-TYPE
         SYNTAX      SEQUENCE OF Mip6HaListEntry
         MAX-ACCESS  not-accessible
@@ -2727,7 +2662,6 @@
         mip6HaRecvLifeTime              Gauge32,
         mip6HaRecvTimeStamp             DateAndTime
         }
-
     mip6HaLinkLocalAddressType  OBJECT-TYPE
         SYNTAX      InetAddressType
         MAX-ACCESS  not-accessible
@@ -2769,7 +2703,6 @@
         REFERENCE
                 "RFC 3775 : Section 10.1"
         ::= { mip6HaListEntry 3 }
-
    mip6HaRecvLifeTime       OBJECT-TYPE
         SYNTAX      Gauge32
         MAX-ACCESS  read-only
@@ -2807,7 +2740,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.1"
         ::= { mip6HaAdvertisement 5 }
-
     mip6HaGlAddrEntry  OBJECT-TYPE
         SYNTAX      Mip6HaGlAddrEntry
         MAX-ACCESS  not-accessible
@@ -2850,7 +2782,6 @@
         mip6HaGaGlobalAddressType      InetAddressType,
         mip6HaGaGlobalAddress          InetAddress
     }
-
     mip6HaGaAddrSeqNo  OBJECT-TYPE
         SYNTAX      Integer32 (1..1024)
         MAX-ACCESS  not-accessible
@@ -2890,7 +2821,6 @@
 --
 -- Notifications
 --
-
     mip6MnRegistered NOTIFICATION-TYPE
         OBJECTS   {
                     mip6BindingTimeRegistered,
@@ -2933,7 +2863,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.2"
         ::= { mip6Notifications 2 }
-
     mip6MnCOAChanged NOTIFICATION-TYPE
         OBJECTS   {
                     mip6BindingTimeRegistered,
@@ -2981,7 +2910,6 @@
            REFERENCE
                    "RFC 3775 : Section 10.3.2"
         ::= { mip6Notifications 4 }
-
     mip6MnBindingExpiredAtCN NOTIFICATION-TYPE
         OBJECTS   {
                     mip6BindingTimeRegistered,
@@ -3000,7 +2928,6 @@
                  in the mip6BindingCacheTable.
                 "
         ::= { mip6Notifications 5 }
-
     -- Conformance information
    mip6Groups      OBJECT IDENTIFIER ::= { mip6Conformance 1 }
    mip6Compliances OBJECT IDENTIFIER ::= { mip6Conformance 2 }
@@ -3036,7 +2963,6 @@
                   Binding Cache.
                 "
         ::= { mip6Groups 2 }
-
    mip6BindingHstGroup    OBJECT-GROUP
         OBJECTS {
                   mip6BindingHstCOAType,
@@ -3073,7 +2999,6 @@
                   total MIPv6 traffic.
                 "
         ::= { mip6Groups 4 }
-
    mip6NodeTrafficGroup    OBJECT-GROUP
         OBJECTS {
                   mip6NodeInOctets,
@@ -3122,7 +3047,6 @@
                   mobile node.
                 "
         ::= { mip6Groups 7 }
-
    mip6MnRegistrationGroup  OBJECT-GROUP
         OBJECTS {
                   mip6MnBLCOAType,
@@ -3154,7 +3078,6 @@
                   the registration statistics for the mobile node.
                 "
         ::= { mip6Groups 8 }
-
    mip6CnStatsGroup   OBJECT-GROUP
         OBJECTS {
                   mip6CnBURequestsAccepted,
@@ -3192,7 +3115,6 @@
                   statistics for the home agent.
                 "
         ::= { mip6Groups 10 }
-
     mip6HaListGroup   OBJECT-GROUP
         OBJECTS {
                   mip6HaPreference,
@@ -3225,7 +3147,6 @@
                   registration-related statistics on the home agent.
                 "
         ::= { mip6Groups 12 }
-
     mip6CnGlobalStatsGroup   OBJECT-GROUP
         OBJECTS {
                   mip6CnHomeTestInitsRecd,
@@ -3254,7 +3175,6 @@
                   a correspondent node.
                 "
         ::= { mip6Groups 13 }
-
     mip6HaGlobalStatsGroup   OBJECT-GROUP
         OBJECTS {
                   mip6HaHomeTestInitsRecd,
@@ -3294,7 +3214,6 @@
                  Binding Cache.
                 "
         ::= { mip6Groups 15 }
-
     mip6NotificationGroup   NOTIFICATION-GROUP
         NOTIFICATIONS {
                  mip6MnRegistered,
@@ -3314,7 +3233,6 @@
 
 
     -- Compliance statements
-
    mip6CoreCompliance MODULE-COMPLIANCE
         STATUS  current
         DESCRIPTION
@@ -3358,7 +3276,6 @@
                                mip6TotalTrafficGroup
                                 }
         ::= { mip6Compliances 2 }
-
    mip6Compliance3 MODULE-COMPLIANCE
         STATUS  current
         DESCRIPTION
@@ -3407,7 +3324,6 @@
                                mip6TotalTrafficGroup,
                                mip6NodeTrafficGroup
                               }
-
         ::= { mip6Compliances 3 }
 
 
@@ -3456,7 +3372,6 @@
                 --
                "
         MODULE  -- this module
-
             MANDATORY-GROUPS { mip6SystemGroup,
                                mip6BindingCacheGroup,
                                mip6TotalTrafficGroup
@@ -3505,7 +3420,6 @@
                 --     ipv6 addresses for the
                 --     mip6BindingHstHomeAddress object.
                 --
-
                 -- OBJECT      mip6BindingHstHomeAddress
                 -- SYNTAX      InetAddress (SIZE(16))
                 -- DESCRIPTION
@@ -3554,7 +3468,6 @@
                 -- SYNTAX      InetAddress (SIZE(16))
                 -- DESCRIPTION
                 --     This MIB module requires support for global
-
                 --     ipv6 addresses for the mip6MnHomeAddress
                 --     object.
                 --
@@ -3603,7 +3516,6 @@
                 --     This MIB module requires support for global
                 --     ipv6 addresses for the mip6MnBLNodeAddress
                 --     object.
-
                 --
                "
         MODULE  -- this module
@@ -3652,7 +3564,6 @@
                 --     This MIB module requires support for global
                 --     ipv6 addresses for the mip6BindingHomeAddress
                 --     object.
-
                "
         MODULE  -- this module
             MANDATORY-GROUPS { mip6CnGlobalStatsGroup,
@@ -3701,7 +3612,6 @@
                 --     object.
                 --
                 -- OBJECT      mip6HaLinkLocalAddressType
-
                 -- SYNTAX      InetAddressType { ipv6z(4) }
                 -- DESCRIPTION
                 --     This MIB module requires support for local
@@ -3750,7 +3660,6 @@
                 -- DESCRIPTION
                 --     This MIB module requires support for global
                 --     ipv6 addresses for the mip6BindingHomeAddress
-
                 --     object.
                 --
                 -- OBJECT      mip6HaLinkLocalAddressType
@@ -3777,7 +3686,6 @@
                                mip6TotalTrafficGroup
                               }
         ::= { mip6Compliances 13 }
-
    mip6HaCoreReadOnlyCompliance MODULE-COMPLIANCE
         STATUS  current
         DESCRIPTION
@@ -3816,7 +3724,6 @@
                "Write access is not required."
 
         ::= { mip6Compliances 14 }
-
    mip6HaReadOnlyCompliance2 MODULE-COMPLIANCE
         STATUS  current
         DESCRIPTION
@@ -3865,7 +3772,6 @@
                                mip6HaListGroup,
                                mip6HaStatsGroup,
                                mip6HaGlobalStatsGroup,
-
                                mip6TotalTrafficGroup
                               }
 
@@ -3895,7 +3801,6 @@
                "Write access is not required."
 
         ::= { mip6Compliances 15 }
-
    mip6HaReadOnlyCompliance3 MODULE-COMPLIANCE
         STATUS  current
         DESCRIPTION
@@ -3944,7 +3849,6 @@
                                mip6HaListGroup,
                                mip6HaStatsGroup,
                                mip6HaGlobalStatsGroup,
-
                                mip6BindingCacheCtlGroup,
                                mip6TotalTrafficGroup
                               }
@@ -3993,7 +3897,6 @@
                 represented in the form of OBJECT clauses in SMIv2,
                 but for which there are compliance requirements,
                 expressed in OBJECT clause form in this description:
-
                 -- OBJECT      mip6BindingHomeAddressType
                 -- SYNTAX      InetAddressType { ipv6(2) }
                 -- DESCRIPTION

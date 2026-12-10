@@ -36,7 +36,6 @@ IMPORTS
         DdpSocketAddress ::=        -- 2 octets of net number
                                     -- in network byte order,
                                     -- 1 octet of node number,
-
                                     -- 1 octet of socket number
                                     -- (0..255)
                 OCTET STRING (SIZE (4))
@@ -83,7 +82,6 @@ IMPORTS
 -- Note also that LLAP control packets should not be
 -- included in the Interfaces Group packet or octet
 -- counters.
-
 llapTable OBJECT-TYPE
     SYNTAX SEQUENCE OF LlapEntry
     ACCESS not-accessible
@@ -130,7 +128,6 @@ llapIfIndex OBJECT-TYPE
         this index is the same interface as identified
         by the same value of ifIndex."
     ::= { llapEntry 1 }
-
 -- this object has been deprecated because it duplicates the
 -- sum of the MIB-II variables ifInUcastPkts and
 -- ifInNUcastPkts
@@ -179,7 +176,6 @@ llapInLengthErrors OBJECT-TYPE
         interface whose actual length did not match the length
         in the header."
     ::= { llapEntry 5 }
-
 -- this object has been deprecated because it duplicates the
 -- MIB-II variable ifInErrors
 
@@ -228,7 +224,6 @@ llapRandomCTSErrors OBJECT-TYPE
         "The total number of times this LocalTalk interface
         received a lapCTS packet that was not solicited by a
         lapRTS packet."
-
     ::= { llapEntry 10 }
 
 llapFCSErrors OBJECT-TYPE
@@ -276,7 +271,6 @@ AarpEntry ::= SEQUENCE {
     aarpNetAddress  DdpNodeAddress,
     aarpStatus      INTEGER
 }
-
 aarpIfIndex OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
@@ -325,7 +319,6 @@ aarpStatus OBJECT-TYPE
         to entries not currently in use.  Proper
         interpretation of such entries requires examination
         of the relevant aarpStatus object."
-
     ::= { aarpEntry 4 }
 
 aarpLookups OBJECT-TYPE
@@ -374,7 +367,6 @@ atportEntry OBJECT-TYPE
 
         As an example, an instance of the atportNetFrom object
         might be named atportNetFrom.2"
-
     INDEX { atportIndex }
     ::= { atportTable 1 }
 
@@ -422,7 +414,6 @@ atportDescr OBJECT-TYPE
         to a human; it must not contain anything but printable
         ASCII characters."
     ::= { atportEntry 2 }
-
 -- Several objects throughout the MIB key off of atportType to
 -- determine the format of OCTET STRING addresses of peers.
 -- The address formats are as follows:
@@ -471,7 +462,6 @@ atportType OBJECT-TYPE
          nonAppleTalk3Com(21),
          ipx(22),
          arns(23),
-
          hdlc(24)
     }
     ACCESS read-write
@@ -520,7 +510,6 @@ atportNetAddress OBJECT-TYPE
 atportStatus OBJECT-TYPE
     SYNTAX INTEGER {
          routing(1), --this port is fully configured & routing
-
          unconfigured(2),
          off(3),
          invalid(4),
@@ -568,7 +557,6 @@ atportNetConfig OBJECT-TYPE
         If this port is not a native AppleTalk port, this
         object shall have the value unconfigured(4)."
     ::= { atportEntry 8 }
-
 atportZoneConfig OBJECT-TYPE
     SYNTAX INTEGER {
         conflictOrientedSeed(1), -- use configured zone
@@ -617,7 +605,6 @@ atportIfIndex OBJECT-TYPE
         "The physical interface associated with this
         AppleTalk port.  The interface identified by a
         particular value of this index is the same interface
-
         as identified by the same value of ifIndex."
     ::= { atportEntry 11 }
 
@@ -663,7 +650,6 @@ atportZoneFrom OBJECT-TYPE
         any zone confirmation, this variable should be set
         to three octets of zero."
     ::= { atportEntry 13 }
-
 atportInPkts OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -712,7 +698,6 @@ atportCurrentZone OBJECT-TYPE
 atportConflictPhysAddr OBJECT-TYPE
     SYNTAX OCTET STRING
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "The link-layer address of a device which caused
@@ -761,7 +746,6 @@ atportZoneEntry OBJECT-TYPE
     SYNTAX AtportZoneEntry
     ACCESS not-accessible
     STATUS mandatory
-
     DESCRIPTION
         "An entry of zone information for a port.
 
@@ -810,7 +794,6 @@ atportZoneStatus OBJECT-TYPE
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
-
         "The status of this zone entry.
 
         Setting this object to the value invalid(2) has the
@@ -859,7 +842,6 @@ ddpOutRequests OBJECT-TYPE
     DESCRIPTION
         "The total number of DDP datagrams which were
         supplied to DDP by local DDP clients in requests for
-
         transmission.  Note that this counter does not
         include any datagrams counted in ddpForwRequests."
     ::= { ddp 1 }
@@ -908,7 +890,6 @@ ddpNoProtocolHandlers OBJECT-TYPE
     DESCRIPTION
         "The total number of DDP datagrams addressed to this
         entity that were addressed to an upper layer protocol
-
         for which no protocol handler existed."
     ::= { ddp 7 }
 
@@ -957,7 +938,6 @@ ddpChecksumErrors OBJECT-TYPE
 ddpListenerTable OBJECT-TYPE
     SYNTAX SEQUENCE OF DdpListenerEntry
     ACCESS not-accessible
-
     STATUS mandatory
     DESCRIPTION
         "The ddpListenerTable stores information for each
@@ -1004,7 +984,6 @@ ddpListenerInPkts OBJECT-TYPE
     DESCRIPTION
         "The number of packets received for this listener."
     ::= { ddpListenerEntry 2 }
-
 ddpListenerStatus OBJECT-TYPE
     SYNTAX INTEGER {
         valid(1),
@@ -1053,7 +1032,6 @@ ddpForwRequests OBJECT-TYPE
     DESCRIPTION
         "The number of input datagrams for which this entity
         was not their final DDP destination, as a result of
-
         which an attempt was made to find a route to forward
         them to that final destination."
     ::= { ddp 5 }
@@ -1102,7 +1080,6 @@ ddpHopCountErrors OBJECT-TYPE
 -- object identifier which will be used in the
 -- ddpForwardingProto variable defined here.  (For example,
 -- a value for RTMP is defined as { ddp-forw-proto-oids 1 }
-
 -- below.)
 --
 -- To look for a specific net N in this table, it is suggested
@@ -1151,7 +1128,6 @@ ddpForwardingNetEnd OBJECT-TYPE
         "The last network number in the network range
         matched by this forwarding entry.  This will not be
         zero even if this corresponds to a non-extended
-
         net."
     ::= { ddpForwardingEntry 1 }
 
@@ -1200,7 +1176,6 @@ ddpForwardingUseCounts OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "The number of times this entry has been used to
         route a packet to the destination network.  Note
         that this counter is not cleared when the
@@ -1249,7 +1224,6 @@ ddpForwardingTableOverflows OBJECT-TYPE
 
 rtmpTable OBJECT-TYPE
     SYNTAX SEQUENCE OF RtmpEntry
-
     ACCESS not-accessible
     STATUS mandatory
     DESCRIPTION
@@ -1298,7 +1272,6 @@ rtmpRangeEnd OBJECT-TYPE
         to which this routing entry pertains.  This is a two
         octet DDP network address in network byte order.  If
         the network to which this routing entry pertains is
-
         a non-extended network, the value for rtmpRangeEnd
         shall be two octets of zero."
     ::= { rtmpEntry 2 }
@@ -1347,7 +1320,6 @@ rtmpHops OBJECT-TYPE
         destination network to which this routing entry
         pertains."
     ::= { rtmpEntry 6 }
-
 rtmpState OBJECT-TYPE
     SYNTAX INTEGER {
         good(1),
@@ -1396,7 +1368,6 @@ rtmpOutDataPkts OBJECT-TYPE
 
 rtmpInRequestPkts OBJECT-TYPE
     SYNTAX Counter
-
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
@@ -1444,7 +1415,6 @@ rtmpRoutingTableOverflows OBJECT-TYPE
         "The number of times RTMP attempted to add a route
         to the RTMP table but failed due to lack of space."
     ::= { rtmp 8 }
-
 -- The RTMP Stub Group
 --
 -- Implementation of this group is mandatory for all
@@ -1493,7 +1463,6 @@ kipTable OBJECT-TYPE
     ACCESS not-accessible
     STATUS mandatory
     DESCRIPTION
-
         "The table of routing information for KIP networks."
     ::= { kip 1 }
 
@@ -1542,7 +1511,6 @@ kipNetEnd OBJECT-TYPE
         network address in network byte order.  If the
         network to which this AppleTalk port is connected is
         a non-extended network, the value for kipNetEnd
-
         shall be two octets of zero."
     ::= { kipEntry 2 }
 
@@ -1591,7 +1559,6 @@ kipType OBJECT-TYPE
          host(3),
          other(4),
          async(5)
-
     }
     ACCESS read-write
     STATUS mandatory
@@ -1640,7 +1607,6 @@ kipShare OBJECT-TYPE
 kipFrom OBJECT-TYPE
     SYNTAX IpAddress
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "The IP address from which the routing entry was
@@ -1689,7 +1655,6 @@ ZipEntry ::= SEQUENCE {
     zipZoneFrom     OCTET STRING,
     zipZonePort     INTEGER
 }
-
 zipZoneName OBJECT-TYPE
     SYNTAX ATName
     ACCESS read-only
@@ -1737,7 +1702,6 @@ zipZoneNetEnd OBJECT-TYPE
         value for zipZoneNetEnd shall be two octets of
         zero."
     ::= { zipEntry 4 }
-
 zipZoneState OBJECT-TYPE
     SYNTAX INTEGER {
         valid(1),
@@ -1786,7 +1750,6 @@ zipZonePort OBJECT-TYPE
         identified by a particular value of this variable is
         the same interface as identified by the same value
         of atportIndex."
-
     ::= { zipEntry 7 }
 
 zipInZipQueries OBJECT-TYPE
@@ -1835,7 +1798,6 @@ zipInObsoletes OBJECT-TYPE
         obsoleted, the receipt of one of these packets
         indicates that a node sent it in error."
     ::= { zipRouter 6 }
-
 -- The zipRouterNetInfoTable is used to record information
 -- about zipGetNetInfo and zipGetNetInfo Reply packets that
 -- were received on each port for a router.  This table
@@ -1884,7 +1846,6 @@ zipOutGetNetInfoReplies OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
     STATUS mandatory
-
     DESCRIPTION
         "The number of ZIP GetNetInfo Reply packets sent out
         this port by this entity."
@@ -1933,7 +1894,6 @@ zipNetInfoTable OBJECT-TYPE
         "The table of Net Info packets received by each port
         on this entity."
     ::= { zipEndNode 1 }
-
 zipNetInfoEntry OBJECT-TYPE
     SYNTAX ZipNetInfoEntry
     ACCESS not-accessible
@@ -1982,7 +1942,6 @@ zipZoneInInvalids OBJECT-TYPE
         because the corresponding GetNetInfo Request had an
         invalid zone name."
     ::= { zipNetInfoEntry 3 }
-
 zipInErrors OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -2031,7 +1990,6 @@ NbpEntry ::= SEQUENCE {
 
 nbpIndex OBJECT-TYPE
     SYNTAX INTEGER
-
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
@@ -2080,7 +2038,6 @@ nbpState OBJECT-TYPE
         registrationFailed(3),
         invalid(4)
     }
-
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
@@ -2129,7 +2086,6 @@ nbpEnumerator OBJECT-TYPE
 
 nbpInLookUpRequests OBJECT-TYPE
     SYNTAX Counter
-
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
@@ -2176,7 +2132,6 @@ nbpRegistrationFailures OBJECT-TYPE
         "The number of times this node experienced a failure
         in attempting to register an NBP entity."
     ::= { nbp 7 }
-
     nbpInErrors OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -2223,7 +2178,6 @@ atechoInReplies OBJECT-TYPE
     DESCRIPTION
         "The count of AppleTalk Echo replies received."
     ::= { atecho 4 }
-
 -- The ATP Group
 --
 -- Implementation of this group is mandatory for all entities
@@ -2272,7 +2226,6 @@ atpReleaseTimerExpiredCounts OBJECT-TYPE
     DESCRIPTION
         "The number of times the release timer expired, as a
         result of which a Request Control Block had to be
-
         deleted."
     ::= { atp 5 }
 
@@ -2321,7 +2274,6 @@ atpListenerAddress OBJECT-TYPE
         to. If this socket listener isn't bound to a
         particular address, for instance if it is intended
         for all interfaces, this object shall have the value
-
         of three octets of zero followed by one octet of
         socket number."
     ::= { atpListenerEntry 1 }
@@ -2370,7 +2322,6 @@ papOutOpenConns OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "The number of PAP Open Connection requests sent by
         this entity."
     ::= { pap 2 }
@@ -2419,7 +2370,6 @@ papTickleTimeoutCloses OBJECT-TYPE
         "The number of times the PAP entity on this node
         closed a connection because it didn't receive a
         Tickle message before its timer expired."
-
     ::= { pap 7 }
 
 papServerTable OBJECT-TYPE
@@ -2466,7 +2416,6 @@ papServerIndex OBJECT-TYPE
         "An unique value for each Printer Access Protocol
         Server."
     ::= { papServerEntry 1 }
-
 papServerListeningSocket OBJECT-TYPE
     SYNTAX DdpSocketAddress
     ACCESS read-write
@@ -2512,7 +2461,6 @@ papServerFreeJobs OBJECT-TYPE
         "The minimum number of GetNextJob calls that are
         currently waiting for a job."
     ::= { papServerEntry 6 }
-
 papServerAuthenticationFailures OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -2561,7 +2509,6 @@ papServerState OBJECT-TYPE
         from the table. Accordingly, management stations
         must be prepared to receive from agents tabular
         information corresponding to entries not currently
-
         in use.  Proper interpretation of such entries
         requires examination of the relevant papServerState
         object."
@@ -2610,7 +2557,6 @@ aspInOpenSessions OBJECT-TYPE
         "The number of ASP Open Session requests and replies
         received by this entity."
     ::= { asp 3 }
-
 aspOutOpenSessions OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -2658,7 +2604,6 @@ aspTickleTimeOutCloses OBJECT-TYPE
         messages from the remote end before its timer
         expired."
     ::= { asp 8 }
-
 aspConnTable OBJECT-TYPE
     SYNTAX SEQUENCE OF AspConnEntry
     ACCESS not-accessible
@@ -2707,7 +2652,6 @@ aspConnRemoteAddress OBJECT-TYPE
         this entry is in the listening mode, this object
         shall have a value of four octets of zero."
     ::= { aspConnEntry 2 }
-
 aspConnID OBJECT-TYPE
     SYNTAX INTEGER (1..255)
     ACCESS not-accessible
@@ -2756,7 +2700,6 @@ aspConnState OBJECT-TYPE
         the mapping identified with said entry.  It is an
         implementation-specific matter as to whether the agent
         removes an invalidated entry from the table.
-
         Accordingly, management stations must be prepared to
         receive from agents tabular information corresponding
         to entries not currently in use.  Proper
@@ -2805,7 +2748,6 @@ adspOutOctets OBJECT-TYPE
         "The number of data octets contained in ADSP packets
         sent by this entity.  Note that this does not include
         EOM bits."
-
     ::= { adsp 4 }
 
 adspInDataPkts OBJECT-TYPE
@@ -2854,7 +2796,6 @@ adspConnTable OBJECT-TYPE
 
 adspConnEntry OBJECT-TYPE
     SYNTAX AdspConnEntry
-
     ACCESS not-accessible
     STATUS mandatory
     DESCRIPTION
@@ -2903,7 +2844,6 @@ adspConnRemoteAddress OBJECT-TYPE
     ::= { adspConnEntry 3 }
 
 adspConnRemoteConnID OBJECT-TYPE
-
     SYNTAX INTEGER (0..65535)
     ACCESS read-only
     STATUS mandatory
@@ -2948,7 +2888,6 @@ adspConnState OBJECT-TYPE
         requires examination of the relevant adspConnState
         object."
     ::= { adspConnEntry 5 }
-
 -- The ATPortPtoP Group
 --
 -- Implementation of this group is mandatory for all entities
@@ -2997,7 +2936,6 @@ atportPtoPIndex OBJECT-TYPE
         value for each connection must remain constant at
         least from the re-initialization of the entity's
         network management system to the next
-
         re-initialization."
     ::= { atportPtoPEntry 1 }
 
@@ -3045,7 +2983,6 @@ atportPtoPPortIndex OBJECT-TYPE
         interface as identified by the same value of
         atportIndex."
     ::= { atportPtoPEntry 5 }
-
 atportPtoPStatus OBJECT-TYPE
     SYNTAX INTEGER {
         valid(1),
@@ -3088,7 +3025,6 @@ pToPProtoLiaisonUdp OBJECT IDENTIFIER ::=
 pToPProtoIpx OBJECT IDENTIFIER ::= { atportPtoPProtoOids 6 }
 pToPProtoShivaIp OBJECT IDENTIFIER ::=
             { atportPtoPProtoOids 7 }
-
 -- The Per Port Counters Group
 --
 -- Implementation of this group is optional.
@@ -3137,7 +3073,6 @@ PerPortEntry ::= SEQUENCE {
     perPortZipInZipExtendedReplies  Counter,
     perPortZipZoneConflictErrors    Counter,
     perPortZipInErrors              Counter,
-
     perPortNbpInLookUpRequests      Counter,
     perPortNbpInLookUpReplies       Counter,
     perPortNbpInBroadcastRequests   Counter,
@@ -3184,7 +3119,6 @@ perPortAarpOutReqs OBJECT-TYPE
         "The total number of AARP Request packets sent by
         this entity on this port."
     ::= { perPortEntry 4 }
-
 perPortAarpInRsps OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -3233,7 +3167,6 @@ perPortDdpNoProtocolHandlers OBJECT-TYPE
         layer protocol for which no protocol handler
         existed."
     ::= { perPortEntry 9 }
-
 perPortDdpTooShortErrors OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -3282,7 +3215,6 @@ perPortDdpForwRequests OBJECT-TYPE
 perPortRtmpInDataPkts OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "A count of the number of good RTMP data packets
@@ -3331,7 +3263,6 @@ perPortZipInZipReplies OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "The number of ZIP Replies received by this entity
         on this port."
     ::= { perPortEntry 19 }
@@ -3380,7 +3311,6 @@ perPortNbpInLookUpReplies OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The number of NBP LookUp Replies received on this
-
         port."
     ::= { perPortEntry 24 }
 
@@ -3428,7 +3358,6 @@ perPortNbpInErrors OBJECT-TYPE
         "The number of NBP packets received by this entity
         on this port that were rejected for any error."
     ::= { perPortEntry 29 }
-
 perPortEchoRequests OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only

@@ -30,7 +30,6 @@ gmplsLsrStdMIB MODULE-IDENTITY
      Email: tnadeau@cisco.com
             Adrian Farrel
             Old Dog Consulting
-
      Email: adrian@olddog.co.uk
      Comments about this document should be emailed directly to the
      CCAMP working group mailing list at ccamp@ops.ietf.org."
@@ -79,7 +78,6 @@ gmplsInterfaceEntry OBJECT-TYPE
      support of GMPLS is not limited to control plane signaling,
      but may include data-plane-only function configured through
      SNMP SET commands performed on this MIB module.
-
      A conceptual row in this table may also be created via SNMP
      SET commands or automatically by the LSR to supplement a
      conceptual row in the mplsInterfaceTable where the interface
@@ -128,7 +126,6 @@ gmplsInterfaceSignalingCaps OBJECT-TYPE
      present to supplement an entry in the mplsInterfaceTable by
      providing the information carried in other objects in this row."
   REFERENCE
-
     "1. Generalized MPLS Signaling - CR-LDP Extensions, RFC 3472.
      2. The Multiprotocol Label Switching (MPLS) Working Group
         decision on MPLS signaling protocols, RFC 3468.
@@ -177,7 +174,6 @@ gmplsInSegmentEntry  OBJECT-TYPE
   DESCRIPTION
     "An entry in this table extends the representation of an incoming
      segment represented by an entry in the mplsInSegmentTable in
-
      MPLS-LSR-STD-MIB through a sparse augmentation.  An entry can be
      created by a network administrator via SNMP SET commands, or in
      response to signaling protocol events.
@@ -226,7 +222,6 @@ gmplsInSegmentExtraParamsPtr  OBJECT-TYPE
   ::= { gmplsInSegmentEntry 2 }
 
 gmplsOutSegmentTable  OBJECT-TYPE
-
   SYNTAX        SEQUENCE OF GmplsOutSegmentEntry
   MAX-ACCESS    not-accessible
   STATUS        current
@@ -275,7 +270,6 @@ gmplsOutSegmentDirection OBJECT-TYPE
      mplsOutSegmentRowStatus for the corresponding entry in the
      mplsOutSegmentTable is active(1)."
   REFERENCE
-
     "1. Multiprotocol Label Switching (MPLS) Label Switching
         Router (LSR) Management Information Base (MIB), RFC 3813."
   DEFVAL  { forward }
@@ -324,7 +318,6 @@ gmplsOutSegmentExtraParamsPtr  OBJECT-TYPE
 
 gmplsLsrGroups
   OBJECT IDENTIFIER ::= { gmplsLsrConformance 1 }
-
 gmplsLsrCompliances
   OBJECT IDENTIFIER ::= { gmplsLsrConformance 2 }
 
@@ -372,7 +365,6 @@ gmplsLsrModuleFullCompliance MODULE-COMPLIANCE
   MIN-ACCESS  read-only
   DESCRIPTION
     "The only valid value for unidirectional LSPs is forward(1)."
-
   OBJECT      gmplsOutSegmentDirection
   SYNTAX      GmplsSegmentDirectionTC
   MIN-ACCESS  read-only
@@ -421,7 +413,6 @@ gmplsLsrModuleReadOnlyCompliance MODULE-COMPLIANCE
     mplsXCGroup,
     mplsPerfGroup
   }
-
   MODULE -- this module
 
   MANDATORY-GROUPS {
@@ -470,7 +461,6 @@ gmplsLsrModuleReadOnlyCompliance MODULE-COMPLIANCE
 gmplsInterfaceGroup OBJECT-GROUP
   OBJECTS {
     gmplsInterfaceSignalingCaps,
-
     gmplsInterfaceRsvpHelloPeriod
   }
   STATUS  current

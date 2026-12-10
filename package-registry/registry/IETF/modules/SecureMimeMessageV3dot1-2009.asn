@@ -43,7 +43,6 @@ SMimeAttributeSet ATTRIBUTE ::=
 
 --  id-aa is the arc with all new authenticated and unauthenticated
 --  attributes produced by the S/MIME Working Group
-
 id-aa OBJECT IDENTIFIER ::=
     { iso(1) member-body(2) usa(840) rsadsi(113549) pkcs(1) pkcs-9(9)
     smime(16) attributes(2)}
@@ -92,7 +91,6 @@ id-cap  OBJECT IDENTIFIER ::= { id-smime 11 }
 -- with binary encoding inside the CMS wrapper
 
 cap-preferBinaryInside SMIME-CAPS ::=
-
     { -- No value -- IDENTIFIED BY id-cap-preferBinaryInside }
 
 id-cap-preferBinaryInside  OBJECT IDENTIFIER ::= { id-cap 1 }

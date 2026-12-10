@@ -32,7 +32,6 @@ coffee MODULE-IDENTITY
 potName OBJECT-TYPE
      SYNTAX     DisplayString (SIZE (0..255))
      MAX-ACCESS read-only
-
      STATUS current
      DESCRIPTION
              "The vendor description of the pot under management"
@@ -81,7 +80,6 @@ potOperStatus
                      holding(3),
                      other(4),
                      waiting(5)
-
                      }
      MAX-ACCESS read-only
      STATUS current
@@ -130,7 +128,6 @@ potStartTime OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
             "The amount of time, in TimeTicks, since the coffee
             making process was initiated."
     ::= { potMonitor 5 }

@@ -40,7 +40,6 @@ snmpSshtmMIB MODULE-IDENTITY
                     Huawei Technologies USA
                     1700 Alma Drive
                     Plano Texas 75075
-
                     USA
                     +1 603-436-8634
                     ietfdbh@comcast.net
@@ -89,7 +88,6 @@ snmpSshtmMIB MODULE-IDENTITY
         MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
         DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
         CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-
         SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
         NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
         LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
@@ -138,7 +136,6 @@ snmpSSHDomain OBJECT-IDENTITY
 SnmpSSHAddress ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "1a"
     STATUS      current
-
     DESCRIPTION
         "Represents either a hostname or IP address, along with a port
          number and an optional user name.
@@ -185,7 +182,6 @@ SnmpSSHAddress ::= TEXTUAL-CONVENTION
          specific format.  However, if it is used, it MAY be used
          either on its own or in conjunction with
          TransportAddressType or TransportDomain as a pair.
-
          When this Textual Convention is used as a syntax of an
          index object, there may be issues with the limit of 128
          sub-identifiers, which is specified in SMIv2 (STD 58).  It
@@ -232,7 +228,6 @@ snmpSshtmSessionOpenErrors  OBJECT-TYPE
     SYNTAX       Counter32
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION "The number of times an openSession() request
                  failed to open a transport connection or failed to
                  authenticate the server.
@@ -281,7 +276,6 @@ snmpSshtmSessionNoSessions  OBJECT-TYPE
 
 snmpSshtmSessionInvalidCaches OBJECT-TYPE
     SYNTAX       Counter32
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION "The number of outgoing messages dropped because the
@@ -330,7 +324,6 @@ snmpSshtmGroup OBJECT-GROUP
                  of an SNMP engine that implements the SNMP Secure
                  Shell Transport Model.
                 "
-
     ::= { snmpSshtmGroups 2 }
 
 END

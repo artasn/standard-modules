@@ -13,7 +13,6 @@ IMPORTS
      ppp  OBJECT IDENTIFIER ::= { transmission 23 }
 
      pppLcp OBJECT IDENTIFIER ::= { ppp 1 }
-
      -- The individual groups within the PPP-LCP-MIB
 
      pppLink      OBJECT IDENTIFIER ::= { pppLcp 1 }
@@ -61,7 +60,6 @@ pppLinkStatusTable   OBJECT-TYPE
                "A table containing PPP-link specific variables
                for this PPP implementation."
      ::= { pppLink 1 }
-
 pppLinkStatusEntry   OBJECT-TYPE
      SYNTAX    PppLinkStatusEntry
      ACCESS    not-accessible
@@ -110,7 +108,6 @@ pppLinkStatusPhysicalIndex   OBJECT-TYPE
      ACCESS    read-only
      STATUS    mandatory
      DESCRIPTION
-
                "The value of ifIndex that identifies the
                lower-level interface over which this PPP Link
                is operating. This interface would usually be
@@ -159,7 +156,6 @@ pppLinkStatusBadControls   OBJECT-TYPE
                represents this PPP Link."
      REFERENCE
                "Section 3.1, Control Field, of RFC1331."
-
      ::= { pppLinkStatusEntry 3 }
 
 
@@ -208,7 +204,6 @@ pppLinkStatusLocalMRU   OBJECT-TYPE
 
 pppLinkStatusRemoteMRU   OBJECT-TYPE
      SYNTAX    INTEGER(1..2147483648)
-
      ACCESS    read-only
      STATUS    mandatory
      DESCRIPTION
@@ -257,7 +252,6 @@ pppLinkStatusLocalToRemoteProtocolCompression
      STATUS    mandatory
      DESCRIPTION
                "Indicates whether the local PPP entity will
-
                use Protocol Compression when transmitting
                packets to the remote PPP entity. The value of
                this object is meaningful only when the link
@@ -306,7 +300,6 @@ pppLinkStatusRemoteToLocalACCompression   OBJECT-TYPE
                enabled(1),
                disabled(2)
           }
-
      ACCESS    read-only
      STATUS    mandatory
      DESCRIPTION
@@ -355,7 +348,6 @@ pppLinkConfigTable   OBJECT-TYPE
                "A table containing the LCP configuration
                parameters for this PPP Link. These variables
                represent the initial configuration of the PPP
-
                Link. The actual values of the parameters may
                be changed when the link is brought up via the
                LCP options negotiation mechanism."
@@ -402,7 +394,6 @@ pppLinkConfigInitialMRU   OBJECT-TYPE
                "Section 7.2, Maximum Receive Unit of RFC1331."
      DEFVAL    { 1500 }
      ::= { pppLinkConfigEntry 1 }
-
 pppLinkConfigReceiveACCMap   OBJECT-TYPE
      SYNTAX    OCTET STRING (SIZE (4))
      ACCESS    read-write
@@ -449,7 +440,6 @@ pppLinkConfigTransmitACCMap   OBJECT-TYPE
                Map of RFC1331."
      DEFVAL    { 'ffffffff'h }
      ::= { pppLinkConfigEntry 3 }
-
 pppLinkConfigMagicNumber   OBJECT-TYPE
      SYNTAX    INTEGER {false (1), true (2)}
      ACCESS    read-write
@@ -498,7 +488,6 @@ pppLinkConfigFcsSize   OBJECT-TYPE
 pppLqrTable   OBJECT-TYPE
      SYNTAX    SEQUENCE OF PppLqrEntry
      ACCESS    not-accessible
-
      STATUS    mandatory
      DESCRIPTION
                "Table containing the LQR parameters and
@@ -547,7 +536,6 @@ pppLqrQuality   OBJECT-TYPE
                the local PPP entity's Link-Quality Management
                modules. No effort is made to define good or
                bad, nor the policy used to determine it. The
-
                not-determined value indicates that the entity
                does not actually evaluate the link's quality.
                This value is used to disambiguate the
@@ -594,7 +582,6 @@ pppLqrRemotePeriod   OBJECT-TYPE
                "Section 2.5, Configuration Option Format, of
                RFC1333."
      ::= { pppLqrEntry 4 }
-
 pppLqrOutLQRs   OBJECT-TYPE
      SYNTAX    Counter
      ACCESS    read-only
@@ -642,7 +629,6 @@ pppLqrConfigEntry   OBJECT-TYPE
                PPP link."
      INDEX     { ifIndex }
      ::= { pppLqrConfigTable 1 }
-
 PppLqrConfigEntry ::= SEQUENCE {
      pppLqrConfigPeriod
           INTEGER,
@@ -691,7 +677,6 @@ pppLqrConfigStatus   OBJECT-TYPE
                entries not currently in use."
      REFERENCE
                "Section 7.6, Magic Number, of RFC1331."
-
      DEFVAL    { enabled }
      ::= { pppLqrConfigEntry 2 }
 
@@ -740,7 +725,6 @@ pppLqrExtnsEntry   OBJECT-TYPE
      ::= { pppLqrExtnsTable 1 }
 
 PppLqrExtnsEntry ::= SEQUENCE {
-
      pppLqrExtnsLastReceivedLqrPacket
           OCTET STRING(SIZE(68))
 }
@@ -789,7 +773,6 @@ pppLqrExtnsLastReceivedLqrPacket   OBJECT-TYPE
 -- line. ifExtnsTestResult returns success(2) if the echo
 -- response came back properly. It returns failed(7) if the
 -- response did not properly return. The definition of "proper"
-
 -- in this context is left to the discretion of the implementor.
 
 -- 4.4.2.  PPP Discard Test

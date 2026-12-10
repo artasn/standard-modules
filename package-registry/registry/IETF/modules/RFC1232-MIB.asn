@@ -17,7 +17,6 @@ IMPORTS
 ds1 OBJECT IDENTIFIER ::= { experimental 2 }
 
 -- the DS1 Configuration group
-
 -- Although the objects in this group are read-only, at the
 -- agent's discretion they may be made read-write so that the
 -- management station, when appropriately authorized, may
@@ -66,7 +65,6 @@ DS1ConfigEntry ::=
             INTEGER,
         ds1RedAlarm
             INTEGER,
-
         ds1CircuitIdentifier
             DisplayString (SIZE (0..255))
 }
@@ -114,7 +112,6 @@ ds1ValidIntervals OBJECT-TYPE
             number of complete 15 minute intervals the CSU has
             been online."
     ::= { ds1ConfigEntry 4 }
-
 ds1LineType OBJECT-TYPE
     SYNTAX  INTEGER {
                 other(1),
@@ -163,7 +160,6 @@ ds1ZeroCoding OBJECT-TYPE
             ds1JammedBit refers the Jammed bit Zero Encoding,
             in which the AT&T specification of at least one
             pulse every 8 bit periods is literally implemented
-
             by forcing a pulse in bit 8 of each channel.
             Thus, only seven bits per channel, or 1.344 Mbps,
             is available for data.
@@ -212,7 +208,6 @@ ds1Loopback OBJECT-TYPE
                 ds1RemoteLoopbackLocalSide(4),
                 ds1RemoteLoopbackRemoteSide(5)
             }
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -261,7 +256,6 @@ ds1SendCode OBJECT-TYPE
                 ds1SendSetCode(3),
                 ds1SendResetCode(4),
                 ds1SendQRSS(5)
-
             }
     ACCESS  read-only
     STATUS  mandatory
@@ -310,7 +304,6 @@ ds1RedAlarm OBJECT-TYPE
             Alarms.  Accordingly, such agents should return
             the value ds1NoRedAlarm."
     ::= { ds1ConfigEntry 10 }
-
 ds1CircuitIdentifier OBJECT-TYPE
     SYNTAX  DisplayString (SIZE (0..255))
     ACCESS  read-only
@@ -359,7 +352,6 @@ DS1IntervalEntry ::=
     SEQUENCE {
         ds1IntervalIndex
             INTEGER,
-
         ds1IntervalNumber
             INTEGER (1..96),
         ds1IntervalESs
@@ -408,7 +400,6 @@ ds1IntervalESs OBJECT-TYPE
     DESCRIPTION
             "The counter associated with the number of Errored
             Seconds, as defined by ANSI Draft Standard
-
             T1M1.3/90 - 027R2[15], encountered by a DS1 CSU
             during one of the previous 96 fifteen minute
             intervals."
@@ -457,7 +448,6 @@ ds1IntervalCSSs OBJECT-TYPE
     DESCRIPTION
             "The counter associated with the number of
             Controlled Slip Seconds, as defined by ANSI Draft
-
             Standard T1M1.3/90 - 027R2[15], encountered by a
             DS1 CSU during one of the previous 96 fifteen
             minute intervals."
@@ -506,7 +496,6 @@ ds1IntervalCVs OBJECT-TYPE
 -- of not-accessible.
 
 -- The DS1 current table contains various statistics being
-
 -- collected for the current 15 minute interval.
 
 ds1CurrentTable OBJECT-TYPE
@@ -555,7 +544,6 @@ ds1CurrentIndex OBJECT-TYPE
             to which this entry is applicable.  The interface
             identified by a particular value of this index is
             the same interface as identified by the same value
-
             an ds1CSUIndex object instance."
     ::= { ds1CurrentEntry 1 }
 
@@ -603,7 +591,6 @@ ds1CurrentUASs OBJECT-TYPE
             Standard T1M1.3/90 - 027R2[15], encountered by a
             DS1 CSU in the current 15 minute interval."
     ::= { ds1CurrentEntry 5 }
-
 ds1CurrentCSSs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -652,7 +639,6 @@ ds1CurrentCVs OBJECT-TYPE
 -- It is recognized that some currently deployed CSUs do not
 -- record the entire set of statistics specified in this
 -- group.  Accordingly, some agents queried for these objects
-
 -- may treat these objects as having an ACCESS clause value
 -- of not-accessible.
 
@@ -701,7 +687,6 @@ ds1TotalIndex OBJECT-TYPE
     SYNTAX  INTEGER
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The index value which uniquely identifies the CSU
             to which this entry is applicable.  The interface
@@ -750,7 +735,6 @@ ds1TotalUASs OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The counter associated with the number of
-
             Unavailable Seconds, as defined by ANSI Draft
             Standard T1M1.3/90 - 027R2[15], encountered by a
             DS1 CSU in the previous 24 hour interval."
@@ -799,7 +783,6 @@ ds1TotalCVs OBJECT-TYPE
 -- the DS1 Fractional group
 
 -- Implementation of this group is mandatory for those
-
 -- systems utilizing a fractional DS1 capability
 
 
@@ -848,7 +831,6 @@ ds1FracEntry OBJECT-TYPE
 
 DS1FracEntry ::=
     SEQUENCE {
-
         ds1FracIndex
             INTEGER,
         ds1FracNumber

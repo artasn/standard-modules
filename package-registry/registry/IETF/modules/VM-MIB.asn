@@ -14,7 +14,6 @@ IMPORTS
         FROM UUID-TC-MIB
     InterfaceIndexOrZero
         FROM IF-MIB
-
     IANAStorageMediaType
         FROM IANA-STORAGE-MEDIA-TYPE-MIB;
 
@@ -62,7 +61,6 @@ vmMIB MODULE-IDENTITY
     DESCRIPTION
             "This MIB module is for use in managing a hypervisor and
             virtual machines controlled by the hypervisor.
-
             Copyright (c) 2015 IETF Trust and the persons identified
             as authors of the code.  All rights reserved.
 
@@ -111,7 +109,6 @@ VirtualMachineIndexOrZero ::= TEXTUAL-CONVENTION
     SYNTAX       Integer32 (0..2147483647)
 
 VirtualMachineAdminState ::= TEXTUAL-CONVENTION
-
     STATUS      current
     DESCRIPTION
             "The administrative state of a virtual machine:
@@ -160,7 +157,6 @@ VirtualMachineOperState ::= TEXTUAL-CONVENTION
 
             preparing(3)   The operational state of the virtual
                            machine indicating the virtual machine is
-
                            currently in the process of preparation,
                            e.g., allocating and initializing virtual
                            storage after creating (defining) the
@@ -209,7 +205,6 @@ VirtualMachineOperState ::= TEXTUAL-CONVENTION
                            from/to another hypervisor.
 
             shuttingdown(10)
-
                            The operational state of the virtual
                            machine indicating the virtual machine is
                            currently in the process of shutting
@@ -258,7 +253,6 @@ VirtualMachineAutoStart ::= TEXTUAL-CONVENTION
 
             disabled(3)    The autostart configuration of the
                            virtual machine is disabled.  The virtual
-
                            machine should not be automatically
                            brought online at the next
                            re-initialization of the hypervisor."
@@ -307,7 +301,6 @@ VirtualMachineCpuIndex ::= TEXTUAL-CONVENTION
 VirtualMachineStorageIndex ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "d"
     STATUS       current
-
     DESCRIPTION
             "A unique value for each virtual machine, greater than
             zero, identifying a virtual storage device allocated to
@@ -355,7 +348,6 @@ VirtualMachineStorageAccess ::= TEXTUAL-CONVENTION
 
             readwrite(2)   The virtual storage is a read-write
                            device.
-
             readonly(3)    The virtual storage is a read-only
                            device."
     SYNTAX       INTEGER {
@@ -404,7 +396,6 @@ vmHvSoftware OBJECT-TYPE
     SYNTAX       SnmpAdminString (SIZE (0..255))
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION
             "A textual description of the hypervisor software.  This
             value SHOULD NOT include its version as it SHOULD be
@@ -453,7 +444,6 @@ vmHvUpTime OBJECT-TYPE
 
 -- The virtual machine information
 --
-
 -- A collection of objects common to all virtual machines.
 --
 vmNumber  OBJECT-TYPE
@@ -502,7 +492,6 @@ VmEntry ::=
         vmAdminState            VirtualMachineAdminState,
         vmOperState             VirtualMachineOperState,
         vmAutoStart             VirtualMachineAutoStart,
-
         vmPersistent            VirtualMachinePersistent,
         vmCurCpuNumber          Integer32,
         vmMinCpuNumber          Integer32,
@@ -551,7 +540,6 @@ vmUUID OBJECT-TYPE
 
 vmOSType OBJECT-TYPE
     SYNTAX       SnmpAdminString (SIZE (0..255))
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
@@ -600,7 +588,6 @@ vmPersistent OBJECT-TYPE
             persistent configuration, which means the virtual machine
             will still exist after its shutdown."
     ::= { vmEntry 8 }
-
 vmCurCpuNumber OBJECT-TYPE
     SYNTAX       Integer32 (0..2147483647)
     MAX-ACCESS   read-only
@@ -649,7 +636,6 @@ vmCurMem OBJECT-TYPE
     DESCRIPTION
             "The current memory size currently allocated to the
             virtual memory module in the unit designated by
-
             vmMemUnit."
     ::= { vmEntry 13 }
 
@@ -698,7 +684,6 @@ vmCpuTime OBJECT-TYPE
             Discontinuities in the value of this counter can occur
             at re-initialization of the hypervisor and
             administrative state (vmAdminState) changes of the
-
             virtual machine."
     ::= { vmEntry 17 }
 
@@ -747,7 +732,6 @@ vmCpuCoreTime OBJECT-TYPE
 
             Discontinuities in the value of this counter can occur
             at re-initialization of the hypervisor and
-
             administrative state (vmAdminState) changes of the
             virtual machine."
     ::= { vmCpuEntry 2 }
@@ -796,7 +780,6 @@ vmCpuAffinity OBJECT-TYPE
                     disable(2)    -- disabled
                  }
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
             "The CPU affinity of this virtual CPU to the physical
@@ -845,7 +828,6 @@ VmStorageEntry ::=
         vmStorageAllocatedSize  Integer32,
         vmStorageReadIOs        Counter64,
         vmStorageWriteIOs       Counter64,
-
         vmStorageReadOctets     Counter64,
         vmStorageWriteOctets    Counter64,
         vmStorageReadLatency    Counter64,
@@ -894,7 +876,6 @@ vmStorageSourceType OBJECT-TYPE
 
 vmStorageSourceTypeString OBJECT-TYPE
     SYNTAX       SnmpAdminString (SIZE (0..255))
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
@@ -943,7 +924,6 @@ vmStorageMediaTypeString OBJECT-TYPE
 vmStorageSizeUnit OBJECT-TYPE
     SYNTAX       Integer32 (1..2147483647)
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
             "The multiplication unit in bytes for
@@ -992,7 +972,6 @@ vmStorageReadIOs OBJECT-TYPE
     ::= { vmStorageEntry 13 }
 
 vmStorageWriteIOs OBJECT-TYPE
-
     SYNTAX       Counter64
     MAX-ACCESS   read-only
     STATUS       current
@@ -1041,7 +1020,6 @@ vmStorageReadLatency OBJECT-TYPE
 
             This would typically be implemented by storing the high
             precision system timestamp of when the request is
-
             received from the virtual machine with the request, the
             difference between this initial timestamp and the time
             at which the requested operation has completed SHOULD be
@@ -1090,7 +1068,6 @@ vmNetworkEntry OBJECT-TYPE
     STATUS       current
     DESCRIPTION
             "An entry for one virtual network interface attached to
-
             the virtual machine."
     INDEX { vmIndex, vmNetworkIndex }
     ::= { vmNetworkTable 1 }
@@ -1139,7 +1116,6 @@ vmNetworkModel OBJECT-TYPE
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
-
             "A textual string containing the (emulated) model of the
             virtual network interface.  For example, this value is
             'virtio' when the emulation driver model is virtio."
@@ -1188,7 +1164,6 @@ vmAffectedVMs OBJECT-TYPE
             changed.  This object is the only object sent with bulk
             notifications."
     ::= { vmObjects 11 }
-
 vmRunning NOTIFICATION-TYPE
     OBJECTS      {
                     vmName,
@@ -1237,7 +1212,6 @@ vmPaused NOTIFICATION-TYPE
                     vmUUID,
                     vmOperState
                  }
-
     STATUS       current
     DESCRIPTION
             "This notification is generated when the operational
@@ -1286,7 +1260,6 @@ vmResuming NOTIFICATION-TYPE
             state of a virtual machine has been changed to
             resuming(7) from some other state.  The other state is
             indicated by the included value of vmOperState."
-
     ::= { vmNotifications 7 }
 
 vmMigrating NOTIFICATION-TYPE
@@ -1335,7 +1308,6 @@ vmDeleted NOTIFICATION-TYPE
 vmBulkRunning NOTIFICATION-TYPE
     OBJECTS      {
                     vmAffectedVMs
-
                  }
     STATUS       current
     DESCRIPTION
@@ -1384,7 +1356,6 @@ vmBulkPaused NOTIFICATION-TYPE
             "This notification is generated when the operational
             state of one or more virtual machines has been changed
             to paused(8) from a state other than paused(8).
-
             Management stations are encouraged to subsequently poll
             the subset of virtual machines of interest for
             vmOperState."
@@ -1433,7 +1404,6 @@ vmBulkResuming NOTIFICATION-TYPE
     ::= { vmNotifications 17 }
 
 vmBulkMigrating NOTIFICATION-TYPE
-
     OBJECTS      {
                     vmAffectedVMs
                  }
@@ -1482,7 +1452,6 @@ vmFullCompliances MODULE-COMPLIANCE
             read/write access, according to the object definitions."
     MODULE     -- this module
     MANDATORY-GROUPS {
-
         vmHypervisorGroup,
         vmVirtualMachineGroup,
         vmCpuGroup,
@@ -1531,7 +1500,6 @@ vmReadOnlyCompliances MODULE-COMPLIANCE
     MIN-ACCESS   read-only
     DESCRIPTION
             "Write access is not required."
-
     ::= { vmCompliances 2 }
 
 vmHypervisorGroup OBJECT-GROUP
@@ -1580,7 +1548,6 @@ vmVirtualMachineGroup OBJECT-GROUP
 vmCpuGroup OBJECT-GROUP
     OBJECTS {
         -- vmCpuIndex,
-
         vmCpuCoreTime
     }
     STATUS       current
@@ -1629,7 +1596,6 @@ vmStorageGroup OBJECT-GROUP
 
 vmNetworkGroup OBJECT-GROUP
     OBJECTS {
-
         -- vmNetworkIndex,
         vmNetworkIfIndex,
         vmNetworkParent,
@@ -1678,7 +1644,6 @@ vmBulkNotificationOptionalGroup NOTIFICATION-GROUP
         vmBulkShuttingdown,
         vmBulkShutdown,
         vmBulkPaused,
-
         vmBulkSuspending,
         vmBulkSuspended,
         vmBulkResuming,

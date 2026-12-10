@@ -44,7 +44,6 @@ RFC-1303 DEFINITIONS ::= BEGIN
 
         VariationPart ::= Variations
                         | empty
-
         Variations ::=    Variation
                         | Variations Variation
 

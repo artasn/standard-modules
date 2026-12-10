@@ -16,7 +16,6 @@ pmMib MODULE-IDENTITY
     ORGANIZATION "IETF SNMP Configuration Working Group"
     CONTACT-INFO
         "
-
         Steve Waldbusser
         Phone: +1-650-948-6500
         Fax:   +1-650-745-0671
@@ -63,7 +62,6 @@ pmMib MODULE-IDENTITY
     DESCRIPTION
         "The original version of this MIB, published as RFC4011."
     ::= { mib-2 124 }
-
 PmUTF8String ::= TEXTUAL-CONVENTION
     STATUS       current
     DESCRIPTION
@@ -112,7 +110,6 @@ PmUTF8String ::= TEXTUAL-CONVENTION
         a SIZE restriction MUST be specified so that the
         number of sub-identifiers for any object instance
         does not exceed the limit of 128, as defined by
-
         RFC 3416.
 
         Note that the size of PmUTF8String object is
@@ -161,7 +158,6 @@ PmPolicyEntry ::= SEQUENCE {
     pmPolicyAdminStatus           INTEGER,
     pmPolicyStorageType           StorageType,
     pmPolicyRowStatus             RowStatus
-
 }
 
 pmPolicyAdminGroup OBJECT-TYPE
@@ -210,7 +206,6 @@ pmPolicyPrecedence OBJECT-TYPE
     SYNTAX      Unsigned32 (0..65535)
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "If, while checking to see which policy conditions match an
         element, 2 or more ready policies in the same precedence group
@@ -259,7 +254,6 @@ pmPolicySchedule OBJECT-TYPE
          then the policy will not be ready, even if this is due to a
          misconfiguration of this object or the pmSchedTable."
     ::= { pmPolicyEntry 5 }
-
 pmPolicyElementTypeFilter OBJECT-TYPE
     SYNTAX      PmUTF8String (SIZE (0..128))
     MAX-ACCESS  read-create
@@ -308,7 +302,6 @@ pmPolicyConditionScriptIndex OBJECT-TYPE
          The policyCondition is evaluated for various elements.  Any
          element for which the policyCondition returns any nonzero value
          will match the condition and will have the associated
-
          policyAction executed on that element unless a
          higher-precedence policy in the same precedence group also
          matches 'this element'.
@@ -357,7 +350,6 @@ pmPolicyActionScriptIndex OBJECT-TYPE
          allow access to the requester who most recently modified the
          associated pmPolicyAdminStatus object.  See the Security
          Considerations section for more information."
-
     ::= { pmPolicyEntry 8 }
 
 pmPolicyParameters OBJECT-TYPE
@@ -406,7 +398,6 @@ pmPolicyActionMaxLatency OBJECT-TYPE
         action executed periodically to ensure that the element
         remains in the state dictated by the policy.
         This object lets the manager control the maximum amount of
-
         time that may pass before an element has the action run on
         it.
 
@@ -455,7 +446,6 @@ pmPolicyDescription OBJECT-TYPE
 
 pmPolicyMatches OBJECT-TYPE
     SYNTAX      Gauge32
-
     UNITS       "elements"
     MAX-ACCESS  read-only
     STATUS      current
@@ -503,7 +493,6 @@ pmPolicyDebugging OBJECT-TYPE
          policy."
     DEFVAL { off }
     ::= { pmPolicyEntry 17 }
-
 pmPolicyAdminStatus OBJECT-TYPE
     SYNTAX      INTEGER {
                     disabled(1),
@@ -551,7 +540,6 @@ pmPolicyStorageType OBJECT-TYPE
          entries in the pmPolicyCodeTable are kept in volatile storage
          and lost upon reboot or if this row is backed up by
          non-volatile or permanent storage.
-
          If the value of this object is 'permanent', the values for
          the associated pmPolicyAdminStatus object must remain
          writable."
@@ -600,7 +588,6 @@ pmPolicyCodeTable OBJECT-TYPE
 
         pmPolicyCodeTable
         AdminGroup  ScriptIndex  Segment    Note
-
         ''          1            1          Filter for policy A
         ''          2            1          Action for policy A
         'oper'      1            1          Filter for policy B
@@ -649,7 +636,6 @@ PmPolicyCodeEntry ::= SEQUENCE {
     pmPolicyCodeSegment        Unsigned32,
     pmPolicyCodeText           PmUTF8String,
     pmPolicyCodeStatus         RowStatus
-
 }
 
 pmPolicyCodeScriptIndex OBJECT-TYPE
@@ -697,7 +683,6 @@ pmPolicyCodeText OBJECT-TYPE
          related policy is active, then this object may not be
          modified."
     ::= { pmPolicyCodeEntry 3 }
-
 pmPolicyCodeStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
@@ -745,7 +730,6 @@ pmElementTypeRegTable OBJECT-TYPE
   0.0              100 mS      system element - builtin  readOnly
   frCircuitEntry   100 mS      FR Circuits - builtin     readOnly
   hrSWRunEntry     60 sec      Running Processes         volatile
-
         Note that agents may automatically configure elements in this
         table for frequently used element types (interfaces, circuits,
         etc.).  In particular, it may configure elements for whom
@@ -794,7 +778,6 @@ pmElementTypeRegOIDPrefix OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This OBJECT IDENTIFIER value identifies a table in which all
-
         elements of this type will be found.  Every row in the
         referenced table will be treated as an element for the
         period of time that it remains in the table.  The agent will
@@ -841,7 +824,6 @@ pmElementTypeRegOIDPrefix OBJECT-TYPE
         not to create entries that would result in instance names with
         more than 128 sub-identifiers."
     ::= { pmElementTypeRegEntry 2 }
-
 pmElementTypeRegMaxLatency OBJECT-TYPE
     SYNTAX      Unsigned32
     UNITS       "milliseconds"
@@ -890,7 +872,6 @@ pmElementTypeRegRowStatus OBJECT-TYPE
         If the value of this object is active, no objects in this row
         may be modified."
     ::= { pmElementTypeRegEntry 6 }
-
 -- Role Table
 
 pmRoleTable OBJECT-TYPE
@@ -937,7 +918,6 @@ pmRoleTable OBJECT-TYPE
          The agent must store role string associations in non-volatile
          storage."
     ::= { pmMib 4 }
-
 pmRoleEntry OBJECT-TYPE
     SYNTAX      PmRoleEntry
     MAX-ACCESS  not-accessible
@@ -983,7 +963,6 @@ pmRoleElement OBJECT-TYPE
          that would result in instance names with more than 128
          sub-identifiers."
     ::= { pmRoleEntry 1 }
-
 pmRoleContextName OBJECT-TYPE
     SYNTAX      SnmpAdminString (SIZE (0..32))
     MAX-ACCESS  not-accessible
@@ -1030,7 +1009,6 @@ pmRoleStatus OBJECT-TYPE
     STATUS      current
     DESCRIPTION
          "The status of this role string.
-
          If the value of this object is active, no object in this row
          may be modified."
     ::= { pmRoleEntry 5 }
@@ -1079,7 +1057,6 @@ pmCapabilitiesEntry OBJECT-TYPE
          cases, the ability to create these services could come from
          other processes that are running in the system, even though
          there are no currently open databases or WEB servers running.
-
          Capabilities may include the implementation of MIB Modules
          but need not be limited to those that represent MIB Modules
          with one or more configurable objects.  It may also be
@@ -1127,7 +1104,6 @@ pmCapabilitiesType OBJECT-TYPE
          where one compliance statement does not by definition include
          the other, each of the compliance OIDs would have entries in
          this table.
-
          MIB Documents can contain more than one MIB Module.  In the
          case of OSPF, there is a second MIB Module
          that describes notifications for the OSPF Version 2 Protocol.
@@ -1176,7 +1152,6 @@ pmCapabilitiesOverrideTable OBJECT-TYPE
          a system that has advertised a capability in the
          pmCapabilitiesTable but that should not be installed on this
          particular system.  One example could be newly deployed
-
          equipment that is still in a trial state in a trial state or
          resources reserved for some other administrative reason.
          This table can also be used to override entries in the
@@ -1225,7 +1200,6 @@ pmCapabilitiesOverrideType OBJECT-TYPE
          There are no restrictions on whether these objects are from
          standards track MIB documents or in the private branch of the
          MIB.
-
          If an entry exists in this table for which there is a
          corresponding entry in the pmCapabilitiesTable, then this entry
          shall have precedence over the entry in the
@@ -1274,7 +1248,6 @@ pmCapabilitiesOverrideRowStatus OBJECT-TYPE
     STATUS      current
     DESCRIPTION
          "The row status of this pmCapabilitiesOverrideEntry.
-
          If the value of this object is active, no object in this row
          may be modified."
     ::= { pmCapabilitiesOverrideEntry 3 }
@@ -1319,7 +1292,6 @@ pmSchedEntry OBJECT-TYPE
         pmSchedDay when pmSchedRowStatus is active."
     INDEX { pmSchedIndex }
     ::= { pmSchedTable 1 }
-
 PmSchedEntry ::= SEQUENCE {
     pmSchedIndex          Unsigned32,
     pmSchedGroupIndex     Unsigned32,
@@ -1365,7 +1337,6 @@ pmSchedGroupIndex OBJECT-TYPE
         Policies that are controlled by a group of schedule entries
         are active when any schedule in the group is active."
     ::= { pmSchedEntry 2 }
-
 pmSchedDescr OBJECT-TYPE
     SYNTAX      PmUTF8String
     MAX-ACCESS  read-create
@@ -1413,7 +1384,6 @@ pmSchedTimePeriod OBJECT-TYPE
            'THISANDFUTURE', then the value indicates that the schedule
            is active at any time after the Date-Time that appears
            before the '/'.
-
         Note that although RFC 2445 defines these two strings, they are
         not specified for use in the 'period-explicit' format.  The use
         of these strings represents an extension to the
@@ -1462,7 +1432,6 @@ pmSchedDay OBJECT-TYPE
                     r11(41), r12(42), r13(43), r14(44), r15(45),
                     r16(46), r17(47), r18(48), r19(49), r20(50),
                     r21(51), r22(52), r23(53), r24(54), r25(55),
-
                     r26(56), r27(57), r28(58), r29(59), r30(60),
                     r31(61)
                 }
@@ -1511,7 +1480,6 @@ pmSchedWeekDay OBJECT-TYPE
                     wednesday(3),
                     thursday(4),
                     friday(5),
-
                     saturday(6)
                 }
     MAX-ACCESS  read-create
@@ -1560,7 +1528,6 @@ pmSchedTimeOfDay OBJECT-TYPE
         DayOfWeekMask, but the other day is not, then the policy is
         active only during the portion of the range that falls on the
         selected day.  For example, if the range extends from 2100
-
         until 0800, and the day of week mask selects Monday and
         Tuesday, then the policy is active during the following three
         intervals:
@@ -1605,7 +1572,6 @@ pmSchedStorageType OBJECT-TYPE
          associated row have to be writable."
     DEFVAL { volatile }
     ::= { pmSchedEntry 10 }
-
 pmSchedRowStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
@@ -1650,7 +1616,6 @@ pmTrackingPEEntry OBJECT-TYPE
     INDEX       { pmPolicyIndex, pmTrackingPEElement,
                   pmTrackingPEContextName, pmTrackingPEContextEngineID }
     ::= { pmTrackingPETable 1 }
-
 PmTrackingPEEntry ::= SEQUENCE {
     pmTrackingPEElement          RowPointer,
     pmTrackingPEContextName      SnmpAdminString,
@@ -1699,7 +1664,6 @@ pmTrackingPEInfo OBJECT-TYPE
                     actionSkippedDueToPrecedence(0),
                     conditionRunTimeException(1),
                     conditionUserSignal(2),
-
                     actionRunTimeException(3),
                     actionUserSignal(4)
                 }
@@ -1748,7 +1712,6 @@ pmTrackingEPTable OBJECT-TYPE
          are controlling an element.  This table is indexed in
          order to optimize retrieval of the status of all policies
          active for a given element."
-
     ::= { pmMib 10 }
 
 pmTrackingEPEntry OBJECT-TYPE
@@ -1797,7 +1760,6 @@ pmTrackingEPContextName OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "If the associated element is not in the default SNMP context
-
         for the target system, this object is used to identify the
         context.  If the element is in the default context, this object
         is equal to the empty string."
@@ -1846,7 +1808,6 @@ pmDebuggingTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF PmDebuggingEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
          "Policies that have debugging turned on will generate a log
          entry in the policy debugging table for every runtime
@@ -1892,7 +1853,6 @@ PmDebuggingEntry ::= SEQUENCE {
     pmDebuggingLogIndex         Unsigned32,
     pmDebuggingMessage          PmUTF8String
 }
-
 pmDebuggingElement OBJECT-TYPE
     SYNTAX      RowPointer
     MAX-ACCESS  not-accessible
@@ -1941,7 +1901,6 @@ pmDebuggingLogIndex OBJECT-TYPE
          "A unique index for this log entry among other log entries
          for this policy/element combination."
     ::= { pmDebuggingEntry 4 }
-
 pmDebuggingMessage OBJECT-TYPE
     SYNTAX      PmUTF8String (SIZE (0..128))
     MAX-ACCESS  read-only
@@ -1990,7 +1949,6 @@ pmNewCapabilityNotification NOTIFICATION-TYPE
 pmAbnormalTermNotification NOTIFICATION-TYPE
     OBJECTS     { pmTrackingPEInfo }
     STATUS      current
-
     DESCRIPTION
         "The pmAbnormalTermNotification is sent when a policy's
         pmPolicyAbnormalTerminations gauge value changes from zero to
@@ -2039,7 +1997,6 @@ pmPolicyManagementGroup OBJECT-GROUP
               pmTrackingPEInfo,
               pmTrackingEPStatus,
               pmDebuggingMessage }
-
     STATUS  current
     DESCRIPTION
         "Objects that allow for the creation and management of

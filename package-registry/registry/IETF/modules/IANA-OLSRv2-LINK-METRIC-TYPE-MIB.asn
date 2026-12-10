@@ -36,7 +36,6 @@ IANAolsrv2LinkMetricTypeTC ::= TEXTUAL-CONVENTION
        of the OLSRv2-MIB module.
 
        The olsrv2LinkMetricType corresponds to
-
        LINK_METRIC_TYPE of OLSRv2 (RFC 7181).
        OLSRv2 uses bidirectional additive link metrics
        to determine shortest distance routes (i.e.,

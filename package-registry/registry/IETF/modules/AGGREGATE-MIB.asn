@@ -25,7 +25,6 @@
                      E-mail: glenn@cysols.com
 
           Support Group E-mail: mibsupport@cysols.com"
-
           DESCRIPTION
                   "The MIB for servicing aggregate objects.
 
@@ -74,7 +73,6 @@
                interpret AggrMOErrorStatus.
        "
      SYNTAX      Opaque (SIZE (0..1024))
-
    AggrMOValue ::= TEXTUAL-CONVENTION
      STATUS       current
      DESCRIPTION
@@ -121,7 +119,6 @@
         DESCRIPTION
           "A row of the control table that defines one aggregated
            MO.
-
            Entries in this table are required to survive a reboot
            of the managed entity depending on the value of the
            corresponding aggrCtlEntryStorageType instance.
@@ -170,7 +167,6 @@
         SYNTAX SnmpAdminString (SIZE(0..64))
         MAX-ACCESS read-create
         STATUS current
-
         DESCRIPTION
           "A textual description of the object that is
            being aggregated."
@@ -219,7 +215,6 @@
 
             Conceptual rows having the value 'permanent' need not
             allow write-access to any columnar objects in the row.
-
            "
         ::= {aggrCtlEntry 6}
 
@@ -268,7 +263,6 @@
         MAX-ACCESS  not-accessible
         STATUS  current
         DESCRIPTION
-
            "A row of the table that specifies one MO.
             Entries in this table are required to survive a reboot
             of the managed entity depending on the value of the
@@ -317,7 +311,6 @@
         DESCRIPTION
           "The OID of the MO instance, the value of which will
            be sampled by the agent."
-
         ::= { aggrMOEntry 3 }
 
    aggrMODescr OBJECT-TYPE
@@ -366,7 +359,6 @@
 
    --
    -- aggrDataTable: The Table of Data.  Each row represents a Data
-
    --                set.  aggrCtlEntryID is the key to the table.
    --                It is used to identify instances of the
    --                aggregated MO that are present in the table.
@@ -415,7 +407,6 @@
 
    aggrDataRecordCompressed OBJECT-TYPE
         SYNTAX AggrMOCompressedValue
-
         MAX-ACCESS read-only
         STATUS current
         DESCRIPTION
@@ -464,7 +455,6 @@
         OBJECTS {
                    aggrCtlMOIndex,
                    aggrCtlMODescr,
-
                    aggrCtlCompressionAlgorithm,
                    aggrCtlEntryOwner,
                    aggrCtlEntryStorageType,

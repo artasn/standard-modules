@@ -27,7 +27,6 @@ lowpanMIB    MODULE-IDENTITY
          Tina Tsou
          Huawei Technologies
          Email: tina.tsou.zouting@huawei.com
-
          Cathy Zhou
          Huawei Technologies
          Email: cathyzhou@huawei.com"
@@ -74,7 +73,6 @@ lowpanInReceives OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The total number of 6LoWPAN datagrams received, including
          those received in error."
@@ -120,7 +118,6 @@ lowpanInReasmReqds OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of received 6LoWPAN fragments that needed to
          be reassembled.  This includes both FRAG1 and FRAGN 6LoWPAN
@@ -165,7 +162,6 @@ lowpanInCompFails OBJECT-TYPE
          failed (e.g., because the necessary context information was
          not available)."
     ::= { lowpanStats 11 }
-
 lowpanInCompOKs OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -214,7 +210,6 @@ lowpanOutCompReqds OBJECT-TYPE
         "The total number of IPv6 packets for which header
          compression was attempted."
     ::= { lowpanStats 16 }
-
 lowpanOutCompFails OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -263,7 +258,6 @@ lowpanOutFragOKs OBJECT-TYPE
 lowpanOutFragCreates OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of 6LoWPAN fragments that have been
@@ -312,7 +306,6 @@ lowpanOutMeshTransmits OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of 6LoWPAN datagrams with a MESH header
          created."
@@ -361,7 +354,6 @@ LowpanIfStatsEntry ::= SEQUENCE {
     lowpanIfInHdrErrors            Counter32,
     lowpanIfInMeshReceives         Counter32,
     lowpanIfInMeshForwds           Counter32,
-
     lowpanIfInMeshDelivers         Counter32,
     lowpanIfInReasmReqds           Counter32,
     lowpanIfInReasmFails           Counter32,
@@ -410,7 +402,6 @@ lowpanIfInReceives OBJECT-TYPE
 lowpanIfInHdrErrors OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of 6LoWPAN datagrams received on this
@@ -459,7 +450,6 @@ lowpanIfInReasmReqds OBJECT-TYPE
 lowpanIfInReasmFails OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of failures detected by the reassembly
@@ -507,7 +497,6 @@ lowpanIfInCompOKs OBJECT-TYPE
         "The number of 6LoWPAN datagrams received on this
          interface where header decompression was successful."
     ::= { lowpanIfStatsEntry 12 }
-
 lowpanIfInDiscards OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -554,7 +543,6 @@ lowpanIfOutCompFails OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The total number of IPv6 packets to be sent over
          this interface for which header compression failed."
@@ -603,7 +591,6 @@ lowpanIfOutFragCreates OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of 6LoWPAN fragments that have been
          generated on this interface as a result of
@@ -649,7 +636,6 @@ lowpanIfOutMeshForwds OBJECT-TYPE
          interface with a MESH header for which suitable
          forwarding information was available."
     ::= { lowpanIfStatsEntry 26 }
-
 lowpanIfOutMeshTransmits OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -698,7 +684,6 @@ lowpanCompliance MODULE-COMPLIANCE
       "This group is mandatory for implementations that process
        or forward 6LoWPAN datagrams with a MESH header."
     GROUP       lowpanIfStatsGroup
-
     DESCRIPTION
       "This group is mandatory for implementations that expose
        per-interface statistics."
@@ -747,7 +732,6 @@ lowpanStatsMeshGroup OBJECT-GROUP
         lowpanInMeshForwds,
         lowpanInMeshDelivers,
         lowpanOutMeshHopLimitExceeds,
-
         lowpanOutMeshNoRoutes,
         lowpanOutMeshRequests,
         lowpanOutMeshForwds,
@@ -792,7 +776,6 @@ lowpanIfStatsGroup OBJECT-GROUP
          of 6LoWPAN datagrams, excluding counters covering
          the processing of datagrams with a MESH header."
     ::= { lowpanGroups 3 }
-
 lowpanIfStatsMeshGroup OBJECT-GROUP
     OBJECTS {
         lowpanIfInMeshForwds,

@@ -27,7 +27,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
         General Discussion: hubmib@ietf.org
         To Subscribe: hubmib-request@ietf.org
         In Body: subscribe your_email_address
-
        Chair: Bert Wijnen
       Postal: Alcatel-Lucent
               Schagen 33
@@ -76,7 +75,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                 This resulted in the following revisions:
                 - Added OBJECT-IDENTITY definitions for
                   10 gigabit MAU types
-
                 - Added fiberLC jack type to JackType TC
                 - Extended ifMauTypeListBits with bits for
                   the 10 gigabit MAU types
@@ -125,7 +123,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                            db9(4),
                            bnc(5),
                            fAUI(6),  -- female aui
-
                            mAUI(7),  -- male aui
                            fiberSC(8),
                            fiberMIC(9),
@@ -174,7 +171,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                  about a single MAU."
      INDEX       { rpMauGroupIndex,
                    rpMauPortIndex,
-
                    rpMauIndex
                  }
      ::= { rpMauTable 1 }
@@ -223,7 +219,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                  port within group rpMauGroupIndex to which the
                  MAU described by this entry is connected."
      REFERENCE   "RFC 2108, rptrPortIndex."
-
      ::= { rpMauEntry 2 }
 
    rpMauIndex OBJECT-TYPE
@@ -272,7 +267,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    The value other(1) is returned if the MAU is in
                    a state other than one of the states 2 through
                    6.
-
                    The value unknown(2) is returned when the MAU's
                    true state is unknown; for example, when it is
                    being initialized.
@@ -321,7 +315,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    the MAU, complementary to the rpMauStatus.  Values
                    for the standard IEEE 802.3 Media Available states
                    are defined in the IANA maintained IANA-MAU-MIB
-
                    module, as IANAifMauMediaAvailable TC."
        REFERENCE   "[IEEE802.3], 30.5.1.1.4, aMediaAvailable."
        ::= { rpMauEntry 6 }
@@ -370,7 +363,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
    rpMauJabberingStateEnters OBJECT-TYPE
        SYNTAX      Counter32
        MAX-ACCESS  read-only
-
        STATUS      current
        DESCRIPTION "A count of the number of times that
                    mauJabberState for this MAU instance enters the
@@ -419,7 +411,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
 
    -- The rpJackTable applies to MAUs attached to repeaters
    -- which have one or more external jacks (connectors).
-
    rpJackTable OBJECT-TYPE
        SYNTAX      SEQUENCE OF RpJackEntry
        MAX-ACCESS  not-accessible
@@ -467,7 +458,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
    --
    -- The Basic Interface MAU Table
    --
-
    ifMauTable OBJECT-TYPE
        SYNTAX      SEQUENCE OF IfMauEntry
        MAX-ACCESS  not-accessible
@@ -515,7 +505,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    connected."
        REFERENCE   "RFC 2863, ifIndex"
        ::= { ifMauEntry 1 }
-
    ifMauIndex OBJECT-TYPE
        SYNTAX      Integer32 (1..2147483647)
        MAX-ACCESS  read-only  -- read-only since originally an
@@ -564,7 +553,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    be implemented as a read-only object by those
                    agents and MAUs that do not implement software
                    control of the MAU state.  Some agents may not
-
                    support setting the value of this object to some
                    of the enumerated values.
 
@@ -613,7 +601,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
        ::= { ifMauEntry 4 }
 
    ifMauMediaAvailable OBJECT-TYPE
-
        SYNTAX      IANAifMauMediaAvailable
        MAX-ACCESS  read-only
        STATUS      current
@@ -662,7 +649,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    noJabber(3).  This is the 'normal' state.
 
                    If the MAU is in jabber state the agent returns
-
                    the jabbering(4) value."
        REFERENCE   "[IEEE802.3], 30.5.1.1.6, aJabber.jabberFlag."
        ::= { ifMauEntry 7 }
@@ -711,7 +697,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    system and at other times, as indicated by the
                    value of ifCounterDiscontinuityTime."
        REFERENCE   "[IEEE802.3], 30.5.1.1.10, aFalseCarriers.
-
                    RFC 2863, ifCounterDiscontinuityTime."
        ::= { ifMauEntry 9 }
 
@@ -760,7 +745,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                     17      100BASE-FX half duplex mode
                     18      100BASE-FX full duplex mode
                     19      100BASE-T2 half duplex mode
-
                     20      100BASE-T2 full duplex mode
 
                    If auto-negotiation is present on this MAU, this
@@ -808,7 +792,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    determined by the auto-negotiation function."
        REFERENCE   "[IEEE802.3], 30.5.1.1.1, aMAUID, and 22.2.4.1.4."
        ::= { ifMauEntry 11 }
-
    ifMauAutoNegSupported OBJECT-TYPE
        SYNTAX      TruthValue
        MAX-ACCESS  read-only
@@ -857,7 +840,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    system and at other times, as indicated by the
                    value of ifCounterDiscontinuityTime."
        REFERENCE   "[IEEE802.3], 30.5.1.1.10, aFalseCarriers.
-
                    RFC 2863, ifCounterDiscontinuityTime."
        ::= { ifMauEntry 14 }
 
@@ -906,7 +888,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
        DESCRIPTION "The jack connector type, as it appears on the
                    outside of the system."
        ::= { ifJackEntry 2 }
-
    --
    -- The MAU Auto-Negotiation Table
    --
@@ -954,7 +935,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
            ifMauAutoNegRemoteFaultAdvertised INTEGER,
            ifMauAutoNegRemoteFaultReceived   INTEGER
        }
-
    ifMauAutoNegAdminStatus OBJECT-TYPE
        SYNTAX      INTEGER {
                        enabled(1),
@@ -1003,7 +983,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
        ::= { ifMauAutoNegEntry 2 }
 
    ifMauAutoNegConfig OBJECT-TYPE
-
        SYNTAX      INTEGER {
                        other(1),
                        configuring(2),
@@ -1052,7 +1031,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                     10       10BASE-T  half duplex mode
                     11       10BASE-T  full duplex mode
                     12       (reserved)
-
                     13       (reserved)
                     14       100BASE-T4
                     15       100BASE-TX half duplex mode
@@ -1101,7 +1079,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    ifMauAutoNegCapReceivedBits.
 
                    A value that uniquely identifies the set of
-
                    capabilities received from the remote
                    auto-negotiation entity. Refer to
                    ifMauAutoNegCapability for a description of the
@@ -1149,7 +1126,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    bit value bOther in addition to any bit values
                    for standard capabilities that are listed in the
                    IANAifMauAutoNegCapBits TC."
-
        REFERENCE   "[IEEE802.3], 30.6.1.1.5,
                    aAutoNegLocalTechnologyAbility."
        ::= { ifMauAutoNegEntry 9 }
@@ -1198,7 +1174,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
        SYNTAX      INTEGER {
                        noError(1),
                        offline(2),
-
                        linkFailure(3),
                        autoNegError(4)
                    }
@@ -1247,7 +1222,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    should not be used for new installations.
 
                    Table of descriptive and status information
-
                    about the broadband MAUs connected to
                    interfaces."
        ::= { dot3BroadMauBasicGroup 1 }
@@ -1296,7 +1270,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
 
                    This variable uniquely identifies the MAU
                    connected to interface broadMauIfIndex that is
-
                    described by this entry."
        REFERENCE   "[IEEE802.3], 30.5.1.1.1, aMAUID."
        ::= { broadMauBasicEntry 2 }
@@ -1345,7 +1318,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
        DESCRIPTION "********* THIS OBJECT IS DEPRECATED **********
 
                    This variable indicates the translation offset
-
                    frequency of the 10BROAD36 MAU in MHz/4; that
                    is, in units of 250 kHz."
        REFERENCE   "[IEEE802.3], 30.5.1.1.9,
@@ -1393,7 +1365,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
            OBJECT IDENTIFIER ::= { mauModConf 3 }
 
    -- Object groups
-
    mauRpGrpBasic OBJECT-GROUP
        OBJECTS     { rpMauGroupIndex,
                      rpMauPortIndex,
@@ -1442,7 +1413,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                    interfaces.  This group also provides a
                    conformance specification for RFC 1515
                    implementations."
-
        ::= { mauModObjGrps 4 }
 
    mauIfGrp100Mbs OBJECT-GROUP
@@ -1491,7 +1461,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
    mauBroadBasic OBJECT-GROUP
        OBJECTS     { broadMauIfIndex,
                      broadMauIndex,
-
                      broadMauXmtRcvSplitType,
                      broadMauXmtCarrierFreq,
                      broadMauTranslationFreq
@@ -1540,7 +1509,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
        DESCRIPTION "Conformance group for 1000Mbps MAUs attached to
                    interfaces with managed auto-negotiation."
        ::= { mauModObjGrps 11 }
-
    mauIfGrpHCStats OBJECT-GROUP
        OBJECTS     { ifMauHCFalseCarriers }
        STATUS      current
@@ -1589,7 +1557,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
                        external jacks."
 
            GROUP       rpMauNotifications
-
            DESCRIPTION "Implementation of this group is recommended
                        for MAUs attached to repeater ports."
        ::= { mauModCompls 1 }
@@ -1637,7 +1604,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
 
                    This compliance is deprecated and replaced by
                    mauModIfCompl3."
-
        MODULE -- this module
            MANDATORY-GROUPS { mauIfGrpBasic }
 
@@ -1686,7 +1652,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
            MANDATORY-GROUPS { mauRpGrpBasic }
 
            GROUP       mauRpGrp100Mbs
-
            DESCRIPTION "Implementation of this optional group is
                        recommended for MAUs that have 100Mb/s or
                        greater capability."
@@ -1735,7 +1700,6 @@ MAU-MIB DEFINITIONS ::= BEGIN
            DESCRIPTION "Implementation of this optional group is
                        recommended for MAUs that have one or more
                        external jacks."
-
            GROUP       mauIfGrpAutoNeg2
            DESCRIPTION "Implementation of this group is mandatory
                        for MAUs that support managed

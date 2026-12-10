@@ -25,7 +25,6 @@ id-sha224, id-sha256, id-sha384, id-sha512
     { iso(1) identified-organization(3) dod(6) internet(1)
       security(5) mechanisms(5) pkix(7) id-mod(0)
       id-mod-pkix1-rsa-pkalgs(33) }
-
 -- From [PKI-ALG]
 
 id-sha1, ecdsa-with-SHA1, ecdsa-with-SHA224,
@@ -59,7 +58,7 @@ id-aes128-wrap, id-aes192-wrap, id-aes256-wrap
 
 -- From [CMS-AESCG]
 
-id-aes128-CCM, id-aes192-CCM, id-aes256-CCM, CCMParameters
+id-aes128-CCM, id-aes192-CCM, id-aes256-CCM, CCMParameters,
 id-aes128-GCM, id-aes192-GCM, id-aes256-GCM, GCMParameters
   FROM CMS-AES-CCM-and-AES-GCM
     { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
@@ -74,7 +73,6 @@ id-aes128-GCM, id-aes192-GCM, id-aes256-GCM, GCMParameters
 -- id-sha1 Parameters are preferred absent
 -- id-sha224 Parameters are preferred absent
 -- id-sha256 Parameters are preferred absent
-
 -- id-sha384 Parameters are preferred absent
 -- id-sha512 Parameters are preferred absent
 
@@ -121,7 +119,6 @@ dhSinglePass-stdDH-sha224kdf-scheme OBJECT IDENTIFIER ::= {
 
 dhSinglePass-stdDH-sha256kdf-scheme OBJECT IDENTIFIER ::= {
   secg-scheme 11 1 }
-
 dhSinglePass-stdDH-sha384kdf-scheme OBJECT IDENTIFIER ::= {
   secg-scheme 11 2 }
 
@@ -169,7 +166,6 @@ mqvSinglePass-sha512kdf-scheme OBJECT IDENTIFIER ::= {
 --
 -- Key Wrap Algorithms: Imported from [CMS-ALG] and [CMS-AES]
 --
-
 KeyWrapAlgorithm ::= AlgorithmIdentifier
 
 -- id-alg-CMS3DESwrap Parameters are NULL
@@ -217,7 +213,6 @@ id-hmacWithSHA384 OBJECT IDENTIFIER ::= {
 id-hmacWithSHA512 OBJECT IDENTIFIER ::= {
   iso(1) member-body(2) us(840) rsadsi(113549)
   digestAlgorithm(2) 11 }
-
 --
 -- Originator Public Key Algorithms: Imported from [PKI-ALG]
 --
@@ -261,7 +256,6 @@ ECC-CMS-SharedInfo ::= SEQUENCE {
 -- S/MIME Capabilities
 -- An identifier followed by type.
 --
-
 --
 -- S/MIME Capabilities: Message Digest Algorithms
 --
@@ -308,7 +302,6 @@ ECC-CMS-SharedInfo ::= SEQUENCE {
 -- mqvSinglePass-sha256kdf Type is the KeyWrapAlgorithm
 -- mqvSinglePass-sha384kdf Type is the KeyWrapAlgorithm
 -- mqvSinglePass-sha512kdf Type is the KeyWrapAlgorithm
-
 --
 -- S/MIME Capabilities: Message Authentication Code Algorithms
 --

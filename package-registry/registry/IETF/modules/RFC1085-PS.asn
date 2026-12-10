@@ -24,7 +24,6 @@ PDUs ::=
 
             cL-userData
                 CL-UserData-PDU
-
         }
 
 
@@ -73,7 +72,6 @@ SessionConnectionIdentifier ::=
 PresentationSelector ::=
     [1]
         IMPLICIT OCTET STRING
-
 -- connect response PDU
 
 ConnectResponse-PDU ::=
@@ -122,7 +120,6 @@ ReleaseRequest-PDU ::=
             user-data
                 UserData-PDU
         }
-
 -- release response PDU
 
 ReleaseResponse-PDU ::=
@@ -171,7 +168,6 @@ Abort-reason ::=
 
 UserData-PDU ::=
     [5]                         -- this is the ASN.1 object
-
         ANY                     -- if it is a top-level PDU, it
                                 -- is in PCI #1, otherwise PCI #3
 

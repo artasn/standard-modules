@@ -40,7 +40,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
          Hai-Dian District, Beijing  100095
          China
          Email: jiangsheng@huawei.com
-
          Jiang Dong
          Tsinghua University
          Department of Computer Science, Tsinghua University
@@ -88,7 +87,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
         ::=  { dsliteMIBObjects 3 }
 
   --Notifications section
-
      dsliteNotifications  OBJECT IDENTIFIER
         ::=  { dsliteMIB 0 }
 
@@ -137,7 +135,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
          STATUS     current
          DESCRIPTION
             "This object MUST be set to the value of ipv6(2).
-
              It describes the address type of the IPv4-in-IPv6
              tunnel initiator and endpoint."
          REFERENCE
@@ -186,7 +183,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
         REFERENCE
              "NATV2-MIB: Section 4 of RFC 7659."
         ::=  { dsliteNAT 1 }
-
      dsliteNATBindEntry OBJECT-TYPE
         SYNTAX     DsliteNATBindEntry
         MAX-ACCESS not-accessible
@@ -235,7 +231,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
          SYNTAX Natv2InstanceIndex
          MAX-ACCESS not-accessible
          STATUS current
-
          DESCRIPTION
             "Index of the NAT instance that created this port
              map entry."
@@ -284,7 +279,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
 
      dsliteNATBindMappingExtPort OBJECT-TYPE
          SYNTAX InetPortNumber
-
          MAX-ACCESS not-accessible
          STATUS current
          DESCRIPTION
@@ -333,7 +327,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
          SYNTAX InetPortNumber
          MAX-ACCESS read-only
          STATUS current
-
          DESCRIPTION
           "The mapping's internal port number.  This MUST be a
            non-zero value."
@@ -382,7 +375,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
            "Mapping behavior: Section 4.1 of RFC 4787.
             DS-Lite: RFC 6333."
          ::= { dsliteNATBindEntry 12 }
-
      dsliteNATBindMappingFilterBehavior OBJECT-TYPE
          SYNTAX INTEGER{
          endpointIndependent (0),
@@ -429,7 +421,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
          }
          MAX-ACCESS read-only
          STATUS current
-
          DESCRIPTION
            "Type of address pooling behavior that was used to create
             this mapping.
@@ -478,7 +469,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
         icmp (2),
         total (3)
         }
-
         MAX-ACCESS accessible-for-notify
         STATUS current
         DESCRIPTION
@@ -527,7 +517,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
             the AFTR device."
          REFERENCE
            "AFTR: Section 6 of RFC 6333."
-
         DEFVAL
             { 60 }
         ::= { dsliteAFTRAlarmScalar 6 }
@@ -575,7 +564,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
             about DS-Lite."
         INDEX { dsliteStatisticsSubscriberIndex }
         ::= { dsliteStatisticsTable 1 }
-
      DsliteStatisticsEntry ::=
         SEQUENCE {
       dsliteStatisticsSubscriberIndex        Natv2SubscriberIndex,
@@ -622,7 +610,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
            "This object indicates the number of packets that is
              received from this subscriber."
         ::= { dsliteStatisticsEntry 4 }
-
      dsliteStatisticsIpv4Session OBJECT-TYPE
         SYNTAX Counter64
         MAX-ACCESS read-only
@@ -668,7 +655,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
             current DS-Lite tunnels exceeds the value of
             the dsliteAFTRAlarmConnectNumber."
         ::= { dsliteNotifications 1 }
-
      dsliteAFTRUserSessionNumAlarm NOTIFICATION-TYPE
         OBJECTS { dsliteAFTRAlarmProtocolType,
                dsliteAFTRAlarmB4AddrType,
@@ -717,7 +703,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
              MANDATORY-GROUPS { dsliteNATBindGroup,
                  dsliteTunnelGroup,
                  dsliteStatisticsGroup,
-
                  dsliteNotificationsGroup,
                  dsliteAFTRAlarmScalarGroup }
          ::= { dsliteCompliances 1 }
@@ -766,7 +751,6 @@ DSLite-MIB DEFINITIONS  ::=  BEGIN
         DESCRIPTION
            "A collection of objects to support management
             of trap information for AFTR devices."
-
         ::= { dsliteGroups 4 }
 
       dsliteAFTRAlarmScalarGroup OBJECT-GROUP

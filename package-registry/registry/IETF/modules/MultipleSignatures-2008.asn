@@ -42,7 +42,6 @@ MultipleSignatures ::= SEQUENCE {
   signAlg         SignatureAlgorithmIdentifier,
   signAttrsHash   SignAttrsHash,
   cert            ESSCertIDv2 OPTIONAL }
-
 SignAttrsHash ::= SEQUENCE {
   algID            DigestAlgorithmIdentifier,
   hash             OCTET STRING }

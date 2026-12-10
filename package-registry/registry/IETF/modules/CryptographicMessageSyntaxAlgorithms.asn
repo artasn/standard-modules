@@ -43,7 +43,6 @@ sha1WithRSAEncryption OBJECT IDENTIFIER ::= { iso(1)
 
 dh-public-number OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) ansi-x942(10046) number-type(2) 1 }
-
 id-alg-ESDH OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
     rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) alg(3) 5 }
 
@@ -91,7 +90,6 @@ Dss-Parms ::= SEQUENCE {
   p INTEGER,
   q INTEGER,
   g INTEGER }
-
 DHDomainParameters ::= SEQUENCE {
   p INTEGER,  -- odd prime, p=jq +1
   g INTEGER,  -- generator, g

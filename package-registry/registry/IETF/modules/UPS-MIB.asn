@@ -44,7 +44,6 @@ NonNegativeInteger ::= TEXTUAL-CONVENTION
     DESCRIPTION
             "This data type is a non-negative value."
     SYNTAX       INTEGER (0..2147483647)
-
 upsObjects            OBJECT IDENTIFIER ::= { upsMIB 1 }
 
 
@@ -92,7 +91,6 @@ upsIdentAgentSoftwareVersion OBJECT-TYPE
             may not have the same value as
             upsIdentUPSSoftwareVersion in some implementations."
     ::= { upsIdent 4 }
-
 upsIdentName OBJECT-TYPE
     SYNTAX     DisplayString (SIZE(0..63))
     MAX-ACCESS read-write
@@ -141,7 +139,6 @@ upsBatteryStatus OBJECT-TYPE
             utility power is currently absent and the UPS is
             unable to sustain the output)."
     ::= { upsBattery 1 }
-
 upsSecondsOnBattery OBJECT-TYPE
     SYNTAX     NonNegativeInteger
     UNITS      "seconds"
@@ -190,7 +187,6 @@ upsBatteryCurrent OBJECT-TYPE
     SYNTAX     Integer32
     UNITS      "0.1 Amp DC"
     MAX-ACCESS read-only
-
     STATUS     current
     DESCRIPTION
             "The present battery current."
@@ -239,7 +235,6 @@ upsInputNumLines OBJECT-TYPE
 upsInputTable OBJECT-TYPE
     SYNTAX     SEQUENCE OF UpsInputEntry
     MAX-ACCESS not-accessible
-
     STATUS     current
     DESCRIPTION
             "A list of input table entries.  The number of entries
@@ -288,7 +283,6 @@ upsInputVoltage OBJECT-TYPE
     STATUS     current
     DESCRIPTION
             "The magnitude of the present input voltage."
-
     ::= { upsInputEntry 3 }
 
 upsInputCurrent OBJECT-TYPE
@@ -337,7 +331,6 @@ upsOutputSource OBJECT-TYPE
 
 upsOutputFrequency OBJECT-TYPE
     SYNTAX     NonNegativeInteger
-
     UNITS      "0.1 Hertz"
     MAX-ACCESS read-only
     STATUS     current
@@ -386,7 +379,6 @@ upsOutputLineIndex OBJECT-TYPE
     SYNTAX     PositiveInteger
     MAX-ACCESS not-accessible
     STATUS     current
-
     DESCRIPTION
             "The output line identifier."
     ::= { upsOutputEntry 1 }
@@ -429,7 +421,6 @@ upsOutputPercentLoad OBJECT-TYPE
             the percent load of true power capacity and the
             percent load of VA."
     ::= { upsOutputEntry 5 }
-
 --
 -- The Bypass group.
 --
@@ -478,7 +469,6 @@ UpsBypassEntry ::= SEQUENCE {
     upsBypassLineIndex  PositiveInteger,
     upsBypassVoltage    NonNegativeInteger,
     upsBypassCurrent    NonNegativeInteger,
-
     upsBypassPower      NonNegativeInteger
 }
 
@@ -527,7 +517,6 @@ upsAlarm              OBJECT IDENTIFIER ::= { upsObjects 6 }
 upsAlarmsPresent OBJECT-TYPE
     SYNTAX     Gauge32
     MAX-ACCESS read-only
-
     STATUS     current
     DESCRIPTION
             "The present number of active alarm conditions."
@@ -576,7 +565,6 @@ upsAlarmEntry OBJECT-TYPE
     STATUS     current
     DESCRIPTION
             "An entry containing information applicable to a
-
             particular alarm."
     INDEX { upsAlarmId }
     ::= { upsAlarmTable 1 }
@@ -625,7 +613,6 @@ upsAlarmTime OBJECT-TYPE
 --
 
 upsWellKnownAlarms    OBJECT IDENTIFIER ::= { upsAlarm 3 }
-
 upsAlarmBatteryBad OBJECT-IDENTITY
     STATUS     current
     DESCRIPTION
@@ -674,7 +661,6 @@ upsAlarmOutputBad OBJECT-IDENTITY
     ::= { upsWellKnownAlarms  7 }
 
 upsAlarmOutputOverload OBJECT-IDENTITY
-
     STATUS     current
     DESCRIPTION
             "The output load exceeds the UPS output capacity."
@@ -723,7 +709,6 @@ upsAlarmUpsSystemOff OBJECT-IDENTITY
     DESCRIPTION
             "The UPS system is in the off state."
     ::= { upsWellKnownAlarms 15 }
-
 upsAlarmFanFailure OBJECT-IDENTITY
     STATUS     current
     DESCRIPTION
@@ -772,7 +757,6 @@ upsAlarmShutdownPending OBJECT-IDENTITY
 
 upsAlarmShutdownImminent OBJECT-IDENTITY
     STATUS     current
-
     DESCRIPTION
             "The UPS will turn off power to the load in less than
             5 seconds; this may be either a timed shutdown or a
@@ -821,7 +805,6 @@ upsTestId OBJECT-TYPE
             the current or last test is maintained in
             upsTestResultsSummary. Tests in progress may be
             aborted by setting the upsTestId variable to
-
             upsTestAbortTestInProgress.
 
             Read operations return the value of the name of the
@@ -870,7 +853,6 @@ upsTestSpinLock OBJECT-TYPE
                   }
                   /* test started ok */
                   /* wait for test completion by polling
-
             upsTestResultsSummary */
                   get (upsTestSpinLock, upsTestResultsSummary,
             upsTestResultsDetail)
@@ -919,7 +901,6 @@ upsTestResultsSummary OBJECT-TYPE
 
 upsTestResultsDetail OBJECT-TYPE
     SYNTAX     DisplayString (SIZE (0..255))
-
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
@@ -968,7 +949,6 @@ upsTestNoTestsInitiated OBJECT-IDENTITY
 
 upsTestAbortTestInProgress OBJECT-IDENTITY
     STATUS     current
-
     DESCRIPTION
             "The test in progress is to be aborted / the test in
             progress was aborted."
@@ -1017,7 +997,6 @@ upsShutdownType OBJECT-TYPE
     DESCRIPTION
             "This object determines the nature of the action to be
             taken at the time when the countdown of the
-
             upsShutdownAfterDelay and upsRebootWithDuration
             objects reaches zero.
 
@@ -1066,7 +1045,6 @@ upsStartupAfterDelay OBJECT-TYPE
             indicated number of seconds, including starting the
             UPS, if necessary.  Setting this object to 0 will
             cause the startup to occur immediately.  Setting this
-
             object to -1 will abort the countdown.  If the output
             is already on at the time the countdown reaches 0,
             then nothing will happen.  Sets to this object
@@ -1115,7 +1093,6 @@ upsAutoRestart OBJECT-TYPE
     MAX-ACCESS read-write
     STATUS     current
     DESCRIPTION
-
             "Setting this object to 'on' will cause the UPS system
             to restart after a shutdown if the shutdown occurred
             during a power loss as a result of either a
@@ -1163,7 +1140,6 @@ upsConfigInputFreq OBJECT-TYPE
             shall respond with an appropriate error message, i.e.,
             badValue for SNMPv1, or inconsistentValue for SNMPv2."
     ::= { upsConfig 2 }
-
 upsConfigOutputVoltage OBJECT-TYPE
     SYNTAX     NonNegativeInteger
     UNITS      "RMS Volts"
@@ -1212,7 +1188,6 @@ upsConfigOutputPower OBJECT-TYPE
     ::= { upsConfig 6 }
 
 upsConfigLowBattTime OBJECT-TYPE
-
     SYNTAX     NonNegativeInteger
     UNITS      "minutes"
     MAX-ACCESS read-write
@@ -1261,7 +1236,6 @@ upsConfigLowVoltageTransferPoint OBJECT-TYPE
     ::= { upsConfig 9 }
 
 upsConfigHighVoltageTransferPoint OBJECT-TYPE
-
     SYNTAX     NonNegativeInteger
     UNITS      "RMS Volts"
     MAX-ACCESS read-write
@@ -1310,7 +1284,6 @@ upsTrapAlarmEntryAdded NOTIFICATION-TYPE
     DESCRIPTION
             "This trap is sent each time an alarm is inserted into
             to the alarm table.  It is sent on the insertion of
-
             all alarms except for upsAlarmOnBattery and
             upsAlarmTestInProgress."
   ::= { upsTraps 3 }
@@ -1359,7 +1332,6 @@ upsSubsetCompliance MODULE-COMPLIANCE
             batteryDepleted(4) is not required."
 
     OBJECT     upsAlarmDescr
-
     DESCRIPTION
             "Support of all `well known' alarm types is not
             required.  The well known alarm types which must be
@@ -1407,7 +1379,6 @@ upsSubsetCompliance MODULE-COMPLIANCE
     MIN-ACCESS read-only
     DESCRIPTION
             "Read-write access is not required."
-
     ::= { upsCompliances 1 }
 
 upsBasicCompliance MODULE-COMPLIANCE
@@ -1456,7 +1427,6 @@ upsBasicCompliance MODULE-COMPLIANCE
             booster(6) and reducer(7) is not required."
 
         GROUP upsBasicBypassGroup
-
         DESCRIPTION
             "The upsBasicBypassGroup is only required for UPSs
             that have a Bypass present."
@@ -1505,7 +1475,6 @@ upsBasicCompliance MODULE-COMPLIANCE
 upsFullCompliance MODULE-COMPLIANCE
     STATUS     current
     DESCRIPTION
-
             "The compliance statement for UPSs that support
             advanced full-featured functions."
     MODULE -- this module
@@ -1554,7 +1523,6 @@ upsFullCompliance MODULE-COMPLIANCE
     MIN-ACCESS read-only
     DESCRIPTION
             "Read-write access is not required, i.e., compliant
-
             systems need not support more than one shutdown type."
 
     OBJECT     upsAutoRestart
@@ -1603,7 +1571,6 @@ upsFullCompliance MODULE-COMPLIANCE
 --                                      subset  basic   adv
 --upsIdentManufacturer                  x       x       x
 --upsIdentModel                         x       x       x
-
 --upsIdentUPSSoftwareVersion                    x       x
 --upsIdentAgentSoftwareVersion          x       x       x
 --upsIdentName                          x       x       x
@@ -1652,7 +1619,6 @@ upsFullCompliance MODULE-COMPLIANCE
 --upsTestElapsedTime                            x       x
 --
 --upsShutdownType                       x       x       x  notes
-
 --upsShutdownAfterDelay                 x       x       x
 --upsStartupAfterDelay                          x       x
 --upsRebootWithDuration                         x       x
@@ -1701,7 +1667,6 @@ upsSubsetBatteryGroup OBJECT-GROUP
     ::= { upsSubsetGroups 2 }
 
 upsSubsetInputGroup OBJECT-GROUP
-
     OBJECTS { upsInputLineBads }
     STATUS  current
     DESCRIPTION
@@ -1750,7 +1715,6 @@ upsSubsetConfigGroup OBJECT-GROUP
             "The upsSubsetConfigGroup defines the objects that are
             common to the Config groups of two-contact UPSs."
     ::= { upsSubsetGroups 9 }
-
 upsBasicGroups        OBJECT IDENTIFIER ::= { upsGroups 2 }
 
 upsBasicIdentGroup OBJECT-GROUP
@@ -1799,7 +1763,6 @@ upsBasicBypassGroup OBJECT-GROUP
     STATUS  current
     DESCRIPTION
             "The upsBasicBypassGroup defines the objects that are
-
             common to the Bypass groups of compliant UPSs which
             support basic functions."
     ::= { upsBasicGroups 5 }
@@ -1847,7 +1810,6 @@ upsBasicConfigGroup OBJECT-GROUP
             common to the Config groups of UPSs which support
             basic functions."
     ::= { upsBasicGroups 9 }
-
 upsFullGroups         OBJECT IDENTIFIER ::= { upsGroups 3 }
 
 upsFullIdentGroup OBJECT-GROUP
@@ -1896,7 +1858,6 @@ upsFullBypassGroup OBJECT-GROUP
               upsBypassVoltage }
     STATUS  current
     DESCRIPTION
-
             "The upsFullBypassGroup defines the objects that are
             common to the Bypass groups of fully compliant UPSs."
     ::= { upsFullGroups 5 }

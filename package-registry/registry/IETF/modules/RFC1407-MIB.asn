@@ -43,7 +43,6 @@
                 "An entry in the DS3/E3 Configuration table."
        INDEX   { dsx3LineIndex }
        ::= { dsx3ConfigTable 1 }
-
    Dsx3ConfigEntry ::=
        SEQUENCE {
            dsx3LineIndex
@@ -92,7 +91,6 @@
       SYNTAX  INTEGER (1..65535)
       ACCESS  read-only
       STATUS  mandatory
-
       DESCRIPTION
               "This value for this object is equal to the
               value of ifIndex from the Interfaces table of
@@ -141,7 +139,6 @@ dsx3LineType OBJECT-TYPE
             implementing this interface.  The type of
             interface affects the interpretation of the
             usage and error statistics.
-
             The rate of DS3 is 44.736 Mbps and E3 is
             34.368 Mbps.
             The dsx3ClearChannel value means that the C-bits
@@ -190,7 +187,6 @@ dsx3SendCode OBJECT-TYPE
        ACCESS  read-write
        STATUS  mandatory
        DESCRIPTION
-
             "This variable indicates what type of code is
             being sent across the DS3/E3 interface by the
             device.  (These are optional for E3 interfaces.)
@@ -239,7 +235,6 @@ dsx3LoopbackConfig OBJECT-TYPE
        DESCRIPTION
           "This variable represents the loopback configuration
           of the DS3/E3 interface.
-
           The values mean:
 
           dsx3NoLoop
@@ -288,7 +283,6 @@ dsx3LineStatus OBJECT-TYPE
                 Alarm Indication
           4     dsx3XmitRAIAlarm Transmitting Yellow/Remote
                 Alarm Indication
-
           8     dsx3RcvAIS        Receiving AIS failure state
          16     dsx3XmitAIS       Transmitting AIS
          32     dsx3LOF           Receiving LOF failure state
@@ -335,7 +329,6 @@ dsx3CurrentEntry OBJECT-TYPE
             "An entry in the DS3/E3 Current table."
     INDEX   { dsx3CurrentIndex }
     ::= { dsx3CurrentTable 1 }
-
 Dsx3CurrentEntry ::=
     SEQUENCE {
         dsx3CurrentIndex
@@ -384,7 +377,6 @@ dsx3CurrentPESs OBJECT-TYPE
             Errored Seconds, encountered by a DS3 interface in
             the current 15 minute interval."
     ::= { dsx3CurrentEntry 2 }
-
 dsx3CurrentPSESs OBJECT-TYPE
     SYNTAX  Gauge
     ACCESS  read-only
@@ -433,7 +425,6 @@ dsx3CurrentPCVs OBJECT-TYPE
     DESCRIPTION
             "The counter associated with the number of P-bit
             Coding Violations, encountered by a DS3 interface
-
             in the current 15 minute interval."
     ::= { dsx3CurrentEntry 7 }
 
@@ -482,7 +473,6 @@ dsx3CurrentCSESs OBJECT-TYPE
 
 -- The DS3/E3 Interval Table contains various statistics
 -- collected by each DS3/E3 Interface over the previous 24
-
 -- hours of operation.  The past 24 hours are broken into 96
 -- completed 15 minute intervals.
 
@@ -530,7 +520,6 @@ Dsx3IntervalEntry ::=
         dsx3IntervalCSESs
             Gauge
     }
-
 dsx3IntervalIndex OBJECT-TYPE
     SYNTAX  INTEGER (1..65535)
     ACCESS  read-only
@@ -579,7 +568,6 @@ dsx3IntervalPSESs OBJECT-TYPE
 
 dsx3IntervalSEFSs OBJECT-TYPE
     SYNTAX  Gauge
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -628,7 +616,6 @@ dsx3IntervalLESs OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
          "The number of Line Errored  Seconds  (BPVs  or
-
          illegal  zero  sequences) encountered by a DS3/E3
          interface in one of the previous 96, individual
          15 minute, intervals."
@@ -677,7 +664,6 @@ dsx3TotalTable OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The DS3/E3 Total table.  24 hour interval."
-
     ::= { ds3 8 }
 
 dsx3TotalEntry OBJECT-TYPE
@@ -726,7 +712,6 @@ dsx3TotalIndex OBJECT-TYPE
             particular value of this index is the same
             interface as identified by the same value an
             dsx3LineIndex object instance."
-
     ::= { dsx3TotalEntry 1 }
 
 dsx3TotalPESs OBJECT-TYPE
@@ -775,7 +760,6 @@ dsx3TotalLCVs OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The counter associated with the number of Line
             Coding Violations encountered by a DS3/E3
             interface in the previous 24 hour interval."
@@ -824,7 +808,6 @@ dsx3TotalCESs OBJECT-TYPE
 dsx3TotalCSESs OBJECT-TYPE
     SYNTAX  Gauge
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "The number of C-bit Severely Errored Seconds
@@ -873,7 +856,6 @@ Dsx3FarEndConfigEntry ::=
         dsx3FarEndLineIndex
             INTEGER,
         dsx3FarEndEquipCode
-
             DisplayString,
         dsx3FarEndLocationIDCode
             DisplayString,
@@ -921,7 +903,6 @@ dsx3FarEndLocationIDCode OBJECT-TYPE
           It is sent within the Path
           Identification Message."
     ::= { dsx3FarEndConfigEntry 3 }
-
 dsx3FarEndFrameIDCode OBJECT-TYPE
     SYNTAX  DisplayString (SIZE (0..10))
     ACCESS  read-write
@@ -970,7 +951,6 @@ dsx3FarEndCurrentTable OBJECT-TYPE
     DESCRIPTION
             "The DS3 Far End Current table."
     ::= { ds3 10 }
-
 dsx3FarEndCurrentEntry OBJECT-TYPE
     SYNTAX  Dsx3FarEndCurrentEntry
     ACCESS  not-accessible
@@ -1019,7 +999,6 @@ dsx3FarEndTimeElapsed OBJECT-TYPE
             "The number of seconds that have elapsed since the
             beginning of the far end current error-measurement
             period."
-
     ::= { dsx3FarEndCurrentEntry 2 }
 
 dsx3FarEndValidIntervals OBJECT-TYPE
@@ -1067,7 +1046,6 @@ dsx3FarEndCurrentCCVs OBJECT-TYPE
             encountered by a
             DS3 interface in the current 15 minute interval."
     ::= { dsx3FarEndCurrentEntry 6 }
-
 dsx3FarEndCurrentUASs OBJECT-TYPE
     SYNTAX  Gauge
     ACCESS  read-only
@@ -1116,7 +1094,6 @@ Dsx3FarEndIntervalEntry ::=
               Gauge,
          dsx3FarEndIntervalCSESs
               Gauge,
-
          dsx3FarEndIntervalCCVs
               Gauge,
          dsx3FarEndIntervalUASs
@@ -1165,7 +1142,6 @@ dsx3FarEndIntervalCSESs OBJECT-TYPE
    ACCESS  read-only
    STATUS  mandatory
    DESCRIPTION
-
            "The counter associated with the number of
            Far End C-bit Severely Errored Seconds
            encountered by a DS3 interface in one of the
@@ -1214,7 +1190,6 @@ dsx3FarEndTotalTable OBJECT-TYPE
 
 dsx3FarEndTotalEntry OBJECT-TYPE
     SYNTAX  Dsx3FarEndTotalEntry
-
     ACCESS  not-accessible
     STATUS  mandatory
     DESCRIPTION
@@ -1263,7 +1238,6 @@ dsx3FarEndTotalCSESs OBJECT-TYPE
    SYNTAX  Gauge
    ACCESS  read-only
    STATUS  mandatory
-
    DESCRIPTION
            "The counter associated with the number of
            Far End C-bit Severely Errored Seconds
@@ -1312,7 +1286,6 @@ dsx3FarEndTotalUASs OBJECT-TYPE
 -- video, and a synchronous channel for a non-routed
 -- protocol.
 -- We might describe the allocation of channels, in the
-
 -- dsx3FracTable, as follows:
 
 -- dsx3FracIfIndex.2. 1 = 3    dsx3FracIfIndex.2.15 = 4
@@ -1361,7 +1334,6 @@ Dsx3FracEntry ::=
             INTEGER,
         dsx3FracNumber
             INTEGER,
-
         dsx3FracIfIndex
             INTEGER
     }

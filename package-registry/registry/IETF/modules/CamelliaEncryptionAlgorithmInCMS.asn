@@ -42,7 +42,6 @@ id-camellia192-wrap OBJECT IDENTIFIER ::=
     { iso(1) member-body(2) 392 200011 61 security(1)
       algorithm(1) key-wrap-algorithm(3)
       camellia192-wrap(3) }
-
 id-camellia256-wrap OBJECT IDENTIFIER ::=
     { iso(1) member-body(2) 392 200011 61 security(1)
       algorithm(1) key-wrap-algorithm(3)

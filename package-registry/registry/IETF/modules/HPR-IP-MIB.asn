@@ -44,7 +44,6 @@ hprIp   MODULE-IDENTITY
         -  the HPR over IP Configuration Group provides for reading and
            setting the mappings between APPN traffic types and TOS
            Precedence settings in the IP header.  These mappings are
-
            configured at the APPN port level, and are inherited by the
            APPN connection networks and link stations associated with an
            APPN port.  A port-level mapping can, however, be overridden
@@ -93,7 +92,6 @@ AppnTOSPrecedence ::= TEXTUAL-CONVENTION
       SYNTAX DisplayString (SIZE(3))
 
 -- *******************************************************************
-
 -- hprObjects              OBJECT IDENTIFIER ::= { hprMIB 1 }
 -- *******************************************************************
 
@@ -141,7 +139,6 @@ hprIpActiveLsLsName OBJECT-TYPE
           object has the same value as the appnLsName in the APPN MIB,
           then the two objects are referring to the same APPN link
           station."
-
       ::= { hprIpActiveLsEntry 1 }
 
 hprIpActiveLsAppnTrafficType OBJECT-TYPE
@@ -190,7 +187,6 @@ hprIpAppnPortTable OBJECT-TYPE
           the hprIpLsTOSPrecedence and the hprIpCnTOSPrecedence objects."
 
       ::= { hprIp 2 }
-
 hprIpAppnPortEntry OBJECT-TYPE
       SYNTAX HprIpAppnPortEntry
       MAX-ACCESS not-accessible
@@ -239,7 +235,6 @@ hprIpAppnPortTOSPrecedence OBJECT-TYPE
 
           When this value is changed via a Set operation, the new setting
           for the TOS Precedence bits takes effect immediately, rather
-
           than waiting for some event such as reinitialization of the
           port or of the APPN node itself."
 
@@ -287,7 +282,6 @@ hprIpLsLsName OBJECT-TYPE
           object has the same value as the appnLsName in the APPN MIB,
           then the two objects are referring to the same APPN link
           station."
-
       ::= { hprIpLsEntry 1 }
 
 hprIpLsAppnTrafficType OBJECT-TYPE
@@ -334,7 +328,6 @@ hprIpLsRowStatus OBJECT-TYPE
           mapping for its port."
 
       ::= { hprIpLsEntry 4 }
-
 -- *******************************************************************
 hprIpCnTable OBJECT-TYPE
       SYNTAX SEQUENCE OF HprIpCnEntry
@@ -383,7 +376,6 @@ hprIpCnVrnName OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "SNA control point name of the virtual routing node (VRN) that
-
           identifies the connection network in the APPN topology
           database.  If this object has the same value as the appnVrnName
           in the APPN MIB, then the two objects are referring
@@ -432,7 +424,6 @@ hprIpCnRowStatus OBJECT-TYPE
 
           An entry in this table is deleted by setting this object to
           destroy(6).  Deleting an entry in this table causes the
-
           connection network to revert to the default TOS Precedence
           mapping for each port through which it is accessed."
 
@@ -480,7 +471,6 @@ hprIpCompliance MODULE-COMPLIANCE
    MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
-
    OBJECT hprIpCnTOSPrecedence
    MIN-ACCESS  read-only
       DESCRIPTION

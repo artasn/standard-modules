@@ -27,7 +27,6 @@ BEGIN
   ContentSet CONTENT-TYPE ::= {
       ct-ContentCollection | ct-ContentWithAttributes, ...
   }
-
   --
   -- Content Collection Content Type and Object Identifier
   --

@@ -4,7 +4,8 @@ SNMPv3MessageSyntax DEFINITIONS IMPLICIT TAGS ::= BEGIN
         -- identify the layout of the SNMPv3Message
         -- this element is in same position as in SNMPv1
         -- and SNMPv2c, allowing recognition
-        msgVersion INTEGER { snmpv3 (3) },
+        -- the value 3 is used for snmpv3
+        msgVersion INTEGER ( 0 .. 2147483647 ),
         -- administrative parameters
         msgGlobalData HeaderData,
         -- security model-specific parameters
@@ -24,10 +25,10 @@ SNMPv3MessageSyntax DEFINITIONS IMPLICIT TAGS ::= BEGIN
                    --              Please observe:
                    --  .... ..00   is OK, means noAuthNoPriv
                    --  .... ..01   is OK, means authNoPriv
-                   --  .... ..10   reserved, must NOT be used.
+                   --  .... ..10   reserved, MUST NOT be used.
                    --  .... ..11   is OK, means authPriv
 
-        msgSecurityModel INTEGER (0..2147483647)
+        msgSecurityModel INTEGER (1..2147483647)
     }
 
     ScopedPduData ::= CHOICE {
@@ -38,6 +39,6 @@ SNMPv3MessageSyntax DEFINITIONS IMPLICIT TAGS ::= BEGIN
     ScopedPDU ::= SEQUENCE {
         contextEngineID  OCTET STRING,
         contextName      OCTET STRING,
-        data             ANY -- e.g., PDUs as defined in RFC1905
+        data             ANY -- e.g., PDUs as defined in [RFC3416]
     }
 END

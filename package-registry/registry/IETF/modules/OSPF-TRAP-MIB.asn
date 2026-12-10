@@ -44,7 +44,6 @@ IMPORTS
                    CSFB
                    Eleven Madison Ave
                    New York, NY 10010-3629
-
                    spencer.giacalone@gmail.com"
 
        DESCRIPTION
@@ -93,7 +92,6 @@ IMPORTS
           significant) represents trap 0.
 
           This object is persistent and when written
-
           the entity SHOULD save the change to non-volatile
           storage."
         ::= { ospfTrapControl 1 }
@@ -141,7 +139,6 @@ IMPORTS
           that type have been sent, this value pertaining
           to this object should be returned as nullPacket."
        ::= { ospfTrapControl 3 }
-
   ospfPacketSrc OBJECT-TYPE
        SYNTAX       IpAddress
        MAX-ACCESS   read-only
@@ -190,7 +187,6 @@ IMPORTS
           generated when the neighbor state regresses
           (e.g., goes from Attempt or Full to 1-Way or
           Down) or progresses to a terminal state (e.g.,
-
           2-Way or Full).  When an neighbor transitions
           from or to Full on non-broadcast multi-access
           and broadcast networks, the trap should be
@@ -239,7 +235,6 @@ IMPORTS
           ospfVirtIfAreaId,
           ospfVirtIfNeighbor,
           ospfConfigErrorType, -- Type of error
-
           ospfPacketType
           }
        STATUS       current
@@ -287,7 +282,6 @@ IMPORTS
           from a router whose authentication key or
           authentication type conflicts with this router's
           authentication key or authentication type."
-
        ::= { ospfTraps 7 }
 
   ospfIfRxBadPacket NOTIFICATION-TYPE
@@ -336,7 +330,6 @@ IMPORTS
            The LS type, LS ID, and Router ID are used to
            identify the LSDB entry."
         ::= { ospfTraps 10 }
-
   ospfVirtIfTxRetransmit NOTIFICATION-TYPE
        OBJECTS { ospfRouterId, -- The originator of the trap
           ospfVirtIfAreaId,
@@ -385,7 +378,6 @@ IMPORTS
           }
        STATUS       current
        DESCRIPTION
-
           "An ospfMaxAgeLsa trap signifies that one of
           the LSAs in the router's link state database has
           aged to MaxAge."
@@ -434,7 +426,6 @@ IMPORTS
 
   ospfNssaTranslatorStatusChange NOTIFICATION-TYPE
        OBJECTS { ospfRouterId, -- The originator of the trap
-
           ospfAreaId,
           ospfAreaNssaTranslatorState -- The current translation
                                       -- status
@@ -483,7 +474,6 @@ IMPORTS
        ::= { ospfTraps 19 }
 
   ospfVirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
-
        OBJECTS { ospfRouterId, -- The originator of the trap
                  ospfVirtNbrArea,
                  ospfVirtNbrRtrId,
@@ -532,7 +522,6 @@ ospfTrapCompliance2 MODULE-COMPLIANCE
      DESCRIPTION
         "This object is only required to be supplied within
         notifications."
-
      OBJECT       ospfPacketType
      MIN-ACCESS   accessible-for-notify
      DESCRIPTION
@@ -581,7 +570,6 @@ ospfTrapCompliance2 MODULE-COMPLIANCE
           ospfNbrRestartHelperStatusChange,
           ospfVirtNbrRestartHelperStatusChange
           }
-
        STATUS        current
        DESCRIPTION
           "A grouping of OSPF trap events, as specified

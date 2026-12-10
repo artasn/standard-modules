@@ -5,7 +5,6 @@ IMPORTS
        FROM SNMPv2-SMI          -- [RFC2578]
    TEXTUAL-CONVENTION
        FROM SNMPv2-TC;          -- [RFC2579]
-
  ianaItuAlarmNumbers MODULE-IDENTITY
      LAST-UPDATED "200409090000Z"  -- September 09, 2004
      ORGANIZATION "IANA"
@@ -54,7 +53,6 @@ IANAItuProbableCause ::= TEXTUAL-CONVENTION
          enumeration values starting with 1025.
 
          Request should  come in the form of well-formed
-
          SMI [RFC2578] for enumeration names that are unique and
          sufficiently descriptive.
 
@@ -103,7 +101,6 @@ IANAItuProbableCause ::= TEXTUAL-CONVENTION
              modulationFailure (19),
              demodulationFailure (20),
              broadcastChannelFailure (21),
-
              connectionEstablishmentError (22),
              invalidMessageReceived (23),
              localNodeTransmissionError (24),
@@ -152,7 +149,6 @@ IANAItuProbableCause ::= TEXTUAL-CONVENTION
  -- causes
  -- The following are used with environmental alarm.
              airCompressorFailure  (101),
-
              airConditioningFailure  (102),
              airDryerFailure   (103),
              batteryDischarging  (104),
@@ -201,7 +197,6 @@ IANAItuProbableCause ::= TEXTUAL-CONVENTION
  --A processing error alarm to be issued after the system has
  --reinitialised.  This will indicate
  --to the management systems that the view they have of the managed
-
  --system may no longer
  --be valid.  Usage example: The managed
  --system issues this alarm after a reinitialization with severity
@@ -250,7 +245,6 @@ IANAItuProbableCause ::= TEXTUAL-CONVENTION
              humidityUnacceptable (520),
              inputOutputDeviceError (521),
              inputDeviceError (522),
-
              lanError (523),
              leakDetected (524),
              localNodeTransmissionErrorX733 (525),
@@ -299,7 +293,6 @@ IANAItuProbableCause ::= TEXTUAL-CONVENTION
              outOfHoursActivity (611),
              outOfService (612),
              proceduralError (613),
-
              unauthorizedAccessAttempt (614),
              unexpectedInformation (615),
 

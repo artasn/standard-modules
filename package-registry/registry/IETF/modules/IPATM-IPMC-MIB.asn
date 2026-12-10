@@ -44,7 +44,6 @@ IMPORTS
        ::= { mib-2 57 }
 
 --***************************************************************
-
 --  IP ATM MARS Client Object Definitions
 --***************************************************************
 
@@ -93,7 +92,6 @@ MarsClientEntry ::=
         marsClientForceWaitTimer           INTEGER,
         marsClientLmtToMissRedirMapTimer   INTEGER,
         marsClientIdleTimer                INTEGER,
-
         marsClientRowStatus                RowStatus
     }
 
@@ -142,7 +140,6 @@ marsClientHsn OBJECT-TYPE
 marsClientRegistration OBJECT-TYPE
     SYNTAX  INTEGER {
           notRegistered (1),
-
           registering (2),
           registered (3),
           reRegisteringFault (4),
@@ -191,7 +188,6 @@ marsClientDefaultMtu OBJECT-TYPE
 
 marsClientFailureTimer OBJECT-TYPE
     SYNTAX  INTEGER (1..2147483647)
-
     UNITS   "seconds"
     MAX-ACCESS read-create
     STATUS  current
@@ -240,7 +236,6 @@ marsClientJoinLeaveRetrInterval OBJECT-TYPE
     MAX-ACCESS read-create
     STATUS  current
     DESCRIPTION
-
         "MARS_JOIN/LEAVE retransmit interval. The minimum
          and recommended values are 5 and 10 seconds,
          respectively."
@@ -289,7 +284,6 @@ marsClientIdleTimer OBJECT-TYPE
     UNITS   "minutes"
     MAX-ACCESS read-create
     STATUS  current
-
     DESCRIPTION
 
 
@@ -338,7 +332,6 @@ marsClientRowStatus OBJECT-TYPE
     ::= { marsClientEntry 18 }
 
 --****************************************************************
-
 -- IP ATM MARS Client Multicast Group Address Object Definitions
 --****************************************************************
 
@@ -387,7 +380,6 @@ marsClientMcMinGrpAddr OBJECT-TYPE
     ::= { marsClientMcGrpEntry 1 }
 
 marsClientMcMaxGrpAddr OBJECT-TYPE
-
     SYNTAX  IpAddress
     MAX-ACCESS not-accessible
     STATUS  current
@@ -436,7 +428,6 @@ marsClientBackupMarsTable OBJECT-TYPE
 marsClientBackupMarsEntry OBJECT-TYPE
     SYNTAX  MarsClientBackupMarsEntry
     MAX-ACCESS not-accessible
-
     STATUS  current
     DESCRIPTION
         "Each entry represents an ATM address of a backup MARS."
@@ -485,7 +476,6 @@ marsClientBackupMarsRowStatus OBJECT-TYPE
     ::= { marsClientBackupMarsEntry 3 }
 
 --***************************************************************
-
 --  IP ATM MARS Client VC Object Definition Table
 --***************************************************************
 
@@ -534,7 +524,6 @@ marsClientVcEntry OBJECT-TYPE
             marsClientVcVci,
             marsClientVcMinGrpAddr,
             marsClientVcMaxGrpAddr,
-
             marsClientVcPartyAddr }
     ::= { marsClientVcTable 1 }
 
@@ -583,7 +572,6 @@ marsClientVcMinGrpAddr OBJECT-TYPE
         "Minimum IP multicast group address - the min and
          max multicast forms a multi-group consecutive
          block which is associated with a table entry.
-
          if the MinGrpAddr and MaxGrpAddr are the same, it
          indicates that the size of multi-group block is 1,
          a single IP group."
@@ -632,7 +620,6 @@ marsClientVcPartyAddrType OBJECT-TYPE
     ::= { marsClientVcEntry 6 }
 
 marsClientVcType OBJECT-TYPE
-
     SYNTAX  INTEGER {
           pvc (1),
           svc (2)
@@ -681,7 +668,6 @@ marsClientVcIdleTimer OBJECT-TYPE
         "The idle timer associated with this VC.  The minimum
          suggested value is 1 minute and the recommended
          default value is 20 minutes."
-
     DEFVAL { 20 }
     ::= { marsClientVcEntry 9 }
 
@@ -730,7 +716,6 @@ marsClientVcRowStatus OBJECT-TYPE
          are appropriately configured.
 
          While objects: marsClientVcIdleTimer and
-
          marsClientVcRevalidate in this conceptual
          row can be modified irrespective of the value
          of this object, all other objects in the row can
@@ -779,7 +764,6 @@ MarsClientStatEntry ::=
         marsClientStatRxJoinMsgs       Counter32,
         marsClientStatRxLeaveMsgs      Counter32,
         marsClientStatRxMultiMsgs      Counter32,
-
         marsClientStatRxNakMsgs        Counter32,
         marsClientStatRxMigrateMsgs    Counter32,
         marsClientStatRxGrpLstRplyMsgs Counter32,
@@ -828,7 +812,6 @@ marsClientStatRxJoinMsgs OBJECT-TYPE
     STATUS  current
     DESCRIPTION
         "Total number of MARS_JOIN messages received by
-
          a client."
     ::= { marsClientStatEntry 5 }
 
@@ -876,7 +859,6 @@ marsClientStatRxMigrateMsgs OBJECT-TYPE
         "Total number of MARS_GROUPLIST_REPLY messages
          received by a client."
     ::= { marsClientStatEntry 10 }
-
 marsClientStatFailMultiMsgs OBJECT-TYPE
     SYNTAX  Counter32
     MAX-ACCESS read-only
@@ -925,7 +907,6 @@ MarsEntry ::=
         marsSsn                Unsigned32,
         marsRowStatus          RowStatus
     }
-
 marsIndex OBJECT-TYPE
     SYNTAX  Integer32(1..65535)
     MAX-ACCESS not-accessible
@@ -974,7 +955,6 @@ marsServStatus OBJECT-TYPE
     DESCRIPTION
         "The current status of MARS."
     ::= { marsEntry 5 }
-
 marsServType OBJECT-TYPE
     SYNTAX  INTEGER {
           primary (1),
@@ -1023,7 +1003,6 @@ marsCsn OBJECT-TYPE
     ::= { marsEntry 9 }
 
 marsSsn OBJECT-TYPE
-
     SYNTAX  Unsigned32
     MAX-ACCESS read-create
     STATUS  current
@@ -1071,7 +1050,6 @@ marsRowStatus OBJECT-TYPE
          possible) through the set command deletes any
          stale rows that are associated with this row."
     ::= { marsEntry 11 }
-
 --****************************************************************
 -- IP ATM MARS Multicast Group Address Object Definitions
 --****************************************************************
@@ -1120,7 +1098,6 @@ marsMcMinGrpAddr OBJECT-TYPE
         "Minimum multicast group address - the min and max
          multicast forms multi-group block.  If the MinGrpAddr
          and MaxGrpAddr are the same, it indicates that this
-
          block contains a single group address."
     ::= { marsMcGrpEntry 1 }
 
@@ -1169,7 +1146,6 @@ marsMcGrpRxLayer3GrpResets OBJECT-TYPE
     DESCRIPTION
         "Number of MARS_JOIN messages received with
          mars$flags.layer3grp flag reset."
-
     ::= { marsMcGrpEntry 5 }
 
 marsMcGrpRowStatus OBJECT-TYPE
@@ -1218,7 +1194,6 @@ marsHostMapEntry OBJECT-TYPE
             marsMcMaxGrpAddr,
             marsHostMapAtmAddr }
     ::= { marsHostMapTable 1 }
-
 MarsHostMapEntry ::=
     SEQUENCE {
         marsHostMapAtmAddr     AtmAddr,
@@ -1267,7 +1242,6 @@ marsHostMapRowStatus OBJECT-TYPE
          with the following exception. That is, rows
          for which the corresponding instance of
          marsHostMapRowType has a value of 'dynamic'
-
          can not be modified or deleted."
     ::= { marsHostMapEntry 3 }
 
@@ -1316,7 +1290,6 @@ MarsServerMapEntry ::=
 marsServerMapAtmAddr OBJECT-TYPE
     SYNTAX  AtmAddr
     MAX-ACCESS not-accessible
-
     STATUS  current
     DESCRIPTION
         "The mapped MCS ATM address."
@@ -1365,7 +1338,6 @@ marsServerMapRowStatus OBJECT-TYPE
 marsVcTable OBJECT-TYPE
     SYNTAX  SEQUENCE OF MarsVcEntry
     MAX-ACCESS  not-accessible
-
     STATUS current
     DESCRIPTION
         "This table contains information about open virtual circuits
@@ -1414,7 +1386,6 @@ MarsVcEntry ::=
       }
 
 marsVcVpi OBJECT-TYPE
-
     SYNTAX  INTEGER (0..4095)
     MAX-ACCESS not-accessible
     STATUS  current
@@ -1463,7 +1434,6 @@ marsVcType OBJECT-TYPE
     SYNTAX  INTEGER {
              pvc (1),
              svc (2)
-
            }
     MAX-ACCESS read-create
     STATUS  current
@@ -1512,7 +1482,6 @@ marsVcIdleTimer OBJECT-TYPE
 marsVcCmi OBJECT-TYPE
     SYNTAX  INTEGER (0..65535)
     MAX-ACCESS read-create
-
     STATUS  current
     DESCRIPTION
         "Cluster member identifier (CMI) which uniquely identifies
@@ -1561,7 +1530,6 @@ marsVcRowStatus OBJECT-TYPE
          It is possible for an SNMP management station
          to set the row to 'notInService' and modify
          the entry and then set it back to 'active'
-
          with the following exception. That is, rows
          for which the corresponding instance of
          marsVcType has a value of 'svc' can not be
@@ -1609,7 +1577,6 @@ marsRegClientCmi OBJECT-TYPE
         "This cluster member identifier is used as an auxiliary index
          for the entry in this table."
     ::= { marsRegClientEntry 1 }
-
 marsRegClientAtmAddr OBJECT-TYPE
     SYNTAX  AtmAddr
     MAX-ACCESS read-only
@@ -1658,7 +1625,6 @@ marsRegMcsAtmAddr OBJECT-TYPE
     DESCRIPTION
         "The registered MCS's ATM address."
     ::= { marsRegMcsEntry 1 }
-
 --***************************************************************
 --  IP ATM MARS Statistics Object Definition Table
 --***************************************************************
@@ -1707,7 +1673,6 @@ MarsStatEntry ::=
     }
 
 marsStatTxMultiMsgs OBJECT-TYPE
-
     SYNTAX  Counter32
     MAX-ACCESS read-only
     STATUS  current
@@ -1756,7 +1721,6 @@ marsStatTxJoinMsgs OBJECT-TYPE
     STATUS  current
     DESCRIPTION
         "Total number of MARS_JOIN messages transmitted by this
-
          MARS."
     ::= { marsStatEntry 6 }
 
@@ -1804,7 +1768,6 @@ marsStatTxUnservMsgs OBJECT-TYPE
         "Total number of MARS_UNSERV messages transmitted by this
          MARS."
     ::= { marsStatEntry 11 }
-
 marsStatRxReqMsgs OBJECT-TYPE
     SYNTAX  Counter32
     MAX-ACCESS read-only
@@ -1853,7 +1816,6 @@ marsStatRxUnservMsgs OBJECT-TYPE
     STATUS  current
     DESCRIPTION
         "Total number of MARS_UNSERV messages received by this MARS."
-
     ::= { marsStatEntry 17 }
 
 marsStatRxBlkJoinMsgs OBJECT-TYPE
@@ -1902,7 +1864,6 @@ marsMcsEntry OBJECT-TYPE
     MAX-ACCESS not-accessible
     STATUS  current
     DESCRIPTION
-
         "Each entry contains a MCS and its associated
          attributes."
     INDEX { marsMcsIndex, marsMcsIfIndex }
@@ -1951,7 +1912,6 @@ marsMcsIfIndex OBJECT-TYPE
 marsMcsAddr OBJECT-TYPE
     SYNTAX  AtmAddr
     MAX-ACCESS read-create
-
     STATUS  current
     DESCRIPTION
         "The ATM address associated with the MCS."
@@ -2000,7 +1960,6 @@ marsMcsSsn OBJECT-TYPE
     ::= { marsMcsEntry 6 }
 
 marsMcsDefaultMtu OBJECT-TYPE
-
     SYNTAX  INTEGER (1..65535)
     MAX-ACCESS read-create
     STATUS  current
@@ -2049,7 +2008,6 @@ marsMcsRdmMulReqAddRetrTimer OBJECT-TYPE
 
 marsMcsRdmVcRevalidateTimer OBJECT-TYPE
     SYNTAX  INTEGER (1..10)
-
     UNITS   "seconds"
     MAX-ACCESS read-create
     STATUS  current
@@ -2098,7 +2056,6 @@ marsMcsForceWaitTimer OBJECT-TYPE
         "Force wait if MARS re-registration is looping.
          The minimum value is 1 minute."
     ::= { marsMcsEntry 15 }
-
 marsMcsLmtToMissRedirMapTimer OBJECT-TYPE
     SYNTAX  INTEGER (1..4)
     UNITS   "seconds"
@@ -2146,7 +2103,6 @@ marsMcsRowStatus OBJECT-TYPE
 
          while other objects in this conceptual row can be
          modified irrespective of the value of this object.
-
          Deletion of this row is allowed regardless of
          whether or not a row in any associated tables
          (i.e., marsMcsVcTable) still exists or is in
@@ -2195,7 +2151,6 @@ MarsMcsMcGrpEntry ::=
     }
 
 marsMcsMcMinGrpAddr OBJECT-TYPE
-
     SYNTAX  IpAddress
     MAX-ACCESS not-accessible
     STATUS  current
@@ -2244,7 +2199,6 @@ marsMcsMcGrpRowStatus OBJECT-TYPE
 --****************************************************************
 
 marsMcsBackupMarsTable OBJECT-TYPE
-
     SYNTAX  SEQUENCE OF MarsMcsBackupMarsEntry
     MAX-ACCESS not-accessible
     STATUS current
@@ -2293,7 +2247,6 @@ marsMcsBackupMarsAddr OBJECT-TYPE
     SYNTAX  AtmAddr
     MAX-ACCESS not-accessible
     STATUS  current
-
     DESCRIPTION
         "The ATM address associated with a backup MARS."
     ::= { marsMcsBackupMarsEntry 2 }
@@ -2342,7 +2295,6 @@ marsMcsVcEntry OBJECT-TYPE
     SYNTAX  MarsMcsVcEntry
     MAX-ACCESS not-accessible
     STATUS  current
-
     DESCRIPTION
         "The objects contained in the entry are VC related
          attributes such as VC signalling type, control VC
@@ -2391,7 +2343,6 @@ marsMcsVcVci OBJECT-TYPE
          "The value of virtual circuit identifier (VCI). Since
          a VCI can be numbered 0, this sub-index can take
          a value of 0."
-
      ::= { marsMcsVcEntry 2 }
 
 marsMcsVcMinGrpAddr OBJECT-TYPE
@@ -2440,7 +2391,6 @@ marsMcsVcPartyAddrType OBJECT-TYPE
     DESCRIPTION
         "The party type is associated with the party address.
          The called (1) indicates that the party address is
-
          a destination address which implies that VC is
          originated from this MCS.  The calling (2) indicates
          the VC was initiated externally to this MCS.  In this
@@ -2489,7 +2439,6 @@ marsMcsVcIdleTimer OBJECT-TYPE
     SYNTAX  INTEGER (1..2147483647)
     UNITS   "minutes"
     MAX-ACCESS read-create
-
     STATUS  current
     DESCRIPTION
         "The idle timer associated with this VC. The minimum
@@ -2537,7 +2486,6 @@ marsMcsVcRowStatus OBJECT-TYPE
     DESCRIPTION
         "The object is used to create, delete or modify a
          row in this table.
-
          A row cannot be made 'active' until instances of
          all corresponding columns in the row of this table
          are appropriately configured.
@@ -2586,7 +2534,6 @@ MarsMcsStatEntry ::=
         marsMcsStatTxUnservMsgs    Counter32,
         marsMcsStatRxMultiMsgs     Counter32,
         marsMcsStatRxSjoinMsgs     Counter32,
-
         marsMcsStatRxSleaveMsgs    Counter32,
         marsMcsStatRxNakMsgs       Counter32,
         marsMcsStatRxMigrateMsgs   Counter32,
@@ -2635,7 +2582,6 @@ marsMcsStatRxSjoinMsgs OBJECT-TYPE
     STATUS  current
     DESCRIPTION
         "Total number of MARS_SJOIN messages received by
-
          this MCS."
     ::= { marsMcsStatEntry 5 }
 
@@ -2684,7 +2630,6 @@ marsTrapInfo OBJECT IDENTIFIER ::= { marsMIB 0 }
 marsFaultTrap NOTIFICATION-TYPE
     OBJECTS {
         marsAddr,
-
         marsServStatus
        }
     STATUS  current
@@ -2733,7 +2678,6 @@ marsClientCompliance MODULE-COMPLIANCE
       "Write access is not required."
 
     OBJECT marsClientDefaultMarsAddr
-
     MIN-ACCESS read-only
     DESCRIPTION
       "Write access is not required."
@@ -2782,7 +2726,6 @@ marsClientCompliance MODULE-COMPLIANCE
     OBJECT marsClientJoinLeaveRetrInterval
     MIN-ACCESS read-only
     DESCRIPTION
-
       "Write access is not required."
 
     OBJECT marsClientJoinLeaveRetrLimit
@@ -2831,7 +2774,6 @@ marsClientCompliance MODULE-COMPLIANCE
       "Write access is not required."
 
     OBJECT marsClientVcCtrlType
-
     MIN-ACCESS read-only
     DESCRIPTION
       "Write access is not required."
@@ -2880,7 +2822,6 @@ marsClientGroup OBJECT-GROUP
         marsClientRegWithMarsRdmTimer,
         marsClientForceWaitTimer,
         marsClientIdleTimer,
-
         marsClientLmtToMissRedirMapTimer,
         marsClientRowStatus,
         marsClientMcGrpRowStatus,
@@ -2929,7 +2870,6 @@ marsServerCompliance MODULE-COMPLIANCE
     OBJECT marsAddr
     MIN-ACCESS read-only
     DESCRIPTION
-
       "Write access is not required."
 
     OBJECT marsLocal
@@ -2978,7 +2918,6 @@ marsServerCompliance MODULE-COMPLIANCE
       "Write access is not required."
 
     OBJECT marsMcGrpRowStatus
-
     MIN-ACCESS read-only
     DESCRIPTION
       "Write access is not required."
@@ -3027,7 +2966,6 @@ marsServerCompliance MODULE-COMPLIANCE
     MIN-ACCESS read-only
     DESCRIPTION
       "Write access is not required."
-
     OBJECT marsVcEncapsType
     MIN-ACCESS read-only
     DESCRIPTION
@@ -3076,7 +3014,6 @@ marsServerGroup OBJECT-GROUP
         marsRegMcsAtmAddr,
         marsStatTxMultiMsgs,
         marsStatTxGrpLstRplyMsgs,
-
         marsStatTxRedirectMapMsgs,
         marsStatTxMigrateMsgs,
         marsStatTxNakMsgs,
@@ -3125,7 +3062,6 @@ marsMcsCompliance MODULE-COMPLIANCE
         }
 
     OBJECT marsMcsAddr
-
     MIN-ACCESS read-only
     DESCRIPTION
       "Write access is not required."
@@ -3174,7 +3110,6 @@ marsMcsCompliance MODULE-COMPLIANCE
     MIN-ACCESS read-only
     DESCRIPTION
       "Write access is not required."
-
     OBJECT marsMcsRegisterRetrLimit
     MIN-ACCESS read-only
     DESCRIPTION
@@ -3223,7 +3158,6 @@ marsMcsCompliance MODULE-COMPLIANCE
     OBJECT marsMcsVcCtrlType
     MIN-ACCESS read-only
     DESCRIPTION
-
       "Write access is not required."
 
     OBJECT marsMcsVcIdleTimer
@@ -3272,7 +3206,6 @@ marsMcsGroup OBJECT-GROUP
         marsMcsLmtToMissRedirMapTimer,
         marsMcsRowStatus,
         marsMcsMcGrpRowStatus,
-
         marsMcsVcPartyAddrType,
         marsMcsBackupMarsRowStatus,
         marsMcsVcType,

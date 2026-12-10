@@ -34,7 +34,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
         General Discussion: adslmib@ietf.org
         To Subscribe: adslmib-request@ietf.org
         In Body: subscribe your_email_address
-
        Chair: Menachem Dodge
       Postal: ECI Telecom, Ltd.
               30 Hasivim St.
@@ -81,7 +80,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
         technology - Telecommunications and information exchange
         between systems - Local and metropolitan area networks -
         Specific requirements -
-
         Part 3: Carrier Sense Multiple Access with Collision
         Detection (CSMA/CD) Access Method and Physical Layer
         Specifications', December 2005.
@@ -126,7 +124,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
    g9982Objects     OBJECT IDENTIFIER ::= { g9982MIB 1 }
 
    g9982Conformance OBJECT IDENTIFIER ::= { g9982MIB 2 }
-
    -- Groups in the module
 
    g9982Port        OBJECT IDENTIFIER ::= { g9982Objects 1 }
@@ -174,7 +171,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
    -------------------------------
 
      -- empty --
-
    -------------------------------
    -- GBS group
    -------------------------------
@@ -221,7 +217,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        Attempts to set a port to a non-supported PTM-TC encapsulation
        type (see g9982PortCapTcTypesSupported) SHALL be rejected
        (with the error inconsistentValue).
-
        Changing g9982PortConfTcAdminType is a traffic-disruptive
        operation and as such SHALL be done when the link (GBS) is
        administratively 'down', as indicated by the ifAdminStatus object
@@ -268,7 +263,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      SYNTAX      SEQUENCE OF G9982PortCapEntry
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
        "Table for capabilities of G.Bond/Eth ports.  Entries in this
        table MUST be maintained in a persistent manner."
@@ -317,7 +311,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
 
    g9982PortCapBacpSupported  OBJECT-TYPE
      SYNTAX      TruthValue
-
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
@@ -364,7 +357,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        multiple BCE port(s), which are also indexed by the ifIndex."
      INDEX  { ifIndex }
      ::= { g9982PortStatTable 1 }
-
    G9982PortStatEntry ::=
      SEQUENCE {
        g9982PortStatTcOperType            G9982PtmTcType,
@@ -413,7 +405,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
 
        The operational discovery and aggregation control protocol can
        be configured via the g9982PortConfAdminCp variable.
-
        This object maps to the TR-159 attribute aEthOperCP."
      REFERENCE
        "[TR-159], Section 5.5.3.3"
@@ -462,7 +453,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      UNITS       "fragments"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A number of fragments larger than maxFragmentSize (512 bytes)
        that have been received by the bonding function and discarded.
@@ -509,7 +499,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        flushed to the next valid frame start, when a fragment or
        fragments expected by the frame assembly function are not
        received).
-
        Discontinuities in the value of this counter can occur at
        re-initialization of the management system, and at other times
        as indicated by the value of ifCounterDiscontinuityTime, as
@@ -558,7 +547,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
 
    g9982PortStatRxOverflows OBJECT-TYPE
      SYNTAX      Counter32
-
      UNITS       "fragments"
      MAX-ACCESS  read-only
      STATUS      current
@@ -603,7 +591,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        ifIndex."
      INDEX  { ifIndex }
      ::= { g9982PortPmCurTable 1 }
-
    G9982PortPmCurEntry ::=
      SEQUENCE {
        g9982PortPm15MinValidIntervals      HCPerfValidIntervals,
@@ -651,7 +638,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.1.32"
      ::= { g9982PortPmCurEntry 1 }
-
    g9982PortPm15MinInvalidIntervals  OBJECT-TYPE
      SYNTAX      HCPerfInvalidIntervals
      MAX-ACCESS  read-only
@@ -700,7 +686,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.3.7"
      ::= { g9982PortPmCurEntry 4}
-
    g9982PortPmCur15MinRxSmallFragments  OBJECT-TYPE
      SYNTAX      HCPerfCurrentCount
      UNITS       "fragments"
@@ -749,7 +734,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        sequence expected by the frame assembly function and that have
        been received and discarded by a G.Bond/Eth port during the
        current 15-minute performance interval.
-
        Note that the total number of bad fragments is indicated by
        the g9982PortStatRxBadFragments object.
 
@@ -797,7 +781,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      SYNTAX      HCPerfCurrentCount
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of missing EndOfPacket indicators expected
        by the frame assembly function of a G.Bond/Eth port during the
@@ -846,7 +829,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        In certain cases, it is possible that some intervals are
        unavailable.  In this case, this object reports the maximum
        interval number for which data is available."
-
      REFERENCE
        "[TR-159], Section 5.5.1.45"
      ::= { g9982PortPmCurEntry 12 }
@@ -893,7 +875,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.3.7"
      ::= { g9982PortPmCurEntry 15 }
-
    g9982PortPmCur1DayRxSmallFragments  OBJECT-TYPE
      SYNTAX      HCPerfCurrentCount
      UNITS       "fragments"
@@ -940,7 +921,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        sequence expected by the frame assembly function and that have
        been received and discarded by a G.Bond/Eth port during the
        current 1-day performance interval.
-
        Note that the total number of bad fragments is indicated by
        the g9982PortStatRxBadFragments object.
 
@@ -988,7 +968,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      SYNTAX      HCPerfCurrentCount
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of missing EndOfPacket indicators expected
        by the frame assembly function of a G.Bond/Eth port during the
@@ -1037,7 +1016,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
 
    g9982PortPm15MinEntry OBJECT-TYPE
      SYNTAX      G9982PortPm15MinEntry
-
      MAX-ACCESS  not-accessible
      STATUS      current
      DESCRIPTION
@@ -1084,7 +1062,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      UNITS       "seconds"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of seconds over which the performance data
        was actually monitored.  This value will be the same as the
@@ -1133,7 +1110,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      SYNTAX      HCPerfCurrentCount
      UNITS       "fragments"
      MAX-ACCESS  read-only
-
      STATUS      current
      DESCRIPTION
        "A read-only count of fragments larger than maxFragmentSize
@@ -1182,7 +1158,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        by the g9982PortStatRxLostFragments object.
 
        This object is inhibited during Unavailable Seconds (UAS)."
-
      REFERENCE
        "[TR-159], Section 5.5.3.11"
      ::= { g9982PortPm15MinEntry 7}
@@ -1231,7 +1206,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        discarded by a G.Bond/Eth port, which would have caused the
        frame assembly buffer to overflow, during the 15-minute
        performance history interval.
-
        Note that the total number of fragments that would have caused
        the frame assembly buffer to overflow is indicated by the
        g9982PortStatRxOverflows object.
@@ -1280,7 +1254,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      SYNTAX      G9982PortPm1DayEntry
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
        "An entry in the G.Bond/Eth port historical 1-day PM table.
        Each entry represents Performance Monitoring data for such a
@@ -1329,7 +1302,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        was actually monitored.  This value will be the same as the
        interval duration (86400 seconds), except in a situation where
        performance data could not be collected for any reason.
-
        This object partially maps to the TR-159 attribute
        aGroupPerf1DayIntervalMoniSecs."
      REFERENCE
@@ -1377,7 +1349,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      UNITS       "fragments"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of fragments larger than maxFragmentSize
        (512 bytes) that have been received and discarded by a
@@ -1424,7 +1395,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        by the g9982PortStatRxLostFragments object.
 
        This object is inhibited during Unavailable Seconds (UAS)."
-
      REFERENCE
        "[TR-159], Section 5.5.3.11"
      ::= { g9982PortPm1DayEntry 7}
@@ -1473,7 +1443,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        discarded by a G.Bond/Eth port, which would have caused the
        frame assembly buffer to overflow, during the 1-day performance
        history interval.
-
        Note that the total number of fragments that would have caused
        the frame assembly buffer to overflow is indicated by the
        g9982PortStatRxOverflows object.
@@ -1520,7 +1489,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        Entries in this table MUST be maintained in a persistent
        manner."
      ::= { g9982Bce 1 }
-
    g9982BceConfEntry OBJECT-TYPE
      SYNTAX      G9982BceConfEntry
      MAX-ACCESS  not-accessible
@@ -1565,7 +1533,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        (e.g., the bonding is limited to a single line card and BCEs are
        located on different line cards, or BCEs are the channels of
        the same line).
-
        Note that bonding eligibility is reflected in the
        ifCapStackTable and its inverse, the ifInvCapStackTable;
        as such, any modification of g9982BceConfEligibleGroupID MUST
@@ -1614,7 +1581,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "This table provides common status information of G.Bond/Eth
        BCE ports.
-
        This table contains live data from the equipment.  As such,
        it is NOT persistent."
      ::= { g9982Bce 2 }
@@ -1662,7 +1628,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
      SYNTAX      Counter32
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A number of PTM-TC CRC errors.  This counter is incremented
        for each CRC error detected by the PTM-TC receive function.
@@ -1709,7 +1674,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        g9982BceStatTcInCrcErrors
      }
      STATUS      current
-
      DESCRIPTION
        "A collection of objects representing management information
        for G.Bond/Eth GBS ports."
@@ -1758,7 +1722,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        g9982PortPm1DayValidIntervals,
        g9982PortPm1DayInvalidIntervals,
        g9982PortPmCur1DayTimeElapsed,
-
        g9982PortPmCur1DayRxErrors,
        g9982PortPmCur1DayRxSmallFragments,
        g9982PortPmCur1DayRxLargeFragments,
@@ -1807,7 +1770,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        g9982PortPm1DayIntervalRxOverflows,
        g9982PortPm1DayIntervalValid
      }
-
      STATUS      current
      DESCRIPTION
        "A collection of objects supporting OPTIONAL historical
@@ -1854,7 +1816,6 @@ G9982-MIB DEFINITIONS ::= BEGIN
        DESCRIPTION
          "Support for this group is only required for implementations
          supporting 15-minute historical Performance Monitoring."
-
        GROUP       g9982Perf1DayGroup
        DESCRIPTION
          "Support for this group is only required for implementations

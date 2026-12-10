@@ -44,7 +44,6 @@ ds1 OBJECT IDENTIFIER ::= { transmission 18 }
         ACCESS  not-accessible
         STATUS  mandatory
         DESCRIPTION
-
            "An entry in the DS1 Configuration table."
        INDEX   { dsx1LineIndex }
        ::= { dsx1ConfigTable 1 }
@@ -93,7 +92,6 @@ Dsx1ConfigEntry ::=
            following this rule: inside  interfaces  (e.g.,
            equipment  side)  with even numbers and outside
            interfaces  (e.g.,  network   side)   with   odd
-
            numbers."
        ::= { dsx1ConfigEntry 1 }
 
@@ -142,7 +140,6 @@ Dsx1ConfigEntry ::=
                     dsx1E1(4),
                     dsx1E1-CRC(5),
                     dsx1E1-MF(6),
-
                     dsx1E1-CRC-MF(7)
                 }
         ACCESS  read-write
@@ -191,7 +188,6 @@ Dsx1ConfigEntry ::=
            least one pulse every 8 bit periods is literal-
            ly  implemented  by forcing a pulse in bit 8 of
            each channel.  Thus, only seven bits per  chan-
-
            nel, or 1.344 Mbps, is available for data.
 
            dsx1B8ZS refers to the use of a specified  pat-
@@ -240,7 +236,6 @@ Dsx1ConfigEntry ::=
 
            dsx1SendPayloadCode
                 sending a request for a payload loopback
-
            dsx1SendResetCode
                 sending a loopback termination request
 
@@ -287,7 +282,6 @@ Dsx1ConfigEntry ::=
            ing read/write access should return badValue in
            response to a requested loopback state that the
            interface does not support.  The values mean:
-
            dsx1NoLoop
                 Not in the loopback state.  A device  that
                 is not capable of performing a loopback on
@@ -336,7 +330,6 @@ The various bit positions are:
      2     dsx1RcvFarEndLOF      Far end LOF (a.k.a., Yellow Alarm)
      4     dsx1XmtFarEndLOF      Near end sending LOF Indication
      8     dsx1RcvAIS            Far end sending AIS
-
     16     dsx1XmtAIS            Near end sending AIS
     32     dsx1LossOfFrame       Near end LOF (a.k.a., Red Alarm)
     64     dsx1LossOfSignal      Near end Loss Of Signal
@@ -384,7 +377,6 @@ The various bit positions are:
         STATUS  mandatory
         DESCRIPTION
            "The source of Tranmit Clock.
-
             'loopTiming' indicates that the recovered  re-
            ceive clock is used as the transmit clock.
 
@@ -433,7 +425,6 @@ The various bit positions are:
         SYNTAX  SEQUENCE OF Dsx1CurrentEntry
         ACCESS  not-accessible
         STATUS  mandatory
-
         DESCRIPTION
            "The DS1 Current table."
        ::= { ds1 7 }
@@ -482,7 +473,6 @@ Dsx1CurrentEntry ::=
            "The index value which uniquely identifies  the
            DS1  interface  to which this entry is applica-
            ble.  The interface identified by a  particular
-
            value  of  this  index is the same interface as
            identified by the same value as a dsx1LineIndex
            object instance."
@@ -531,7 +521,6 @@ Dsx1CurrentEntry ::=
            by a DS1 interface in the current 15 minute in-
            terval."
        ::= { dsx1CurrentEntry 5 }
-
     dsx1CurrentCSSs OBJECT-TYPE
         SYNTAX  Gauge
         ACCESS  read-only
@@ -580,7 +569,6 @@ Dsx1CurrentEntry ::=
         SYNTAX Gauge
         ACCESS read-only
         STATUS mandatory
-
         DESCRIPTION
            "The number of Degraded Minutes  (DMs)  encoun-
            tered  by  a  DS1  interface  in the current 15
@@ -629,7 +617,6 @@ Dsx1IntervalEntry ::=
         dsx1IntervalIndex
             INTEGER,
         dsx1IntervalNumber
-
             INTEGER,
         dsx1IntervalESs
             Gauge,
@@ -678,7 +665,6 @@ Dsx1IntervalEntry ::=
            val   (assuming   that  all  96  intervals  are
            valid)."
        ::= { dsx1IntervalEntry 2 }
-
     dsx1IntervalESs OBJECT-TYPE
         SYNTAX  Gauge
         ACCESS  read-only
@@ -727,7 +713,6 @@ Dsx1IntervalEntry ::=
         SYNTAX  Gauge
         ACCESS  read-only
         STATUS  mandatory
-
         DESCRIPTION
            "The number of Controlled Slip Seconds  encoun-
            tered by a DS1 interface in one of the previous
@@ -776,7 +761,6 @@ Dsx1IntervalEntry ::=
            "The number of Degraded Minutes  (DMs)  encoun-
            tered by a DS1 interface in one of the previous
            96, individual 15 minute, intervals."
-
        ::= { dsx1IntervalEntry 11 }
 
 
@@ -825,7 +809,6 @@ Dsx1TotalEntry ::=
             Gauge,
         dsx1TotalSEFSs
             Gauge,
-
         dsx1TotalUASs
             Gauge,
         dsx1TotalCSSs
@@ -874,7 +857,6 @@ Dsx1TotalEntry ::=
            "The number of Severely Errored Seconds encoun-
            tered  by  a  DS1  interface in the previous 24
            hour interval."
-
        ::= { dsx1TotalEntry 3 }
 
 
@@ -920,7 +902,6 @@ Dsx1TotalEntry ::=
            tered  by  a  DS1  interface in the previous 24
            hour interval."
        ::= { dsx1TotalEntry 7 }
-
     dsx1TotalLESs OBJECT-TYPE
         SYNTAX  Gauge
         ACCESS  read-only
@@ -969,7 +950,6 @@ Dsx1TotalEntry ::=
 
 -- Implementation of this group is optional for all systems
 -- that attach to a DS1 Interface.
-
 -- The DS1 Far End Group consists of three tables:
 --   DS1 Far End Current
 --   DS1 Far End Interval
@@ -1018,7 +998,6 @@ Dsx1TotalEntry ::=
         dsx1FarEndCurrentUASs
             Gauge,
         dsx1FarEndCurrentCSSs
-
             Gauge,
         dsx1FarEndCurrentLESs
             Gauge,
@@ -1067,7 +1046,6 @@ Dsx1TotalEntry ::=
                 in which case the value will be the number
                 of  complete  15  minute far end intervals
                 since the interface has been online."
-
        ::= { dsx1FarEndCurrentEntry 3 }
 
 
@@ -1113,7 +1091,6 @@ Dsx1TotalEntry ::=
            by a DS1 interface in the current 15 minute in-
            terval."
        ::= { dsx1FarEndCurrentEntry 7 }
-
     dsx1FarEndCurrentCSSs OBJECT-TYPE
         SYNTAX  Gauge
         ACCESS  read-only
@@ -1162,7 +1139,6 @@ Dsx1TotalEntry ::=
     dsx1FarEndCurrentDMs OBJECT-TYPE
         SYNTAX Gauge
         ACCESS read-only
-
         STATUS mandatory
         DESCRIPTION
            "The number of Degraded Minutes  (DMs)  encoun-
@@ -1211,7 +1187,6 @@ Dsx1FarEndIntervalEntry ::=
             Gauge,
         dsx1FarEndIntervalUASs
             Gauge,
-
         dsx1FarEndIntervalCSSs
             Gauge,
         dsx1FarEndIntervalLESs
@@ -1260,7 +1235,6 @@ Dsx1FarEndIntervalEntry ::=
            tered by a DS1 interface in one of the previous
            96, individual 15 minute, intervals."
        ::= { dsx1FarEndIntervalEntry 3 }
-
     dsx1FarEndIntervalSESs OBJECT-TYPE
         SYNTAX  Gauge
         ACCESS  read-only
@@ -1309,7 +1283,6 @@ Dsx1FarEndIntervalEntry ::=
     dsx1FarEndIntervalLESs OBJECT-TYPE
         SYNTAX  Gauge
         ACCESS  read-only
-
         STATUS  mandatory
         DESCRIPTION
            "The number of Far End Line Errored Seconds en-
@@ -1357,7 +1330,6 @@ Dsx1FarEndIntervalEntry ::=
 -- The DS1 Far End Total Table contains the cumulative sum of the
 -- various statistics for the 24 hour period preceding the
 -- current interval.
-
     dsx1FarEndTotalTable OBJECT-TYPE
         SYNTAX  SEQUENCE OF Dsx1FarEndTotalEntry
         ACCESS  not-accessible
@@ -1406,7 +1378,6 @@ Dsx1FarEndTotalEntry ::=
         STATUS  mandatory
         DESCRIPTION
            "The index value which uniquely identifies  the
-
            DS1  interface  to which this entry is applica-
            ble.  The interface identified by a  particular
            value  of  this  index is the same interface as
@@ -1455,7 +1426,6 @@ Dsx1FarEndTotalEntry ::=
         DESCRIPTION
            "The number of Unavailable Seconds  encountered
            by  a DS1 interface in the previous 24 hour in-
-
            terval."
        ::= { dsx1FarEndTotalEntry 5 }
 
@@ -1503,7 +1473,6 @@ Dsx1FarEndTotalEntry ::=
            encountered  by a DS1 interface in the previous
            24 hour interval."
        ::= { dsx1FarEndTotalEntry 9 }
-
     dsx1FarEndTotalDMs OBJECT-TYPE
         SYNTAX Gauge
         ACCESS read-only
@@ -1552,7 +1521,6 @@ Dsx1FarEndTotalEntry ::=
 -- dsx1FracIfIndex.2. 2 = 3    dsx1FracIfIndex.2.14 = 6
 -- dsx1FracIfIndex.2. 3 = 3    dsx1FracIfIndex.2.15 = 7
 -- dsx1FracIfIndex.2. 4 = 3    dsx1FracIfIndex.2.16 = 8
-
 -- dsx1FracIfIndex.2. 5 = 3    dsx1FracIfIndex.2.17 = 9
 -- dsx1FracIfIndex.2. 6 = 3    dsx1FracIfIndex.2.18 = 10
 -- dsx1FracIfIndex.2. 7 = 4    dsx1FracIfIndex.2.19 = 11
@@ -1601,7 +1569,6 @@ Dsx1FracEntry ::=
 
     dsx1FracIndex OBJECT-TYPE
         SYNTAX  INTEGER (1..'7fffffff'h)
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION

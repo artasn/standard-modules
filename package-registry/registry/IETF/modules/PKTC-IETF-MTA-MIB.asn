@@ -41,7 +41,6 @@ IMPORTS
         "Eugene Nechamkin
          Broadcom Corporation,
          200-13711 International Place,
-
          Richmond, BC, V6V 2Z8
          CANADA
          Phone: +1 604 233 8500
@@ -90,7 +89,6 @@ PktcMtaDevProvEncryptAlg  ::= TEXTUAL-CONVENTION
 
           'none(0)'            no encryption is used,
           'des64CbcMode(1)'    DES 64-bit key in CBC mode,
-
           't3Des192CbcMode(2)' 3DES 192-bit key in CBC mode,
           'aes128CbcMode(3)'   AES 128-bit key in CBC mode,
           'aes256CbcMode(4)'   AES 256-bit key in CBC mode."
@@ -139,7 +137,6 @@ pktcMtaDevResetNow  OBJECT-TYPE
           pktcMtaDevResetNow, the agent MUST NOT retain the supplied
           value across MTA re-initializations or reboots."
     REFERENCE
-
         " PacketCable MTA Device Provisioning Specification."
     ::= { pktcMtaDevBase 1 }
 
@@ -188,7 +185,6 @@ pktcMtaDevFQDN      OBJECT-TYPE
         " This object contains the Fully Qualified Domain Name for
           this MTA.  The MTA FQDN is used to uniquely identify the
           device to the PacketCable back office elements."
-
     ::= { pktcMtaDevBase 4 }
 
 pktcMtaDevEndPntCount     OBJECT-TYPE
@@ -237,7 +233,6 @@ pktcMtaDevEnabled     OBJECT-TYPE
         " PacketCable MTA Device Provisioning Specification;
           PacketCable Security Specification;
           PacketCable Network-Based Call Signaling Protocol
-
           Specification."
     ::= { pktcMtaDevBase 6 }
 
@@ -286,7 +281,6 @@ pktcMtaDevProvisioningState     OBJECT-TYPE
           If the configuration file was in error due to incorrect
           values in the mandatory parameters, the MTA MUST reject
           the configuration file, and the MTA MUST return the value
-
           'failConfigFileError'.
 
           passWithWarnings:
@@ -335,7 +329,6 @@ pktcMtaDevProvisioningTimer  OBJECT-TYPE
     UNITS       "minutes"
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
         " This object defines the time interval for the provisioning
           flow to complete.  The MTA MUST finish all provisioning
@@ -384,7 +377,6 @@ pktcMtaDevProvisioningCounter  OBJECT-TYPE
           observed errors or warnings must be reported as
           different instances.  Errors are placed into the table in
           no particular order.  The table MUST be cleared each time
-
           the MTA reboots."
     REFERENCE
         " PacketCable MTA Device Provisioning Specification."
@@ -432,7 +424,6 @@ pktcMtaDevErrorOidIndex  OBJECT-TYPE
           pktcMtaDevErrorOidsTable."
 
     ::= {pktcMtaDevErrorOidsEntry 1}
-
 pktcMtaDevErrorOid  OBJECT-TYPE
     SYNTAX      SnmpAdminString
     MAX-ACCESS  read-only
@@ -481,7 +472,6 @@ pktcMtaDevErrorValue  OBJECT-TYPE
           by the MTA in human-readable representation.
           If the MTA can recognize the OID but generate an error due
           to a wrong value of the parameter, then the object
-
           instance contains the erroneous value of the parameter as
           read from the configuration file.
           In both cases, the value of this object must be
@@ -530,7 +520,6 @@ pktcMtaDevErrorReason  OBJECT-TYPE
 
 --
 -- The following group describes server access and parameters used
-
 -- for the initial MTA provisioning and bootstrapping phases.
 --
 
@@ -579,7 +568,6 @@ pktcMtaDevServerDhcp1   OBJECT-TYPE
 pktcMtaDevServerDhcp2  OBJECT-TYPE
     SYNTAX      InetAddress
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         " This object contains the Internet Address of the secondary
@@ -628,7 +616,6 @@ pktcMtaDevServerDns1  OBJECT-TYPE
           the IP addresses of the DNS Servers in DHCP option 6.
           The behavior of this object when the value of
           pktcMtaDevDnsServerAddressType is other than 'ipv4(1)'
-
           is not presently specified, but it may be specified
           in future versions of this MIB module.
           If a value is written into an instance of
@@ -677,7 +664,6 @@ pktcMtaDevTimeServerAddressType  OBJECT-TYPE
 
 pktcMtaDevTimeServer   OBJECT-TYPE
     SYNTAX      InetAddress
-
     MAX-ACCESS  read-write
     STATUS      current
     DESCRIPTION
@@ -726,7 +712,6 @@ pktcMtaDevConfigFile  OBJECT-TYPE
           as defined in RFC 2616.
           If the MTA SNMP Enrollment mechanism is used, then the MTA
           must download the file provided by the Provisioning Server
-
           during provisioning via an SNMP SET on this object.
           If the MTA SNMP Enrollment mechanism is not used, this
           object MUST contain the URL value corresponding to the
@@ -775,7 +760,6 @@ pktcMtaDevProvConfigHash  OBJECT-TYPE
     SYNTAX      OCTET STRING (SIZE(20))
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
         " This object contains the hash value of the contents of the
           configuration file.
@@ -824,7 +808,6 @@ pktcMtaDevProvConfigKey  OBJECT-TYPE
 
           If this object is set at any other provisioning step than
           that allowed by the PacketCable MTA Device
-
           Provisioning Specification, the MTA SHOULD return
           an 'inconsistentValue' error.
           This object must not be used in non secure provisioning
@@ -873,7 +856,6 @@ pktcMtaDevProvSolicitedKeyTimeout  OBJECT-TYPE
           modes.  In non-secure provisioning modes, the MTA MUST
           return an 'inconsistentValue' in response to SNMP SET
           operations, and the MTA MUST return a zero value in
-
           response to SNMP GET operations.
           If a value is written into an instance of
           pktcMtaDevProvSolicitedKeyTimeout, the agent MUST NOT
@@ -922,7 +904,6 @@ pktcMtaDevProvUnsolicitedKeyMaxTimeout  OBJECT-TYPE
           the Provisioning Server in SNMPv3 provisioning.
           It is the maximum timeout value, and it may not be exceeded
           in the exponential back-off algorithm.  If the DHCP option
-
           code 122, sub-option 5, is provided to the MTA, it
           overwrites this value.
           In non-secure provisioning modes, the MTA MUST
@@ -971,7 +952,6 @@ pktcMtaDevProvUnsolicitedKeyMaxRetries  OBJECT-TYPE
           return a zero value in response to SNMP GET
           operations."
     REFERENCE
-
         " PacketCable Security Specification."
     DEFVAL {8}
     ::= { pktcMtaDevServer 17 }
@@ -1020,7 +1000,6 @@ pktcMtaDevProvState  OBJECT-TYPE
             'waitingForSnmpSetInfo(2)', the device is waiting on
              its configuration file download access information.
              Note that this state is only reported when the MTA
-
              SNMP enrollment mechanism is used.
 
             'waitingForTftpAddrResponse(3)', the device has sent a
@@ -1069,7 +1048,6 @@ pktcMtaDevCertificate  OBJECT-TYPE
           The object value must be the ASN.1 DER encoding of the
           MTA's X.509 public-key certificate issued by the
           manufacturer and installed into the MTA at the time of
-
           manufacture or with a secure code download.
           This certificate contains the MTA MAC address.  The
           specific requirements related to this certificate are
@@ -1118,7 +1096,6 @@ pktcMtaDevTelephonyRootCertificate  OBJECT-TYPE
 --
 --   Informative Procedures for Setting up Security Associations
 --
-
 --   A Security Association may be set up either via configuration or
 --   via NCS signaling.
 --
@@ -1167,7 +1144,6 @@ pktcMtaDevTelephonyRootCertificate  OBJECT-TYPE
 --   a Security Association with the MTA.  Uppercase must be used
 --   to compare the pktcMtaDevRealmName content.
 --
-
 --=================================================================
 
 pktcMtaDevRealmAvailSlot   OBJECT-TYPE
@@ -1216,7 +1192,6 @@ pktcMtaDevRealmEntry  OBJECT-TYPE
     SYNTAX      PktcMtaDevRealmEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         " This table entry object lists the MTA security parameters
           for a single Kerberos realm.  The conceptual rows MUST NOT
@@ -1265,7 +1240,6 @@ pktcMtaDevRealmPkinitGracePeriod  OBJECT-TYPE
     DESCRIPTION
         " This object contains the PKINIT Grace Period.  For the
          purpose of key management with Application Servers (CMSes
-
          or the Provisioning Server), the MTA must utilize the
          PKINIT exchange to obtain Application Server tickets.  The
          MTA may utilize the PKINIT exchange to obtain Ticket
@@ -1314,7 +1288,6 @@ pktcMtaDevRealmOrgName  OBJECT-TYPE
           Infrastructure Certificate and Certificate Revocation List
           (CRL) Profile"
     ::= { pktcMtaDevRealmEntry 5 }
-
 pktcMtaDevRealmUnsolicitedKeyMaxTimeout  OBJECT-TYPE
     SYNTAX      Unsigned32 (1..600)
     UNITS       "seconds"
@@ -1361,7 +1334,6 @@ pktcMtaDevRealmUnsolicitedKeyNomTimeout  OBJECT-TYPE
           This value should account for the average roundtrip
           time between the MTA and the KDC, as well as the
           processing delay on the KDC.
-
           Unsolicited key updates are retransmitted according to an
           exponential back-off mechanism using two timers and a
           maximum retry counter for AS replies.
@@ -1410,7 +1382,6 @@ pktcMtaDevRealmUnsolicitedKeyMaxRetries  OBJECT-TYPE
     REFERENCE
         " PacketCable Security Specification."
     DEFVAL { 5 }
-
     ::= { pktcMtaDevRealmEntry 8 }
 
 pktcMtaDevRealmStatus     OBJECT-TYPE
@@ -1459,7 +1430,6 @@ pktcMtaDevCmsAvailSlot   OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         " This object contains the index number of the first
           available entry in the CMS table (pktcMtaDevCmsTable).
           If all the entries in the CMS table have been assigned,
@@ -1508,7 +1478,6 @@ pktcMtaDevCmsEntry  OBJECT-TYPE
           with a CMS.  The conceptual rows MUST NOT persist across
           MTA reboots."
     INDEX { pktcMtaDevCmsIndex }
-
     ::= { pktcMtaDevCmsTable 1 }
 
 PktcMtaDevCmsEntry ::= SEQUENCE {
@@ -1557,7 +1526,6 @@ pktcMtaDevCmsKerbRealmName  OBJECT-TYPE
     DESCRIPTION
         " This object identifies the Kerberos realm name in uppercase
           characters associated with the CMS defined in this
-
           conceptual row.  The object value is a reference
           point to the corresponding Kerberos realm name in the
           realm table (pktcMtaDevRealmTable)."
@@ -1606,7 +1574,6 @@ pktcMtaDevCmsSolicitedKeyTimeout  OBJECT-TYPE
 --  For example, with values of 3 seconds for the nominal
 --  timer, 20 seconds for the maximum timeout, and 5 retries max,
 --  retransmission intervals will be 3 s, 6 s, 12 s,
-
 --  20 s, and 20 s; retransmissions then stop due to the
 --  maximum number of retries reached.
 --
@@ -1654,7 +1621,6 @@ pktcMtaDevCmsUnsolicitedKeyMaxRetries  OBJECT-TYPE
         " PacketCable Security Specification."
     DEFVAL { 5 }
     ::= { pktcMtaDevCmsEntry 8 }
-
 pktcMtaDevCmsIpsecCtrl     OBJECT-TYPE
     SYNTAX        TruthValue
     MAX-ACCESS    read-only
@@ -1703,7 +1669,6 @@ pktcMtaDevResetKrbTickets   OBJECT-TYPE
     DESCRIPTION
         " This object defines a Kerberos Ticket Control Mask that
           instructs the MTA to invalidate the specific Application
-
           Server Kerberos ticket(s) that are stored locally in the
           MTA NVRAM (non-volatile or persistent memory).
           If the MTA does not store Kerberos tickets in NVRAM, it
@@ -1752,7 +1717,6 @@ pktcMtaDevProvisioningEnrollment  NOTIFICATION-TYPE
             pktcMtaDevTypeIdentifier,
             ifPhysAddress,
             pktcMtaDevCorrelationId
-
     }
     STATUS   current
     DESCRIPTION
@@ -1801,7 +1765,6 @@ pktcMtaBasicCompliance MODULE-COMPLIANCE
           This compliance statement applies to MTA implementations
           that support PacketCable 1.0 or IPCablecom requirements,
           which are not IPv6-capable at the time of this
-
           RFC publication."
 
     MODULE  -- Unconditionally mandatory groups for MTAs
@@ -1850,7 +1813,6 @@ pktcMtaBasicCompliance MODULE-COMPLIANCE
             future versions of this MIB module."
 
         OBJECT    pktcMtaDevServerDns1
-
             SYNTAX  InetAddress (SIZE(4))
             DESCRIPTION
                  "An implementation is only required to support IPv4
@@ -1899,7 +1861,6 @@ pktcMtaBasicCompliance MODULE-COMPLIANCE
             assuming that code points as high as 0x7ffffffff
             might be used.  Subsequent versions of Unicode and ISO
             10646 have limited the upper bound to 0x10ffff.
-
             Consequently, the current version of UTF-8, defined in
             RFC 3629, does not require more than four octets to
             encode a valid code point."
@@ -1948,7 +1909,6 @@ pktcMtaGroup OBJECT-GROUP
             pktcMtaDevCmsFqdn,
             pktcMtaDevCmsKerbRealmName,
             pktcMtaDevCmsUnsolicitedKeyMaxTimeout,
-
             pktcMtaDevCmsUnsolicitedKeyNomTimeout,
             pktcMtaDevCmsUnsolicitedKeyMaxRetries,
             pktcMtaDevCmsSolicitedKeyTimeout,
@@ -1997,7 +1957,6 @@ pktcMtaBasicSmtaCompliance MODULE-COMPLIANCE
 
    MODULE -- Unconditionally Mandatory Groups for S-MTA devices
         MANDATORY-GROUPS {
-
             pktcMtaGroup,
             pktcMtaNotificationGroup
         }
@@ -2046,7 +2005,6 @@ pktcMtaBasicSmtaCompliance MODULE-COMPLIANCE
                  "An implementation is only required to support IPv4
             addresses.  Other address types support may be defined in
             future versions of this MIB module."
-
         OBJECT    pktcMtaDevServerDns2
             SYNTAX  InetAddress (SIZE(4))
             DESCRIPTION
@@ -2094,7 +2052,6 @@ pktcMtaBasicSmtaCompliance MODULE-COMPLIANCE
             encode a valid code point."
     MODULE DOCS-CABLE-DEVICE-MIB
         MANDATORY-GROUPS {
-
             docsDevSoftwareGroupV2
         }
 

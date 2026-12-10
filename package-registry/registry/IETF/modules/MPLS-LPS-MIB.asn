@@ -35,7 +35,6 @@ mplsLpsMIB MODULE-IDENTITY
       Bangalore  560048
       India
       Email: kingstonsmiler@gmail.com
-
       Venkatesan Mahalingam
       Dell Technologies
       5450 Great America Parkway
@@ -83,7 +82,6 @@ REVISION
        LSP MEG End Points (MEPs)."
 
    ::= { mplsStdMIB 22 }
-
    -- Top-level components of this MIB module.
    -- Notifications
    mplsLpsNotifications
@@ -127,7 +125,6 @@ MplsLpsReq ::= TEXTUAL-CONVENTION
 
        signalFail
        Signal Fail (SF)
-
        forcedSwitch
        Forced Switch
 
@@ -170,7 +167,6 @@ MplsLpsFpathPath ::= TEXTUAL-CONVENTION
 
        0
        the anomaly condition is on the protection path
-
        The value and the interpretation of the Path field are
        as follows:
 
@@ -218,7 +214,6 @@ MplsLpsCommand ::= TEXTUAL-CONVENTION
 
        manualSwitchToProtect
        Switches traffic from the working path to the protection path.
-
        exercise
        Used to verify the correct operation of the PSC communication
        and the integrity of the protection path.  This command is not
@@ -265,7 +260,6 @@ MplsLpsState ::= TEXTUAL-CONVENTION
 
        unavSDPlocal
        Unavailable state due to local SD-P.
-
        unavLOremote
        Unavailable state due to remote LO message.
 
@@ -312,7 +306,6 @@ MplsLpsState ::= TEXTUAL-CONVENTION
        Switching Administrative state due to remote MS-P message.
        Same as Protecting Administrative state due to remote MS
        message in the PSC mode.
-
        wtr
        Wait-to-Restore state.
 
@@ -350,7 +343,6 @@ MplsLpsState ::= TEXTUAL-CONVENTION
                exerLocal(20),
                exerRemote(21)
                }
-
 -- Start of
 -- MPLS-TP Linear Protection Switching Configuration Table.
 -- This table supports the addition, configuration, and deletion
@@ -399,7 +391,6 @@ MplsLpsConfigEntry ::= SEQUENCE {
    mplsLpsConfigSdBadSeconds        Unsigned32,
    mplsLpsConfigSdGoodSeconds       Unsigned32,
    mplsLpsConfigWaitToRestore       Unsigned32,
-
    mplsLpsConfigHoldOff             Unsigned32,
    mplsLpsConfigContinualTxInterval Unsigned32,
    mplsLpsConfigRapidTxInterval     Unsigned32,
@@ -434,7 +425,6 @@ mplsLpsConfigDomainName OBJECT-TYPE
        each protection domain."
    DEFVAL {""}
    ::= { mplsLpsConfigEntry 2 }
-
 mplsLpsConfigMode OBJECT-TYPE
    SYNTAX INTEGER {
              psc(1),
@@ -470,7 +460,6 @@ mplsLpsConfigMode OBJECT-TYPE
       "Sections 9.2 and 10 of RFC 7271"
    DEFVAL {psc}
    ::= { mplsLpsConfigEntry 3 }
-
 mplsLpsConfigProtectionType OBJECT-TYPE
    SYNTAX INTEGER {
              onePlusOneUnidirectional(1),
@@ -516,7 +505,6 @@ mplsLpsConfigProtectionType OBJECT-TYPE
 
        This object may not be modified if the associated
        mplsLpsConfigRowStatus object is equal to active(1)."
-
    REFERENCE
       "Section 4.2.3 of RFC 6378"
    DEFVAL {oneColonOneBidirectional}
@@ -562,7 +550,6 @@ mplsLpsConfigSdThreshold OBJECT-TYPE
        (lost packets/transmitted packets) in percent is greater than
        this threshold value, a Bad Second is declared.
        Otherwise, a Good Second is declared.
-
        The SD defect is detected if there are
        mplsLpsConfigSdBadSeconds consecutive Bad Seconds
        and cleared if there are
@@ -609,7 +596,6 @@ mplsLpsConfigSdGoodSeconds OBJECT-TYPE
        consecutive Good Seconds reaches this value for the
        degraded path, the clearance of the SD defect is declared
        and used as an input to the protection switching process.
-
        This object may be modified if the associated
        mplsLpsConfigRowStatus object is equal to active(1)."
    REFERENCE
@@ -657,7 +643,6 @@ mplsLpsConfigHoldOff OBJECT-TYPE
        the active path (the path from which the selector selects
        the user data traffic) and this value is non-zero,
        the hold-off timer will be started.  A defect on the standby
-
        path (the path from which the selector does not select the
        user data traffic) does not trigger the start of the hold-off
        timer, as there is no need for a traffic switchover.
@@ -704,7 +689,6 @@ mplsLpsConfigRapidTxInterval OBJECT-TYPE
       "Section 4.1 of RFC 6378"
    DEFVAL { 3300 }
    ::= { mplsLpsConfigEntry 12 }
-
 mplsLpsConfigCommand OBJECT-TYPE
    SYNTAX      MplsLpsCommand
    MAX-ACCESS  read-create
@@ -744,7 +728,6 @@ mplsLpsConfigRowStatus OBJECT-TYPE
        protection domain entry.  This variable is used to
        create, modify, and/or delete a row in this table."
    ::= { mplsLpsConfigEntry 15 }
-
 mplsLpsConfigStorageType OBJECT-TYPE
    SYNTAX      StorageType
    MAX-ACCESS  read-create
@@ -793,7 +776,6 @@ MplsLpsStatusEntry ::= SEQUENCE {
    mplsLpsStatusFopNoResponses        Counter32,
    mplsLpsStatusFopTimeouts           Counter32
 }
-
 mplsLpsStatusState OBJECT-TYPE
    SYNTAX      MplsLpsState
    MAX-ACCESS  read-only
@@ -836,7 +818,6 @@ mplsLpsStatusFpathPathRcv OBJECT-TYPE
    REFERENCE
       "Section 4.2 of RFC 6378"
    ::= { mplsLpsStatusEntry 4 }
-
 mplsLpsStatusFpathPathSent OBJECT-TYPE
    SYNTAX      MplsLpsFpathPath
    MAX-ACCESS  read-only
@@ -877,7 +858,6 @@ mplsLpsStatusProtecTypeMismatch OBJECT-TYPE
    REFERENCE
       "Section 12 of RFC 7271"
    ::= { mplsLpsStatusEntry 7 }
-
 mplsLpsStatusCapabilitiesMismatch OBJECT-TYPE
    SYNTAX      TruthValue
    MAX-ACCESS  read-only
@@ -914,7 +894,6 @@ mplsLpsStatusPathConfigMismatch OBJECT-TYPE
    REFERENCE
       "Section 12 of RFC 7271"
    ::= { mplsLpsStatusEntry 9 }
-
 mplsLpsStatusFopNoResponses OBJECT-TYPE
    SYNTAX      Counter32
    MAX-ACCESS  read-only
@@ -963,7 +942,6 @@ mplsLpsMeConfigTable OBJECT-TYPE
       "This table lists ME associations that have been configured
        in protection domains."
    ::= { mplsLpsObjects 4 }
-
 mplsLpsMeConfigEntry OBJECT-TYPE
    SYNTAX      MplsLpsMeConfigEntry
    MAX-ACCESS  not-accessible
@@ -1000,7 +978,6 @@ MplsLpsMeConfigEntry ::= SEQUENCE {
    mplsLpsMeConfigDomain                Unsigned32,
    mplsLpsMeConfigPath                  INTEGER
 }
-
 mplsLpsMeConfigDomain OBJECT-TYPE
    SYNTAX      Unsigned32 (0..4294967295)
    MAX-ACCESS  read-create
@@ -1042,7 +1019,6 @@ mplsLpsMeStatusTable OBJECT-TYPE
       "This table contains status information of all the MEs
        that are included in MPLS-TP linear protection domains."
    ::= { mplsLpsObjects 5 }
-
 mplsLpsMeStatusEntry OBJECT-TYPE
    SYNTAX      MplsLpsMeStatusEntry
    MAX-ACCESS  not-accessible
@@ -1086,7 +1062,6 @@ mplsLpsMeStatusCurrent OBJECT-TYPE
    REFERENCE
       "Section 4.3 of RFC 6378 and Section 7 of RFC 7271"
    ::= { mplsLpsMeStatusEntry 1 }
-
 mplsLpsMeStatusSignalDegrades OBJECT-TYPE
    SYNTAX      Counter32
    MAX-ACCESS  read-only
@@ -1128,7 +1103,6 @@ mplsLpsMeStatusSwitchovers OBJECT-TYPE
    REFERENCE
       "Section 4.3 of RFC 6378"
    ::= { mplsLpsMeStatusEntry 4 }
-
 mplsLpsMeStatusLastSwitchover OBJECT-TYPE
    SYNTAX      TimeStamp
    MAX-ACCESS  read-only
@@ -1171,7 +1145,6 @@ mplsLpsMeStatusSwitchoverSeconds OBJECT-TYPE
    REFERENCE
       "Section 4.3 of RFC 6378"
    ::= { mplsLpsMeStatusEntry 6 }
-
 mplsLpsNotificationEnable OBJECT-TYPE
    SYNTAX      BITS {
                switchover(0),
@@ -1219,7 +1192,6 @@ mplsLpsNotificationEnable OBJECT-TYPE
       "Section 12 of RFC 7271"
    DEFVAL { { } }
    ::= { mplsLpsObjects 6 }
-
 -- MPLS Linear Protection EVENTS.
 
 mplsLpsEventSwitchover NOTIFICATION-TYPE
@@ -1262,7 +1234,6 @@ mplsLpsEventPathConfigMismatch NOTIFICATION-TYPE
       "An mplsLpsEventPathConfigMismatch notification is sent
        when the value of mplsLpsStatusPathConfigMismatch changes."
    ::= { mplsLpsNotifications 5 }
-
 mplsLpsEventFopNoResponse NOTIFICATION-TYPE
    OBJECTS { mplsLpsStatusFopNoResponses }
    STATUS  current
@@ -1309,7 +1280,6 @@ mplsLpsModuleFullCompliance MODULE-COMPLIANCE
        implementations that can efficiently implement
        the notifications contained in this group."
    ::= { mplsLpsCompliances 1 }
-
 -- Compliance requirement for read-only implementations.
 
 mplsLpsModuleReadOnlyCompliance MODULE-COMPLIANCE
@@ -1355,7 +1325,6 @@ mplsLpsModuleReadOnlyCompliance MODULE-COMPLIANCE
    MIN-ACCESS  read-only
    DESCRIPTION
       "Write access is not required."
-
    OBJECT      mplsLpsConfigSdGoodSeconds
    MIN-ACCESS  read-only
    DESCRIPTION
@@ -1391,7 +1360,6 @@ mplsLpsModuleReadOnlyCompliance MODULE-COMPLIANCE
    MIN-ACCESS  read-only
    DESCRIPTION
       "Write access is not required."
-
    -- mplsLpsMeConfigTable
 
    OBJECT      mplsLpsMeConfigDomain
@@ -1440,7 +1408,6 @@ mplsLpsTableGroup OBJECT-GROUP
       mplsLpsStatusReqSent,
       mplsLpsStatusFpathPathRcv,
       mplsLpsStatusFpathPathSent,
-
       mplsLpsStatusRevertiveMismatch,
       mplsLpsStatusProtecTypeMismatch,
       mplsLpsStatusCapabilitiesMismatch,

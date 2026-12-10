@@ -22,7 +22,6 @@ FROM AlgorithmInformation-2009
 
 CertificateSerialNumber, UniqueIdentifier, id-pkix, id-pe, id-kp,
     id-ad, id-at, SIGNED{}, SignatureAlgorithms
-
 FROM PKIX1Explicit-2009
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-explicit-02(51)}
@@ -71,7 +70,6 @@ at-authenticationInfo ATTRIBUTE ::= { TYPE SvceAuthInfo
     IDENTIFIED BY id-aca-authenticationInfo}
 
 at-accesIdentity ATTRIBUTE ::= { TYPE SvceAuthInfo
-
     IDENTIFIED BY id-aca-accessIdentity}
 
 at-chargingIdentity ATTRIBUTE ::= { TYPE IetfAttrSyntax
@@ -120,7 +118,6 @@ id-at-clearance              OBJECT IDENTIFIER ::= {
 
 -- Uncomment the following declaration and comment the above line if
 -- using the id-at-clearance attribute as defined in [RFC3281]
-
 -- id-at-clearance ::= id-at-clearance-3281
 
 id-at-clearance-rfc3281              OBJECT IDENTIFIER ::= {
@@ -169,7 +166,6 @@ ObjectDigestInfo    ::= SEQUENCE {
             -- be used in this profile
     otherObjectTypeID   OBJECT IDENTIFIER  OPTIONAL,
     digestAlgorithm     AlgorithmIdentifier{DIGEST-ALGORITHM, {...}},
-
     objectDigest        BIT STRING
 }
 
@@ -218,7 +214,6 @@ TargetCert  ::= SEQUENCE {
 }
 
 AAControls ::= SEQUENCE {
-
     pathLenConstraint INTEGER (0..MAX) OPTIONAL,
     permittedAttrs    [0] AttrSpec OPTIONAL,
     excludedAttrs     [1] AttrSpec OPTIONAL,
@@ -267,7 +262,6 @@ Clearance ::= SEQUENCE {
 Clearance-rfc3281  ::=  SEQUENCE {
     policyId       [0] OBJECT IDENTIFIER,
     classList      [1] ClassList DEFAULT {unclassified},
-
     securityCategories [2] SET OF SecurityCategory-rfc3281
                            {{SupportedSecurityCategories}} OPTIONAL
 }

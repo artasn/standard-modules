@@ -42,7 +42,6 @@ tripTC MODULE-IDENTITY
     DESCRIPTION
         "Initial version of TRIP (Telephony Routing Over IP)
         MIB Textual Conventions module used by other
-
         TRIP-related MIB Modules.
 
         Copyright (C) The Internet Society (2004). This version of
@@ -90,7 +89,6 @@ TripAddressFamily ::= TEXTUAL-CONVENTION
 
     SYNTAX INTEGER
         { decimal(1), pentadecimal(2), e164(3), other(255) }
-
 TripAppProtocol ::= TEXTUAL-CONVENTION
     STATUS current
     DESCRIPTION

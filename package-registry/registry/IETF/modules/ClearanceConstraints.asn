@@ -40,7 +40,6 @@ EXTENSION, SECURITY-CATEGORY
 --   policyId            OBJECT IDENTIFIER,
 --   classList           ClassList DEFAULT {unclassified},
 --   securityCategories  SET OF SecurityCategory
-
 --                         {{SupportSecurityCategories }} OPTIONAL
 -- }
 

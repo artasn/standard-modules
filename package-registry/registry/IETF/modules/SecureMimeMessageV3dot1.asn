@@ -1,31 +1,33 @@
 SecureMimeMessageV3dot1
+
   { iso(1) member-body(2) us(840) rsadsi(113549)
          pkcs(1) pkcs-9(9) smime(16) modules(0) msg-v3dot1(21) }
 
 DEFINITIONS IMPLICIT TAGS ::=
+
 BEGIN
 
 IMPORTS
--- Cryptographic Message Syntax
-    SubjectKeyIdentifier, IssuerAndSerialNumber,
-    RecipientKeyIdentifier
-        FROM    CryptographicMessageSyntax
-               { iso(1) member-body(2) us(840) rsadsi(113549)
-                 pkcs(1) pkcs-9(9) smime(16) modules(0) cms-2001(14) };
 
+-- Cryptographic Message Syntax [CMS]
+   SubjectKeyIdentifier, IssuerAndSerialNumber,
+   RecipientKeyIdentifier
+       FROM  CryptographicMessageSyntax
+             { iso(1) member-body(2) us(840) rsadsi(113549)
+               pkcs(1) pkcs-9(9) smime(16) modules(0) cms-2001(14) };
 
---  id-aa is the arc with all new authenticated and unauthenticated
---  attributes produced the by S/MIME Working Group
+-- id-aa is the arc with all new authenticated and unauthenticated
+-- attributes produced by the S/MIME Working Group.
 
 id-aa OBJECT IDENTIFIER ::= {iso(1) member-body(2) usa(840)
         rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) attributes(2)}
 
--- S/MIME Capabilities provides a method of broadcasting the symmetric
--- capabilities understood.  Algorithms SHOULD be ordered by
--- preference and grouped by type
+-- S/MIME Capabilities provides a method of broadcasting the
+-- symmetric capabilities understood.  Algorithms SHOULD be ordered
+-- by preference and grouped by type.
 
-smimeCapabilities OBJECT IDENTIFIER ::=
-   {iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9) 15}
+smimeCapabilities OBJECT IDENTIFIER ::= {iso(1) member-body(2)
+        us(840) rsadsi(113549) pkcs(1) pkcs-9(9) 15}
 
 SMIMECapability ::= SEQUENCE {
    capabilityID OBJECT IDENTIFIER,
@@ -35,7 +37,6 @@ SMIMECapabilities ::= SEQUENCE OF SMIMECapability
 
 -- Encryption Key Preference provides a method of broadcasting the
 -- preferred encryption certificate.
-
 id-aa-encrypKeyPref OBJECT IDENTIFIER ::= {id-aa 11}
 
 SMIMEEncryptionKeyPreference ::= CHOICE {
@@ -44,23 +45,30 @@ SMIMEEncryptionKeyPreference ::= CHOICE {
    subjectAltKeyIdentifier [2] SubjectKeyIdentifier
 }
 
-id-smime OBJECT IDENTIFIER ::= { iso(1) member-body(2)
-   us(840) rsadsi(113549) pkcs(1) pkcs9(9) 16 }
+-- "receipentKeyId" is spelled incorrectly but is kept for
+-- historical reasons.
+
+id-smime OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
+        rsadsi(113549) pkcs(1) pkcs-9(9) 16 }
 
 id-cap  OBJECT IDENTIFIER ::= { id-smime 11 }
 
--- The preferBinaryInside indicates an ability to receive messages
--- with binary encoding inside the CMS wrapper
+-- The preferBinaryInside OID indicates an ability to receive
+-- messages with binary encoding inside the CMS wrapper.
+-- The preferBinaryInside attribute's value field is ABSENT.
 
 id-cap-preferBinaryInside  OBJECT IDENTIFIER ::= { id-cap 1 }
 
---  The following list the OIDs to be used with S/MIME V3
+-- The following is a list of OIDs to be used with S/MIME v3.
 
--- Signature Algorithms Not Found in [CMSALG]
+-- Signature Algorithms Not Found in [RFC3370], [RFC5754], [RFC4056],
+-- and [RFC3560]
+
 --
 -- md2WithRSAEncryption OBJECT IDENTIFIER ::=
 --    {iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-1(1)
 --     2}
+
 --
 -- Other Signed Attributes
 --

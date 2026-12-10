@@ -41,7 +41,6 @@ id-ad OBJECT IDENTIFIER ::= { id-pkix 48 }
 -- policyQualifierIds for Internet policy qualifiers
 id-qt-cps      OBJECT IDENTIFIER ::=  { id-qt 1 }
         -- OID for CPS qualifier
-
 id-qt-unotice  OBJECT IDENTIFIER ::=  { id-qt 2 }
         -- OID for user notice qualifier
 
@@ -90,7 +89,6 @@ Extension         ::=   SEQUENCE {
    critical          BOOLEAN DEFAULT FALSE,
    extnValue         OCTET STRING }
                 -- contains a DER encoding of a value of type
-
                 -- &ExtnType for the
                 -- extension object identified by extnId --
 
@@ -139,7 +137,6 @@ CRLExtensions        ::=        SEQUENCE SIZE (1..MAX) OF CRLExtension
 CRLExtension         ::=        SEQUENCE {
    extnId            EXTENSION.&id ({CRLExtensionSet}),
    critical          BOOLEAN DEFAULT FALSE,
-
    extnValue         OCTET STRING }
                 -- contains a DER encoding of a value of type
                 -- &ExtnType for the
@@ -188,7 +185,6 @@ EntryExtensionSet       EXTENSION       ::=     { reasonCode |
 -- Definition of AlgorithmIdentifier
 -- ISO definition was:
 --
-
 -- AlgorithmIdentifier     ::=  SEQUENCE {
 --   algorithm          ALGORITHM.&id({SupportedAlgorithms}),
 --   parameters         ALGORITHM.&Type({SupportedAlgorithms}
@@ -236,7 +232,6 @@ rsaSHA-1 ALGORITHM-ID ::= { OID sha1WithRSAEncryption PARMS NULL }
 rsaMD5 ALGORITHM-ID ::= { OID md5WithRSAEncryption PARMS NULL  }
 
 rsaMD2 ALGORITHM-ID ::= { OID md2WithRSAEncryption PARMS NULL  }
-
 dssPublicKey ALGORITHM-ID ::= { OID id-dsa PARMS Dss-Parms }
 
 dsaSHA-1 ALGORITHM-ID ::= { OID id-dsa-with-sha1 }
@@ -284,7 +279,6 @@ Dss-Parms  ::=  SEQUENCE  {
      p             INTEGER,
      q             INTEGER,
      g             INTEGER  }
-
      -- The ASN.1 in this section supports the Name type
      -- and the directoryAttribute extension
 
@@ -333,7 +327,6 @@ SupportedAttributes     ATTRIBUTE       ::=     {
                         organizationalUnitName | title | pkcs9email }
 
 name ATTRIBUTE  ::=     {
-
         WITH SYNTAX                     DirectoryString { ub-name }
         ID                              id-at-name }
 
@@ -382,7 +375,6 @@ organizationName ATTRIBUTE      ::=     {
 organizationalUnitName ATTRIBUTE        ::=     {
         WITH SYNTAX  DirectoryString {ub-organizational-unit-name}
         ID                      id-at-organizationalUnitName }
-
 title ATTRIBUTE ::=                     {
         WITH SYNTAX             DirectoryString {ub-title}
         ID                      id-at-title }
@@ -431,7 +423,6 @@ DirectoryString { INTEGER:maxSize } ::= CHOICE {
         bmpString               BMPString (SIZE(1..maxSize)),
         utf8String              UTF8String (SIZE(1..maxSize))
                             }
-
      -- End of ASN.1 for Name type and directory attribute support --
 
      -- The ASN.1 in this section supports X.400 style names   --
@@ -479,7 +470,6 @@ AdministrationDomainName ::= [APPLICATION 2] CHOICE {
 
 NetworkAddress ::= X121Address
 -- see also extended-network-address
-
 X121Address ::= NumericString (SIZE (1..ub-x121-address-length))
 
 TerminalIdentifier ::= PrintableString (SIZE (1..ub-terminal-id-length))
@@ -528,7 +518,6 @@ BuiltInDomainDefinedAttribute ::= SEQUENCE {
 ExtensionAttributes ::= SET SIZE (1..ub-extension-attributes)
                                         OF ExtensionAttribute
 ExtensionAttribute ::= SEQUENCE {
-
         extension-attribute-type [0] EXTENSION-ATTRIBUTE.&id
                                         ({ExtensionAttributeTable}),
         extension-attribute-value [1] EXTENSION-ATTRIBUTE.&Type
@@ -577,7 +566,6 @@ TeletexCommonName ::= TeletexString (SIZE (1..ub-common-name-length))
 
 teletex-organization-name EXTENSION-ATTRIBUTE ::=
                 {TeletexOrganizationName IDENTIFIED BY 3}
-
 TeletexOrganizationName ::=
                 TeletexString (SIZE (1..ub-organization-name-length))
 
@@ -626,7 +614,6 @@ PhysicalDeliveryOfficeName ::= PDSParameter
 
 physical-delivery-office-number EXTENSION-ATTRIBUTE ::=
    {PhysicalDeliveryOfficeNumber IDENTIFIED BY 11}
-
 PhysicalDeliveryOfficeNumber ::= PDSParameter
 
 extension-OR-address-components EXTENSION-ATTRIBUTE ::=
@@ -675,7 +662,6 @@ PosteRestanteAddress ::= PDSParameter
 
 unique-postal-name EXTENSION-ATTRIBUTE ::=
                 {UniquePostalName IDENTIFIED BY 20}
-
 UniquePostalName ::= PDSParameter
 
 local-postal-attributes EXTENSION-ATTRIBUTE ::=
@@ -724,7 +710,6 @@ teletex-domain-defined-attributes EXTENSION-ATTRIBUTE ::=
 
 TeletexDomainDefinedAttributes ::= SEQUENCE SIZE
    (1..ub-domain-defined-attributes) OF TeletexDomainDefinedAttribute
-
 TeletexDomainDefinedAttribute ::= SEQUENCE {
     type TeletexString
          (SIZE (1..ub-domain-defined-attribute-type-length)),
@@ -773,7 +758,6 @@ ub-postal-code-length INTEGER ::= 16
 ub-surname-length INTEGER ::= 40
 ub-terminal-id-length INTEGER ::= 24
 ub-unformatted-address-length INTEGER ::= 180
-
 ub-x121-address-length INTEGER ::= 16
 
 -- Note - upper bounds on TeletexString are measured in characters.

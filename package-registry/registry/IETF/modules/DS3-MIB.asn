@@ -14,7 +14,6 @@ IMPORTS
      PerfCurrentCount, PerfIntervalCount,
      PerfTotalCount
           FROM PerfHist-TC-MIB;              -- [RFC3593]
-
 ds3 MODULE-IDENTITY
     LAST-UPDATED "200409080000Z"  -- September 08, 2004
     ORGANIZATION "IETF AToM MIB Working Group"
@@ -63,7 +62,6 @@ ds3 MODULE-IDENTITY
       (5) Add new value, dsx3M13, to dsx3LineType."
 
      REVISION "199808012130Z"
-
      DESCRIPTION
           "The RFC 2496 version of this MIB module.
           The key changes made to this MIB module
@@ -111,7 +109,6 @@ ds3 MODULE-IDENTITY
 
         (15) A new object has been added to indicate which DS1 is to
              set for remote loopback."
-
     REVISION "199301252028Z"
     DESCRIPTION
          "Initial version, published as RFC 1407."
@@ -160,7 +157,6 @@ Dsx3ConfigEntry ::=
          dsx3InvalidIntervals                 INTEGER,
          dsx3LineLength                       INTEGER,
          dsx3LineStatusLastChange             TimeStamp,
-
          dsx3LineStatusChangeTrapEnable       INTEGER,
          dsx3LoopbackStatus                   INTEGER,
          dsx3Channelization                   INTEGER,
@@ -209,7 +205,6 @@ dsx3TimeElapsed OBJECT-TYPE
      STATUS  current
      DESCRIPTION
             "The number of seconds that have elapsed since the
-
             beginning of the near end current error-
             measurement period. If, for some reason, such as
             an adjustment in the system's time-of-day clock,
@@ -257,7 +252,6 @@ dsx3LineType OBJECT-TYPE
             dsx3ClearChannel value means that the C-bits are
             not used except for sending/receiving AIS.  The
             values, in sequence, describe:
-
                            TITLE:          SPECIFICATION:
                            dsx3M23         ANSI T1.107-1988
                            dsx3SYNTRAN     ANSI T1.107-1988
@@ -306,7 +300,6 @@ dsx3LineCoding OBJECT-TYPE
      ::= { dsx3ConfigEntry 6 }
 
 dsx3SendCode OBJECT-TYPE
-
      SYNTAX  INTEGER {
                dsx3SendNoCode(1),
                dsx3SendLineCode(2),
@@ -355,7 +348,6 @@ dsx3CircuitIdentifier OBJECT-TYPE
             "This variable contains the transmission vendor's
             circuit identifier, for the purpose of
             facilitating troubleshooting."
-
      REFERENCE "ITU-T M.1400"
      ::= { dsx3ConfigEntry 8 }
 
@@ -403,7 +395,6 @@ dsx3LoopbackConfig OBJECT-TYPE
             Both dsx1LineLoop and dsx1InwardLoop will be
             active simultaneously."
      ::= { dsx3ConfigEntry 9 }
-
 dsx3LineStatus OBJECT-TYPE
      SYNTAX  INTEGER (1..4095)
      MAX-ACCESS  read-only
@@ -451,7 +442,6 @@ dsx3TransmitClockSource OBJECT-TYPE
      STATUS  current
      DESCRIPTION
             "The source of Transmit Clock.
-
             loopTiming indicates that the recovered receive
             clock is used as the transmit clock.
 
@@ -499,7 +489,6 @@ dsx3LineStatusLastChange OBJECT-TYPE
             the last re-initialization of the proxy-agent,
             then this object contains a zero value."
      ::= { dsx3ConfigEntry 14 }
-
 dsx3LineStatusChangeTrapEnable  OBJECT-TYPE
      SYNTAX      INTEGER {
                     enabled(1),
@@ -548,7 +537,6 @@ dsx3Channelization  OBJECT-TYPE
      DESCRIPTION
             "Indicates whether this ds3/e3 is channelized or
             unchannelized.  The value of enabledDs1 indicates
-
             that this is a DS3 channelized into DS1s.  The
             value of enabledDs3 indicated that this is a DS3
             channelized into DS2s.  Setting this object will
@@ -597,7 +585,6 @@ Dsx3CurrentEntry ::=
          dsx3CurrentSEFSs           PerfCurrentCount,
          dsx3CurrentUASs            PerfCurrentCount,
          dsx3CurrentLCVs            PerfCurrentCount,
-
          dsx3CurrentPCVs            PerfCurrentCount,
          dsx3CurrentLESs            PerfCurrentCount,
          dsx3CurrentCCVs            PerfCurrentCount,
@@ -645,7 +632,6 @@ dsx3CurrentSEFSs OBJECT-TYPE
             "The counter associated with the number of
             Severely Errored Framing Seconds."
      ::= { dsx3CurrentEntry 4 }
-
 dsx3CurrentUASs OBJECT-TYPE
      SYNTAX  PerfCurrentCount
      MAX-ACCESS  read-only
@@ -694,7 +680,6 @@ dsx3CurrentCESs OBJECT-TYPE
      MAX-ACCESS  read-only
      STATUS  current
      DESCRIPTION
-
             "The number of C-bit Errored Seconds."
      ::= { dsx3CurrentEntry 10 }
 
@@ -743,7 +728,6 @@ Dsx3IntervalEntry ::=
          dsx3IntervalLCVs            PerfIntervalCount,
          dsx3IntervalPCVs            PerfIntervalCount,
          dsx3IntervalLESs            PerfIntervalCount,
-
          dsx3IntervalCCVs            PerfIntervalCount,
          dsx3IntervalCESs            PerfIntervalCount,
          dsx3IntervalCSESs           PerfIntervalCount,
@@ -792,7 +776,6 @@ dsx3IntervalPSESs OBJECT-TYPE
      DESCRIPTION
             "The counter associated with the number of P-bit
             Severely Errored Seconds."
-
      ::= { dsx3IntervalEntry 4 }
 
 dsx3IntervalSEFSs OBJECT-TYPE
@@ -841,7 +824,6 @@ dsx3IntervalLESs OBJECT-TYPE
             "The number of Line Errored  Seconds  (BPVs  or
             illegal  zero  sequences)."
      ::= { dsx3IntervalEntry 9 }
-
  dsx3IntervalCCVs OBJECT-TYPE
       SYNTAX  PerfIntervalCount
       MAX-ACCESS  read-only
@@ -890,7 +872,6 @@ dsx3TotalTable OBJECT-TYPE
 dsx3TotalEntry OBJECT-TYPE
      SYNTAX  Dsx3TotalEntry
      MAX-ACCESS  not-accessible
-
      STATUS  current
      DESCRIPTION
             "An entry in the DS3/E3 Total table."
@@ -939,7 +920,6 @@ dsx3TotalPESs OBJECT-TYPE
 
 dsx3TotalPSESs OBJECT-TYPE
      SYNTAX  PerfTotalCount
-
      MAX-ACCESS  read-only
      STATUS  current
      DESCRIPTION
@@ -988,7 +968,6 @@ dsx3TotalPCVs OBJECT-TYPE
      STATUS  current
      DESCRIPTION
             "The counter associated with the number of P-bit
-
             Coding Violations, encountered by a DS3 interface
             in the previous 24 hour interval. Invalid 15
             minute intervals count as 0."
@@ -1035,7 +1014,6 @@ dsx3TotalCSESs OBJECT-TYPE
             hour interval. Invalid 15 minute intervals count
             as 0."
      ::= { dsx3TotalEntry 11 }
-
 -- The DS3 Far End Group
 
 -- The DS3 Far End Group consists of four tables :
@@ -1084,7 +1062,6 @@ dsx3FarEndLineIndex OBJECT-TYPE
             "The index value which uniquely identifies the DS3
             interface to which this entry is applicable.  The
             interface identified by a particular value of this
-
             index is the same interface as identified by the
             same value an dsx3LineIndex object instance."
     ::= { dsx3FarEndConfigEntry 1 }
@@ -1133,7 +1110,6 @@ dsx3FarEndUnitCode OBJECT-TYPE
      ::= { dsx3FarEndConfigEntry 5 }
 
 dsx3FarEndFacilityIDCode OBJECT-TYPE
-
      SYNTAX  DisplayString (SIZE (0..38))
      MAX-ACCESS  read-write
      STATUS  current
@@ -1182,7 +1158,6 @@ Dsx3FarEndCurrentEntry ::=
      SYNTAX  InterfaceIndex
      MAX-ACCESS  read-only  -- read-only since originally an
                             -- SMIv1 index
-
      STATUS  current
      DESCRIPTION
             "The index value which uniquely identifies the DS3
@@ -1230,7 +1205,6 @@ dsx3FarEndCurrentCESs OBJECT-TYPE
             "The counter associated with the number of Far End
             C-bit Errored Seconds."
      ::= { dsx3FarEndCurrentEntry 4 }
-
 dsx3FarEndCurrentCSESs OBJECT-TYPE
      SYNTAX  PerfCurrentCount
      MAX-ACCESS  read-only
@@ -1279,7 +1253,6 @@ dsx3FarEndIntervalTable OBJECT-TYPE
      STATUS  current
      DESCRIPTION
             "The DS3 Far End Interval Table contains various
-
             statistics collected by each DS3 interface over
             the previous 24 hours of operation.  The past 24
             hours are broken into 96 completed 15 minute
@@ -1328,7 +1301,6 @@ dsx3FarEndIntervalNumber OBJECT-TYPE
     DESCRIPTION
             "A number between 1 and 96, where 1 is the most
             recently completed 15 minute interval and 96 is
-
             the 15 minutes interval completed 23 hours and 45
             minutes prior to interval 1."
     ::= { dsx3FarEndIntervalEntry 2 }
@@ -1377,7 +1349,6 @@ dsx3FarEndIntervalUASs OBJECT-TYPE
 dsx3FarEndIntervalValidData OBJECT-TYPE
      SYNTAX  TruthValue
      MAX-ACCESS  read-only
-
      STATUS  current
      DESCRIPTION
             " This variable indicates if the data for this
@@ -1426,7 +1397,6 @@ dsx3FarEndTotalIndex OBJECT-TYPE
             index is identical to the interface identified by
             the same value of dsx3LineIndex."
     ::= { dsx3FarEndTotalEntry 1 }
-
 dsx3FarEndTotalCESs OBJECT-TYPE
     SYNTAX  PerfTotalCount
     MAX-ACCESS  read-only
@@ -1475,7 +1445,6 @@ dsx3FarEndTotalUASs OBJECT-TYPE
 -- the DS3/E3 Fractional Table
 
 -- This table is deprecated.
-
 dsx3FracTable OBJECT-TYPE
     SYNTAX  SEQUENCE OF Dsx3FracEntry
     MAX-ACCESS  not-accessible
@@ -1523,7 +1492,6 @@ dsx3FracTable OBJECT-TYPE
             1 through 16.  The channels (1..16) correspond
             directly to the equivalently numbered time-slots."
      ::= { ds3 13 }
-
 dsx3FracEntry OBJECT-TYPE
      SYNTAX  Dsx3FracEntry
      MAX-ACCESS  not-accessible
@@ -1572,7 +1540,6 @@ dsx3FracIfIndex OBJECT-TYPE
            interface.  The interface identified by a
            particular value of this index is the same
            interface as  identified by the same value an
-
            ifIndex object instance. If no interface is
            currently using a channel, the value should be
            zero.  If a single interface occupies more  than
@@ -1621,7 +1588,6 @@ ds3Compliance MODULE-COMPLIANCE
             have the capability (option) of providing this
             information."
         GROUP       ds3NearEndOptionalTrapGroup
-
         DESCRIPTION
             "Implementation of this group is optional for all
             systems that attach to a DS3 Interface.  If it is
@@ -1670,7 +1636,6 @@ ds3Compliance MODULE-COMPLIANCE
         DESCRIPTION
             "Write access for the channelization is not
             required."
-
     ::= { ds3Compliances 1 }
 
 -- units of conformance
@@ -1719,7 +1684,6 @@ ds3NearEndStatisticsGroup OBJECT-GROUP
               dsx3IntervalPCVs,
               dsx3IntervalLESs,
               dsx3IntervalCCVs,
-
               dsx3IntervalCESs,
               dsx3IntervalCSESs,
               dsx3IntervalValidData,
@@ -1768,7 +1732,6 @@ ds3FarEndGroup  OBJECT-GROUP
               dsx3FarEndTotalCCVs,
               dsx3FarEndTotalUASs }
     STATUS  current
-
     DESCRIPTION
             "A collection of objects providing remote
             configuration and statistics information

@@ -5,7 +5,6 @@ RSTP-MIB DEFINITIONS ::= BEGIN
 -- -------------------------------------------------------------
 
 IMPORTS
-
     MODULE-IDENTITY, OBJECT-TYPE, Integer32, mib-2
         FROM SNMPv2-SMI
     TruthValue
@@ -54,7 +53,6 @@ dot1dStpVersion OBJECT-TYPE
                 }
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
         "The version of Spanning Tree Protocol the bridge is
          currently running.  The value 'stpCompatible(0)'
@@ -102,7 +100,6 @@ dot1dStpExtPortTable OBJECT-TYPE
         "A table that contains port-specific Rapid Spanning Tree
          information."
     ::= { dot1dStp 19 }
-
 dot1dStpExtPortEntry OBJECT-TYPE
     SYNTAX      Dot1dStpExtPortEntry
     MAX-ACCESS  not-accessible
@@ -151,7 +148,6 @@ dot1dStpPortAdminEdgePort OBJECT-TYPE
          value of true(1) indicates that this port should be
          assumed as an edge-port, and a value of false(2) indicates
          that this port should be assumed as a non-edge-port.
-
          Setting this object will also cause the corresponding
          instance of dot1dStpPortOperEdgePort to change to the
          same value.  Note that even when this object's value
@@ -200,7 +196,6 @@ dot1dStpPortAdminPointToPoint OBJECT-TYPE
          having a shared media connection.  A value of auto(2)
          indicates that this port is considered to have a
          point-to-point link if it is an Aggregator and all of its
-
          members are aggregatable, or if the MAC entity
          is configured for full duplex operation, either through
          auto-negotiation or by management means.  Manipulating this
@@ -249,7 +244,6 @@ dot1dStpPortAdminPathCost OBJECT-TYPE
          This complements the object dot1dStpPortPathCost or
          dot1dStpPortPathCost32, which returns the operational value
          of the path cost.
-
          The value of this object MUST be retained across
          reinitializations of the management system."
     REFERENCE
@@ -298,7 +292,6 @@ rstpPortGroup OBJECT-GROUP
 
 rstpCompliance MODULE-COMPLIANCE
     STATUS      current
-
     DESCRIPTION
         "The compliance statement for device support of Rapid
          Spanning Tree Protocol (RSTP) bridging services."

@@ -24,7 +24,6 @@
  nemoMIB MODULE-IDENTITY
      LAST-UPDATED "200903100000Z"      -- 10 March 2009
      ORGANIZATION "IETF MEXT Working Group"
-
      CONTACT-INFO
         "           Sri Gundavelli
             Postal: Cisco
@@ -71,7 +70,6 @@
           - Redistributions of source code must retain the above
             copyright notice, this list of conditions and the
             following disclaimer.
-
           - Redistributions in binary form must reproduce the
             above copyright notice, this list of conditions and
             the following disclaimer in the documentation and/or
@@ -120,7 +118,6 @@
 
   nemoSystem               OBJECT IDENTIFIER ::= { nemoCore 1 }
   nemoBindings             OBJECT IDENTIFIER ::= { nemoCore 2 }
-
   nemoConfiguration        OBJECT IDENTIFIER ::= { nemoCore 3 }
   nemoStats                OBJECT IDENTIFIER ::= { nemoCore 4 }
 
@@ -164,7 +161,6 @@ NemoBURequestRejectionCode ::= TEXTUAL-CONVENTION
                   }
       MAX-ACCESS  read-only
       STATUS      current
-
       DESCRIPTION
               "This object indicates the NEMO functions that
                are supported by this managed entity.  Multiple
@@ -213,7 +209,6 @@ NemoBURequestRejectionCode ::= TEXTUAL-CONVENTION
     ::= { nemoStats 1 }
  --
  --
-
  --   nemoConfiguration group
  --
  --
@@ -262,7 +257,6 @@ nemoMrBLMode OBJECT-TYPE
       explicitMode (2)
                 }
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "implicitMode(1): the Mobile Network Prefix Option
@@ -308,7 +302,6 @@ nemoMrBLCareofAddressPrefixLength  OBJECT-TYPE
     SYNTAX      InetAddressPrefixLength
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "The prefix length of the care-of address of the
              mobile router.
@@ -355,7 +348,6 @@ nemoMrMobilityMessagesSent OBJECT-TYPE
              datagrams with Mobility Header, sent by the mobile
              node.  This will include Binding Updates sent by a
              mobile router with the Mobile Router Flag set.
-
              Discontinuities in the value of this counter can
              occur at re-initialization of the management system,
              and at other times as indicated by the value of
@@ -402,7 +394,6 @@ nemoMrPrefixRegMode OBJECT-TYPE
              implicitMode(1): the Mobile Network Prefix Option will
              not be included in the Binding Update by the mobile
              router.
-
              explicitMode(2): the mobile router will include one or
              more Mobile Network Prefix Options in the Binding
              Update.
@@ -451,7 +442,6 @@ nemoHaMobileNetworkPrefixEntry OBJECT-TYPE
              There is no upper-bound on the maximum number of
              mobile network prefixes in a Binding Update but, for
              practical purposes, the upper bound of the value
-
              nemoHaMobileNetworkPrefixSeqNo is set to 1024.
 
              Implementers need to be aware that if the total
@@ -500,7 +490,6 @@ nemoHaMobileNetworkPrefixType OBJECT-TYPE
             "The address type for the mobile network prefix
              that follows.
             "
-
     ::= { nemoHaMobileNetworkPrefixEntry 2 }
 
 nemoHaMobileNetworkPrefix OBJECT-TYPE
@@ -549,7 +538,6 @@ nemoHaMobileNetworkPrefixSource OBJECT-TYPE
 
              bindingUpdate(2): indicates that the information is
              introduced to the home agent by the Mobile Network
-
              Prefix Option in the Binding Updates received by the
              home agent.
             "
@@ -596,7 +584,6 @@ nemoBindingMrFlag OBJECT-TYPE
     DESCRIPTION
             "true(1): indicates that the Binding Cache entry is from
              an entity acting as a mobile router.
-
              false(2): implies that the Binding Cache entry is from
              an entity acting as a mobile node.
             "
@@ -645,7 +632,6 @@ nemoMrEgressIfEntry OBJECT-TYPE
      STATUS      current
      DESCRIPTION
              "An entry in the egress interface table.  It
-
               represents a single egress interface entry.
              "
      INDEX  { nemoMrEgressIfIndex }
@@ -694,7 +680,6 @@ nemoMrEgressIfRoamHoldDownTime  OBJECT-TYPE
      UNITS       "seconds"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
              "This object indicates the time for which the
               egress interface will be held down during roaming
@@ -743,7 +728,6 @@ nemoMrDiscoveryReplies OBJECT-TYPE
 nemoMrDiscoveryRepliesRouterFlagZero OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "Total number of Modified Dynamic Home Agent Address
@@ -791,7 +775,6 @@ nemoMrMovedOutofHome OBJECT-TYPE
              network, has acquired a care-of address, and
              has initiated the care-of address registration
              process.
-
              Discontinuities in the value of this counter can
              occur at re-initialization of the management system,
              and at other times as indicated by the value of
@@ -840,7 +823,6 @@ nemoMrBetterIfDetected OBJECT-TYPE
              nemoCounterDiscontinuityTime.
             "
         ::= { nemoMrConf 7 }
-
 --
 -- nemoStats:nemoMrGlobalStats
 --
@@ -889,7 +871,6 @@ nemoMrBindingAcksOperationNotPermitted  OBJECT-TYPE
     DESCRIPTION
             "The total number of Binding Acknowledgements
              received by the mobile router with status code
-
              indicating 'Mobile Router Operation not permitted'
              (Code 140).
 
@@ -937,7 +918,6 @@ nemoMrBindingAcksNotAuthorizedForPrefix OBJECT-TYPE
     REFERENCE
             "RFC 3963 : Section 6.6"
         ::= { nemoMrGlobalStats 5 }
-
 nemoMrBindingAcksForwardingSetupFailed OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -986,7 +966,6 @@ nemoMrBindingAcksOtherError OBJECT-TYPE
 
 nemoHaBUAcksWONemoSupport  OBJECT-TYPE
     SYNTAX      Counter32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -1035,7 +1014,6 @@ nemoHaBUAcksOperationNotPermitted  OBJECT-TYPE
              Discontinuities in the value of this counter can
              occur at re-initialization of the management system,
              and at other times as indicated by the value of
-
              nemoCounterDiscontinuityTime.
             "
     REFERENCE
@@ -1084,7 +1062,6 @@ nemoHaBUAcksForwardingSetupFailed OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "The total number of Binding Update requests
              rejected by the home agent with status code in
@@ -1133,7 +1110,6 @@ nemoHaCounterTable OBJECT-TYPE
              mobile routers registered with the home agent.
             "
     ::= { nemoHaStats 2 }
-
 nemoHaCounterEntry  OBJECT-TYPE
     SYNTAX      NemoHaCounterEntry
     MAX-ACCESS  not-accessible
@@ -1182,7 +1158,6 @@ nemoHaBURequestsDenied   OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "Total number of Binding Update requests from the
              mobile router rejected by the home agent.
@@ -1231,7 +1206,6 @@ nemoHaBURejectionTime  OBJECT-TYPE
              will be inaccessible.  An implementation MUST return
              all 11 bytes of the DateAndTime textual-convention
              so that a manager may retrieve the offset from GMT
-
              time.
             "
     ::= { nemoHaCounterEntry 5 }
@@ -1280,7 +1254,6 @@ nemoHomeTunnelEstablished NOTIFICATION-TYPE
                 nemoMrBLActiveEgressIfIndex,
                 nemoMrBLEstablishedHomeTunnelIfIndex,
                 mip6MnBLCOAType,
-
                 mip6MnBLCOA,
                 nemoMrBLHomeAddressPrefixLength,
                 nemoMrBLCareofAddressPrefixLength
@@ -1329,7 +1302,6 @@ nemoSystemGroup    OBJECT-GROUP
      DESCRIPTION
              "A collection of objects for basic NEMO
               monitoring.
-
              "
      ::= { nemoGroups 1 }
 
@@ -1378,7 +1350,6 @@ nemoMrConfGroup   OBJECT-GROUP
      ::= { nemoGroups 4 }
 
 nemoMrRegistrationGroup  OBJECT-GROUP
-
      OBJECTS {
                nemoMrBLMode,
                nemoMrBLMrFlag,
@@ -1427,7 +1398,6 @@ nemoHaStatsGroup   OBJECT-GROUP
               nemoHaBUAcceptedTime,
               nemoHaBURejectionTime,
               nemoHaRecentBURejectionCode,
-
               nemoHaCtrDiscontinuityTime
    }
     STATUS  current
@@ -1476,7 +1446,6 @@ nemoCoreCompliance MODULE-COMPLIANCE
             "The compliance statement for SNMP entities
              that implement the NEMO-MIB.
              "
-
      MODULE  -- this module
          MANDATORY-GROUPS { nemoSystemGroup
                           }
@@ -1525,7 +1494,6 @@ nemoCoreReadOnlyCompliance MODULE-COMPLIANCE
      MODULE  -- this module
          MANDATORY-GROUPS { nemoSystemGroup
                           }
-
      OBJECT      nemoStatus
      MIN-ACCESS  read-only
      DESCRIPTION
@@ -1574,7 +1542,6 @@ nemoMrCompliance MODULE-COMPLIANCE
      STATUS  current
      DESCRIPTION
             "The compliance statement for SNMP entities that
-
              implement the NEMO-MIB for monitoring configuration-
              related information, registration details, and
              statistics on a mobile router.
@@ -1623,7 +1590,6 @@ nemoMrReadOnlyCompliance2 MODULE-COMPLIANCE
      STATUS  current
      DESCRIPTION
             "The compliance statement for SNMP entities that
-
              implement the NEMO-MIB without support for read-
              write (i.e., in read-only mode) and with support for
              monitoring of configuration-related information,
@@ -1672,7 +1638,6 @@ nemoMrReadOnlyCompliance2 MODULE-COMPLIANCE
      OBJECT      nemoMrPrefixRegMode
      MIN-ACCESS  read-only
      DESCRIPTION
-
             "Write access is not required."
      ::= { nemoCompliances 6 }
 
@@ -1721,7 +1686,6 @@ nemoHaCompliance2 MODULE-COMPLIANCE
              represented in the form of OBJECT clauses in SMIv2,
              but for which there are compliance requirements,
              expressed in OBJECT-clause form in this description:
-
              -- OBJECT      mip6BindingHomeAddressType
              -- SYNTAX      InetAddressType { ipv6(2) }
              -- DESCRIPTION

@@ -40,7 +40,6 @@ syslogTCMIB  MODULE-IDENTITY
            copyright notice, this list of conditions and the
            following disclaimer in the documentation and/or other
            materials provided with the distribution.
-
          - Neither the name of Internet Society, IETF or IETF
            Trust, nor the names of specific contributors, may be
            used to endorse or promote products derived from this
@@ -88,7 +87,6 @@ SyslogFacility  ::=  TEXTUAL-CONVENTION
          Facility, and the corresponding numeric value.  This label
          could be used in, for example, SNMP Manager user
          interfaces.
-
          The label itself is often semantically meaningless
          because it is impractical to attempt to enumerate all
          possible Facilities, and many daemons and processes do
@@ -137,7 +135,6 @@ SyslogFacility  ::=  TEXTUAL-CONVENTION
            uucp            (8), -- UUCP subsystem messages
            cron            (9), -- clock daemon messages
            authpriv        (10),-- security/authorization messages
-
            ftp             (11),-- ftp daemon messages
            ntp             (12),-- NTP subsystem messages
            audit           (13),-- audit messages
@@ -186,7 +183,6 @@ SyslogSeverity  ::=  TEXTUAL-CONVENTION
          another.  This is typical current practice, and originators,
          relays, and collectors can be configured to properly handle
          this situation.
-
         "
     REFERENCE "The Syslog Protocol (RFC5424): Table 2"
     SYNTAX  INTEGER

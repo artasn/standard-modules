@@ -44,7 +44,6 @@ BindRequest ::=
                                        -- krb_mk_req()
                                        -- Other values in later versions
                                        -- of this protocol.
-
                         }
     }
 
@@ -93,7 +92,6 @@ SearchResponse ::=
 ModifyRequest ::=
     [APPLICATION 6] SEQUENCE {
          object         LDAPDN,
-
          modifications  SEQUENCE OF SEQUENCE {
                              operation     ENUMERATED {
                                              add      (0),
@@ -141,7 +139,6 @@ CompareRequest ::=
     }
 
 CompareResponse ::= [APPLICATION 15] LDAPResult
-
 AbandonRequest ::= [APPLICATION 16] MessageID
 
 MessageID ::= INTEGER (0 .. maxInt)
@@ -190,7 +187,6 @@ LDAPResult ::=
                         invalidCredentials           (49),
                         insufficientAccessRights     (50),
                         busy                         (51),
-
                         unavailable                  (52),
                         unwillingToPerform           (53),
                         loopDetect                   (54),

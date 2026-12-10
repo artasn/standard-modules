@@ -24,7 +24,6 @@ AlgorithmIdentifier, DirectoryString, AttributeType, id-pkix, id-pe
 
 -- Arc for QC personal data attributes
 id-pda  OBJECT IDENTIFIER ::= { id-pkix 9 }
-
 -- Arc for QC statements
 id-qcs  OBJECT IDENTIFIER ::= { id-pkix 11 }
 
@@ -69,7 +68,6 @@ TypeOfBiometricData ::= CHOICE {
 PredefinedBiometricType ::= INTEGER {
     picture(0), handwritten-signature(1)}
     (picture|handwritten-signature)
-
 -- QC Statements Extension
 -- NOTE: This extension does not allow to mix critical and
 -- non-critical Qualified Certificate Statements. Either all

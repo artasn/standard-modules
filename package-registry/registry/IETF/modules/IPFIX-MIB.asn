@@ -36,7 +36,6 @@ ipfixMIB MODULE-IDENTITY
           Kurfuersten-Anlage 36
           Heidelberg  69115
           Germany
-
           Phone: +49 6221 4342-128
           Email: Thomas.Dietz@neclab.eu
 
@@ -85,7 +84,6 @@ ipfixMIB MODULE-IDENTITY
 
     REVISION     "201206110000Z"         -- 11 June 2012
     DESCRIPTION
-
         "Fixed errata from RFC 5815.  Published as RFC 6615."
 
     REVISION     "201004190000Z"         -- 19 April 2010
@@ -134,7 +132,6 @@ IpfixTransportSessionEntry ::=
        ipfixTransportSessionIndex                  Unsigned32,
        ipfixTransportSessionProtocol               Unsigned32,
        ipfixTransportSessionSourceAddressType      InetAddressType,
-
        ipfixTransportSessionSourceAddress          InetAddress,
        ipfixTransportSessionDestinationAddressType InetAddressType,
        ipfixTransportSessionDestinationAddress     InetAddress,
@@ -183,7 +180,6 @@ ipfixTransportSessionSourceAddressType OBJECT-TYPE
     DESCRIPTION
         "The type of address used for the source address,
         as specified in RFC 4001.  The InetAddressType supported
-
         values are ipv4(1) and ipv6(2).  This object is used with
         protocols (specified in ipfixTransportSessionProtocol) like
         TCP (6) and UDP (17) that have the notion of addresses.
@@ -232,7 +228,6 @@ ipfixTransportSessionDestinationAddress OBJECT-TYPE
     DESCRIPTION
         "The destination address of the Collector of the IPFIX
         Transport Session.  This value is interpreted according to
-
         the value of ipfixTransportSessionAddressType, as specified
         in RFC 4001.  This object is used with protocols
         (specified in ipfixTransportSessionProtocol) like TCP (6)
@@ -280,7 +275,6 @@ ipfixTransportSessionDestinationPort OBJECT-TYPE
         ports is used, the object MUST be set to zero."
 
     ::= { ipfixTransportSessionEntry 8 }
-
 ipfixTransportSessionSctpAssocId OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
@@ -328,7 +322,6 @@ ipfixTransportSessionTemplateRefreshTimeout OBJECT-TYPE
         "On Exporters, this object contains the time in seconds
         after which IPFIX Templates are resent by the
         Exporter.
-
         On Collectors, this object contains the lifetime in seconds
         after which a Template becomes invalid when it is not
         received again within this lifetime.
@@ -374,7 +367,6 @@ ipfixTransportSessionTemplateRefreshPacket OBJECT-TYPE
         "On Exporters, this object contains the number of exported
         IPFIX Messages after which IPFIX Templates are resent
         by the Exporter.
-
         On Collectors, this object contains the lifetime in number
         of exported IPFIX Messages after which a Template becomes
         invalid when it is not received again within this lifetime.
@@ -423,7 +415,6 @@ ipfixTransportSessionIpfixVersion OBJECT-TYPE
 
         On Collectors, the object contains the version number of the
         IPFIX protocol it receives for this Transport Session.
-
         If IPFIX Messages of different IPFIX protocol versions are
         transmitted or received in this Transport Session, this
         object contains the maximum version number."
@@ -461,7 +452,6 @@ ipfixTransportSessionStatus OBJECT-TYPE
             This value MUST be used for Transport Sessions that are
             currently active and transmitting or receiving data."
     ::= { ipfixTransportSessionEntry 16 }
-
 --------------------------------------------------------------------
 -- 1.1.2: Template Table
 --------------------------------------------------------------------
@@ -510,7 +500,6 @@ ipfixTemplateObservationDomainId OBJECT-TYPE
     DESCRIPTION
         "The ID of the Observation Domain for which this Template
         is defined.  This value is used when sending IPFIX Messages.
-
         The special value of 0 indicates that the Data Records
         exported with this (Options Template) cannot be applied to a
         single Observation Domain."
@@ -559,7 +548,6 @@ ipfixTemplateAccessTime OBJECT-TYPE
         "If the Transport Session is in exporting mode
         (ipfixTransportSessionDeviceMode) the time when this
         (Options) Template was last sent to the Collector(s).
-
         In the specific case of UDP as transport protocol, this
         time is used to know when a retransmission of the
         (Options) Template is needed.
@@ -608,7 +596,6 @@ IpfixTemplateDefinitionEntry ::=
     SEQUENCE {
         ipfixTemplateDefinitionIndex            Unsigned32,
         ipfixTemplateDefinitionIeId             Unsigned32,
-
         ipfixTemplateDefinitionIeLength         Unsigned32,
         ipfixTemplateDefinitionEnterpriseNumber Unsigned32,
         ipfixTemplateDefinitionFlags            BITS
@@ -654,7 +641,6 @@ ipfixTemplateDefinitionIeLength OBJECT-TYPE
     SYNTAX      Unsigned32 (0..65535)
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "This indicates the length of the Information Element ID at
         position ipfixTemplateDefinitionIndex in the (Options)
@@ -703,7 +689,6 @@ ipfixTemplateDefinitionFlags OBJECT-TYPE
 
         scope(0)
             This Information Element is used for scope.
-
         flowKey(1)
             This Information Element is a Flow Key.
 
@@ -750,7 +735,6 @@ ipfixExportTable  OBJECT-TYPE
         Session grouping, then each ipfixExportIndex contains a
         single ipfixMeteringProcessCacheId, and thus a single
         Transport Session; this session MUST have a member type
-
         value of primary(1).  Transport Sessions referenced in this
         table MUST have a ipfixTransportSessionDeviceMode value of
         exporting(1).
@@ -799,7 +783,6 @@ ipfixExportMemberType OBJECT-TYPE
                     unknown(0),
                     primary(1),
                     secondary(2),
-
                     parallel(3),
                     loadBalancing(4)
                 }
@@ -848,7 +831,6 @@ ipfixExportMemberType OBJECT-TYPE
             This implies that all group members MUST have the same
             member type (i.e., loadBalancing(4))."
     ::= { ipfixExportEntry 2 }
-
 --------------------------------------------------------------------
 -- 1.1.5: Metering Process Table
 --------------------------------------------------------------------
@@ -894,7 +876,6 @@ ipfixMeteringProcessCacheId OBJECT-TYPE
         constant from a re-initialization of the entity's network
         management agent to the next re-initialization."
     ::= { ipfixMeteringProcessEntry 1 }
-
 ipfixMeteringProcessObservationPointGroupRef OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
@@ -941,7 +922,6 @@ ipfixMeteringProcessCacheIdleTimeout OBJECT-TYPE
         "RFC 5470, Architecture for IP Flow Information Export,
         Section 5.1.1, item 1"
     ::= { ipfixMeteringProcessEntry 4 }
-
 --------------------------------------------------------------------
 -- 1.1.6: Observation Point Table
 --------------------------------------------------------------------
@@ -989,7 +969,6 @@ ipfixObservationPointGroupId OBJECT-TYPE
         ipfixObservationPointTable.  The value is expected to remain
         constant from a re-initialization of the entity's network
         management agent to the next re-initialization.
-
         This index represents a group of Observation Points.
 
         The special value of 0 MUST NOT be used within this table
@@ -1038,7 +1017,6 @@ ipfixObservationPointPhysicalEntity OBJECT-TYPE
         "This object contains the index of a physical entity in
         the ENTITY MIB.  This physical entity is the given
         Observation Point.  If such a physical entity cannot be
-
         specified or is not known, then the object is zero."
     ::= { ipfixObservationPointEntry 4 }
 
@@ -1087,7 +1065,6 @@ ipfixObservationPointPhysicalEntityDirection OBJECT-TYPE
             given physical entity.
 
         both(3)
-
             This value is used for monitoring incoming and outgoing
             Flows on the given physical entity."
     ::= { ipfixObservationPointEntry 6 }
@@ -1133,7 +1110,6 @@ ipfixSelectionProcessTable OBJECT-TYPE
         ...
         |
         +- ipfixFuncFn...
-
         If a Selector Function takes parameters, the MIB should
         contain a table with an entry for each set of parameters
         used at the Exporter."
@@ -1181,7 +1157,6 @@ ipfixSelectionProcessSelectorIndex OBJECT-TYPE
         Selector Functions are applied in increasing order; i.e.,
         Selector Functions with a lower index are applied first."
     ::= { ipfixSelectionProcessEntry 2 }
-
 ipfixSelectionProcessSelectorFunction OBJECT-TYPE
     SYNTAX      OBJECT IDENTIFIER
     MAX-ACCESS  read-only
@@ -1230,7 +1205,6 @@ IpfixTransportSessionStatsEntry ::=
         ipfixTransportSessionMessages          Counter64,
         ipfixTransportSessionDiscardedMessages Counter64,
         ipfixTransportSessionRecords           Counter64,
-
         ipfixTransportSessionTemplates         Counter64,
         ipfixTransportSessionOptionsTemplates  Counter64,
         ipfixTransportSessionDiscontinuityTime TimeStamp
@@ -1279,7 +1253,6 @@ ipfixTransportSessionBytes OBJECT-TYPE
 ipfixTransportSessionMessages OBJECT-TYPE
     SYNTAX      Counter64
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of IPFIX Messages received by the
@@ -1328,7 +1301,6 @@ ipfixTransportSessionTemplates OBJECT-TYPE
     DESCRIPTION
         "The number of Templates received or transmitted.
         Discontinuities in the value of this counter can occur at
-
         re-initialization of the management system and at other
         times as indicated by the value of
         ipfixTransportSessionDiscontinuityTime."
@@ -1376,7 +1348,6 @@ ipfixTemplateStatsEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "Defines an entry in the ipfixTemplateStatsTable."
-
     AUGMENTS    { ipfixTemplateEntry }
     ::= { ipfixTemplateStatsTable 1 }
 
@@ -1424,7 +1395,6 @@ ipfixMeteringProcessStatsTable  OBJECT-TYPE
 
         On Collectors, this table is not needed."
     ::= { ipfixStatistics 3 }
-
 ipfixMeteringProcessStatsEntry OBJECT-TYPE
     SYNTAX      IpfixMeteringProcessStatsEntry
     MAX-ACCESS  not-accessible
@@ -1473,7 +1443,6 @@ ipfixMeteringProcessCacheDataRecords OBJECT-TYPE
 ipfixMeteringProcessCacheDiscontinuityTime OBJECT-TYPE
     SYNTAX      TimeStamp
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The value of sysUpTime at the most recent occasion at which
@@ -1522,7 +1491,6 @@ ipfixSelectionProcessStatsPacketsObserved OBJECT-TYPE
         "The number of packets observed at the entry point of the
         function.  The entry point may be the Observation Point or
         the exit point of another Selector Function.
-
         Discontinuities in the value of this counter can occur at
         re-initialization of the management system and at other
         times as indicated by the value of
@@ -1569,7 +1537,6 @@ ipfixCollectorCompliance MODULE-COMPLIANCE
         "An implementation that builds an IPFIX Collector
         that complies with this module MUST implement the objects
         defined in the mandatory group ipfixCommonGroup.
-
         The implementation of all objects in the other groups is
         optional and depends on the corresponding functionality
         implemented in the equipment.
@@ -1614,7 +1581,6 @@ ipfixExporterCompliance MODULE-COMPLIANCE
         "These objects MUST be implemented if statistics functions
         are implemented in the equipment."
     ::= { ipfixCompliances 2 }
-
 --------------------------------------------------------------------
 -- 2.2: MIB Grouping
 --------------------------------------------------------------------
@@ -1663,7 +1629,6 @@ ipfixCommonStatsGroup OBJECT-GROUP
 
         ipfixTemplateDataRecords,
         ipfixTemplateDiscontinuityTime
-
     }
     STATUS      current
     DESCRIPTION

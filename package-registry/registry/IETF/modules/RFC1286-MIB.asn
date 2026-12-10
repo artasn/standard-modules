@@ -29,7 +29,6 @@ MacAddress ::= OCTET STRING (SIZE (6))    -- a 6 octet address in
 -- Similarly, all representations of Bridge-Id in this MIB Module
 -- use, as a textual convention (i.e. this convention does not affect
 -- their encoding), the data type:
-
 BridgeId ::= OCTET STRING (SIZE (8))   -- the Bridge-Identifier as
                                        -- used in the Spanning Tree
 -- Protocol to uniquely identify a bridge.  Its first two octets
@@ -77,7 +76,6 @@ Timeout ::= INTEGER      -- a STP timer in units of 1/100 seconds
 -- in the order specified (i.e., multiply first, divide second).
 
 dot1dBridge   OBJECT IDENTIFIER ::= { mib-2 17 }
-
 -- groups in the Bridge MIB
 
 dot1dBase     OBJECT IDENTIFIER ::= { dot1dBridge 1 }
@@ -126,7 +124,6 @@ dot1dBaseNumPorts OBJECT-TYPE
 
 dot1dBaseType OBJECT-TYPE
     SYNTAX  INTEGER {
-
                 unknown(1),
                 transparent-only(2),
                 sourceroute-only(3),
@@ -175,7 +172,6 @@ Dot1dBasePortEntry ::=
         dot1dBasePortCircuit
             OBJECT IDENTIFIER,
         dot1dBasePortDelayExceededDiscards
-
             Counter,
         dot1dBasePortMtuExceededDiscards
             Counter
@@ -224,7 +220,6 @@ dot1dBasePortDelayExceededDiscards OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The number of frames discarded by this port due
             to excessive transit delay through the bridge.  It
@@ -273,7 +268,6 @@ dot1dStpProtocolSpecification OBJECT-TYPE
             future versions of the IEEE Spanning Tree Protocol
             are released that are incompatible with the
             current version a new value will be defined."
-
     ::= { dot1dStp 1 }
 
 dot1dStpPriority OBJECT-TYPE
@@ -322,7 +316,6 @@ dot1dStpDesignatedRoot OBJECT-TYPE
             "The bridge identifier of the root of the spanning
             tree as determined by the Spanning Tree Protocol
             as executed by this node.  This value is used as
-
             the Root Identifier parameter in all Configuration
             Bridge PDUs originated by this node."
     REFERENCE
@@ -371,7 +364,6 @@ dot1dStpHelloTime OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The amount of time between the transmission of
             Configuration bridge PDUs by this node on any port
             when it is the root of the spanning tree or trying
@@ -418,7 +410,6 @@ dot1dStpForwardDelay OBJECT-TYPE
     REFERENCE
             "P802.1d/D9, July 14, 1989: Section 4.5.3.6"
     ::= { dot1dStp 11 }
-
 dot1dStpBridgeMaxAge OBJECT-TYPE
     SYNTAX  Timeout (600..4000)
     ACCESS  read-write
@@ -467,7 +458,6 @@ dot1dStpBridgeForwardDelay OBJECT-TYPE
             attempted to a value which is not a whole number
             of seconds."
     REFERENCE
-
             "P802.1d/D9, July 14, 1989: Section 4.5.3.10"
     ::= { dot1dStp 14 }
 
@@ -516,7 +506,6 @@ Dot1dStpPortEntry ::=
             OCTET STRING,
         dot1dStpPortForwardTransitions
             Counter
-
     }
 
 dot1dStpPort OBJECT-TYPE
@@ -565,7 +554,6 @@ dot1dStpPortState OBJECT-TYPE
             port into the broken(6) state.  For ports which
             are disabled (see dot1dStpPortEnable), this object
             will have a value of disabled(1)."
-
     REFERENCE
             "P802.1d/D9, July 14, 1989: Section 4.5.5.2"
     ::= { dot1dStpPortEntry 3 }
@@ -614,7 +602,6 @@ dot1dStpPortDesignatedCost OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The path cost of the Designated Port of the
-
             segment connected to this port.  This value is
             compared to the Root Path Cost field in received
             bridge PDUs."
@@ -660,7 +647,6 @@ dot1dStpPortForwardTransitions OBJECT-TYPE
 -- Implementation of the dot1dSr group is optional.  It is
 -- implemented by those bridges that support the source route
 -- bridging mode, including Source Route and SRT bridges.
-
 dot1dSrPortTable OBJECT-TYPE
     SYNTAX  SEQUENCE OF Dot1dSrPortEntry
     ACCESS  not-accessible
@@ -709,7 +695,6 @@ Dot1dSrPortEntry ::=
             Counter,
         dot1dSrPortSteOutFrames
             Counter,
-
         dot1dSrPortSegmentMismatchDiscards
             Counter,
         dot1dSrPortDuplicateSegmentDiscards
@@ -758,7 +743,6 @@ dot1dSrPortBridgeNum OBJECT-TYPE
             segments.  Current source routing protocols limit
             this value to the range: 0 through 15. A value of
             65535 signifies that no bridge number is assigned
-
             to this bridge."
     ::= { dot1dSrPortEntry 4 }
 
@@ -807,7 +791,6 @@ dot1dSrPortLargestFrame OBJECT-TYPE
             source routing bridging specification[14] are 516,
             1500, 2052, 4472, 8144, 11407, 17800, and 65535
             octets.  Behavior of the port when an illegal
-
             value is written is implementation specific.  It
             is recommended that a reasonable legal value be
             chosen."
@@ -856,7 +839,6 @@ dot1dSrPortSpecInFrames OBJECT-TYPE
 dot1dSrPortSpecOutFrames OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "The number of specifically routed frames that
@@ -905,7 +887,6 @@ dot1dSrPortSegmentMismatchDiscards OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The number of explorer frames that have been
             discarded by this port because the routing
             descriptor field contained an invalid adjacent
@@ -954,7 +935,6 @@ dot1dTpLearnedEntryDiscards OBJECT-TYPE
             counter is increasing, it indicates that the
             Forwarding Database is regularly becoming full (a
             condition which has unpleasant performance effects
-
             on the subnetwork).  If this counter has a
             significant value but is not presently increasing,
             it indicates that the problem has been occurring
@@ -1003,7 +983,6 @@ dot1dTpFdbEntry OBJECT-TYPE
 Dot1dTpFdbEntry ::=
     SEQUENCE {
         dot1dTpFdbAddress
-
             MacAddress,
         dot1dTpFdbPort
             INTEGER,
@@ -1052,7 +1031,6 @@ dot1dTpFdbStatus OBJECT-TYPE
             }
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The status of this entry.  The meanings of the
             values are:
@@ -1101,7 +1079,6 @@ dot1dTpPortTable OBJECT-TYPE
     DESCRIPTION
             "A table that contains information about every
             port that is associated with this transparent
-
             bridge."
     ::= { dot1dTp 4 }
 
@@ -1150,7 +1127,6 @@ dot1dTpPortMaxInfo OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The maximum size of the INFO (non-MAC) field that
             this port will receive or transmit."
     ::= { dot1dTpPortEntry 2 }
@@ -1196,7 +1172,6 @@ dot1dTpPortInDiscards OBJECT-TYPE
     REFERENCE
             "P802.1d/D9, July 14, 1989: Section 6.6.1.1.3"
     ::= { dot1dTpPortEntry 5 }
-
 -- The Static (Destination-Address Filtering) Database
 
 -- Implementation of this group is optional.
@@ -1245,7 +1220,6 @@ Dot1dStaticEntry ::=
         dot1dStaticReceivePort
             INTEGER,
         dot1dStaticAllowedToGoTo
-
             OCTET STRING,
         dot1dStaticStatus
             INTEGER
@@ -1294,7 +1268,6 @@ dot1dStaticAllowedToGoTo OBJECT-TYPE
             highest numbered port.  Thus, each port of the
             bridge is represented by a single bit within the
             value of this object.  If that bit has a value of
-
             '1' then that port is included in the set of
             ports; the port is not included if its bit has a
             value of '0'.  (Note that the setting of the bit
@@ -1343,7 +1316,6 @@ newRoot TRAP-TYPE
             trap is sent by a bridge soon after its election
             as the new root, e.g., upon expiration of the
             Topology Change Timer immediately subsequent to
-
             its election."
     ::= 1
 

@@ -17,7 +17,6 @@ sFlowMIB  MODULE-IDENTITY
   LAST-UPDATED "200105150000Z"   -- May 15, 2001
   ORGANIZATION "InMon Corp."
   CONTACT-INFO
-
          "Peter Phaal
           InMon Corp.
           http://www.inmon.com/
@@ -66,7 +65,6 @@ sFlowVersion OBJECT-TYPE
         is '2.1.1'.
 
         The MIB Version will change with each revision of the SFLOW
-
         MIB.
 
         Management entities must check the MIB Version and not attempt
@@ -115,7 +113,6 @@ sFlowTable OBJECT-TYPE
 
 sFlowEntry OBJECT-TYPE
      SYNTAX      SFlowEntry
-
      MAX-ACCESS  not-accessible
      STATUS      current
      DESCRIPTION
@@ -164,7 +161,6 @@ sFlowDataSource OBJECT-TYPE
        - smonVlanDataSource.<V>
        A dataSource of this form refers to a 'Packet-based VLAN'
        and is called a 'VLAN-based' dataSource.  <V> is the VLAN
-
        ID as defined by the IEEE 802.1Q standard.  The
        value is between 1 and 4094 inclusive, and it represents
        an 802.1Q VLAN-ID with global scope within a given
@@ -213,7 +209,6 @@ sFlowOwner OBJECT-TYPE
 
         This mechanism provides no enforcement and relies on the
         cooperation of management entities in order to ensure that
-
         competition for a sampler is fairly resolved."
      DEFVAL { "" }
      ::= { sFlowEntry 2 }
@@ -262,7 +257,6 @@ sFlowPacketSamplingRate OBJECT-TYPE
 
         When the sampling rate is set the agent is free to adjust the
         value so that it lies between the maximum and minimum values
-
         and has the closest achievable value.
 
         When read, the agent must return the actual sampling rate it
@@ -311,7 +305,6 @@ sFlowMaximumDatagramSize OBJECT-TYPE
 sFlowCollectorAddressType OBJECT-TYPE
      SYNTAX      InetAddressType
      MAX-ACCESS  read-write
-
      STATUS      current
      DESCRIPTION
        "The type of sFlowCollectorAddress."
@@ -360,7 +353,6 @@ sFlowMIBCompliances OBJECT IDENTIFIER ::= { sFlowMIBConformance 2 }
 
 sFlowCompliance MODULE-COMPLIANCE
      STATUS      current
-
      DESCRIPTION
        "Compliance statements for the sFlow Agent."
 

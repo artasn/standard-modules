@@ -33,7 +33,6 @@ id-X25519        OBJECT IDENTIFIER ::= { id-edwards-curve-algs 110 }
 id-X448          OBJECT IDENTIFIER ::= { id-edwards-curve-algs 111 }
 id-Ed25519       OBJECT IDENTIFIER ::= { id-edwards-curve-algs 112 }
 id-Ed448         OBJECT IDENTIFIER ::= { id-edwards-curve-algs 113 }
-
  sa-Ed25519 SIGNATURE-ALGORITHM ::= {
     IDENTIFIER id-Ed25519
      PARAMS ARE absent
@@ -82,7 +81,6 @@ id-Ed448         OBJECT IDENTIFIER ::= { id-edwards-curve-algs 113 }
         TYPE AlgorithmIdentifier{KEY-WRAP, {KeyWrapAlgorithms}}
         IDENTIFIED BY id-X448 }
  }
-
  pk-X448 PUBLIC-KEY ::= {
      IDENTIFIER id-X448
      -- KEY no ASN.1 wrapping --

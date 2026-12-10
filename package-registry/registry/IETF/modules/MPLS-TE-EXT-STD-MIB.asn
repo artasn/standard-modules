@@ -16,7 +16,6 @@
         FROM MPLS-TC-STD-MIB                          -- RFC 3811
      mplsTunnelIndex, mplsTunnelInstance, mplsTunnelIngressLSRId,
      mplsTunnelEgressLSRId
-
         FROM MPLS-TE-STD-MIB                          -- RFC 3812
      ;
 
@@ -61,7 +60,6 @@
         forth in Section 4.c of the IETF Trust's Legal Provisions
         Relating to IETF Documents
         (http://trustee.ietf.org/license-info)."
-
      -- Revision history.
 
      REVISION
@@ -108,7 +106,6 @@
        This table is created to reuse the existing
        mplsTunnelTable for MPLS-based transport network
        tunnels also.
-
        Since the MPLS tunnel's Ingress/Egress LSR identifiers'
        size (Unsigned32) value is not compatible for
        MPLS-TP Tunnel, i.e., Global_ID::Node_ID of size 8 bytes and
@@ -157,7 +154,6 @@
       SYNTAX        MplsExtendedTunnelId
       MAX-ACCESS    not-accessible
       STATUS        current
-
       DESCRIPTION
         "This object is used in accommodating the bigger-
          size Global_ID::Node_ID and/or the ICC_Operator_ID::Node_ID
@@ -204,7 +200,6 @@
         SYNTAX      MplsCcId
         MAX-ACCESS  read-create
         STATUS      current
-
         DESCRIPTION
            "This object allows the operator or service provider to
             configure a unique MPLS-TP ITU-T Country Code (CC)
@@ -253,7 +248,6 @@
             "Denotes whether or not this entry uses
              mplsTunnelExtNodeConfigCcId,
              mplsTunnelExtNodeConfigIccId, and
-
              mplsTunnelExtNodeConfigNodeId for mapping
              the ICC-based identifiers with the local identifier.
              Note that if this variable is set to false, then the
@@ -302,7 +296,6 @@
          IP-compatible operator environment.
          This table MAY be used in on-demand and/or proactive
          OAM operations to get the Ingress/Egress LSR identifier
-
          (local identifier) from Src-Global_Node_ID
          or Dst-Global_Node_ID.  The Ingress and Egress LSR
          identifiers are used to retrieve the tunnel entry.
@@ -348,7 +341,6 @@
       SYNTAX        MplsNodeId
       MAX-ACCESS    not-accessible
       STATUS        current
-
       DESCRIPTION
         "This object indicates the Node_ID within the
          operator."
@@ -397,7 +389,6 @@
            the local identifier is associated with
            ICC_Operator_ID::Node_ID in
            the mplsTunnelExtNodeConfigTable."
-
      INDEX { mplsTunnelExtNodeIccMapCcId,
              mplsTunnelExtNodeIccMapIccId,
              mplsTunnelExtNodeIccMapNodeId }
@@ -446,7 +437,6 @@
            DESCRIPTION
              "This object indicates the Node_ID within the
               ICC-based operator."
-
         ::= { mplsTunnelExtNodeIccMapEntry 3}
 
    mplsTunnelExtNodeIccMapLocalId  OBJECT-TYPE
@@ -494,7 +484,6 @@
        are maintained in the mplsTunnelExtNodeConfigTable.
        mplsTunnelExtNodeConfigLocalId is used to create an entry
        in mplsTunnelTable."
-
     REFERENCE
           "MPLS Transport Profile (MPLS-TP) Identifiers, RFC 6370."
     ::= { mplsTeExtObjects 5 }
@@ -543,7 +532,6 @@
           is set to true, then the mplsTunnelExtOppositeDirPtr should
           point to the first accessible row of the valid opposite-
           direction tunnel."
-
       DEFVAL { false }
         ::= { mplsTunnelExtEntry 2 }
 
@@ -592,7 +580,6 @@
           mplsTunnelExtDestTnlLspIndex for identifying
           the opposite-direction tunnel information.  Note that if
           this variable is set to true, then the
-
           mplsTunnelExtDestTnlIndex and
           mplsTunnelExtDestTnlLspIndex objects should have
           the valid opposite-direction tunnel indices."
@@ -640,7 +627,6 @@
         This object is set to FALSE for legacy implementations like
         MPLS TE tunnels where mplsTunnelEgressId itself provides
         the complete Egress LSR ID."
-
       REFERENCE
         "MPLS-TE-STD-MIB (RFC 3812), Section 11.
          mplsTunnelEgressLSRId object in mplsTunnelTable."
@@ -688,7 +674,6 @@
              configuration of ICC based tunnels."
 
          ::= { mplsTeExtCompliances 1 }
-
   -- Compliance requirement for read-only implementations.
 
   mplsTeExtModuleReadOnlyCompliance MODULE-COMPLIANCE
@@ -734,7 +719,6 @@
   MIN-ACCESS  read-only
   DESCRIPTION
         "Write access is not required."
-
   OBJECT      mplsTunnelExtDestTnlValid
   MIN-ACCESS  read-only
   DESCRIPTION
@@ -780,7 +764,6 @@
   MIN-ACCESS  read-only
   DESCRIPTION
         "Write access is not required."
-
   OBJECT      mplsTunnelExtNodeConfigIccValid
   MIN-ACCESS  read-only
   DESCRIPTION
@@ -829,7 +812,6 @@
                mplsTunnelExtNodeConfigNodeId,
                mplsTunnelExtNodeConfigIccValid,
                mplsTunnelExtNodeIccMapLocalId,
-
                mplsTunnelExtNodeConfigStorageType,
                mplsTunnelExtNodeConfigRowStatus
      }

@@ -22,7 +22,6 @@ vplsLdpMIB MODULE-IDENTITY
    LAST-UPDATED "201405191200Z"  -- 19 May 2014 12:00:00 GMT
    ORGANIZATION "Layer 2 Virtual Private Networks (L2VPN)
                  Working Group"
-
    CONTACT-INFO
        "
         Rohit Mediratta
@@ -71,7 +70,6 @@ vplsLdpNotifications OBJECT IDENTIFIER
 vplsLdpObjects       OBJECT IDENTIFIER
                               ::= { vplsLdpMIB 1 }
 -- Conformance
-
 vplsLdpConformance   OBJECT IDENTIFIER
                               ::= { vplsLdpMIB 2 }
 
@@ -120,7 +118,6 @@ vplsLdpConformance   OBJECT IDENTIFIER
              then MAC address withdrawal is enabled.  If 'false',
              then MAC address withdrawal is disabled."
        DEFVAL          { true }
-
        ::= { vplsLdpConfigEntry 1 }
 
    -- VPLS LDP PW Binding Table
@@ -169,7 +166,6 @@ vplsLdpConformance   OBJECT IDENTIFIER
        STATUS          current
        DESCRIPTION
             "The value of this object specifies the maximum
-
              number of learned and static entries allowed in the
              Forwarding database for this PW Binding.  The value 0
              means there is no limit for this PW Binding."
@@ -218,7 +214,6 @@ vplsLdpModuleFullCompliance MODULE-COMPLIANCE
 -- Compliance requirement for read-only implementations.
 
 vplsLdpModuleReadOnlyCompliance MODULE-COMPLIANCE
-
    STATUS current
    DESCRIPTION
         "Compliance requirement for implementations that only
@@ -267,7 +262,6 @@ vplsLdpModuleReadOnlyCompliance MODULE-COMPLIANCE
          vplsLdpPwBindMacTableFull
 
      }
-
      STATUS          current
      DESCRIPTION
           "The group of notifications supporting

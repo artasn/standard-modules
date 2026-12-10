@@ -35,7 +35,6 @@ mplsLdpGenericStdMIB MODULE-IDENTITY
 
          Hans Sjostrand (hans@ipunplugged.com)
          ipUnplugged
-
          James V. Luciani (james_luciani@mindspring.com)
          Marconi Communications, Inc.
 
@@ -83,7 +82,6 @@ mplsLdpEntityGenericObjects  OBJECT IDENTIFIER ::=
 --
 -- The MPLS LDP Entity Generic Label Range Table
 --
-
 mplsLdpEntityGenericLRTable OBJECT-TYPE
     SYNTAX SEQUENCE OF MplsLdpEntityGenericLREntry
     MAX-ACCESS not-accessible
@@ -132,7 +130,6 @@ MplsLdpEntityGenericLREntry ::= SEQUENCE {
     mplsLdpEntityGenericLRMin           Unsigned32,
     mplsLdpEntityGenericLRMax           Unsigned32,
     mplsLdpEntityGenericLabelSpace      INTEGER,
-
     mplsLdpEntityGenericIfIndexOrZero   InterfaceIndexOrZero,
     mplsLdpEntityGenericLRStorageType   StorageType,
     mplsLdpEntityGenericLRRowStatus     RowStatus
@@ -181,7 +178,6 @@ mplsLdpEntityGenericIfIndexOrZero OBJECT-TYPE
     DESCRIPTION
        "This value represents either the InterfaceIndex of
        the 'ifLayer' where these Generic Label would be created,
-
        or 0 (zero).  The value of zero means that the
        InterfaceIndex is not known.
 
@@ -230,7 +226,6 @@ mplsLdpEntityGenericLRRowStatus OBJECT-TYPE
          There must exist at least one entry in this
          table for every LDP Entity that has a
          generic label configured."
-
     ::= { mplsLdpEntityGenericLREntry 6 }
 
 --****************************************************************
@@ -279,7 +274,6 @@ mplsLdpGenericModuleReadOnlyCompliance MODULE-COMPLIANCE
         is available by implementing this MODULE-COMPLIANCE."
     MODULE -- this module
         MANDATORY-GROUPS    {
-
                                mplsLdpGenericGroup
                             }
 

@@ -35,7 +35,6 @@ rohcMIB MODULE-IDENTITY
           NEC Europe Ltd.
           Network Laboratories
           Kurfuersten-Anlage 36
-
           69221 Heidelberg
           Germany
           Tel: +49 6221 90511-15
@@ -84,7 +83,6 @@ RohcCompressionRatio ::= TEXTUAL-CONVENTION
     STATUS       current
     DESCRIPTION
         "A number indicating a compression ratio over
-
          a set of bytes.  The value is defined as
          1000 * bytes(compressed) / bytes(original)
          rounded to the next integer value.
@@ -133,7 +131,6 @@ rohcChannelEntry OBJECT-TYPE
     DESCRIPTION
         "An entry describing a particular script.  Every script that
          is stored in non-volatile memory is required to appear in
-
          this script table.
 
          Note, that the rohcChannelID identifies the channel
@@ -182,7 +179,6 @@ rohcChannelType OBJECT-TYPE
          a ROHC channel carrying packets and optional piggy-backed
          feedback, or it might be used as a dedicated feedback
          channel exclusively carrying feedback."
-
     ::= { rohcChannelEntry 3 }
 
 rohcChannelFeedbackFor OBJECT-TYPE
@@ -231,7 +227,6 @@ rohcChannelStatus OBJECT-TYPE
 -- This table lists properties of running instances of ROHC
 -- compressors and decompressors at the managed node.
 --
-
 rohcInstanceTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF RohcInstanceEntry
     MAX-ACCESS  not-accessible
@@ -279,7 +274,6 @@ RohcInstanceEntry ::= SEQUENCE {
     rohcInstanceIRs                Counter32,
     rohcInstanceIRDYNs             Counter32,
     rohcInstanceFeedbacks          Counter32,
-
     rohcInstanceCompressionRatio   RohcCompressionRatio
 }
 
@@ -328,7 +322,6 @@ rohcInstanceVersion OBJECT-TYPE
         "The version number of the implementation of robust header
          compression.  The zero-length string shall be used if the
          implementation does not have a version number.
-
          It is suggested that the version number consist of one or
          more decimal numbers separated by dots, where the first
          number is called the major version number."
@@ -376,7 +369,6 @@ rohcInstanceLargeCIDs OBJECT-TYPE
          covering CID 0 to 15) is used; it returns true, if the
          embedded CID representation (1 or 2 embedded CID bytes
          covering CID 0 to 16383) is used."
-
     REFERENCE
         "RFC 3095, Section 5.1.1"
     ::= { rohcInstanceEntry 10 }
@@ -425,7 +417,6 @@ rohcInstanceStatus OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "Status of the instance of ROHC."
-
     ::= { rohcInstanceEntry 13 }
 
 rohcInstanceContextsTotal OBJECT-TYPE
@@ -474,7 +465,6 @@ rohcInstanceIRs OBJECT-TYPE
          Discontinuities in the value of this counter can
          occur at re-initialization of the management
          system, and at other times as indicated by the
-
          value of ifCounterDiscontinuityTime."
     REFERENCE
         "RFC 3095, Section 5.7.7.1"
@@ -523,7 +513,6 @@ rohcInstanceCompressionRatio OBJECT-TYPE
     ::= { rohcInstanceEntry 20 }
 
 --
-
 -- Profile Table
 --
 
@@ -572,7 +561,6 @@ rohcProfileVendor OBJECT-TYPE
     SYNTAX      OBJECT IDENTIFIER
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "An object identifier that identifies the vendor who
          provides the implementation of robust header description.
@@ -621,7 +609,6 @@ rohcProfileNegotiated OBJECT-TYPE
 
 rohcContextTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF RohcContextEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -670,7 +657,6 @@ rohcContextCID OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "The context identifier (CID) of this context."
     REFERENCE
         "RFC 3095, Sections 5.1.1 and 5.1.3"
@@ -718,7 +704,6 @@ rohcContextDecompressorDepth OBJECT-TYPE
         "This object indicates whether reverse decompression, for
          example as described in RFC 3095, Section 6.1, is used
          on this channel or not, and if used, to what extent.
-
          Its value is only valid for decompressor contexts, i.e.,
          if rohcInstanceType has the value decompressor(2).  For
          compressor contexts where rohcInstanceType has the value
@@ -767,7 +752,6 @@ rohcContextActivationTime OBJECT-TYPE
     SYNTAX      DateAndTime
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The date and time when the context started to be able to
          compress packets or decompress packets, respectively.
@@ -816,7 +800,6 @@ rohcContextIRs OBJECT-TYPE
          Discontinuities in the value of this counter can
          occur at re-initialization of the management
          system, and at other times as indicated by the
-
          value of ifCounterDiscontinuityTime.  For checking
          ifCounterDiscontinuityTime, the interface index is
          required.  It can be determined by reading the
@@ -865,7 +848,6 @@ rohcContextDecompressorFailures OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of all decompressor failures so far in this
          context. The number is only valid for decompressor
@@ -914,7 +896,6 @@ rohcContextAllPacketsRatio OBJECT-TYPE
 rohcContextAllHeadersRatio OBJECT-TYPE
     SYNTAX      RohcCompressionRatio
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "This object indicates the compression ratio so far over all
@@ -963,7 +944,6 @@ rohcContextLastPacketsRatio OBJECT-TYPE
 rohcContextLastHeadersRatio OBJECT-TYPE
     SYNTAX      RohcCompressionRatio
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "This object indicates the compression ratio concerning the
@@ -1012,7 +992,6 @@ rohcGroups      OBJECT IDENTIFIER ::= { rohcConformance 2 }
 --
 -- compliance statements
 --
-
 rohcCompliance MODULE-COMPLIANCE
     STATUS      current
     DESCRIPTION
@@ -1059,7 +1038,6 @@ rohcInstanceGroup OBJECT-GROUP
         rohcChannelStatus,
         rohcInstanceFBChannelID,
         rohcInstanceVendor,
-
         rohcInstanceVersion,
         rohcInstanceDescr,
         rohcInstanceClockRes,
@@ -1108,7 +1086,6 @@ rohcContextGroup OBJECT-GROUP
 rohcTimerGroup OBJECT-GROUP
     OBJECTS {
         rohcInstanceContextStorageTime,
-
         rohcContextStorageTime,
         rohcContextActivationTime,
         rohcContextDeactivationTime

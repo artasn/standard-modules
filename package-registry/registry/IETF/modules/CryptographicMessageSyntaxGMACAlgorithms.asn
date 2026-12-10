@@ -51,4 +51,4 @@ maca-aes256-GMAC MAC-ALGORITHM ::= {
    PARAMS TYPE GMACParameters ARE required
    IS-KEYED-MAC TRUE }
 
-END
+END -- of CryptographicMessageSyntaxGMACAlgorithms

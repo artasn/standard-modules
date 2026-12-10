@@ -1,7 +1,6 @@
 PKIXqualified93 {iso(1) identified-organization(3) dod(6)
     internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
     id-mod-qualified-cert-93(11) }
-
 DEFINITIONS EXPLICIT TAGS ::=
 
 BEGIN
@@ -50,7 +49,6 @@ id-pda  OBJECT IDENTIFIER ::= { id-pkix 9 }
 id-qcs  OBJECT IDENTIFIER ::= { id-pkix 11 }
 
 -- Private extensions
-
 id-pe-biometricInfo         OBJECT IDENTIFIER ::= { id-pe 2 }
 id-pe-qcStatements          OBJECT IDENTIFIER ::= { id-pe 3 }
 
@@ -99,7 +97,6 @@ SupportedAttributes ATTRIBUTE ::= {
     countryName | commonName | surname | givenName | pseudonym |
     serialNumber | organizationName | organizationalUnitName |
     stateOrProvinceName | localityName | postalAddress |
-
     pkcs9email | domainComponent | dnQualifier,
     ... -- For future extensions -- }
 
@@ -148,7 +145,6 @@ gender ATTRIBUTE ::= {
 
 countryOfCitizenship ATTRIBUTE ::= {
     WITH SYNTAX PrintableString (SIZE (2))
-
         (CONSTRAINED BY { -- ISO 3166 codes only -- })
     ID          id-pda-countryOfCitizenship }
 
@@ -197,7 +193,6 @@ QCStatement ::= SEQUENCE {
 QC-STATEMENT ::= CLASS {
     &id   OBJECT IDENTIFIER UNIQUE,
     &Type OPTIONAL }
-
 WITH SYNTAX {
     [SYNTAX &Type] IDENTIFIED BY &id }
 

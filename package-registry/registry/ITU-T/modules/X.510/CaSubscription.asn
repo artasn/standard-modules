@@ -4,13 +4,30 @@ CaSubscription {joint-iso-itu-t ds(5) module(1) caSubscription(45) 10}
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
 
--- EXPORTS All 
+-- EXPORTS All
 
 IMPORTS
 
-  Certificate, CertificateSerialNumber, CRLReason, Name
-    FROM PKI-Stub
-      {joint-iso-itu-t ds(5) module(1) pki-stub(999) 10}
+  -- From Rec. ITU X.501 | ISO/IEC 9594-2
+
+  Name
+    FROM UsefulDefinitions
+      {joint-iso-itu-t ds(5) module(1) usefulDefinitions(0) 10}
+                                                   WITH SUCCESSORS
+
+  -- From Rec. ITU X.509 | ISO/IEC 9594-8
+
+  Certificate, CertificateSerialNumber
+    FROM AuthenticationFramework
+      {joint-iso-itu-t ds(5) module(1) authenticationFramework(7) 10}
+                                                   WITH SUCCESSORS
+
+  CRLReason
+    FROM CertificateExtensions
+      {joint-iso-itu-t ds(5) module(1) certificateExtensions(26) 10}
+                                                   WITH SUCCESSORS
+
+  -- from Rec. ITU-T X.510 | ISO/IEC 9594-11
 
   Version
     FROM Wrapper

@@ -46,7 +46,6 @@ IANAEnergyRelationship ::= TEXTUAL-CONVENTION
     DESCRIPTION
            "An enumerated value specifying the type of
             relationship between an Energy Object A, on
-
             which the relationship is specified, with the
             Energy Object B, identified by the UUID.
 

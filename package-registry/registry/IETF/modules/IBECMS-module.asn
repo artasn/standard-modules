@@ -17,7 +17,6 @@ IBEOtherRecipientInfo ::= SEQUENCE {
   oriType   OBJECT IDENTIFIER,
   oriValue  IBERecipientInfo
 }
-
 ibeORIType OBJECT IDENTIFIER ::= {
   joint-iso-itu-t(2) country(16) us(840)
   organization(1) identicrypt(114334)

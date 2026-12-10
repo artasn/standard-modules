@@ -42,7 +42,6 @@ BEGIN
                 id-GostR3411-94-TestParamSet
         } |
         { GostR3411-94-ParamSetParameters IDENTIFIED BY
-
                 id-GostR3411-94-CryptoProParamSet
         }
     }

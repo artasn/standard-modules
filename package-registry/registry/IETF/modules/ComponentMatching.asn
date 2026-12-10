@@ -44,7 +44,6 @@ directoryComponentsMatch MATCHING-RULE ::= {
 -- Additional Useful Matching Rules --
 
 rdnMatch MATCHING-RULE ::= {
-
     SYNTAX  RelativeDistinguishedName
     ID      { 1 2 36 79672281 1 13 3 } }
 

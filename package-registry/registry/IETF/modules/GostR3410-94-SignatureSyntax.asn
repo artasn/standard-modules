@@ -20,7 +20,6 @@ BEGIN
               cryptopro(2) other(1) modules(1)
               cryptographic-Gost-Useful-Definitions(0) 1 }
         id-GostR3410-94,
-
         GostR3410-94-PublicKeyParameters
         FROM GostR3410-94-PKISyntax -- in [CPALGS]
             gostR3410-94-PKISyntax

@@ -30,7 +30,6 @@ msdpMIB MODULE-IDENTITY
     DESCRIPTION
            "An experimental MIB module for MSDP Management and
             Monitoring.
-
             Copyright (C) The Internet Society 2006.  This version of
             this MIB module is part of RFC 4624; see the RFC itself
             for full legal notices."
@@ -79,7 +78,6 @@ msdpCacheLifetime OBJECT-TYPE
             compatibility."
     REFERENCE "RFC 3618 section 5.3"
     ::= { msdp 2 }
-
 msdpNumSACacheEntries OBJECT-TYPE
     SYNTAX     Gauge32
     MAX-ACCESS read-only
@@ -128,7 +126,6 @@ msdpRequestsTable OBJECT-TYPE
             In order to choose a peer to whom to send an SA Request for
             a given group, G, the subset of entries in this table whose
             (msdpRequestsPeerType, msdpRequestsPeer) tuple represents a
-
             peer whose msdpPeerState is established are examined.  The
             set is further reduced by examining only those entries for
             which msdpPeerRequestsGroupAddressType equals the address
@@ -177,7 +174,6 @@ msdpRequestsGroupMask OBJECT-TYPE
     STATUS     deprecated
     DESCRIPTION
            "The mask that, when combined with the group address
-
             in this entry, represents the group range to which
             this row applies."
     ::= { msdpRequestsEntry 2 }
@@ -226,7 +222,6 @@ msdpPeerEntry OBJECT-TYPE
             If row creation is supported, dynamically added rows are
             added to the system's stable configuration (corresponding
             to a StorageType value of nonVolatile).  "
-
     INDEX      { msdpPeerRemoteAddress }
     ::= { msdpPeerTable 1 }
 
@@ -275,7 +270,6 @@ msdpPeerRemoteAddress OBJECT-TYPE
 -- dunno what happened to 2.
 
 msdpPeerState OBJECT-TYPE
-
     SYNTAX     INTEGER {
                          inactive(1),
                          listen(2),
@@ -324,7 +318,6 @@ msdpPeerOutSAs OBJECT-TYPE
     DESCRIPTION
            "The number of MSDP SA messages transmitted on this
             connection.
-
             Discontinuities in the value of this counter can occur at
             re-initialization of the management system, and at other
             times as indicated by the value of
@@ -372,7 +365,6 @@ msdpPeerInSAResponses OBJECT-TYPE
             times as indicated by the value of
             msdpPeerDiscontinuityTime."
     ::= { msdpPeerEntry 9 }
-
 msdpPeerOutSAResponses OBJECT-TYPE
     SYNTAX     Counter32
     MAX-ACCESS read-only
@@ -421,7 +413,6 @@ msdpPeerInDataPackets OBJECT-TYPE
     STATUS     current
     DESCRIPTION
            "The total number of encapsulated data packets received
-
             from this peer.
 
             Discontinuities in the value of this counter can occur at
@@ -470,7 +461,6 @@ msdpPeerInMessageTime OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
            "The sysUpTime value when the last MSDP message was
             received from the peer.  It is set to zero when the MSDP
             speaker is booted."
@@ -519,7 +509,6 @@ msdpPeerHoldTimeConfigured OBJECT-TYPE
 
 msdpPeerKeepAliveConfigured OBJECT-TYPE
     SYNTAX     Integer32 (0|1..21845)
-
     UNITS      "seconds"
     MAX-ACCESS read-create
     STATUS     current
@@ -568,7 +557,6 @@ msdpPeerStatus OBJECT-TYPE
     DESCRIPTION
            "The RowStatus object by which peers can be added and
             deleted.  A transition to 'active' will cause the MSDP
-
             'Enable MSDP peering with P' Event to be generated.  A
             transition out of the 'active' state will cause the MSDP
             'Disable MSDP peering with P' Event to be generated.
@@ -617,7 +605,6 @@ msdpPeerEncapsulationType OBJECT-TYPE
                        }
     MAX-ACCESS read-create
     STATUS     current
-
     DESCRIPTION
            "The encapsulation in use when encapsulating data in SA
             messages to this peer."
@@ -665,7 +652,6 @@ msdpPeerLastError OBJECT-TYPE
             zero.  Otherwise, the first byte of this two-byte OCTET
             STRING contains the O-bit and error code, and the second
             byte contains the subcode.
-
             This object is deprecated because MSDP Notifications have
             been removed from the spec."
     DEFVAL   { '0000'h }
@@ -714,7 +700,6 @@ msdpSACacheEntry OBJECT-TYPE
 
             Row creation is not permitted; msdpSACacheStatus may only
             be used to delete rows from this table."
-
     INDEX      { msdpSACacheGroupAddr, msdpSACacheSourceAddr,
                  msdpSACacheOriginRP }
     ::= { msdpSACacheTable 1 }
@@ -763,7 +748,6 @@ msdpSACachePeerLearnedFrom OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
            "The peer from which this SA Cache entry was last
             accepted.  This address must correspond to the
             msdpPeerRemoteAddress value for a row in the MSDP Peer
@@ -812,7 +796,6 @@ msdpSACacheUpTime OBJECT-TYPE
     DESCRIPTION
            "The time since this entry was first placed in the SA
             cache.
-
             The first epoch is the time that the entry was first
             placed in the SA cache, and the second epoch is the
             current time."
@@ -861,7 +844,6 @@ msdpMeshGroupTable OBJECT-TYPE
     ::= { msdp 12 }
 
 msdpMeshGroupEntry OBJECT-TYPE
-
     SYNTAX     MsdpMeshGroupEntry
     MAX-ACCESS not-accessible
     STATUS     current
@@ -910,7 +892,6 @@ msdpMeshGroupStatus OBJECT-TYPE
                msdpMeshGroupName and msdpMeshGroupPeerAddress must be
                set to valid values before the row can be activated.
                Since these are the table's INDEX, a row can be activated
-
                by simply setting the msdpMeshGroupStatus variable.
 
                It is not possible to modify other columns in the same
@@ -959,7 +940,6 @@ msdpMIBCompliance MODULE-COMPLIANCE
             MSDP that were removed before it was published as an RFC."
    MODULE  -- this module
    MANDATORY-GROUPS { msdpMIBGlobalsGroup, msdpMIBPeerGroup,
-
                       msdpMIBNotificationGroup }
 
        GROUP  msdpMIBEncapsulationGroup
@@ -1008,7 +988,6 @@ msdpMIBReadOnlyCompliance MODULE-COMPLIANCE
     DESCRIPTION
            "The compliance statement for entities that implement MSDP
             (RFC3618), but do not permit configuration (or only permit
-
             partial configuration) via SNMP."
    MODULE  -- this module
    MANDATORY-GROUPS { msdpMIBGlobalsGroup, msdpMIBPeerGroup2,
@@ -1057,7 +1036,6 @@ msdpMIBReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS read-only
         DESCRIPTION
            "Write access is not required."
-
         OBJECT     msdpSACacheStatus
         MIN-ACCESS read-only
         DESCRIPTION
@@ -1106,7 +1084,6 @@ msdpMIBPeerGroup OBJECT-GROUP
     STATUS     deprecated
     DESCRIPTION
            "A collection of objects for managing MSDP peers.  This group
-
             is deprecated in favor of msdpMIBPeerGroup2 because it
             contains objects for managing aspects of MSDP that were
             removed before it was published as an RFC."
@@ -1155,7 +1132,6 @@ msdpMIBRequestsGroup OBJECT-GROUP
     ::= { msdpMIBGroups 6 }
 
 msdpMIBRPGroup OBJECT-GROUP
-
     OBJECTS { msdpRPAddress }
     STATUS     current
     DESCRIPTION

@@ -41,7 +41,6 @@ l2L3VpnMcastTCMIB MODULE-IDENTITY
        Provisions Relating to IETF Documents
        (http://trustee.ietf.org/license-info).
       "
-
   -- Revision History
 
   REVISION "201812140000Z"  -- 14 December 2018
@@ -88,7 +87,6 @@ L2L3VpnMcastProviderTunnelType ::= TEXTUAL-CONVENTION
        RFC 7524, Section 14.1
        RFC 7761
       "
-
   SYNTAX       INTEGER
        {
          noTunnelInfo       (0),
@@ -137,7 +135,6 @@ L2L3VpnMcastProviderTunnelId ::= TEXTUAL-CONVENTION
        information (there is no Tunnel Identifier).
        The value of the corresponding L2L3VpnMcastProviderTunnelId
        object will be a string of length zero.
-
        For Tunnel Type rsvpP2mp(1), the corresponding Tunnel
        Identifier is composed of an Extended Tunnel ID (4 octets in
        IPv4, 16 octets in IPv6), 2 unused (Reserved) octets that of

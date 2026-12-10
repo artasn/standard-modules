@@ -44,5 +44,4 @@ BEGIN
         { GostR3411-94-DigestParameters
                 IDENTIFIED BY id-GostR3411-94 }
     }
-
 END -- GostR3411-94-DigestSyntax

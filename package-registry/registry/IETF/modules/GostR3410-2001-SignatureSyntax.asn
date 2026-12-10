@@ -29,7 +29,6 @@ BEGIN
         OCTET STRING (SIZE (64))
   -- GOST R 34.10-2001 signature algorithms and parameters
     GostR3410-2001-CMSSignatureAlgorithms
-
         ALGORITHM-IDENTIFIER ::= {
                 { GostR3410-2001-PublicKeyParameters IDENTIFIED BY
                         id-GostR3410-2001 }

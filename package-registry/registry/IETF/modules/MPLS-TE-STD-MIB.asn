@@ -11,7 +11,6 @@ IMPORTS
    TimeStamp
       FROM SNMPv2-TC                                     -- [RFC2579]
    InterfaceIndexOrZero, ifGeneralInformationGroup,
-
    ifCounterDiscontinuityGroup
       FROM IF-MIB                                        -- [RFC2863]
    mplsStdMIB, MplsBitRate, MplsBurstSize, MplsLSPID,
@@ -60,7 +59,6 @@ mplsTeStdMIB MODULE-IDENTITY
          1. Extensions to RSVP for LSP Tunnels, Awduche et
           al, RFC 3209, December 2001
          2. Constraint-Based LSP Setup using LDP, Jamoussi
-
           (Editor), RFC 3212, January 2002
          3. Requirements for Traffic Engineering Over MPLS,
           Awduche, D., Malcolm, J., Agogbua, J., O'Dell, M.,
@@ -109,7 +107,6 @@ mplsTunnelActive OBJECT-TYPE
    ::= { mplsTeScalars 2 }
 
 mplsTunnelTEDistProto OBJECT-TYPE
-
    SYNTAX        BITS {
           other (0),
           ospf (1),
@@ -158,7 +155,6 @@ mplsTunnelIndexNext OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "This object contains an unused value for
-
         mplsTunnelIndex, or a zero to indicate
         that none exist. Negative values are not allowed,
         as they do not correspond to valid values of
@@ -207,7 +203,6 @@ mplsTunnelEntry OBJECT-TYPE
           mplsTunnelInstance uniquely identify a tunnel on
           the LSR originating the tunnel.  To uniquely
           identify a tunnel across an MPLS network requires
-
           index mplsTunnelIngressLSRId.  The last index
           mplsTunnelEgressLSRId is useful in identifying all
           instances of a tunnel that terminate on the same
@@ -256,7 +251,6 @@ MplsTunnelEntry ::= SEQUENCE {
       mplsTunnelLastPathChange     TimeTicks,
       mplsTunnelCreationTime       TimeStamp,
       mplsTunnelStateTransitions   Counter32,
-
       mplsTunnelAdminStatus        INTEGER,
       mplsTunnelOperStatus         INTEGER,
       mplsTunnelRowStatus          RowStatus,
@@ -305,7 +299,6 @@ mplsTunnelIngressLSRId OBJECT-TYPE
         "Identity of the ingress LSR associated with this
           tunnel instance. When the MPLS signalling protocol
           is rsvp(2) this value SHOULD be equal to the Tunnel
-
           Sender Address in the Sender Template object and MAY
           be equal to the Extended Tunnel Id field in the
           SESSION object. When the MPLS signalling protocol is
@@ -354,7 +347,6 @@ mplsTunnelDescr OBJECT-TYPE
           tunnel.  If there is no description this object
           contains a zero length string. This object is may
           not be signaled by MPLS signaling protocols,
-
           consequentally the value of this object at transit
           and egress LSRs MAY be automatically generated or
           absent."
@@ -403,7 +395,6 @@ mplsTunnelOwner OBJECT-TYPE
    STATUS        current
    DESCRIPTION
         "Denotes the entity that created and is responsible
-
           for managing this tunnel. This column is
           automatically filled by the agent on creation of a
           row."
@@ -452,7 +443,6 @@ mplsTunnelXCPointer OBJECT-TYPE
 
 mplsTunnelSignallingProto OBJECT-TYPE
    SYNTAX       INTEGER {
-
                      none(1),
                      rsvp(2),
                      crldp(3),
@@ -501,7 +491,6 @@ mplsTunnelSessionAttributes OBJECT-TYPE
                   mergingPermitted (1),
                   isPersistent (2),
                   isPinned (3),
-
                   recordRoute(4)
                  }
    MAX-ACCESS    read-create
@@ -550,7 +539,6 @@ mplsTunnelLocalProtectInUse  OBJECT-TYPE
           outage of the link it was previously routed over)."
    DEFVAL { false }
    ::= { mplsTunnelEntry 16 }
-
 mplsTunnelResourcePointer OBJECT-TYPE
    SYNTAX        RowPointer
    MAX-ACCESS    read-create
@@ -599,7 +587,6 @@ mplsTunnelInstancePriority OBJECT-TYPE
           another. Instances of tunnels containing the same
           mplsTunnelInstancePriority will be used for load
           sharing."
-
    DEFVAL        { 0 }
    ::= { mplsTunnelEntry 19 }
 
@@ -648,7 +635,6 @@ mplsTunnelCHopTableIndex OBJECT-TYPE
    SYNTAX        MplsPathIndexOrZero
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
         "Index into the mplsTunnelCHopTable entry that
           specifies the computed hops traversed by the
@@ -697,7 +683,6 @@ mplsTunnelExcludeAnyAffinity OBJECT-TYPE
           Awduche et al, RFC 3209, December 2001."
    DEFVAL { 0 }
    ::= { mplsTunnelEntry 26 }
-
 mplsTunnelTotalUpTime OBJECT-TYPE
    SYNTAX        TimeTicks
    MAX-ACCESS    read-only
@@ -745,7 +730,6 @@ mplsTunnelLastPathChange OBJECT-TYPE
         "Specifies the time since the last change to the
          actual path for this tunnel instance."
    ::= { mplsTunnelEntry 31 }
-
 mplsTunnelCreationTime OBJECT-TYPE
    SYNTAX        TimeStamp
    MAX-ACCESS    read-only
@@ -794,7 +778,6 @@ mplsTunnelOperStatus OBJECT-TYPE
                dormant(5),
                -- some component is missing
                notPresent(6),
-
                -- down due to the state of
                -- lower layer interfaces
                lowerLayerDown(7)
@@ -843,7 +826,6 @@ mplsTunnelHopListIndexNext OBJECT-TYPE
           for mplsTunnelHopListIndex when creating entries in
           the mplsTunnelHopTable.  If the number of
           unassigned entries is exhausted, a retrieval
-
           operation will return a value of 0.  This object
           may also return a value of 0 when the LSR is unable
           to accept conceptual row creation, for example, if
@@ -891,7 +873,6 @@ mplsTunnelHopTable  OBJECT-TYPE
           we specify this as the first hop for this tunnel in
           mplsTunnelHopTable."
    ::= { mplsTeObjects 4 }
-
 mplsTunnelHopEntry  OBJECT-TYPE
    SYNTAX        MplsTunnelHopEntry
    MAX-ACCESS    not-accessible
@@ -940,7 +921,6 @@ mplsTunnelHopPathOptionIndex OBJECT-TYPE
    MAX-ACCESS    not-accessible
    STATUS        current
    DESCRIPTION
-
         "Secondary index into this table identifying a
           particular group of hops representing a particular
           configured path. This is otherwise known as a path
@@ -989,7 +969,6 @@ mplsTunnelHopIpAddr OBJECT-TYPE
     ::= { mplsTunnelHopEntry 5 }
 
  mplsTunnelHopIpPrefixLen OBJECT-TYPE
-
     SYNTAX        InetAddressPrefixLength
     MAX-ACCESS    read-create
     STATUS        current
@@ -1038,7 +1017,6 @@ mplsTunnelHopLspId OBJECT-TYPE
           this hop. The present tunnel being configured is
           tunneled through this hop (using label stacking).
           This object is otherwise insignificant and should
-
           contain a value of 0 to indicate this fact."
    ::= { mplsTunnelHopEntry 9 }
 
@@ -1087,7 +1065,6 @@ mplsTunnelHopPathOptionName OBJECT-TYPE
 
 mplsTunnelHopEntryPathComp OBJECT-TYPE
    SYNTAX        INTEGER {
-
                       dynamic(1),    -- CSPF computed
                       explicit(2)    -- strict hop
                   }
@@ -1136,7 +1113,6 @@ mplsTunnelHopStorageType OBJECT-TYPE
 mplsTunnelResourceIndexNext OBJECT-TYPE
    SYNTAX        Unsigned32 (0.. 2147483647)
    MAX-ACCESS    read-only
-
    STATUS        current
    DESCRIPTION
         "This object contains the next appropriate value to
@@ -1185,7 +1161,6 @@ mplsTunnelResourceEntry OBJECT-TYPE
    DESCRIPTION
         "An entry in this table represents a set of resources
           for an MPLS tunnel.  An entry can be created by a
-
           network administrator or by an SNMP agent as
           instructed by any MPLS signalling protocol.
          An entry in this table referenced by a tunnel instance
@@ -1234,7 +1209,6 @@ mplsTunnelResourceMaxRate OBJECT-TYPE
    ::= { mplsTunnelResourceEntry 2 }
 
 mplsTunnelResourceMeanRate OBJECT-TYPE
-
    SYNTAX        MplsBitRate
    UNITS         "kilobits per second"
    MAX-ACCESS    read-create
@@ -1283,7 +1257,6 @@ mplsTunnelResourceExBurstSize OBJECT-TYPE
    ::= { mplsTunnelResourceEntry 6 }
 
 mplsTunnelResourceFrequency  OBJECT-TYPE
-
    SYNTAX       INTEGER { unspecified(1),
                           frequent(2),
                           veryFrequent(3)
@@ -1332,7 +1305,6 @@ mplsTunnelResourceStorageType OBJECT-TYPE
         "The storage type for this Hop entry. Conceptual
          rows having the value 'permanent' need not
          allow write-access to any columnar objects
-
          in the row."
    DEFVAL { volatile }
 
@@ -1380,7 +1352,6 @@ mplsTunnelARHopTable  OBJECT-TYPE
           the actual route read is consistent by reference to
           the mplsTunnelLastPathChange object."
    ::= { mplsTeObjects 7 }
-
 mplsTunnelARHopEntry  OBJECT-TYPE
    SYNTAX        MplsTunnelARHopEntry
    MAX-ACCESS    not-accessible
@@ -1429,7 +1400,6 @@ mplsTunnelARHopAddrType OBJECT-TYPE
          Note that lspid(5) is a valid option only
          for tunnels signaled via CRLDP."
    DEFVAL        { ipv4 }
-
    ::= { mplsTunnelARHopEntry 3 }
 
 mplsTunnelARHopIpAddr OBJECT-TYPE
@@ -1476,7 +1446,6 @@ mplsTunnelARHopLspId OBJECT-TYPE
    ::= { mplsTunnelARHopEntry 6 }
 
 -- End of mplsTunnelARHopTable
-
 -- Tunnel Computed Hop table.
 
 mplsTunnelCHopTable  OBJECT-TYPE
@@ -1524,7 +1493,6 @@ mplsTunnelCHopEntry  OBJECT-TYPE
           mplsTunnelHopTable."
    INDEX { mplsTunnelCHopListIndex, mplsTunnelCHopIndex }
    ::= { mplsTunnelCHopTable 1 }
-
 MplsTunnelCHopEntry ::= SEQUENCE {
       mplsTunnelCHopListIndex          MplsPathIndex,
       mplsTunnelCHopIndex              MplsPathIndex,
@@ -1573,7 +1541,6 @@ mplsTunnelCHopIpAddr OBJECT-TYPE
    STATUS        current
    DESCRIPTION
         "The Tunnel Hop Address for this tunnel hop.
-
          The type of this address is determined by the
           value of the corresponding mplsTunnelCHopAddrType.
 
@@ -1621,7 +1588,6 @@ mplsTunnelCHopAddrUnnum OBJECT-TYPE
           identifier of this hop. This object should be used
           in conjunction with mplsTunnelCHopIpAddr which
           would contain the LSR Router ID in this case.
-
           Otherwise the agent should set this object to zero-
           length string and the manager should ignore this."
    ::= { mplsTunnelCHopEntry 7 }
@@ -1670,7 +1636,6 @@ mplsTunnelPerfEntry OBJECT-TYPE
         "An entry in this table is created by the LSR for
           every tunnel.  Its is an extension to
           mplsTunnelEntry."
-
    AUGMENTS { mplsTunnelEntry }
    ::= { mplsTunnelPerfTable 1 }
 
@@ -1719,7 +1684,6 @@ mplsTunnelPerfBytes OBJECT-TYPE
    DESCRIPTION
         "Number of bytes forwarded by the tunnel.
          This object should represents the 32-bit
-
          value of the least significant part of the
          64-bit value if both mplsTunnelPerfHCBytes
          is returned."
@@ -1767,7 +1731,6 @@ mplsTunnelCRLDPResEntry OBJECT-TYPE
           signalling protocol."
    INDEX { mplsTunnelResourceIndex }
    ::= { mplsTunnelCRLDPResTable 1 }
-
 MplsTunnelCRLDPResEntry ::= SEQUENCE {
       mplsTunnelCRLDPResMeanBurstSize   MplsBurstSize,
       mplsTunnelCRLDPResExBurstSize     MplsBurstSize,
@@ -1816,7 +1779,6 @@ mplsTunnelCRLDPResFrequency OBJECT-TYPE
 mplsTunnelCRLDPResWeight OBJECT-TYPE
    SYNTAX        Unsigned32(0..255)
    MAX-ACCESS    read-create
-
    STATUS        current
    DESCRIPTION
         "The relative weight for using excess bandwidth above
@@ -1865,7 +1827,6 @@ mplsTunnelCRLDPResRowStatus OBJECT-TYPE
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
-
         "This variable is used to create, modify, and/or
           delete a row in this table.  When a row in this
           table is in active(1) state, no objects in that row
@@ -1914,7 +1875,6 @@ mplsTunnelUp NOTIFICATION-TYPE
           the notPresent state).  This other state is
           indicated by the included value of
           mplsTunnelOperStatus."
-
    ::= { mplsTeNotifications 1 }
 
 mplsTunnelDown NOTIFICATION-TYPE
@@ -1963,7 +1923,6 @@ mplsTunnelReoptimized NOTIFICATION-TYPE
     ::= { mplsTeNotifications 4 }
 
 -- End of notifications.
-
 -- Module compliance.
 
 mplsTeGroups
@@ -2012,7 +1971,6 @@ mplsTeModuleFullCompliance MODULE-COMPLIANCE
       GROUP mplsTunnelIsNotIntfcGroup
       DESCRIPTION
           "This group is mandatory for devices which support
-
            tunnels that are not interfaces."
 
       GROUP mplsTunnelIsIntfcGroup
@@ -2061,7 +2019,6 @@ mplsTeModuleFullCompliance MODULE-COMPLIANCE
 
 mplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
    STATUS current
-
    DESCRIPTION
         "Compliance requirement for implementations that only
           provide read-only support for MPLS-TE-STD-MIB.
@@ -2109,7 +2066,6 @@ mplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
                    contained in this group."
 
       -- mplsTunnelTable
-
       OBJECT      mplsTunnelName
       MIN-ACCESS  read-only
       DESCRIPTION
@@ -2158,7 +2114,6 @@ mplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
-
       OBJECT      mplsTunnelResourcePointer
       MIN-ACCESS  read-only
       DESCRIPTION
@@ -2207,7 +2162,6 @@ mplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
            access is not required."
 
       OBJECT      mplsTunnelRowStatus
-
       SYNTAX      RowStatus { active(1) }
       MIN-ACCESS  read-only
       DESCRIPTION "Write access is not required."
@@ -2256,7 +2210,6 @@ mplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
       OBJECT      mplsTunnelHopPathOptionName
       MIN-ACCESS  read-only
       DESCRIPTION "Write access is not required."
-
       OBJECT      mplsTunnelHopEntryPathComp
       MIN-ACCESS  read-only
       DESCRIPTION "Write access is not required."
@@ -2305,7 +2258,6 @@ mplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
       SYNTAX      RowStatus { active(1) }
       MIN-ACCESS  read-only
       DESCRIPTION "Write access is not required."
-
       OBJECT      mplsTunnelResourceStorageType
       MIN-ACCESS   read-only
       DESCRIPTION "Write access is not required."
@@ -2354,7 +2306,6 @@ mplsTunnelGroup OBJECT-GROUP
       mplsTunnelOwner,
       mplsTunnelXCPointer,
       mplsTunnelIfIndex,
-
       mplsTunnelHopTableIndex,
       mplsTunnelARHopTableIndex,
       mplsTunnelCHopTableIndex,
@@ -2403,7 +2354,6 @@ mplsTunnelGroup OBJECT-GROUP
       mplsTunnelCHopIpAddr,
       mplsTunnelCHopIpPrefixLen,
       mplsTunnelCHopAsNumber,
-
       mplsTunnelCHopAddrUnnum,
       mplsTunnelCHopLspId,
       mplsTunnelCHopType
@@ -2452,7 +2402,6 @@ mplsTunnelSignaledGroup OBJECT-GROUP
    }
    STATUS  current
    DESCRIPTION
-
         "Objects needed to implement signaled tunnels."
    ::= { mplsTeGroups 3 }
 
@@ -2500,7 +2449,6 @@ mplsTunnelCRLDPResOptionalGroup OBJECT-GROUP
         "Set of objects implemented for resources applicable
           for tunnels signaled using CR-LDP."
    ::= { mplsTeGroups 7 }
-
 mplsTeNotificationGroup NOTIFICATION-GROUP
    NOTIFICATIONS {
       mplsTunnelUp,

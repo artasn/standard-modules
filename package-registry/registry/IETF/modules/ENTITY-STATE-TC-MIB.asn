@@ -42,7 +42,6 @@ IMPORTS
     STATUS         current
     DESCRIPTION
          " Represents the various possible administrative states.
-
            A value of 'locked' means the resource is administratively
            prohibited from use.  A value of 'shuttingDown' means that
            usage is administratively limited to current instances of
@@ -91,7 +90,6 @@ IMPORTS
            additional users.  A value of 'unknown' means
            that this resource is unable to report usage state."
     SYNTAX         INTEGER
-
               {
               unknown (1),
               idle (2),
@@ -140,7 +138,6 @@ IMPORTS
              warning (5),
              indeterminate (6)
                            }
-
   EntityStandbyStatus  ::=  TEXTUAL-CONVENTION
     STATUS         current
     DESCRIPTION

@@ -42,7 +42,6 @@ IMPORTS
     { ext-MUDURL | ext-MUDsigner, ... }
 
  ext-MUDURL EXTENSION ::=
-
     { SYNTAX MUDURLSyntax IDENTIFIED BY id-pe-mud-url }
 
  id-pe-mud-url OBJECT IDENTIFIER ::= { id-pe 25 }

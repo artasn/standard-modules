@@ -32,7 +32,6 @@ X121Address ::= OCTET STRING (SIZE(0..17))
 -- ###########################################################
 
 x25AdmnTable OBJECT-TYPE
-
         SYNTAX  SEQUENCE OF X25AdmnEntry
         ACCESS  not-accessible
         STATUS  mandatory
@@ -81,7 +80,6 @@ X25AdmnEntry ::= SEQUENCE {
                 PositiveInteger,
      x25AdmnCallTimer
                 PositiveInteger,
-
         x25AdmnResetTimer
                 PositiveInteger,
         x25AdmnClearTimer
@@ -130,7 +128,6 @@ x25AdmnIndex OBJECT-TYPE
 
 x25AdmnInterfaceMode OBJECT-TYPE
         SYNTAX  INTEGER {
-
                         dte (1),
                         dce (2),
                         dxe (3)
@@ -179,7 +176,6 @@ x25AdmnRestartTimer OBJECT-TYPE
         REFERENCE "10733 5.9 restartTime
                 See ISO 8208 Section 4.1, table 26"
         ::= { x25AdmnEntry 5 }
-
 x25AdmnCallTimer OBJECT-TYPE
         SYNTAX  PositiveInteger
         ACCESS  read-write
@@ -228,7 +224,6 @@ x25AdmnDataRxmtTimer OBJECT-TYPE
         STATUS  mandatory
         DESCRIPTION
                 "The T25 data retransmission timer in
-
                 milliseconds.  A value of 2147483647
                 indicates no data retransmission timer in
                 use."
@@ -277,7 +272,6 @@ x25AdmnMinimumRecallTimer OBJECT-TYPE
         ACCESS  read-write
         STATUS  mandatory
         DESCRIPTION
-
                 "Minimum time interval between unsuccessful
                 call attempts in milliseconds."
         REFERENCE "10733 5.9 minimum RecallTimer"
@@ -325,7 +319,6 @@ x25AdmnDataRxmtCount OBJECT-TYPE
         REFERENCE "10733 5.10.1 dataRetransmissionCount (opt)
                 See ISO 8208 Section 11.2.1, table 27"
         ::= { x25AdmnEntry 18 }
-
 x25AdmnRejectCount OBJECT-TYPE
         SYNTAX  INTEGER (0..65535)
         ACCESS  read-write
@@ -374,7 +367,6 @@ x25AdmnDefCallParamId OBJECT-TYPE
 
 x25AdmnLocalAddress OBJECT-TYPE
         SYNTAX  X121Address
-
         ACCESS  read-write
         STATUS  mandatory
         DESCRIPTION
@@ -423,7 +415,6 @@ X25OperEntry ::= SEQUENCE {
         x25OperIndex
                 IfIndexType,
         x25OperInterfaceMode
-
                 INTEGER,
         x25OperMaxActiveCircuits
                 INTEGER,
@@ -472,7 +463,6 @@ X25OperEntry ::= SEQUENCE {
         x25OperProtocolVersionSupported
                 OBJECT IDENTIFIER
         }
-
 x25OperIndex OBJECT-TYPE
         SYNTAX  IfIndexType
         ACCESS  read-only
@@ -521,7 +511,6 @@ x25OperPacketSequencing OBJECT-TYPE
                 space."
         REFERENCE "10733 extendedPacketSequencing;
                 See ISO 8208    Section 7.1.1"
-
         ::= { x25OperEntry 4 }
 
 x25OperRestartTimer OBJECT-TYPE
@@ -570,7 +559,6 @@ x25OperWindowTimer OBJECT-TYPE
         STATUS  mandatory
         DESCRIPTION
                 "The T24 window status transmission timer
-
                 milliseconds.  A value of 2147483647
                 indicates no window timer in use."
         REFERENCE "10733 5.10.1 windowTime (opt);
@@ -619,7 +607,6 @@ x25OperRegistrationRequestTimer OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
-
                 "The T28 registration timer in milliseconds.
                 A value of 2147483647 indicates no
                 registration timer in use."
@@ -668,7 +655,6 @@ x25OperClearCount OBJECT-TYPE
         ::= { x25OperEntry 17 }
 
 x25OperDataRxmtCount OBJECT-TYPE
-
         SYNTAX  INTEGER (0..65535)
         ACCESS  read-only
         STATUS  mandatory
@@ -717,7 +703,6 @@ x25OperNumberPVCs OBJECT-TYPE
 
 x25OperDefCallParamId OBJECT-TYPE
         SYNTAX  OBJECT IDENTIFIER
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
@@ -766,7 +751,6 @@ x25OperProtocolVersionSupported OBJECT-TYPE
 
 -- ifDescr:
 -- On an X.25 interface this must include sufficient
-
 -- information to enable the system's administrator
 -- to determine the appropriate configuration
 -- information on a system having multiple X.25
@@ -814,7 +798,6 @@ x25StatEntry OBJECT-TYPE
                  "Entries of the x25StatTable."
                  INDEX { x25StatIndex }
         ::= { x25StatTable 1 }
-
 X25StatEntry ::= SEQUENCE {
         x25StatIndex
                 IfIndexType,
@@ -863,7 +846,6 @@ X25StatEntry ::= SEQUENCE {
         x25StatInterruptTimeouts
                 Counter,
         x25StatRetryCountExceededs
-
                 Counter,
         x25StatClearCountExceededs
                 Counter
@@ -912,7 +894,6 @@ x25StatInRemotelyInitiatedResets        OBJECT-TYPE
         STATUS  mandatory
         DESCRIPTION
                 "The number of reset requests received with
-
                 cause code DTE initiated."
         REFERENCE "10733 remotelyInitiatedResets"
         ::= { x25StatEntry 5 }
@@ -961,7 +942,6 @@ x25StatInAccusedOfProtocolErrors        OBJECT-TYPE
                 clear, reset, restart, or diagnostic
                 packets."
         REFERENCE "CD 10733 5.9 accusedOfProtocolError"
-
         ::= { x25StatEntry 9 }
 
 x25StatInInterrupts OBJECT-TYPE
@@ -1010,7 +990,6 @@ x25StatOutDataPackets   OBJECT-TYPE
         DESCRIPTION
                 "The number of data packets sent by this
                 PLE."
-
         REFERENCE "10733 dataPacketSent"
         ::= { x25StatEntry 14 }
 
@@ -1059,7 +1038,6 @@ x25StatCallTimeouts OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         DESCRIPTION
                 "The number of times the T21 call timer
                 expired."
@@ -1108,7 +1086,6 @@ x25StatInterruptTimeouts        OBJECT-TYPE
 
 x25StatRetryCountExceededs OBJECT-TYPE
         SYNTAX  Counter
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
@@ -1157,7 +1134,6 @@ x25StatClearCountExceededs OBJECT-TYPE
 
 x25ChannelTable OBJECT-TYPE
         SYNTAX  SEQUENCE OF X25ChannelEntry
-
         ACCESS  not-accessible
         STATUS  mandatory
         DESCRIPTION
@@ -1205,7 +1181,6 @@ x25ChannelIndex OBJECT-TYPE
         DESCRIPTION
                 "The ifIndex value for the X.25 Interface."
         ::= { x25ChannelEntry 1 }
-
 x25ChannelLIC OBJECT-TYPE
         SYNTAX  INTEGER (0..4095)
         ACCESS  read-write
@@ -1254,7 +1229,6 @@ x25ChannelHOC OBJECT-TYPE
         STATUS  mandatory
         DESCRIPTION
                 "Highest outgoing channel.  A value of zero
-
                 indicates no channels in this range."
         ::= { x25ChannelEntry 7 }
 
@@ -1303,7 +1277,6 @@ X25CircuitEntry ::= SEQUENCE {
                 Counter,
         x25CircuitInProviderInitiatedResets
                 Counter,
-
         x25CircuitInInterrupts
                 Counter,
         x25CircuitOutOctets
@@ -1352,7 +1325,6 @@ x25CircuitStatus OBJECT-TYPE
                         closed (2),             -- (p1)
                         calling (3),            -- (p2,p3,p5)
                         open (4),               -- (p4)
-
                         clearing (5),           -- (p6,p7)
                         pvc (6),
                         pvcResetting (7),
@@ -1400,7 +1372,6 @@ x25CircuitStatus OBJECT-TYPE
                 and which failed (the failing manager fails
                 because it can not set a value of PVC for an
                 existing object).
-
                 An entry in the closed or invalid state may
                 be deleted or reused at the agent's
                 convence.  If the entry is kept in the
@@ -1449,7 +1420,6 @@ x25CircuitDirection OBJECT-TYPE
                 "The direction of the call that established
                 this circuit."
         REFERENCE "10733 direction"
-
         DEFVAL { pvc }
         ::= { x25CircuitEntry 5 }
 
@@ -1498,7 +1468,6 @@ x25CircuitInProviderInitiatedResets OBJECT-TYPE
 
 x25CircuitInInterrupts OBJECT-TYPE
         SYNTAX  Counter
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
@@ -1547,7 +1516,6 @@ x25CircuitDataRetransmissionTimeouts OBJECT-TYPE
                 "The number of times the T25 data
                 retransmission timer expired for this
                 circuit."
-
         REFERENCE "10733 5.11 dataRetransmissionTimerExpiries"
         ::= { x25CircuitEntry 14 }
 
@@ -1596,7 +1564,6 @@ x25CircuitCalledDteAddress OBJECT-TYPE
                 "For incoming calls, this is the called
                 address from the call indication packet.
                 For outgoing calls, this is the called
-
                 address from the call confirmation packet.
                 This will be zero length for PVCs."
         REFERENCE "10733 calledDTEAddress"
@@ -1645,7 +1612,6 @@ x25CircuitDescr OBJECT-TYPE
                 it knows about the use or owner of the
                 circuit.  The agent may return the process
                 identifier and user name for the process
-
                 using the circuit.  Alternative the agent
                 may return the name of the configuration
                 entry that caused a bridge to establish the
@@ -1694,7 +1660,6 @@ x25ClearedCircuitTable  OBJECT-TYPE
                 Layer Initiated disconnection-normal.  An
                 agent may optionally make entries for normal
                 closes (to record closing facilities or
-
                 other information).
 
                 Agents will delete the oldest entry in the
@@ -1743,7 +1708,6 @@ X25ClearedCircuitEntry ::= SEQUENCE {
                 X121Address,
         x25ClearedCircuitClearFacilities
                 OCTET STRING
-
         }
 
 x25ClearedCircuitIndex OBJECT-TYPE
@@ -1792,7 +1756,6 @@ x25ClearedCircuitTimeCleared OBJECT-TYPE
         DESCRIPTION
                 "The value of sysUpTime when the circuit was
                 cleared.  For locally initiated clears, this
-
                 will be the time when the clear confirmation
                 was received.  For remotely initiated
                 clears, this will be the time when the clear
@@ -1841,7 +1804,6 @@ x25ClearedCircuitInPdus OBJECT-TYPE
 
 x25ClearedCircuitOutPdus OBJECT-TYPE
         SYNTAX  Counter
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
@@ -1890,7 +1852,6 @@ x25CallParmTable OBJECT-TYPE
         ACCESS  not-accessible
         STATUS  mandatory
         DESCRIPTION
-
                 "These objects contain the parameters that
                 can be varied between X.25 calls.  The
                 entries in this table are independent of the
@@ -1939,7 +1900,6 @@ x25CallParmEntry OBJECT-TYPE
 X25CallParmEntry ::= SEQUENCE {
         x25CallParmIndex
                 PositiveInteger,
-
         x25CallParmStatus
                 EntryStatus,
         x25CallParmRefCount
@@ -1988,7 +1948,6 @@ X25CallParmEntry ::= SEQUENCE {
                 OCTET STRING,
         x25CallParmPriority
                 OCTET STRING,
-
         x25CallParmProtection
                 DisplayString,
         x25CallParmExptData
@@ -2037,7 +1996,6 @@ x25CallParmIndex OBJECT-TYPE
                 Should a Management Station not find a free
                 index with which to create a new entry, it
                 may feel free to delete entries with a
-
                 reference count of zero.  However in doing
                 so the Management Station much realize it
                 may impact other Management Stations."
@@ -2086,7 +2044,6 @@ x25CallParmInPacketSize OBJECT-TYPE
 x25CallParmOutPacketSize OBJECT-TYPE
         SYNTAX  INTEGER (0..4096)
         ACCESS  read-write
-
         STATUS  mandatory
         DESCRIPTION
                 "The maximum transmit packet size in octets
@@ -2135,7 +2092,6 @@ x25CallParmAcceptReverseCharging OBJECT-TYPE
                         neverAccept (4)
                 }
         ACCESS  read-write
-
         STATUS  mandatory
         DESCRIPTION
                 "An enumeration defining if the PLE will
@@ -2184,7 +2140,6 @@ x25CallParmFastSelect OBJECT-TYPE
                 "Expresses preference for use of fast select
                 facility.  The value of default for a
                 circuit is the PLE default.  A value of
-
                 default for the PLE means noFastSelect.  A
                 value of noFastSelect or
                 noRestrictedFastResponse indicates a circuit
@@ -2233,7 +2188,6 @@ x25CallParmOutThruPutClasSize   OBJECT-TYPE
         SYNTAX  INTEGER {
                         tcReserved1 (1),
                         tcReserved2 (2),
-
                         tc75 (3),
                         tc150 (4),
                         tc300 (5),
@@ -2282,7 +2236,6 @@ x25CallParmCug  OBJECT-TYPE
         ::= { x25CallParmEntry 13 }
 
 x25CallParmCugoa        OBJECT-TYPE
-
         SYNTAX  DisplayString (SIZE(0..4))
         ACCESS  read-write
         STATUS  mandatory
@@ -2331,7 +2284,6 @@ x25CallParmNui  OBJECT-TYPE
                 entry."
         REFERENCE "See ISO 8208 Section 15.2.2.7"
         DEFVAL { ''h }
-
         ::= { x25CallParmEntry 16 }
 
 x25CallParmChargingInfo OBJECT-TYPE
@@ -2380,7 +2332,6 @@ x25CallParmTrnstDly     OBJECT-TYPE
                 value.  A value of 65536 indicates no
                 facility requested.  A value of 65537 for a
                 circuit means use the PLE default (the PLE
-
                 default parameters entry may not use the
                 value 65537).  The value 65535 may only be
                 used to indicate the value in use by a
@@ -2429,7 +2380,6 @@ x25CallParmCalledExt OBJECT-TYPE
                 be put in the facility.  These digits will be
                 converted to binary by the agent and put in
                 the facility.  These octets do not include
-
                 the length octet.
 
                 A value containing the three character DEF
@@ -2478,7 +2428,6 @@ x25CallParmEndTrnsDly OBJECT-TYPE
         DESCRIPTION
                 "The End-to-End Transit Delay to negotiate.
                 An octet string of length 2, 4, or 6
-
                 contains the facility encoded as specified
                 in ISO/IEC 8208 section 15.3.2.4.  An octet
                 string of length 3 containing the three
@@ -2527,7 +2476,6 @@ x25CallParmProtection OBJECT-TYPE
                 A zero length string mean no facility
                 requested."
         REFERENCE "See ISO 8208 Section 15.3.2.5"
-
         DEFVAL { ''h }
         ::= { x25CallParmEntry 26 }
 
@@ -2576,7 +2524,6 @@ x25CallParmCallingNetworkFacilities     OBJECT-TYPE
                 "The calling network facilities.  The
                 facilities are encoded here exactly as
                 encoded in the call packet.  These
-
                 facilities do not include the marker
                 facility code.
 
@@ -2625,7 +2572,6 @@ x25Restart      TRAP-TYPE
                 agent does not send a linkDown and linkUp
                 trap."
         ::= 1
-
 x25Reset        TRAP-TYPE
         ENTERPRISE  x25
         VARIABLES { x25CircuitIndex,

@@ -1,7 +1,7 @@
 -- ASN module extracted from ITU-T X.510 (10/2023)
 
-ProtProtocols {joint-iso-itu-t ds(5) module(1) protProtocols(47) 9}
-IMPLICIT TAGS IMPLICIT TAGS ::=
+ProtProtocols {joint-iso-itu-t ds(5) module(1) protProtocols(47) 10}
+DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
 
 -- EXPORTS All

@@ -17,7 +17,6 @@ ATTRIBUTE
    { iso(1) identified-organization(3) dod(6) internet(1)
      security(5) mechanisms(5) pkix(7) id-mod(0)
      id-mod-pkixCommon-02(57) }
-
 -- From BinaryTime [RFC6019]
 
 BinaryTime
@@ -66,7 +65,6 @@ SKeyAttributes ATTRIBUTE ::= {
 
 at-pskc-manufacturer ATTRIBUTE ::= {
   TYPE UTF8String IDENTIFIED BY id-pskc-manufacturer }
-
 id-pskc-manufacturer OBJECT IDENTIFIER ::= { id-pskc 1 }
 
 at-pskc-serialNo ATTRIBUTE ::= {
@@ -113,7 +111,6 @@ at-pskc-keyId ATTRIBUTE ::= {
   TYPE UTF8String IDENTIFIED BY id-pskc-keyId }
 
 id-pskc-keyId OBJECT IDENTIFIER ::= { id-pskc 9 }
-
 at-pskc-algorithm ATTRIBUTE ::= {
   TYPE UTF8String IDENTIFIED BY id-pskc-algorithm }
 
@@ -161,7 +158,6 @@ ChallengeFormat ::= SEQUENCE {
   min         INTEGER (0..MAX),
   max         INTEGER (0..MAX),
   ... }
-
 Encoding ::= UTF8String ("DECIMAL" | "HEXADECIMAL" |
              "ALPHANUMERIC" | "BASE64" | "BINARY" )
 
@@ -209,7 +205,6 @@ at-pskc-keyStartDate ATTRIBUTE ::= {
   TYPE GeneralizedTime IDENTIFIED BY id-pskc-keyStartDate }
 
 id-pskc-keyStartDate OBJECT IDENTIFIER ::= { id-pskc 21 }
-
 at-pskc-keyExpiryDate ATTRIBUTE ::= {
   TYPE GeneralizedTime IDENTIFIED BY id-pskc-keyExpiryDate }
 

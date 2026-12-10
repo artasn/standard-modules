@@ -24,7 +24,6 @@ IMPORTS
         diffServMIBClfrGroup,
         diffServMIBClfrElementGroup,
         diffServMIBMultiFieldClfrGroup,
-
         diffServMIBActionGroup,
         diffServMIBAlgDropGroup,
         diffServMIBCounterGroup,
@@ -70,7 +69,6 @@ docsSubMgt MODULE-IDENTITY
     DOCSIS-compliant CMTS.  It provides the objects to allow a Cable
     Modem Termination operator to control the IP addresses and
     protocols associated with subscribers' cable modems.
-
     Copyright (C) The Internet Society (2005).  This version of this
     MIB module is part of RFC 4036; see the RFC itself for full legal
     notices."
@@ -119,7 +117,6 @@ DocsSubMgtCpeControlEntry ::= SEQUENCE
     docsSubMgtCpeControlMaxCpeIp        Integer32,
     docsSubMgtCpeControlActive          TruthValue,
     docsSubMgtCpeControlLearnable       TruthValue,
-
     docsSubMgtCpeControlReset           TruthValue,
     docsSubMgtCpeControlLastReset       TimeStamp
     }
@@ -168,7 +165,6 @@ docsSubMgtCpeControlLearnable OBJECT-TYPE
         "Controls whether the CMTS may learn (and pass traffic
     for) CPE IP addresses associated with a cable modem.  If this is
     set to true, the CMTS may learn up to docsSubMgtMaxCpeIp
-
     addresses (less any DOCSIS-provisioned entries) related to this
     CM.  Those IP addresses are added (by internal process) to the
     docsSubMgtCpeIpTable.  The nature of the learning mechanism is
@@ -217,7 +213,6 @@ docsSubMgtCpeActiveDefault OBJECT-TYPE
     STATUS  current
     DESCRIPTION
         "The default value for docsSubMgtCpeControlActive if not
-
     signaled in the DOCSIS Registration request.  This value should
     be treated as nonvolatile; if set, its value should persist
     across device resets."
@@ -266,7 +261,6 @@ DocsSubMgtCpeIpEntry ::= SEQUENCE
 
 docsSubMgtCpeIpIndex OBJECT-TYPE
     SYNTAX      Integer32(1..2147483647)
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -315,7 +309,6 @@ docsSubMgtCpeIpLearned OBJECT-TYPE
     ::= { docsSubMgtCpeIpEntry 4 }
 
 docsSubMgtCmFilterTable OBJECT-TYPE
-
     SYNTAX  SEQUENCE OF DocsSubMgtCmFilterEntry
     MAX-ACCESS not-accessible
     STATUS  current
@@ -364,7 +357,6 @@ docsSubMgtCmFilterSubDownstream OBJECT-TYPE
     SYNTAX  Integer32(0..65535)
     MAX-ACCESS read-write
     STATUS  current
-
     DESCRIPTION
         "The filter group applied to traffic destined for subscribers
     attached to the referenced CM.  Upon row creation, this is set
@@ -413,7 +405,6 @@ docsSubMgtCmFilterCmUpstream OBJECT-TYPE
     DESCRIPTION
         "The filter group applied to traffic originating from the
     referenced CM itself.  This is set upon row creation to either
-
     zero (use default classification, the
     diffServClfrElementSpecific=zeroDotZero row of
     diffServClfrElementTable), or to the value in the provisioning
@@ -462,7 +453,6 @@ docsSubMgtFilterGroupIndex OBJECT-TYPE
     STATUS  current
     DESCRIPTION
         "The filter group index, from the set signaled at DOCSIS
-
     Registration.  Provides a referenceable entry to which
     diffServClfrElementSpecific points.  A packet matches this
     classifier entry if the packet's cable modem registered this
@@ -510,7 +500,6 @@ OBJECT diffServDataPathStatus  -- same as RFC3289
     WRITE-SYNTAX RowStatus { createAndGo(4), destroy(6) }
     DESCRIPTION
         "Support for createAndWait and notInService is not required."
-
 OBJECT diffServClfrStatus  -- same as RFC3289
     SYNTAX RowStatus { active(1) }
     WRITE-SYNTAX RowStatus { createAndGo(4), destroy(6) }
@@ -558,7 +547,6 @@ OBJECT diffServClfrStorage
     DESCRIPTION
         "An implementation is only required to support nonvolatile
     storage."
-
 OBJECT diffServClfrElementStorage
     SYNTAX StorageType { nonVolatile(3) }
     DESCRIPTION
@@ -607,7 +595,6 @@ OBJECT docsSubMgtCpeControlMaxCpeIp
     DESCRIPTION
         "An implementation is only required to support up to
     sixteen addresses per modem."
-
 OBJECT docsSubMgtCpeMaxIpDefault
     SYNTAX Integer32(0..16)
     DESCRIPTION
@@ -656,7 +643,6 @@ docsSubMgtGroup OBJECT-GROUP
         OBJECTS {
             docsSubMgtCpeControlMaxCpeIp,
             docsSubMgtCpeControlActive,
-
             docsSubMgtCpeControlLearnable,
             docsSubMgtCpeControlReset,
             docsSubMgtCpeControlLastReset,

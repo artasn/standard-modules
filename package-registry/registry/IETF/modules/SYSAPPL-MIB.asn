@@ -9,7 +9,6 @@
       MODULE-COMPLIANCE, OBJECT-GROUP
           FROM SNMPv2-CONF
       mib-2 FROM SNMPv2-SMI;
-
   -- System Application MIB
 
   sysApplMIB MODULE-IDENTITY
@@ -58,7 +57,6 @@
           "This TC describes the current execution state of
           a running application or process.  The possible
           values are:
-
             running(1),
             runnable(2),  - waiting for a resource (CPU, etc.)
             waiting(3),   - waiting for an event
@@ -107,7 +105,6 @@ Utf8String ::= TEXTUAL-CONVENTION
   -- describes the application packages, the second, the
   -- sysApplInstallElmtTable, describes the constituent elements
   -- (files and executables) which compose an application package.
-
   --
   -- In order to appear in this group, an application and its
   -- component files must be discoverable by the system itself,
@@ -156,7 +153,6 @@ Utf8String ::= TEXTUAL-CONVENTION
 
   sysApplInstallPkgIndex OBJECT-TYPE
       SYNTAX      Unsigned32 (1..'ffffffff'h)
-
       MAX-ACCESS  not-accessible
       STATUS      current
       DESCRIPTION
@@ -205,7 +201,6 @@ Utf8String ::= TEXTUAL-CONVENTION
       SYNTAX      Utf8String
       MAX-ACCESS  read-only
       STATUS      current
-
       DESCRIPTION
           "The serial number of the software assigned by the
           manufacturer."
@@ -254,7 +249,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           sysApplInstallElmtIndex to facilitate retrieval of
           all elements associated with a particular installed
           application package."
-
       ::= { sysApplInstalled 2 }
 
   sysApplInstallElmtEntry OBJECT-TYPE
@@ -302,7 +296,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           "The name of this element which is contained in the
           application."
       ::= { sysApplInstallElmtEntry 2 }
-
   sysApplInstallElmtType OBJECT-TYPE
       SYNTAX      INTEGER {
                   unknown(1),
@@ -351,7 +344,6 @@ Utf8String ::= TEXTUAL-CONVENTION
       SYNTAX      Unsigned32
       MAX-ACCESS  read-only
       STATUS      current
-
       DESCRIPTION
           "The installed file size in 2^32 byte blocks. This is
           the size of the file on disk immediately after installation.
@@ -400,7 +392,6 @@ Utf8String ::= TEXTUAL-CONVENTION
                   required(3),
                      -- An application may have zero or more required
                      -- elements. All required elements must be running
-
                      -- in order for the application to be judged to be
                      -- running and healthy.
                   dependent(4),
@@ -449,7 +440,6 @@ Utf8String ::= TEXTUAL-CONVENTION
                       in order for the application to be judged to be
                       running and healthy.
                   dependent(4),
-
                       An application may have zero or more
                       dependent elements. Dependent elements may
                       not be running unless required elements are.
@@ -498,7 +488,6 @@ Utf8String ::= TEXTUAL-CONVENTION
       DESCRIPTION
           "The current file size modulo 2^32 bytes.
           For example, for a file with a total size of 4,294,967,296
-
           bytes this variable would have a value of 0; for a file with
           a total size of 4,294,967,295 bytes this variable would be
           4,294,967,295."
@@ -547,7 +536,6 @@ Utf8String ::= TEXTUAL-CONVENTION
 
   sysApplRunEntry OBJECT-TYPE
       SYNTAX      SysApplRunEntry
-
       MAX-ACCESS  not-accessible
       STATUS      current
       DESCRIPTION
@@ -596,7 +584,6 @@ Utf8String ::= TEXTUAL-CONVENTION
 
           NOTE: this index is not intended to reflect a real-time
           (wall clock time) ordering of application invocations;
-
           it is merely intended to uniquely identify running
           instances of applications.  Although the
           sysApplInstallPkgIndex is included in the INDEX clause
@@ -645,7 +632,6 @@ Utf8String ::= TEXTUAL-CONVENTION
   -- sysApplPastRunTblTimeLimit.
   --
   -- When aging out entries, the oldest entry, as determined by
-
   -- the value of sysApplPastRunTimeEnded, will be removed first.
 
   sysApplPastRunTable OBJECT-TYPE
@@ -694,7 +680,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           which was previously run and has terminated.  The entry
           is basically copied from the sysApplRunTable when the
           application instance terminates.  Hence, the entry's
-
           value for sysApplPastRunIndex is the same as its value was
           for sysApplRunIndex."
       INDEX    { sysApplInstallPkgIndex, sysApplPastRunIndex }
@@ -743,7 +728,6 @@ Utf8String ::= TEXTUAL-CONVENTION
          when the agent detects that ALL elements of an application
          invocation are no longer running.  Most agent implementations
          will wait until a second internal poll has been completed to
-
          give the system time to either restart partial failures or
          to give all elements time to exit.  A failed state occurs if,
          after the second poll, any elements continue to run but
@@ -792,7 +776,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           multiple entries in this table for each application.
           Entries are removed from this table when the process
           terminates.
-
           The table is indexed by sysApplElmtRunInstallPkg,
           sysApplElmtRunInvocID, and sysApplElmtRunIndex to
           facilitate the retrieval of all running elements of a
@@ -841,7 +824,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           value as the sysApplInstallPkgIndex for the
           entry in the sysApplInstallPkgTable that corresponds
           to the installed application of which this process
-
           is a part.
 
           If, however, the 'parent' application cannot be
@@ -890,7 +872,6 @@ Utf8String ::= TEXTUAL-CONVENTION
       STATUS      current
       DESCRIPTION
           "The index into the sysApplInstallElmtTable. The
-
           value of this object is the same value as the
           sysApplInstallElmtIndex for the application element
           of which this entry represents a running instance.
@@ -939,7 +920,6 @@ Utf8String ::= TEXTUAL-CONVENTION
   sysApplElmtRunCPU OBJECT-TYPE
       SYNTAX      TimeTicks
       MAX-ACCESS  read-only
-
       STATUS      current
       DESCRIPTION
            "The number of centi-seconds of the total system's
@@ -988,7 +968,6 @@ Utf8String ::= TEXTUAL-CONVENTION
   -- the sysApplElmtRunTable and a corresponding entry is created in
   -- this table provided that the process was part of an
   -- identifiable application.  If the process could not be associated
-
   -- with an invoked application, no corresponding entry is created.
   -- Hence, whereas the sysApplElmtRunTable contains an entry for
   -- every process currently executing on the system, the
@@ -1037,7 +1016,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           The table is indexed by sysApplInstallPkgIndex (from the
           sysApplInstallPkgTable), sysApplElmtPastRunInvocID,
           and sysApplElmtPastRunIndex to make it easy to locate all
-
           previously executed processes of a particular invoked
           application that has been installed on the system."
       ::= { sysApplRun 4 }
@@ -1086,7 +1064,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           sysApplRunIndex for the corresponding application
           invocation in the sysApplRunTable.  If the invoked
           application as a whole has terminated, it will be the
-
           same as the sysApplPastRunIndex."
       ::= { sysApplElmtPastRunEntry 1 }
 
@@ -1135,7 +1112,6 @@ Utf8String ::= TEXTUAL-CONVENTION
   sysApplElmtPastRunTimeStarted OBJECT-TYPE
       SYNTAX      DateAndTime
       MAX-ACCESS  read-only
-
       STATUS      current
       DESCRIPTION
           "The time the process was started."
@@ -1184,7 +1160,6 @@ Utf8String ::= TEXTUAL-CONVENTION
       SYNTAX      Unsigned32 (0..'ffffffff'h)
       UNITS       "Kbytes"
       MAX-ACCESS  read-only
-
       STATUS      current
       DESCRIPTION
           "The last known total amount of real system memory
@@ -1233,7 +1208,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           to support the default value, however, a lesser value
           may be necessary due to implementation-dependent issues
           and resource availability."
-
       DEFVAL      { 500 }
       ::= { sysApplRun 5 }
 
@@ -1281,7 +1255,6 @@ Utf8String ::= TEXTUAL-CONVENTION
           to make room for the new entry to be added.  Entries
           will be removed on the basis of oldest
           sysApplElmtPastRunTimeEnded value first.
-
           This object may be used to control the amount of
           system resources that can used for sysApplElemPastRunTable
           entries. A conforming implementation should attempt
@@ -1330,7 +1303,6 @@ Utf8String ::= TEXTUAL-CONVENTION
       STATUS      current
       DESCRIPTION
           "The minimum interval in seconds that the management
-
           subsystem implementing this MIB will poll the status
           of the managed resources. Because of the non-trivial
           effort involved in polling the managed resources,
@@ -1379,7 +1351,6 @@ Utf8String ::= TEXTUAL-CONVENTION
   -- value returned for the columnar value sysApplMapInstallPkgIndex
   -- will be '0' and the instance portion of the object-identifier
   -- will be the process ID number (sysApplElmtRunIndex) followed
-
   -- by 0.0.
 
   sysApplMapTable OBJECT-TYPE
@@ -1428,7 +1399,6 @@ Utf8String ::= TEXTUAL-CONVENTION
            package.  The entry includes only one accessible columnar
            object, the sysApplMapInstallPkgIndex, but the
            invoked application and installed element can be
-
            determined from the instance identifier since they form
            part of the index clause."
       INDEX  { sysApplElmtRunIndex, sysApplElmtRunInvocID,
@@ -1477,7 +1447,6 @@ Utf8String ::= TEXTUAL-CONVENTION
 
 
   -- Conformance Macros
-
   sysApplMIBCompliances  OBJECT IDENTIFIER ::= { sysApplConformance 1 }
   sysApplMIBGroups       OBJECT IDENTIFIER ::= { sysApplConformance 2 }
 
@@ -1526,7 +1495,6 @@ Utf8String ::= TEXTUAL-CONVENTION
                 sysApplElmtRunState,
                 sysApplElmtRunName,
                 sysApplElmtRunParameters,
-
                 sysApplElmtRunCPU,
                 sysApplElmtRunMemory,
                 sysApplElmtRunNumFiles,

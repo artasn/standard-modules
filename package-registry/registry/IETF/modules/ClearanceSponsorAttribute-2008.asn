@@ -40,7 +40,6 @@ IMPORTS
 id-clearanceSponsor OBJECT IDENTIFIER ::= {
   joint-iso-ccitt(2) country(16) us(840) organization(1) gov(101)
   dod(2) infosec(1) attributes(5) 68
-
 }
 
 at-clearanceSponsor ATTRIBUTE ::= {

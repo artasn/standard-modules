@@ -21,7 +21,6 @@
               E-mail:  mike_noto@3com.com
 
                        Ethan Mickey Spiegel
-
               Postal:  Cisco Systems
                        170 W. Tasman Dr.
                        San Jose, CA 95134
@@ -70,7 +69,6 @@
             STATUS  current
             DESCRIPTION
               "The type of topology of a connection (point-
-
               to-point, point-to-multipoint). In the case
               of point-to-multipoint, the orientation of
               this VPL or VCL in the connection.
@@ -119,7 +117,6 @@
                       Virtual link at the PVC side of an
                       SVC/PVC crossconnect, where the
                       switch is the target of the Soft PVC
-
                       setup.
 
                 For PVCs, a pvc virtual link is always cross-
@@ -168,7 +165,6 @@ AtmInterfaceType ::= TEXTUAL-CONVENTION
 
             Other: Connection setup procedures other than
                those listed below.
-
             Auto-configuration:
                Indicates that the connection setup
                procedures are to be determined dynamically,
@@ -216,7 +212,6 @@ AtmInterfaceType ::= TEXTUAL-CONVENTION
                ATM Forum, Private Network-Network Interface
                Specification, Version 1.0, af-pnni-0055.000,
                (March 1996).
-
             ATM Forum B-ICI:
                ATM Forum, B-ICI Specification, Version 2.0,
                af-bici-0013.002, (November 1995).
@@ -265,7 +260,6 @@ AtmSigDescrParamIndex ::= TEXTUAL-CONVENTION
             atmSigDescrParamTable. The value 0 signifies that
             none of the signalling parameters defined in the
             atmSigDescrParamTable are applicable."
-
         SYNTAX  INTEGER (0..2147483647)
 
 AtmTrafficDescrParamIndex ::= TEXTUAL-CONVENTION
@@ -314,7 +308,6 @@ AtmVorXAdminStatus ::= TEXTUAL-CONVENTION
 
 AtmVorXLastChange ::= TEXTUAL-CONVENTION
         STATUS  current
-
         DESCRIPTION
             "The value of MIB II's sysUpTime at the time a
             virtual link or cross-connect entered its current
@@ -363,7 +356,6 @@ atmTrafficDescriptorTypes OBJECT IDENTIFIER ::= {mib-2 37 1 1}
 
 atmNoTrafficDescriptor  OBJECT-IDENTITY
     STATUS  deprecated
-
     DESCRIPTION
         "This identifies the no ATM traffic
         descriptor type.  Parameters 1, 2, 3, 4,
@@ -412,7 +404,6 @@ atmClpTaggingNoScr  OBJECT-IDENTITY
         "This traffic descriptor is for CLP with
         tagging and no Sustained Cell Rate.  The use
         of the parameter vector for this type:
-
         Parameter 1: peak cell rate in cells/second
                      for CLP=0+1 traffic
         Parameter 2: peak cell rate in cells/second
@@ -461,7 +452,6 @@ atmClpNoTaggingScr  OBJECT-IDENTITY
         "ATM Forum,ATM User-Network Interface,
            Version 3.0 (UNI 3.0) Specification, 1994.
          ATM Forum, ATM User-Network Interface,
-
            Version 3.1 (UNI 3.1) Specification,
            November 1994."
     ::= {atmTrafficDescriptorTypes 6}
@@ -510,7 +500,6 @@ atmClpNoTaggingMcr  OBJECT-IDENTITY
 
 atmClpTransparentNoScr  OBJECT-IDENTITY
     STATUS  current
-
     DESCRIPTION
         "This traffic descriptor type is for the CLP-
         transparent model and no Sustained Cell Rate.
@@ -558,7 +547,6 @@ atmClpTransparentScr  OBJECT-IDENTITY
         This traffic descriptor type is applicable to
         connections following the VBR.1 conformance
         definition.
-
         Connections specifying this traffic descriptor
         type will be rejected at UNI 3.0 or UNI 3.1
         interfaces.  For a similar traffic descriptor
@@ -607,7 +595,6 @@ atmNoClpNoScrCdvt  OBJECT-IDENTITY
         and no Sustained Cell Rate.  The use of the
         parameter vector for this type:
         Parameter 1: peak cell rate in cells/second
-
                      for CLP=0+1 traffic
         Parameter 2: CDVT in tenths of microseconds
         Parameter 3: not used
@@ -656,7 +643,6 @@ atmNoClpScrCdvt  OBJECT-IDENTITY
         the CLR objective applies only to the CLP=0
         cell flow."
     REFERENCE
-
         "ATM Forum,ATM User-Network Interface,
            Version 3.0 (UNI 3.0) Specification, 1994.
          ATM Forum, ATM User-Network Interface,
@@ -705,7 +691,6 @@ atmClpTaggingScrCdvt  OBJECT-IDENTITY
                      for CLP=0 traffic, excess tagged as
                      CLP=1
         Parameter 3: maximum burst size in cells
-
         Parameter 4: CDVT in tenths of microseconds
         Parameter 5: not used.
 

@@ -41,7 +41,6 @@ TBSDataAB ::= SEQUENCE {
      entityB [0] GeneralNames OPTIONAL,
      authID  [1] GeneralNames OPTIONAL
 }
-
 TokenBA2 ::= SEQUENCE {
      randomC   RandomNumber,
      entityA   [0] GeneralNames OPTIONAL,

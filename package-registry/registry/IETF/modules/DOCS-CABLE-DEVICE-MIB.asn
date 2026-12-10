@@ -36,7 +36,6 @@ IMPORTS
         diffServMIBDscpMarkActGroup,
         diffServMIBCounterGroup,
         diffServMIBAlgDropGroup,
-
         diffServDataPathStatus,
         diffServClfrStatus,
         diffServClfrElementStatus,
@@ -85,7 +84,6 @@ docsDev MODULE-IDENTITY
 
         DESCRIPTION
             "This is the MIB Module for DOCSIS-compliant cable modems
-
              and cable-modem termination systems.
 
              Copyright (C) The IETF Trust (2006).  This version
@@ -134,7 +132,6 @@ docsDev MODULE-IDENTITY
              - Clarified the scope of notifications that are covered
                by docsDevEvThrottleThreshold
              - Clarified an error condition that could occur when
-
                doing a SET to docsDevEvReporting
              - Defined each of the enumerated types for both
                docsDevEvLevel and docsDevEvPriority
@@ -183,7 +180,6 @@ docsDev MODULE-IDENTITY
              - Replaced docsDevNotification OBJECT IDENTIFIER
                with docsDevNotifications to address possible
                compatibility issues
-
              - Added support for the usage of RFC 3413 and RFC 3014
                as event notification mechanisms
              - Removed docsDevFilterPolicyObsoleteGroup
@@ -231,7 +227,6 @@ docsDevRole OBJECT-TYPE
              concept of a backup CMTS, but cmtsBackup is included for
              completeness."
         ::= { docsDevBase 1 }
-
 docsDevDateTime OBJECT-TYPE
         SYNTAX      DateAndTime
         MAX-ACCESS  read-write
@@ -280,7 +275,6 @@ docsDevSTPControl OBJECT-TYPE
 
              If set to stEnabled(1), then the spanning tree protocol
              is enabled, subject to bridging constraints.
-
              If noStFilterBpdu(2), then spanning tree is not active,
              and Bridge PDUs received are discarded.
 
@@ -329,7 +323,6 @@ docsDevMaxCpe OBJECT-TYPE
              implementation."
         REFERENCE
             "DOCSIS RFI 1.0 Specification, Appendix C.7.20., and
-
              DOCSIS RFI 1.1 Specification, Appendix C.1.1.7. and
              DOCSIS RFI 2.0 Specification, Appendix C.1.1.7."
         ::= { docsDevBase 7 }
@@ -378,7 +371,6 @@ docsDevNmAccessEntry OBJECT-TYPE
              has read-write permission (either implicit if the table
              is empty, or explicit through an entry in this table).
              Entries are ordered by docsDevNmAccessIndex.  The first
-
              matching entry (e.g., matching IP address and community
              string) is used to derive access."
         INDEX { docsDevNmAccessIndex }
@@ -427,7 +419,6 @@ docsDevNmAccessIpMask OBJECT-TYPE
              If traps are enabled for this entry, then the value must
              be 0.0.0.0.  Implementations MAY recognize
              255.255.255.255 as equivalent to 0.0.0.0."
-
         DEFVAL { '00000000'h }
         ::= { docsDevNmAccessEntry 3 }
 
@@ -476,7 +467,6 @@ docsDevNmAccessInterfaces OBJECT-TYPE
             "Specifies the set of interfaces from which requests from
              this NMS will be accepted.  Each octet within
              the value of this object specifies a set of eight
-
              interfaces, the first octet specifying ports 1
              through 8, the second octet specifying interfaces 9
              through 16, etc.  Within each octet, the most
@@ -525,7 +515,6 @@ docsDevNmAccessStatus OBJECT-TYPE
 
 docsDevNmAccessTrapVersion OBJECT-TYPE
         SYNTAX      INTEGER {
-
             disableSNMPv2trap(1),
             enableSNMPv2trap(2)
         }
@@ -574,7 +563,6 @@ docsDevSwFilename OBJECT-TYPE
              Unless set via SNMP, this is the filename or abs_path
              specified by the provisioning server during the boot
              process that corresponds to the software version that
-
              is desired for this device.
 
              If unknown, the value of this object is the zero-length
@@ -623,7 +611,6 @@ docsDevSwOperStatus OBJECT-TYPE
             failed(4),
             other(5)
         }
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -672,7 +659,6 @@ docsDevSwServerAddressType OBJECT-TYPE
         STATUS      current
         DESCRIPTION
             "The type of address of the TFTP or HTTP server used for
-
              software upgrades.
 
              If docsDevSwServerTransportProtocol is currently set to
@@ -721,7 +707,6 @@ docsDevSwServerTransportProtocol OBJECT-TYPE
              If the value of this object is http(2), then the cable
              device uses HTTP 1.0 (RFC 1945) or HTTP 1.1 (RFC 2616)
              GET requests sent to host docsDevSwServerAddress to
-
              download the software image from path docsDevSwFilename.
 
              If docsDevSwServerAddressType is currently set to
@@ -770,7 +755,6 @@ docsDevServerBootState OBJECT-TYPE
 
              If waitingForTimeServer(5), then a Time Request has been
              transmitted, and no response has yet been received.
-
              If waitingForTftp(6), then a request to the TFTP
              parameter server has been made, and no response
              received.
@@ -819,7 +803,6 @@ docsDevServerTime OBJECT-TYPE
              the time server is not an IPv4 server.
 
              This object is deprecated and is replaced by
-
              docsDevServerTimeAddress."
         ::= { docsDevServer 3 }
 
@@ -867,7 +850,6 @@ docsDevServerDhcpAddress OBJECT-TYPE
              octet string if DHCP was not used for IP address
              assignment."
         ::= { docsDevServer 7 }
-
 docsDevServerTimeAddressType OBJECT-TYPE
         SYNTAX      InetAddressType
         MAX-ACCESS  read-only
@@ -916,7 +898,6 @@ docsDevServerConfigTftpAddressType OBJECT-TYPE
 
 docsDevServerConfigTftpAddress OBJECT-TYPE
         SYNTAX      InetAddress
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -965,7 +946,6 @@ docsDevEvSyslog OBJECT-TYPE
         ::= { docsDevEvent 2 }
 
 docsDevEvThrottleAdminStatus OBJECT-TYPE
-
         SYNTAX INTEGER {
             unconstrained(1),
             maintainBelowThreshold(2),
@@ -1014,7 +994,6 @@ docsDevEvThrottleInhibited OBJECT-TYPE
 
              This object is deprecated and is replaced by
              docsDevEvThrottleThresholdExceeded."
-
         ::= { docsDevEvent 4 }
 
 docsDevEvThrottleThreshold OBJECT-TYPE
@@ -1063,7 +1042,6 @@ docsDevEvControlTable OBJECT-TYPE
         DESCRIPTION
             "This table allows control of the reporting of event
              classes.  For each event priority, a combination of
-
              logging and reporting mechanisms may be chosen.  The
              mapping of event types to priorities is
              vendor dependent.  Vendors may also choose to allow
@@ -1111,7 +1089,6 @@ docsDevEvPriority OBJECT-TYPE
              emergency(1) events indicate vendor-specific fatal
              hardware or software errors that prevent normal system
              operation.
-
              alert(2) events indicate a serious failure that causes
              the reporting system to reboot but is not caused by
              hardware or software malfunctioning.
@@ -1159,7 +1136,6 @@ docsDevEvReporting OBJECT-TYPE
              support all options for all event classes but at
              minimum must allow traps and syslogging to be
              disabled.
-
              If the local(0) bit is set, then log to the internal
              log and update non-volatile store, for backward
              compatibility with the original RFC 2669 definition.
@@ -1208,7 +1184,6 @@ docsDevEventEntry OBJECT-TYPE
 DocsDevEventEntry ::= SEQUENCE {
             docsDevEvIndex           Integer32,
             docsDevEvFirstTime       DateAndTime,
-
             docsDevEvLastTime        DateAndTime,
             docsDevEvCounts          Counter32,
             docsDevEvLevel           INTEGER,
@@ -1257,7 +1232,6 @@ docsDevEvLastTime OBJECT-TYPE
 docsDevEvCounts OBJECT-TYPE
         SYNTAX      Counter32
         UNITS       "events"
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -1306,7 +1280,6 @@ docsDevEvLevel OBJECT-TYPE
              be of particular importance for troubleshooting.
 
              debug(8) events are reserved for vendor-specific
-
              events.
 
              During normal operation, no event more
@@ -1354,7 +1327,6 @@ docsDevEvSyslogAddressType OBJECT-TYPE
              unknown(0)."
         DEFVAL { unknown }
         ::= { docsDevEvent 9 }
-
 docsDevEvSyslogAddress OBJECT-TYPE
         SYNTAX      InetAddress
         MAX-ACCESS  read-write
@@ -1403,7 +1375,6 @@ docsDevFilterLLCUnmatchedAction OBJECT-TYPE
              forward only packets matching a set of layer three
              protocols, or to drop packets matching a set of layer
              three protocols.  Typical use of these filters is to
-
              filter out possibly harmful (given the context of a
              large metropolitan LAN) protocols.
 
@@ -1452,7 +1423,6 @@ DocsDevFilterLLCEntry ::= SEQUENCE {
             docsDevFilterLLCProtocol            Integer32,
             docsDevFilterLLCMatches             Counter32
         }
-
 docsDevFilterLLCIndex OBJECT-TYPE
         SYNTAX      Integer32 (1..2147483647)
         MAX-ACCESS  not-accessible
@@ -1500,7 +1470,6 @@ docsDevFilterLLCIfIndex OBJECT-TYPE
             "DOCSIS OSSI 1.1 Specification, Section 3.3.4.1. and
              DOCSIS OSSI 2.0 Specification, Section 6.3.4.1."
         ::= { docsDevFilterLLCEntry 3 }
-
 docsDevFilterLLCProtocolType OBJECT-TYPE
         SYNTAX INTEGER {
             ethertype(1),
@@ -1549,7 +1518,6 @@ docsDevFilterIpDefault OBJECT-TYPE
             accept(2)
         }
         MAX-ACCESS  read-write
-
         STATUS      deprecated
         DESCRIPTION
             "The default behavior for (bridged) packets that do not
@@ -1598,7 +1566,6 @@ docsDevFilterIpTable OBJECT-TYPE
              policy group 0 (e.g., the rows in
              docsDevFilterPolicyTable that have a value of 0 for
              docsDevFilterPolicyId) are taken, if that policy
-
              group exists.
 
              Logically, this table is consulted twice during the
@@ -1647,7 +1614,6 @@ DocsDevFilterIpEntry ::= SEQUENCE {
             docsDevFilterIpIndex             Integer32,
             docsDevFilterIpStatus            RowStatus,
             docsDevFilterIpControl           INTEGER,
-
             docsDevFilterIpIfIndex           InterfaceIndexOrZero,
             docsDevFilterIpDirection         INTEGER,
             docsDevFilterIpBroadcast         TruthValue,
@@ -1695,7 +1661,6 @@ docsDevFilterIpStatus OBJECT-TYPE
              restriction in changing any object in a row while this
              object is set to active."
         ::= { docsDevFilterIpEntry 2 }
-
 docsDevFilterIpControl OBJECT-TYPE
         SYNTAX INTEGER {
             discard(1),
@@ -1744,7 +1709,6 @@ docsDevFilterIpIfIndex OBJECT-TYPE
         ::= { docsDevFilterIpEntry 4 }
 
 docsDevFilterIpDirection OBJECT-TYPE
-
         SYNTAX INTEGER {
             inbound(1),
             outbound(2),
@@ -1793,7 +1757,6 @@ docsDevFilterIpSmask OBJECT-TYPE
              same as a subnet mask, but 1s bits must be leftmost and
              contiguous."
         DEFVAL { '00000000'h }
-
         ::= { docsDevFilterIpEntry 8 }
 
 docsDevFilterIpDaddr OBJECT-TYPE
@@ -1842,7 +1805,6 @@ docsDevFilterIpSourcePortLow OBJECT-TYPE
             "This is the inclusive lower bound of the transport-layer
              source port range that is to be matched.  If the IP
              protocol of the packet is neither UDP nor TCP, this
-
              object is ignored during matching."
         REFERENCE "www.iana.org/assignments/port-numbers"
         DEFVAL { 0 }
@@ -1891,7 +1853,6 @@ docsDevFilterIpMatches OBJECT-TYPE
         SYNTAX      ZeroBasedCounter32
         UNITS       "matches"
         MAX-ACCESS  read-only
-
         STATUS      deprecated
         DESCRIPTION
             "Counts the number of times this filter was matched.
@@ -1940,7 +1901,6 @@ docsDevFilterIpPolicyId OBJECT-TYPE
         DESCRIPTION
             "This object points to an entry in
              docsDevFilterPolicyTable.  If docsDevFilterIpControl
-
              is set to policy (3), execute all matching policies
              in docsDevFilterPolicyTable.  If no matching policy
              exists, treat as if docsDevFilterIpControl were set
@@ -1989,7 +1949,6 @@ docsDevFilterPolicyTable OBJECT-TYPE
              device.
 
              This table is deprecated.  Instead, use the DiffServ MIB
-
              from RFC 3289."
         ::= { docsDevFilter 5 }
 
@@ -2038,7 +1997,6 @@ docsDevFilterPolicyId OBJECT-TYPE
 -- to ensure that they are not used again.
 -- docsDevFilterPolicyType ::= { docsDevFilterPolicyEntry 3 }
 -- docsDevFilterPolicyAction ::= { docsDevFilterPolicyEntry 4 }
-
 docsDevFilterPolicyStatus OBJECT-TYPE
         SYNTAX      RowStatus
         MAX-ACCESS  read-create
@@ -2087,7 +2045,6 @@ docsDevFilterTosTable OBJECT-TYPE
         STATUS      deprecated
         DESCRIPTION
             "Table used to describe Type of Service (TOS) bits
-
              processing.
 
              This table is an adjunct to the docsDevFilterIpTable
@@ -2136,7 +2093,6 @@ docsDevFilterTosIndex OBJECT-TYPE
             "The unique index for this row.  There are no ordering
              requirements for this table, and any valid index may be
              specified."
-
         ::= { docsDevFilterTosEntry 1 }
 
 docsDevFilterTosStatus OBJECT-TYPE
@@ -2185,7 +2141,6 @@ docsDevCpeEnroll OBJECT-TYPE
         SYNTAX      INTEGER {
             none(1),
             any(2)
-
         }
         MAX-ACCESS  read-write
         STATUS      current
@@ -2234,7 +2189,6 @@ docsDevCpeTable OBJECT-TYPE
 
              N.B.  Management action can add entries in this table
              and in docsDevCpeIpTable past the value of
-
              docsDevCpeIpMax.  docsDevCpeIpMax ONLY restricts the
              ability of the CM to add learned addresses
              automatically.
@@ -2283,7 +2237,6 @@ docsDevCpeIp OBJECT-TYPE
 
              N.B.  Attempts to set all zeros or all ones address
              values MUST be rejected."
-
         ::= { docsDevCpeEntry 1 }
 
 docsDevCpeSource OBJECT-TYPE
@@ -2332,7 +2285,6 @@ docsDevCpeInetTable OBJECT-TYPE
              table can be provisioned with the specific addresses
              permitted for the CPEs via the normal row creation
              mechanisms.
-
              N.B.  Management action can add entries in this table
              and in docsDevCpeIpTable past the value of
              docsDevCpeIpMax.  docsDevCpeIpMax ONLY restricts the
@@ -2380,7 +2332,6 @@ DocsDevCpeInetEntry ::= SEQUENCE {
             docsDevCpeInetSource    INTEGER,
             docsDevCpeInetRowStatus RowStatus
         }
-
 docsDevCpeInetType OBJECT-TYPE
         SYNTAX      InetAddressType
         MAX-ACCESS  not-accessible
@@ -2429,7 +2380,6 @@ docsDevCpeInetRowStatus OBJECT-TYPE
              this table, one only needs to specify this object.
              Management stations SHOULD use the create-and-go
              mechanism for creating rows in this table."
-
         ::= { docsDevCpeInetEntry 4 }
 
 
@@ -2478,7 +2428,6 @@ GROUP docsDevFilterGroup
              Termination Systems."
 
 GROUP docsDevNmAccessGroup
-
         DESCRIPTION
             "This group is only implemented in devices that do not
              implement the SNMPv3 User Security Model.  It SHOULD NOT
@@ -2527,7 +2476,6 @@ docsDevBaseGroup OBJECT-GROUP
         OBJECTS {
              docsDevRole,
              docsDevDateTime,
-
              docsDevResetNow,
              docsDevSerialNumber,
              docsDevSTPControl
@@ -2576,7 +2524,6 @@ docsDevSoftwareGroup OBJECT-GROUP
              and docsDevSwServerAddress, and
              docsDevSwServerTransportProtocol has been added to
              support TFTP and HTTP firmware downloads."
-
         ::= { docsDevGroups 3 }
 
 docsDevServerGroup OBJECT-GROUP
@@ -2625,7 +2572,6 @@ docsDevEventGroup OBJECT-GROUP
 
              This group has been deprecated and replaced by
              docsDevEventGroupV2.  The object docsDevEvSyslog has
-
              been replaced by docsDevEvSyslogAddressType and
              docsDevEvSyslogAddress, and docsDevEvThrottleInhibited
              has been replaced by
@@ -2674,7 +2620,6 @@ docsDevFilterGroup OBJECT-GROUP
 
              This group has been deprecated and replaced by various
              groups from the DiffServ MIB."
-
         ::= { docsDevGroups 6 }
 
 docsDevCpeGroup OBJECT-GROUP
@@ -2723,7 +2668,6 @@ MANDATORY-GROUPS {
            diffServMIBDscpMarkActGroup,
            diffServMIBCounterGroup,
            diffServMIBAlgDropGroup
-
            }
 
 OBJECT diffServDataPathStatus  -- same as RFC 3289
@@ -2771,7 +2715,6 @@ OBJECT diffServAlgDropStatus  -- same as RFC 3289
          DESCRIPTION
              "Support for createAndWait and notInService is not
               required."
-
 OBJECT diffServDataPathStorage
          SYNTAX StorageType { volatile(2) }
          DESCRIPTION
@@ -2820,7 +2763,6 @@ OBJECT diffServAlgDropType
              "This object is only used to provide packet
               filtering.  Implementations need not support other
               values of this enumeration."
-
 MODULE  -- docsDev
 
 MANDATORY-GROUPS {
@@ -2869,7 +2811,6 @@ OBJECT docsDevSwServerAddress
          DESCRIPTION
              "An implementation is only required to support IPv4
               addresses."
-
 OBJECT docsDevServerDhcpAddressType
          SYNTAX InetAddressType { ipv4(1) }
          DESCRIPTION
@@ -2917,7 +2858,6 @@ OBJECT docsDevEvSyslogAddressType
          DESCRIPTION
              "An implementation is only required to support IPv4
               addresses."
-
 OBJECT docsDevEvSyslogAddress
          SYNTAX  InetAddress (SIZE(4))
          DESCRIPTION
@@ -2966,7 +2906,6 @@ GROUP docsDevServerGroupV2
         DESCRIPTION
             "This group MUST NOT be implemented in Cable Modem
              Termination Systems."
-
 GROUP docsDevEventGroupV2
         DESCRIPTION
             "Optional in Cable Modem Termination Systems."
@@ -3015,7 +2954,6 @@ OBJECT docsDevSwServerAddress
               addresses."
 
 OBJECT docsDevEvReporting
-
          MIN-ACCESS read-only
          DESCRIPTION
              "It is compliant to implement this object as read-only.
@@ -3064,7 +3002,6 @@ docsDevBaseMaxCpeGroup OBJECT-GROUP
 docsDevNmAccessExtGroup OBJECT-GROUP
         OBJECTS {
              docsDevNmAccessTrapVersion
-
         }
         STATUS      deprecated
         DESCRIPTION
@@ -3113,7 +3050,6 @@ docsDevServerGroupV2 OBJECT-GROUP
             "A collection of objects providing status about server
              provisioning.  This group replaces docsDevServerGroup."
         ::= { docsDevGroupsV2 5 }
-
 docsDevEventGroupV2 OBJECT-GROUP
         OBJECTS {
             docsDevEvControl,
@@ -3162,7 +3098,6 @@ docsDevInetCpeGroup OBJECT-GROUP
            docsDevCpeInetRowStatus
         }
         STATUS     current
-
         DESCRIPTION
             "A collection of objects used to control the number
              and specific values of Internet (e.g., IPv4 and IPv6)

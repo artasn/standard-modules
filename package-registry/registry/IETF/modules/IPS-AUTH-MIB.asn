@@ -44,7 +44,6 @@ ipsAuthMibModule MODULE-IDENTITY
          Copyright (C) The Internet Society (2006).  This version of
          this MIB module is part of RFC 4545;  see the RFC itself for
          full legal notices."
-
     REVISION "200605220000Z" -- May 22, 2006
     DESCRIPTION
         "Initial version of the IP Storage Authentication MIB module,
@@ -93,7 +92,6 @@ IpsAuthAddress ::= TEXTUAL-CONVENTION
                                semantics as the FcNameIdOrZero TC.
 
         Types other than the above should not be used unless
-
         the corresponding format of the IpsAuthAddress object is
         further specified (e.g., in a future revision of this TC)."
     REFERENCE
@@ -142,7 +140,6 @@ ipsAuthMethodKerberos OBJECT-IDENTITY
     DESCRIPTION
         "The authoritative identifier when the authentication
         method is Kerberos."
-
     REFERENCE "RFC 3720, iSCSI Protocol Specification."
 ::= { ipsAuthMethodTypes 4 }
 
@@ -191,7 +188,6 @@ ipsAuthInstIndex OBJECT-TYPE
 ipsAuthInstDescr OBJECT-TYPE
     SYNTAX        SnmpAdminString
     MAX-ACCESS    read-write
-
     STATUS        current
     DESCRIPTION
         "A character string, determined by the implementation to
@@ -240,7 +236,6 @@ ipsAuthIdentAttributesTable OBJECT-TYPE
     SYNTAX        SEQUENCE OF IpsAuthIdentAttributesEntry
     MAX-ACCESS    not-accessible
     STATUS        current
-
     DESCRIPTION
         "A list of user identities, each belonging to a
         particular ipsAuthInstance."
@@ -289,7 +284,6 @@ ipsAuthIdentRowStatus OBJECT-TYPE
     SYNTAX        RowStatus
     MAX-ACCESS    read-create
     STATUS        current
-
     DESCRIPTION
         "This field allows entries to be dynamically added and
         removed from this table via SNMP.  When adding a row to
@@ -337,7 +331,6 @@ ipsAuthIdentNameAttributesEntry OBJECT-TYPE
     INDEX { ipsAuthInstIndex, ipsAuthIdentIndex,
             ipsAuthIdentNameIndex }
 ::= { ipsAuthIdentNameAttributesTable  1 }
-
 IpsAuthIdentNameAttributesEntry ::= SEQUENCE {
     ipsAuthIdentNameIndex          Unsigned32,
     ipsAuthIdentName               SnmpAdminString,
@@ -386,7 +379,6 @@ ipsAuthIdentNameStorageType OBJECT-TYPE
     MAX-ACCESS    read-create
     STATUS        current
     DESCRIPTION
-
         "The storage type for all read-create objects in this row.
          Rows in this table that were created through an external
          process may have a storage type of readOnly or permanent.
@@ -435,7 +427,6 @@ IpsAuthIdentAddrAttributesEntry ::= SEQUENCE {
 }
 
 ipsAuthIdentAddrIndex OBJECT-TYPE
-
     SYNTAX        Unsigned32 (1..4294967295)
     MAX-ACCESS    not-accessible
     STATUS        current
@@ -484,7 +475,6 @@ ipsAuthIdentAddrEnd OBJECT-TYPE
 
 ipsAuthIdentAddrRowStatus OBJECT-TYPE
     SYNTAX        RowStatus
-
     MAX-ACCESS    read-create
     STATUS        current
     DESCRIPTION
@@ -533,7 +523,6 @@ ipsAuthCredentialAttributesEntry OBJECT-TYPE
         "An entry (row) containing management information
         applicable to a credential that verifies a user
         identity within an authorization instance.
-
         To provide complete information in this MIB for a credential,
         the management station must not only create the row in this
         table but must also create a row in another table, where the
@@ -581,7 +570,6 @@ ipsAuthCredAuthMethod OBJECT-TYPE
         When a row is deleted from this table, the corresponding
         row must be automatically deleted by the agent in
         the corresponding table specified by this value.
-
         If the value of this object is ipsAuthMethodNone, no
         corresponding rows are created or deleted from other
         tables.
@@ -630,7 +618,6 @@ ipsAuthCredChapAttributesTable OBJECT-TYPE
 
         A row in this table can only exist when an instance of
         the ipsAuthCredAuthMethod object exists (or is created
-
         simultaneously) having the same instance identifiers
         and a value of 'ipsAuthMethodChap'."
 ::= { ipsAuthCredChap 1 }
@@ -679,7 +666,6 @@ ipsAuthCredChapRowStatus OBJECT-TYPE
     MAX-ACCESS    read-create
     STATUS        current
     DESCRIPTION
-
         "This field allows entries to be dynamically added and
         removed from this table via SNMP.  When adding a row to
         this table, all non-Index/RowStatus objects must be set.
@@ -727,7 +713,6 @@ ipsAuthCredSrpAttributesEntry OBJECT-TYPE
         "An entry (row) containing management information
         applicable to a credential that uses
         ipsAuthMethodSrp as their ipsAuthCredAuthMethod.
-
         When a row is created in ipsAuthCredentialAttributesTable
         with ipsAuthCredAuthMethod = ipsAuthCredSrp, the
         management station must create a corresponding row
@@ -776,7 +761,6 @@ ipsAuthCredSrpStorageType OBJECT-TYPE
     MAX-ACCESS    read-create
     STATUS        current
     DESCRIPTION
-
         "The storage type for all read-create objects in this row.
          Rows in this table that were created through an external
          process may have a storage type of readOnly or permanent.
@@ -825,7 +809,6 @@ ipsAuthCredKerbAttributesEntry OBJECT-TYPE
 ::= { ipsAuthCredKerbAttributesTable  1 }
 
 IpsAuthCredKerbAttributesEntry ::= SEQUENCE {
-
     ipsAuthCredKerbPrincipal       SnmpAdminString,
     ipsAuthCredKerbRowStatus       RowStatus,
     ipsAuthCredKerbStorageType     StorageType
@@ -874,7 +857,6 @@ ipsAuthCredKerbStorageType OBJECT-TYPE
 -- Notifications
 
 -- There are no notifications necessary in this MIB module.
-
 --******************************************************************
 
 -- Conformance Statements
@@ -923,7 +905,6 @@ ipsAuthIdentAddrAttributesGroup OBJECT-GROUP
         ipsAuthIdentAddrType,
         ipsAuthIdentAddrStart,
         ipsAuthIdentAddrEnd,
-
         ipsAuthIdentAddrRowStatus,
         ipsAuthIdentAddrStorageType
     }
@@ -972,7 +953,6 @@ ipsAuthIdentSrpAttrGroup OBJECT-GROUP
         SRP credentials within user identities within an
         authorization instance."
 ::= { ipsAuthGroups 7 }
-
 ipsAuthIdentKerberosAttrGroup OBJECT-GROUP
     OBJECTS {
         ipsAuthCredKerbPrincipal,
@@ -1021,7 +1001,6 @@ ipsAuthComplianceV1 MODULE-COMPLIANCE
     DESCRIPTION
         "This group is mandatory for all implementations
         that use credentials to help verify identities."
-
     GROUP ipsAuthIdentChapAttrGroup
     DESCRIPTION
         "This group is mandatory for all implementations
@@ -1069,7 +1048,6 @@ ipsAuthComplianceV1 MODULE-COMPLIANCE
         six enumerated values for the RowStatus textual
         convention need be supported, specifically:
         active(1)."
-
     OBJECT ipsAuthIdentName
     MIN-ACCESS read-only
     DESCRIPTION
@@ -1118,7 +1096,6 @@ ipsAuthComplianceV1 MODULE-COMPLIANCE
     MIN-ACCESS read-only
     DESCRIPTION
         "Write access is not required, and only one of the
-
         six enumerated values for the RowStatus textual
         convention need be supported, specifically:
         active(1)."

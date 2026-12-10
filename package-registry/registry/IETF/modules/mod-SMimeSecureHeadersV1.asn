@@ -39,7 +39,6 @@ IMPORTS
  HeaderFieldName ::= VisibleString (FROM (ALL EXCEPT (":")))
       -- This description matches with the description of
       -- field name in the Sections 2.2 and 3.6.8 of RFC 5322
-
  HeaderFieldValue ::= UTF8String
       -- This description matches with the description of
       -- field body in the Section 2.2 of RFC 5322 as

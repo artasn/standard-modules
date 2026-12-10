@@ -41,7 +41,6 @@ finisherMIB MODULE-IDENTITY
         "The MIB module for management of printers.
          Copyright (C) The Internet Society (2004). This
          version of this MIB module was published
-
          in RFC 3806. For full legal notices see the RFC itself."
     REVISION "200406020000Z"
     DESCRIPTION
@@ -89,7 +88,6 @@ FinDeviceEntry ::= SEQUENCE {
       finDeviceStatus                PrtSubUnitStatusTC,
       finDeviceDescription           PrtLocalizedDescriptionStringTC
      }
-
 finDeviceIndex OBJECT-TYPE
     SYNTAX      Integer32 (1..65535)
     MAX-ACCESS  not-accessible
@@ -138,7 +136,6 @@ finDeviceMaxCapacity OBJECT-TYPE
       "The maximum capacity of this finisher device subunit in
        finDeviceCapacityUnits.  If the device can reliably sense
        this value, the value is sensed by the finisher device
-
        and is read-only: otherwise the value may be written by a
        management or control console application.  The value (-1)
        means other and specifically indicates that the device
@@ -187,7 +184,6 @@ finDeviceAssociatedOutputs OBJECT-TYPE
     DESCRIPTION
       "Indicates the printer output subunits this finisher device
        subunit services.  The value of this object is a bit map in an
-
        octet string with each position representing the value of a
        prtOutputIndex.  For an output subunit that is serviced
        by this finisher device subunit, the bit position equal
@@ -236,7 +232,6 @@ finSupplyTable OBJECT-TYPE
       "Each unique source of supply is an entry in the finisher
        supply table. Each supply entry has its own
        characteristics associated with it such as colorant and
-
        current supply level."
     ::= { finSupply 1 }
 
@@ -285,7 +280,6 @@ finSupplyDeviceIndex OBJECT-TYPE
        The value zero indicates the associated finishing device is
        Unknown."
     ::= { finSupplyEntry 2 }
-
 finSupplyClass OBJECT-TYPE
     SYNTAX      PrtMarkerSuppliesClassTC
     MAX-ACCESS  read-only
@@ -334,7 +328,6 @@ finSupplyMaxCapacity OBJECT-TYPE
        sensed  and is read-only; otherwise the value may be
        written by a control panel or management application.  The
        value (-1) means other and places no restrictions on this
-
        parameter.  The value (-2) means unknown."
     DEFVAL      { -2 }      -- unknown
     ::= { finSupplyEntry 7 }
@@ -383,7 +376,6 @@ finSupplyColorName OBJECT-TYPE
     REFERENCE
        "The PWG Standardized Media Names specification [PWGMEDIA],
         section 4 Media Color Names, contains the recommended values
-
         for this object. Implementers may add additional string values.
         The naming conventions in ISO 9070 are recommended in order to
         avoid potential name clashes."
@@ -432,7 +424,6 @@ FinSupplyMediaInputEntry ::= SEQUENCE {
       finSupplyMediaInputMediaDimXFeedDir Integer32,
       finSupplyMediaInputStatus           PrtSubUnitStatusTC,
       finSupplyMediaInputMediaName      OCTET STRING,
-
       finSupplyMediaInputName           OCTET STRING,
       finSupplyMediaInputDescription    PrtLocalizedDescriptionStringTC,
       finSupplyMediaInputSecurity       PresentOnOff,
@@ -481,7 +472,6 @@ finSupplyMediaInputType OBJECT-TYPE
     SYNTAX      PrtInputTypeTC
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
       "The type of technology (discriminated primarily according
        to the feeder mechanism type) employed by the input
@@ -530,7 +520,6 @@ finSupplyMediaInputMediaDimXFeedDir OBJECT-TYPE
        read-write access and may be written by management or
        control panel applications. The value (-1) means other and
        specifically indicates that this device places no
-
        restrictions on this parameter. The value (-2) indicates
        unknown. "
     ::= { finSupplyMediaInputEntry 7 }
@@ -579,7 +568,6 @@ finSupplyMediaInputSecurity OBJECT-TYPE
     DESCRIPTION
       "Indicates if this subunit has some security associated
        with it."
-
     ::= { finSupplyMediaInputEntry 12 }
 
 finSupplyMediaInputMediaWeight OBJECT-TYPE
@@ -627,7 +615,6 @@ finSupplyMediaInputMediaType OBJECT-TYPE
         The naming conventions in ISO 9070 are recommended in order to
         avoid potential name clashes."
     ::= { finSupplyMediaInputEntry 15 }
-
 -- Finisher Device Attribute Group (Mandatory)
 --
 -- A finisher device subunit may have one or more parameters that
@@ -675,7 +662,6 @@ FinDeviceAttributeEntry ::= SEQUENCE {
       finDeviceAttributeValueAsInteger   Integer32,
       finDeviceAttributeValueAsOctets    OCTET STRING
      }
-
 finDeviceAttributeTypeIndex OBJECT-TYPE
     SYNTAX      FinAttributeTypeTC
     MAX-ACCESS  not-accessible
@@ -724,7 +710,6 @@ finDeviceAttributeValueAsOctets OBJECT-TYPE
        value of the attribute is represented as a string if the
        finAttributeTypeTC description for the attribute has the
        tag 'OCTETS:'.
-
        Depending upon the attribute enum definition, this object
        may be either a coded character set string (text) or a
        binary octet string.  Attributes for which the concept of
@@ -773,7 +758,6 @@ finMIBCompliance MODULE-COMPLIANCE
             "It is conformant to implement this object as read-only."
 
         OBJECT      finSupplyMediaInputMediaDimFeedDir
-
         MIN-ACCESS  read-only
         DESCRIPTION
             "It is conformant to implement this object as read-only."
@@ -822,7 +806,6 @@ finMIBCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "It is conformant to implement this object as read-only."
-
         GROUP       finSupplyMediaInputGroup
         DESCRIPTION
             "This group is conditionally mandatory and must be included
@@ -870,7 +853,6 @@ finSupplyMediaInputGroup OBJECT-GROUP
     DESCRIPTION
         "The finisher supply, media input group."
     ::= { finMIBGroups 3 }
-
 finDeviceAttributeGroup OBJECT-GROUP
     OBJECTS { finDeviceAttributeValueAsInteger,
               finDeviceAttributeValueAsOctets }

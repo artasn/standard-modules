@@ -14,7 +14,6 @@ PKIX1-PSS-OAEP-Algorithms
          { iso(1) identified-organization(3) dod(6) internet(1)
            security(5) mechanisms(5) pkix(7) id-mod(0)
            id-pkix1-explicit(18) } ;
-
    -- ============================
    --   Basic object identifiers
    -- ============================
@@ -58,7 +57,6 @@ PKIX1-PSS-OAEP-Algorithms
    sha384WithRSAEncryption  OBJECT IDENTIFIER  ::=  { pkcs-1 12 }
 
    sha512WithRSAEncryption  OBJECT IDENTIFIER  ::=  { pkcs-1 13 }
-
    -- When the following OIDs are used in an AlgorithmIdentifier the
    -- parameters SHOULD be absent, but if the parameters are present,
    -- they MUST be NULL.
@@ -106,7 +104,6 @@ PKIX1-PSS-OAEP-Algorithms
    sha256Identifier    AlgorithmIdentifier  ::=  {
                            algorithm id-sha256,
                            parameters nullParameters  }
-
    sha384Identifier    AlgorithmIdentifier  ::=  {
                            algorithm id-sha384,
                            parameters nullParameters  }
@@ -152,7 +149,6 @@ PKIX1-PSS-OAEP-Algorithms
    rSASSA-PSS-SHA224-Identifier  AlgorithmIdentifier  ::=  {
                            algorithm id-RSASSA-PSS,
                            parameters rSASSA-PSS-SHA224-Params }
-
    rSASSA-PSS-SHA224-Params RSASSA-PSS-params ::= {
                            hashAlgorithm sha224Identifier,
                            maskGenAlgorithm mgf1SHA224Identifier,
@@ -201,7 +197,6 @@ PKIX1-PSS-OAEP-Algorithms
    rSAES-OAEP-SHA224-Identifier  AlgorithmIdentifier  ::=  {
                            algorithm id-RSAES-OAEP,
                            parameters rSAES-OAEP-SHA224-Params }
-
    rSAES-OAEP-SHA224-Params RSAES-OAEP-params ::=   {
                            hashFunc sha224Identifier,
                            maskGenFunc mgf1SHA224Identifier,
@@ -243,7 +238,6 @@ PKIX1-PSS-OAEP-Algorithms
    RSAPublicKey  ::=  SEQUENCE  {
       modulus           INTEGER,    -- n
       publicExponent    INTEGER  }  -- e
-
    -- AlgorithmIdentifier parameters for id-RSASSA-PSS.
    -- Note that the tags in this Sequence are explicit.
 

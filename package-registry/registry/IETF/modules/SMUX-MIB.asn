@@ -42,7 +42,6 @@ SmuxPeerEntry ::=
 smuxPindex      OBJECT-TYPE
         SYNTAX  INTEGER
         ACCESS  read-only
-
         STATUS  mandatory
         DESCRIPTION
             "An index which uniquely identifies a SMUX peer."
@@ -90,7 +89,6 @@ smuxTreeTable   OBJECT-TYPE
         DESCRIPTION
             "The SMUX tree table."
         ::= { smux 2 }
-
 smuxTreeEntry   OBJECT-TYPE
         SYNTAX  SmuxTreeEntry
         ACCESS  not-accessible
@@ -139,7 +137,6 @@ smuxTindex OBJECT-TYPE
 
 smuxTstatus     OBJECT-TYPE
         SYNTAX  INTEGER { valid(1), invalid(2) }
-
         ACCESS  read-write
         STATUS  mandatory
         DESCRIPTION

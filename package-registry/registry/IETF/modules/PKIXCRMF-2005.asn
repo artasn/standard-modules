@@ -41,7 +41,6 @@ id-smime OBJECT IDENTIFIER ::= { iso(1) member-body(2)
              us(840) rsadsi(113549) pkcs(1) pkcs9(9) 16 }
 
 id-ct   OBJECT IDENTIFIER ::= { id-smime  1 }  -- content types
-
 -- Core definitions for this module
 
 CertReqMessages ::= SEQUENCE SIZE (1..MAX) OF CertReqMsg
@@ -90,7 +89,6 @@ POPOSigningKey ::= SEQUENCE {
  poposkInput           [0] POPOSigningKeyInput OPTIONAL,
  algorithmIdentifier   AlgorithmIdentifier,
  signature             BIT STRING }
-
  -- The signature (using "algorithmIdentifier") is on the
  -- DER-encoded value of poposkInput.  NOTE: If the CertReqMsg
  -- certReq CertTemplate contains the subject and publicKey values,
@@ -139,7 +137,6 @@ POPOPrivKey ::= CHOICE {
  dhMAC             [2] BIT STRING,         -- Deprecated
  agreeMAC          [3] PKMACValue,
  encryptedKey      [4] EnvelopedData }
-
  -- for keyAgreement (only), possession is proven in this message
  -- (which contains a MAC (over the DER-encoded value of the
  -- certReq parameter in CertReqMsg, which MUST include both subject
@@ -188,7 +185,6 @@ SinglePubInfo ::= SEQUENCE {
      web         (2),
      ldap        (3) },
  pubLocation  GeneralName OPTIONAL }
-
 id-regCtrl-pkiArchiveOptions     OBJECT IDENTIFIER ::= { id-regCtrl 4 }
 --with syntax:
 PKIArchiveOptions ::= CHOICE {
@@ -235,7 +231,6 @@ EncryptedValue ::= SEQUENCE {
 -- is known a priori to both sender and receiver by some other means.
 
 KeyGenParameters ::= OCTET STRING
-
 id-regCtrl-oldCertID          OBJECT IDENTIFIER ::= { id-regCtrl 5 }
 --with syntax:
 OldCertId ::= CertId

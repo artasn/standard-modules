@@ -38,7 +38,6 @@ usStateOrEquivalent OBJECT-CLASS
                    stateOrProvinceName }
     MAY CONTAIN  { nadfSearchGuide }
     ::= { nadfObjectClass 1 }
-
 usPlace OBJECT-CLASS
     -- localityName is used for RDN
     -- values come from US FIPS PUB 55
@@ -81,7 +80,6 @@ nadfObject OBJECT-CLASS
     SUBCLASS OF top
     MAY CONTAIN { supplementaryInformation }
     ::= { nadfObjectClass 7 }
-
 -- attribute types
 
 fipsStateNumericCode ATTRIBUTE
@@ -127,7 +125,6 @@ addmdName ATTRIBUTE
         -- semantics and values defined in NADF registry
     WITH ATTRIBUTE-SYNTAX caseIgnoreStringSyntax
     ::= { nadfAttributeType 6 }
-
 nadfSearchGuide ATTRIBUTE
     WITH ATTRIBUTE-SYNTAX NadfGuide
     ::= { nadfAttributeType 7 }

@@ -34,7 +34,6 @@ PW-ATM-MIB DEFINITIONS ::= BEGIN
                    81 Newgate Street
                    London  EC1A 7AJ
                    United Kingdom
-
            Email:  tom.nadeau@bt.com
 
            Orly Nicklass
@@ -83,7 +82,6 @@ PW-ATM-MIB DEFINITIONS ::= BEGIN
            INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
            MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
            DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
-
            CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
            SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
            NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
@@ -132,7 +130,6 @@ pwAtmOutboundEntry OBJECT-TYPE
     DESCRIPTION
         "A row in this table represents an ATM PW that needs to be
          adapted and carried over the PSN.  This table is indexed by
-
          pwIndex from pwTable.  Unless otherwise specified, all
          writeable objects in this table MUST NOT be changed after
          row activation in the generic pwTable, and values must
@@ -181,7 +178,6 @@ pwAtmOutboundVci OBJECT-TYPE
 pwAtmOutboundTrafficParamDescr OBJECT-TYPE
     SYNTAX        RowPointer
     MAX-ACCESS    read-create
-
     STATUS        current
     DESCRIPTION
         "This object represents a pointer to an ATM
@@ -230,7 +226,6 @@ pwAtmInboundEntry OBJECT-TYPE
          pwType equal to one of the following:
          atmAal5SduVcc(2), atmCell1to1Vcc(12), atmCell1to1Vpc(13),
          atmAal5PduVcc(14), or atmTransparent(3).  Unless otherwise
-
          specified, all writeable objects in this table MUST NOT
          be changed after row activation in the generic pwTable,
          and values must persist after reboot."
@@ -279,7 +274,6 @@ pwAtmInboundVci OBJECT-TYPE
         ::= { pwAtmInboundEntry 3 }
 
 pwAtmInboundTrafficParamDescr OBJECT-TYPE
-
     SYNTAX        RowPointer
     MAX-ACCESS    read-create
     STATUS        current
@@ -328,7 +322,6 @@ pwAtmCfgTable OBJECT-TYPE
          pwTable.  An entry is created for every new ATM
          type associated pwIndex in the pwTable.  Unless
          otherwise specified, all read-write objects in
-
          this table MAY be changed when the PW is defined
          as not active, and all RW objects values must
          persist after reboot."
@@ -377,7 +370,6 @@ pwAtmCfgTimeoutMode OBJECT-TYPE
                          disabled      (2),
                          enabled       (3)
                         }
-
      MAX-ACCESS    read-write
      STATUS        current
      DESCRIPTION
@@ -426,7 +418,6 @@ pwAtmOutboundNto1Table OBJECT-TYPE
         "This table specifies the information for an ATM PW to
         be carried over the PSN in the outbound direction.  Up to
         N entries can be created in this table for every
-
         entry in the pwTable with a pwType equal to:
         atmCellNto1Vcc(9) or atmCellNto1Vpc(10).
         An entry can be created only when the VP/VC are known.
@@ -475,7 +466,6 @@ pwAtmOutboundNto1AtmIf OBJECT-TYPE
     ::= { pwAtmOutboundNto1Entry 1 }
 
 pwAtmOutboundNto1Vpi OBJECT-TYPE
-
     SYNTAX        AtmVpIdentifier
     MAX-ACCESS    not-accessible
     STATUS        current
@@ -524,7 +514,6 @@ pwAtmOutboundNto1MappedVpi         OBJECT-TYPE
     STATUS        current
     DESCRIPTION
         "The egress-generated VPI value of this ATM PW.  The
-
         entry is valid for PW type of atmCellNto1Vcc(9),
         atmCellNto1Vpc(10), atmCell1to1Vcc(12), or
         atmCell1to1Vpc(13).  In other types, the value will be the
@@ -573,7 +562,6 @@ pwAtmInboundNto1Entry OBJECT-TYPE
     DESCRIPTION
         "A row in this table represents an ATM PW that needs to be
          adapted and carried over PSN.  This table is indexed by
-
          pwIndex from pwTable and the ATM interface with VPL/VCLs.
          In atmTransparent(3), Vpi and VCi will be 0xFFFF
          during set operation.
@@ -622,7 +610,6 @@ pwAtmInboundNto1Vci OBJECT-TYPE
          the VP case, the value will be the equivalent of
          0xFFFF."
     ::= { pwAtmInboundNto1Entry 3 }
-
 pwAtmInboundNto1RowStatus OBJECT-TYPE
     SYNTAX        RowStatus
     MAX-ACCESS    read-create
@@ -671,7 +658,6 @@ pwAtmInboundNto1MappedVci     OBJECT-TYPE
         atmCell1to1Vpc(13.  In the VP case or other types, the
         value will be the equivalent of 0xFFFF.
         Value MAY be changed when the
-
         PW is defined as not active."
     ::= { pwAtmInboundNto1Entry 7 }
 
@@ -720,7 +706,6 @@ pwAtmPerfCurrentMissingPkts OBJECT-TYPE
   SYNTAX        PerfCurrentCount
   MAX-ACCESS    read-only
   STATUS        current
-
   DESCRIPTION
       "Number of missing packets (as detected via control word
        sequence number gaps)."
@@ -769,7 +754,6 @@ pwAtmPerfCurrentCellsDropped OBJECT-TYPE
   DESCRIPTION
       "Number of dropped cells."
    ::= { pwAtmPerfCurrentEntry 6 }
-
 pwAtmPerfCurrentCellsReceived OBJECT-TYPE
   SYNTAX        PerfCurrentCount
   MAX-ACCESS    read-only
@@ -818,7 +802,6 @@ pwAtmPerfIntervalEntry OBJECT-TYPE
 
 PwAtmPerfIntervalEntry ::= SEQUENCE {
      pwAtmPerfIntervalNumber         Unsigned32,
-
      pwAtmPerfIntervalValidData      TruthValue,
      pwAtmPerfIntervalDuration       Unsigned32,
      pwAtmPerfIntervalMissingPkts    PerfIntervalCount,
@@ -866,7 +849,6 @@ pwAtmPerfIntervalDuration OBJECT-TYPE
       normal value.  Therefore, this actual interval value
       is provided."
    ::= { pwAtmPerfIntervalEntry 3 }
-
 pwAtmPerfIntervalMissingPkts OBJECT-TYPE
   SYNTAX        PerfIntervalCount
   MAX-ACCESS    read-only
@@ -915,7 +897,6 @@ pwAtmPerfIntervalCellsXmit OBJECT-TYPE
 pwAtmPerfIntervalCellsDropped OBJECT-TYPE
   SYNTAX        PerfIntervalCount
   MAX-ACCESS    read-only
-
   STATUS        current
   DESCRIPTION
       "Number of dropped cells."
@@ -964,7 +945,6 @@ pwAtmPerf1DayIntervalEntry OBJECT-TYPE
      ::= { pwAtmPerf1DayIntervalTable 1 }
 
 PwAtmPerf1DayIntervalEntry ::= SEQUENCE {
-
      pwAtmPerf1DayIntervalNumber          Unsigned32,
      pwAtmPerf1DayIntervalValidData       TruthValue,
      pwAtmPerf1DayIntervalDuration        Unsigned32,
@@ -1013,7 +993,6 @@ pwAtmPerf1DayIntervalMissingPkts OBJECT-TYPE
   SYNTAX        Counter32
   MAX-ACCESS    read-only
   STATUS        current
-
   DESCRIPTION
     "Number of missing packets (as detected via control word
      sequence number gaps)."
@@ -1062,7 +1041,6 @@ pwAtmPerf1DayIntervalCellsDropped OBJECT-TYPE
   DESCRIPTION
       "Number of dropped cells."
    ::= { pwAtmPerf1DayIntervalEntry 9 }
-
 pwAtmPerf1DayIntervalCellsReceived OBJECT-TYPE
   SYNTAX        Counter32
   MAX-ACCESS    read-only
@@ -1111,7 +1089,6 @@ pwAtmPerf1DayIntervalUnknownCells OBJECT-TYPE
                     the Nto1 table."
 
        GROUP        pwAtmOutboundNto1Group
-
        DESCRIPTION "This group is mandatory only for implementations
                     that support the ATM PW N:1 and transparent mode."
 
@@ -1160,7 +1137,6 @@ pwAtmPerf1DayIntervalUnknownCells OBJECT-TYPE
              pwAtmPerf1DayIntervalMissingPkts,
              pwAtmPerf1DayIntervalPktsReOrder,
              pwAtmPerf1DayIntervalPktsMisOrder,
-
              pwAtmPerf1DayIntervalPktsTimeout,
              pwAtmPerf1DayIntervalCellsXmit,
              pwAtmPerf1DayIntervalCellsDropped,
@@ -1209,7 +1185,6 @@ pwAtmPerf1DayIntervalUnknownCells OBJECT-TYPE
           "Collection of objects for N:1, 1:1, or transparent
           ATM PW outbound configuration."
     ::= { pwAtmGroups 9 }
-
     pwAtmInboundNto1Group OBJECT-GROUP
     OBJECTS {pwAtmInboundNto1RowStatus,
              pwAtmInboundNto1TrafficParamDescr,

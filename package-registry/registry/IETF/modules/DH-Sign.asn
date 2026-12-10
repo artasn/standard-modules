@@ -36,7 +36,6 @@ IMPORTS
    }
 
    id-alg-dh-pop OBJECT IDENTIFIER ::= { id-pkix id-alg(6) 4 }
-
    id-dhPop-static-sha1-hmac-sha1 OBJECT IDENTIFIER ::=
         id-dh-sig-hmac-sha1
 

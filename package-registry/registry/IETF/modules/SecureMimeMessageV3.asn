@@ -43,7 +43,6 @@ SMIMEEncryptionKeyPreference ::= CHOICE {
    receipentKeyId          [1] RecipientKeyIdentifier,
    subjectAltKeyIdentifier [2] SubjectKeyIdentifier
 }
-
 -- The Content Encryption Algorithms defined for SMIME are:
 
 -- Triple-DES is the manditory algorithm with CBCParameter being the
@@ -92,7 +91,6 @@ RC2-CBC-parameter ::=  SEQUENCE {
 --    {iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-1(1)
 -- 1}
 --
-
 -- rsa OBJECT IDENTIFIER ::=
 --    {joint-iso-ccitt(2) ds(5) algorithm(8) encryptionAlgorithm(1) 1}
 --

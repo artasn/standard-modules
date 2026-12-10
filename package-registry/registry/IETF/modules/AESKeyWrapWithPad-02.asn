@@ -40,7 +40,6 @@ SMimeCaps SMIME-CAPS ::= {
 aes OBJECT IDENTIFIER ::= {
   joint-iso-itu-t(2) country(16) us(840) organization(1)
   gov(101) csor(3) nistAlgorithms(4) 1 }
-
 -- Content Encryption Algorithms
 
 cea-aes128-wrap-pad CONTENT-ENCRYPTION ::= {

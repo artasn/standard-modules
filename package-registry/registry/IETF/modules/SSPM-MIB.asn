@@ -19,7 +19,6 @@ SSPM-MIB DEFINITIONS ::= BEGIN
 
        InetAddressType, InetAddress
                                    FROM INET-ADDRESS-MIB  --[RFC3291]
-
        InterfaceIndexOrZero
                                    FROM IF-MIB  --[RFC2863]
 
@@ -67,7 +66,6 @@ sspmMIBConformance   OBJECT IDENTIFIER ::= { sspmMIB 3 }
 --
 -- Textual Conventions
 --
-
 SspmMicroSeconds ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "d"
     STATUS current
@@ -116,7 +114,6 @@ sspmGeneral           OBJECT IDENTIFIER ::= { sspmMIBObjects 1 }
 sspmGeneralClockResolution OBJECT-TYPE
     SYNTAX      SspmMicroSeconds
     MAX-ACCESS  read-only
-
     STATUS      current
     -- UNITS       Microseconds
     DESCRIPTION
@@ -165,7 +162,6 @@ sspmGeneralMinFrequency OBJECT-TYPE
 --
 -- sspmCapabilities
 --
-
 -- Describes the capabilities of the SSPM device.
 --
 sspmCapabilitiesTable OBJECT-TYPE
@@ -214,7 +210,6 @@ sspmSource           OBJECT IDENTIFIER ::= { sspmMIBObjects 2 }
 --
 -- sspmSourceProfileTable
 -- Defines template profiles for measurements.
-
 --
 sspmSourceProfileTable OBJECT-TYPE
     SYNTAX       SEQUENCE OF SspmSourceProfileEntry
@@ -263,7 +258,6 @@ sspmSourceProfileInstance OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "An arbitrary index."
-
      ::= { sspmSourceProfileEntry 1 }
 
 sspmSourceProfileType OBJECT-TYPE
@@ -311,7 +305,6 @@ sspmSourceProfilePacketFillType OBJECT-TYPE
          'random' indicates that the packet contains random
          data patterns.  This is probe and implementation
          dependent.
-
          'pattern' indicates that the pattern defined in the
          sspmSourceProfilePacketFillValue attribute is used to
          fill the packet.
@@ -359,7 +352,6 @@ sspmSourceProfileTOS OBJECT-TYPE
         value of this object defaults to zero if not set."
     DEFVAL { 0 }
     ::= { sspmSourceProfileEntry 6 }
-
 sspmSourceProfileFlowLabel OBJECT-TYPE
     SYNTAX      Integer32 (0..1048575) -- 20-bit range (0 to 0xfffff)
     MAX-ACCESS  read-create
@@ -408,7 +400,6 @@ sspmSourceProfileLooseSrcRteLen OBJECT-TYPE
          This attribute specifies the length of data to
          be copied from the sspmSourceProfileLooseSrcRteFill
          into the route data fields of the loose source route
-
          options in the IPv4 or IPv6 headers."
     ::= { sspmSourceProfileEntry 9 }
 
@@ -457,7 +448,6 @@ sspmSourceProfileUsername OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "An optional username used by the application protocol."
     ::= { sspmSourceProfileEntry 13 }
 
@@ -506,7 +496,6 @@ sspmSourceProfileStatus OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "Status of this profile.
 
         An entry may not exist in the active state unless all
@@ -555,7 +544,6 @@ SspmSourceControlEntry ::= SEQUENCE {
     sspmSourceControlOwner             OwnerString,
     sspmSourceControlStorageType       StorageType,
     sspmSourceControlStatus            RowStatus
-
 }
 
 sspmSourceControlInstance OBJECT-TYPE
@@ -603,7 +591,6 @@ sspmSourceControlDestAddr OBJECT-TYPE
         "The Internet address for the destination.  The formatting
         of this object is controlled by the
         sspmSourceControlDestAddrType object above.
-
         When this object contains a DNS name, then the name is
         resolved to an address each time measurement is to be made.
         Further, the agent should not cache this address,
@@ -652,7 +639,6 @@ sspmSourceControlSamplingDist OBJECT-TYPE
 sspmSourceControlFrequency OBJECT-TYPE
     SYNTAX      SspmMicroSeconds
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
         "The inverse of this value is the rate at which packets
@@ -701,7 +687,6 @@ sspmSourceControlStorageType OBJECT-TYPE
 sspmSourceControlStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
         "Status of this source control entry.
@@ -750,7 +735,6 @@ SspmSinkEntry ::= SEQUENCE {
     sspmSinkType                           AppLocalIndex,
     sspmSinkSourceAddressType              InetAddressType,
     sspmSinkSourceAddress                  InetAddress,
-
     sspmSinkExpectedRate                   SspmMicroSeconds,
     sspmSinkEnable                         TruthValue,
     sspmSinkExpectedFirstSequenceNum       Unsigned32,
@@ -799,7 +783,6 @@ sspmSinkSourceAddressType OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The type of Internet address of the source."
-
     ::= { sspmSinkEntry 3 }
 
 sspmSinkSourceAddress OBJECT-TYPE
@@ -848,7 +831,6 @@ sspmSinkExpectedFirstSequenceNum OBJECT-TYPE
 sspmSinkLastSequenceNumber OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The last sequence number received."
@@ -897,7 +879,6 @@ sspmSinkStatus OBJECT-TYPE
 --
 sspmCompliances OBJECT IDENTIFIER ::= { sspmMIBConformance 1 }
 sspmGroups      OBJECT IDENTIFIER ::= { sspmMIBConformance 2 }
-
 -- Compliance Statements
 sspmGeneralCompliance MODULE-COMPLIANCE
   STATUS current
@@ -946,7 +927,6 @@ sspmSourceFullCompliance MODULE-COMPLIANCE
 --
 sspmSinkFullCompliance MODULE-COMPLIANCE
   STATUS current
-
   DESCRIPTION
     "A sink-only compliance.  Use this compliance when implementing a
      sink-only device.  This is useful for devices to receive one-way
@@ -995,7 +975,6 @@ sspmSourceGroup OBJECT-GROUP
     sspmSourceControlProfile,
     sspmSourceControlSrc,
     sspmSourceControlDestAddrType,
-
     sspmSourceControlDestAddr,
     sspmSourceControlEnabled,
     sspmSourceControlTimeOut,

@@ -35,7 +35,6 @@ ibcs1 OBJECT IDENTIFIER ::= {
 type1curve OBJECT IDENTIFIER ::= {
    ibcs1 curve-types(1) type1-curve(1)
 }
-
 --
 -- Supporting types
 --
@@ -84,7 +83,6 @@ type1curve OBJECT IDENTIFIER ::= {
 --   csor(3) nistAlgorithm(4) hashAlgs(2) sha384(2)
 -- }
 --
-
 -- SHA-512
 --
 -- id-sha512  OBJECT IDENTIFIER  ::= {
@@ -133,7 +131,6 @@ BFPrivateKeyBlock ::= SEQUENCE {
    version     INTEGER { v2(2) },
    privateKey  FpPoint
 }
-
 --
 -- A BF master secret is an integer.
 -- The only version supported is version 2.
@@ -180,7 +177,6 @@ BB1PublicParameters ::= SEQUENCE {
    v           FpPoint,
    hashfcn     OBJECT IDENTIFIER
 }
-
 --
 -- BB1 master secret block
 -- The only version supported is version 2.

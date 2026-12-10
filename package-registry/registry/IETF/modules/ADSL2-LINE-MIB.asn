@@ -46,7 +46,6 @@ IMPORTS
    Adsl2LastTransmittedState,
    Adsl2LineStatus,
    Adsl2ChAtmStatus,
-
    Adsl2ChPtmStatus
           FROM   ADSL2-LINE-TC-MIB       -- [This document]
 
@@ -95,7 +94,6 @@ adsl2MIB MODULE-IDENTITY
              Phone:     +61 3 9264 3986
 
              Co-editor: Umberto Bonollo
-
                         NEC Australia
              Postal:    649-655 Springvale Road,
                         Mulgrave, Victoria 3170,
@@ -143,7 +141,6 @@ adsl2MIB MODULE-IDENTITY
         Copyright (C) The Internet Society (2006).  This version of
         this MIB module is part of RFC 4706: see the RFC itself for
         full legal notices."
-
    REVISION "200610040000Z" -- October 4th, 2006
    DESCRIPTION "Initial version, published as RFC 4706."
       ::= { transmission 238 }
@@ -192,7 +189,6 @@ adsl2LineEntry  OBJECT-TYPE
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
-
       "The table adsl2LineTable contains configuration,
       commands, and status parameters of the ADSL2 line"
    INDEX  { ifIndex }
@@ -240,7 +236,6 @@ adsl2LineCnfgTemplate  OBJECT-TYPE
    REFERENCE    "DSL Forum TR-90, paragraph 5.1.1"
    DEFVAL       { "DEFVAL" }
    ::= { adsl2LineEntry 1 }
-
 adsl2LineAlarmCnfgTemplate  OBJECT-TYPE
    SYNTAX      SnmpAdminString (SIZE(1..32))
    MAX-ACCESS  read-write
@@ -289,7 +284,6 @@ adsl2LineCmndConfLdsf  OBJECT-TYPE
        loop diagnostics mode procedures are completed."
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.1.1.8"
    DEFVAL       { inhibit }
-
    ::= { adsl2LineEntry 4 }
 
 adsl2LineCmndConfLdsfFailReason  OBJECT-TYPE
@@ -338,7 +332,6 @@ adsl2LineCmndConfLdsfFailReason  OBJECT-TYPE
           a change in loop conditions applied to the devices under
           test.  The ATUs shall reset any historical information
           used for automode and for shortening G.994.1 handshake
-
           and initialization.
 
           Automode is the case where multiple operation-modes are
@@ -387,7 +380,6 @@ adsl2LineStatusPwrMngState  OBJECT-TYPE
       l3(4)."
    REFERENCE    "ITU-T G.997.1, paragraph 7.5.1.2"
       ::= { adsl2LineEntry 8 }
-
 adsl2LineStatusInitResult  OBJECT-TYPE
    SYNTAX      Adsl2InitResult
    MAX-ACCESS  read-only
@@ -436,7 +428,6 @@ adsl2LineStatusAtuc  OBJECT-TYPE
    SYNTAX      Adsl2LineStatus
    MAX-ACCESS  read-only
    STATUS      current
-
    DESCRIPTION
       "Indicates current state (existing failures) of the ATU-C.
        This is a bit-map of possible conditions."
@@ -485,7 +476,6 @@ adsl2LineStatusSigAttenDs  OBJECT-TYPE
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
-
       "The measured difference in the total power transmitted by the
        ATU-C and the total power received by the ATU-R over all sub-
        carriers during Showtime.  It ranges from 0 to 1270 units of
@@ -534,7 +524,6 @@ adsl2LineStatusSnrMarginDs  OBJECT-TYPE
 
 adsl2LineStatusSnrMarginUs  OBJECT-TYPE
    SYNTAX      Integer32 (-640..630 | 2147483646 | 2147483647)
-
    UNITS       "0.1 dB"
    MAX-ACCESS  read-only
    STATUS      current
@@ -583,7 +572,6 @@ adsl2LineStatusActPsdDs OBJECT-TYPE
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
-
       "Actual Power Spectrum Density (PSD) Downstream.  The average
        downstream transmit PSD over the sub-carriers used for
        downstream.  It ranges from -900 to 0 units of 0.1 dB
@@ -632,7 +620,6 @@ adsl2LineStatusActAtpUs  OBJECT-TYPE
       "Actual Aggregate Transmit Power Upstream.  The total amount of
        transmit power delivered by the ATU-R at the U-R
        reference point, at the instant of measurement.  It ranges
-
        from -310 to 310 units of 0.1 dB (physical values are -31
        to 31 dBm).
        A value of 0x7FFFFFFF (2147483647) indicates the measurement
@@ -681,7 +668,6 @@ Adsl2ChannelStatusEntry  ::=
 adsl2ChStatusUnit  OBJECT-TYPE
    SYNTAX      Adsl2Unit
    MAX-ACCESS  not-accessible
-
    STATUS      current
    DESCRIPTION
       "The termination unit atuc(1) or atur(2)."
@@ -730,7 +716,6 @@ adsl2ChStatusPrevDataRate  OBJECT-TYPE
 adsl2ChStatusActDelay  OBJECT-TYPE
    SYNTAX      Unsigned32(0..8176)
    UNITS       "milliseconds"
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -779,7 +764,6 @@ adsl2ChStatusPtmStatus  OBJECT-TYPE
 ------------------------------------------------
 
 adsl2ScalarSCMaxInterfaces  OBJECT-TYPE
-
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
    STATUS      current
@@ -828,7 +812,6 @@ adsl2SCStatusTable  OBJECT-TYPE
        6.  The maximum number of rows allowable in this table is
            indicated by the scalar attribute
            adsl2ScalarSCMaxInterfaces.
-
            The number of rows available in this table is indicated
            by the scalar attribute adsl2ScalarSCAvailInterfaces.
        7.  The SNMP agent is permitted to create rows in this table
@@ -877,7 +860,6 @@ adsl2SCStatusTable  OBJECT-TYPE
            Step 1. : The manager creates a row in adsl2SCStatusTable
                    : for a particular ADSL2 line.
            Step 2. : The DELT is started on the above-mentioned
-
                    : line by setting the adsl2LineCmndConfLdsf from
                    : inhibit to force.
            Step 3. : The DELT completes, and valid data is
@@ -926,7 +908,6 @@ adsl2SCStatusDirection  OBJECT-TYPE
    SYNTAX      Adsl2Direction
    MAX-ACCESS  not-accessible
    STATUS      current
-
    DESCRIPTION
      "The direction of the sub-carrier is either
      upstream or downstream."
@@ -975,7 +956,6 @@ adsl2SCStatusSnr  OBJECT-TYPE
 
 adsl2SCStatusBitsAlloc  OBJECT-TYPE
    SYNTAX      OCTET STRING  (SIZE(0..256))
-
    UNITS       "bits"
    MAX-ACCESS  read-only
    STATUS      current
@@ -1024,7 +1004,6 @@ adsl2SCStatusTssi  OBJECT-TYPE
      Each breakpoint is a pair of values occupying 3 octets with the
      following structure:
      First 2 octets - Index of the subcarrier used in the context of
-
                       the breakpoint.
      Third octet    - The shaping parameter at the breakpoint.
      Subcarrier index is an unsigned number in the range 1 to either
@@ -1073,7 +1052,6 @@ adsl2SCStatusLinReal  OBJECT-TYPE
      passband or that the attenuation is out of range to be
      represented.  This parameter is only available after a loop
      diagnostic procedure.
-
      Each value in this array is 16 bits wide and is stored in big
      endian format."
    REFERENCE  "ITU-T G.997.1, paragraph 7.5.1.18.2 (HLINpsds)
@@ -1122,7 +1100,6 @@ adsl2SCStatusLogMt  OBJECT-TYPE
      time interval for G.992.3).  This parameter corresponds to 1
      second in loop diagnostic procedure and should be updated in
      initialization"
-
    REFERENCE  "ITU-T G.997.1, paragraph 7.5.1.18.3 (HLOGMTds)
                and paragraph 7.5.1.18.7 (HLOGMTus)"
      ::= { adsl2SCStatusEntry 10 }
@@ -1171,7 +1148,6 @@ adsl2SCStatusQlnMt  OBJECT-TYPE
 adsl2SCStatusQln  OBJECT-TYPE
    SYNTAX      OCTET STRING  (SIZE(0..512))
    UNITS       "dBm/Hz"
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -1220,7 +1196,6 @@ adsl2SCStatusLnAtten  OBJECT-TYPE
        until the row is deleted or a new DELT process is initiated."
    REFERENCE  "ITU-T G.997.1, paragraph 7.5.1.6 (LATNds)
                and paragraph 7.5.1.7 (LATNus)"
-
    ::= { adsl2SCStatusEntry 14 }
 
 adsl2SCStatusSigAtten  OBJECT-TYPE
@@ -1269,7 +1244,6 @@ adsl2SCStatusSnrMargin  OBJECT-TYPE
        SNR Margin measurement is currently unavailable.
        This object reflects the value of the parameter following the
        most recent DELT performed on the associated line.  Once
-
        the DELT process is over, the parameter no longer changes
        until the row is deleted or a new DELT process is initiated."
    REFERENCE  "ITU-T G.997.1, paragraph 7.5.1.10 (SNRMds)
@@ -1318,7 +1292,6 @@ adsl2SCStatusActAtp  OBJECT-TYPE
 adsl2SCStatusRowStatus  OBJECT-TYPE
    SYNTAX      RowStatus
    MAX-ACCESS  read-create
-
    STATUS      current
    DESCRIPTION
       "Row Status.  The manager may create and delete rows
@@ -1367,7 +1340,6 @@ adsl2LInvUnit  OBJECT-TYPE
    STATUS      current
    DESCRIPTION
       "The termination unit atuc(1) or atur(2)."
-
    ::= { adsl2LineInventoryEntry 1 }
 
 adsl2LInvG994VendorId  OBJECT-TYPE
@@ -1416,7 +1388,6 @@ adsl2LInvSerialNumber  OBJECT-TYPE
       "The ATU serial number (vendor-specific information) as
        inserted in the Overhead Messages (both ATUs for G.992.3 and
        G.992.4) or in the Embedded Operations Channel (only ATU-R in
-
        G.992.1 and G.992.2).  It is vendor-specific information.  It
        consists of up to 32 ASCII characters."
    REFERENCE    "ITU-T G.997.1, paragraph 7.4"
@@ -1465,7 +1436,6 @@ adsl2LineConfTemplateTable  OBJECT-TYPE
    ::= { adsl2ProfileLine 1 }
 
 adsl2LineConfTemplateEntry  OBJECT-TYPE
-
    SYNTAX      Adsl2LineConfTemplateEntry
    MAX-ACCESS  not-accessible
    STATUS      current
@@ -1514,7 +1484,6 @@ adsl2LConfTempLineProfile  OBJECT-TYPE
       "The value of this object identifies the row in the ADSL2 Line
        Configuration Profile Table, (adsl2LineConfProfTable),
        which applies for this ADSL2 line."
-
    REFERENCE    "DSL Forum TR-90, paragraph 5.1.4"
    DEFVAL       { "DEFVAL" }
    ::= { adsl2LineConfTemplateEntry 2 }
@@ -1563,7 +1532,6 @@ adsl2LConfTempChan1RaRatioUs  OBJECT-TYPE
        adaptation on Upstream.  The ratio refers to the available
        data rate in excess of the Minimum Data Rate, summed over all
        bearer channels.  Also, the
-
        100 - adsl2LConfTempChan1RaRatioUs is the ratio of excess
        data rate to be assigned to all other bearer channels on
        Upstream direction.  The sum of rate adaptation ratios over
@@ -1612,7 +1580,6 @@ adsl2LConfTempChan2RaRatioDs  OBJECT-TYPE
 adsl2LConfTempChan2RaRatioUs  OBJECT-TYPE
    SYNTAX      Unsigned32(0..100)
    UNITS       "percent"
-
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
@@ -1661,7 +1628,6 @@ adsl2LConfTempChan3RaRatioDs  OBJECT-TYPE
        bearer channels.  Also, the 100 -
        adsl2LConfTempChan3RaRatioDs is the ratio of excess data
        rate to be assigned to all other bearer channels on Downstream
-
        direction.  The sum of rate adaptation ratios over all bearers
        on the same direction shall be equal to 100%."
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.2.1"
@@ -1710,7 +1676,6 @@ adsl2LConfTempChan4RaRatioDs  OBJECT-TYPE
    STATUS      current
    DESCRIPTION
       "Rate Adaptation Ratio.  The ratio (in %) that should be taken
-
        into account for the bearer channel #4 when performing rate
        adaptation on Downstream.  The ratio refers to the available
        data rate in excess of the Minimum Data Rate, summed over all
@@ -1758,7 +1723,6 @@ adsl2LConfTempRowStatus  OBJECT-TYPE
       it must first be unreferenced from all associated
       lines."
    ::= { adsl2LineConfTemplateEntry 15 }
-
 ------------------------------------------
 --        adsl2LineConfProfTable        --
 ------------------------------------------
@@ -1807,7 +1771,6 @@ Adsl2LineConfProfEntry  ::=
       adsl2LConfProfTargetSnrmDs         Unsigned32,
       adsl2LConfProfTargetSnrmUs         Unsigned32,
       adsl2LConfProfMaxSnrmDs            Unsigned32,
-
       adsl2LConfProfMaxSnrmUs            Unsigned32,
       adsl2LConfProfMinSnrmDs            Unsigned32,
       adsl2LConfProfMinSnrmUs            Unsigned32,
@@ -1856,7 +1819,6 @@ adsl2LConfProfScMaskUs  OBJECT-TYPE
        bit i (0 <= i < NSCus) is set to '1', the respective
        upstream sub-carrier i is masked, and if set to '0', the
        respective sub-carrier is unmasked.  Note that there
-
        should always be unmasked sub-carriers (i.e., the object
        cannot be all 1's).  Also note that if NSCus <
        64, all bits i (NSCus < i <= 64) should be set to '1'."
@@ -1905,7 +1867,6 @@ adsl2LConfProfRaModeUs  OBJECT-TYPE
       "The mode of operation of a rate-adaptive ATU-R in the transmit
        direction.  The parameter can take three values:
           manual(1),
-
           raInit(2), or
           dynamicRa(3)."
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.1.4.2"
@@ -1954,7 +1915,6 @@ adsl2LConfProfRaUsTimeDs  OBJECT-TYPE
    DESCRIPTION
       "The Downstream Up-Shift Time Interval, to be used when
        adsl2LConfProfRaModeDs is set to dynamicRa.  The interval of
-
        time that the downstream noise margin should stay above the
        Downstream Up-Shift Noise Margin before the ATU-R shall
        attempt to increase the downstream net data rate.  The time
@@ -2003,7 +1963,6 @@ adsl2LConfProfRaDsNrmsUs  OBJECT-TYPE
    STATUS      current
    DESCRIPTION
       "The Upstream Down-Shift Noise Margin value, to be used when
-
        adsl2LConfProfRaModeUs is set to dynamicRa.  If the upstream
        noise margin is below this value and stays below that for more
        than the time specified by the adsl2LConfProfRaDsTimeUs, the
@@ -2052,7 +2011,6 @@ adsl2LConfProfTargetSnrmDs  OBJECT-TYPE
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
-
       "The minimum Noise Margin the ATU-R receiver shall achieve,
        relative to the BER requirement for each of the downstream
        bearer channels, to successfully complete initialization.
@@ -2101,7 +2059,6 @@ adsl2LConfProfMaxSnrmUs  OBJECT-TYPE
    STATUS      current
    DESCRIPTION
       "The maximum Noise Margin the ATU-C receiver shall try to
-
        sustain.  If the Noise Margin is above this level, the ATU-C
        shall request that the ATU-R reduce the ATU-R transmit power
        to get a noise margin below this limit (if this functionality
@@ -2149,7 +2106,6 @@ adsl2LConfProfMinSnrmUs  OBJECT-TYPE
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.1.3.6"
    DEFVAL       { 10 }
    ::= { adsl2LineConfProfEntry 20 }
-
 adsl2LConfProfMsgMinUs  OBJECT-TYPE
    SYNTAX      Unsigned32(4000..63000)
    UNITS       "bits/second"
@@ -2198,7 +2154,6 @@ adsl2LConfProfPmMode  OBJECT-TYPE
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
-
       "Power management state Enabling.  Defines the power states the
        ATU-C or ATU-R may autonomously transition to on this line.
        The various bit positions are: allowTransitionsToIdle(0) and
@@ -2247,7 +2202,6 @@ adsl2LConfProfL2Atpr  OBJECT-TYPE
        can be performed at transition of L0 to L2 state or through a
        single Power Trim in the L2 state.
        It ranges from 0 dB to 31 dB."
-
    REFERENCE    "ITU-T G.997.1 (amendment 1), 7.3.1.1.7"
    DEFVAL       { 10 }
    ::= { adsl2LineConfProfEntry 27 }
@@ -2296,7 +2250,6 @@ adsl2LineConfProfModeSpecTable  OBJECT-TYPE
        ADSL2 line configuration profile by ADSL Mode Specific
        parameters.
        A row in this table that has an index of
-
        adsl2LConfProfAdslMode == defMode(1) is called a
        'mandatory' row.
        A row in this table that has an index such that
@@ -2345,7 +2298,6 @@ Adsl2LineConfProfModeSpecEntry  ::=
       adsl2LConfProfMaxNomAtpUs          Unsigned32,
       adsl2LConfProfMaxAggRxPwrUs        Integer32,
       adsl2LConfProfPsdMaskDs            Adsl2PsdMaskDs,
-
       adsl2LConfProfPsdMaskUs            Adsl2PsdMaskUs,
       adsl2LConfProfPsdMaskSelectUs      Unsigned32,
       adsl2LConfProfModeSpecRowStatus    RowStatus
@@ -2394,7 +2346,6 @@ adsl2LConfProfMaxNomPsdUs  OBJECT-TYPE
    ::= { adsl2LineConfProfModeSpecEntry 3 }
 
 adsl2LConfProfMaxNomAtpDs  OBJECT-TYPE
-
    SYNTAX      Unsigned32 (0..255)
    UNITS       "0.1 dBm"
    MAX-ACCESS  read-create
@@ -2443,7 +2394,6 @@ adsl2LConfProfPsdMaskDs   OBJECT-TYPE
    SYNTAX      Adsl2PsdMaskDs
    MAX-ACCESS  read-create
    STATUS      current
-
    DESCRIPTION
      "The downstream PSD mask applicable at the U-C2 reference
       point.
@@ -2492,7 +2442,6 @@ adsl2LConfProfPsdMaskUs   OBJECT-TYPE
      This architecture continues until octets 9-11, which are
      associated with a 4th breakpoint.
      Each subcarrier index is an unsigned number in the range 1 to
-
      NSCus.  Each PSD reduction value is in the range 0 (0dBm/Hz) to
      255 (-127.5dBm/Hz) with steps of 0.5dBm/Hz.  Valid values are
      in the range 0 to 190 (0 to -95dBm/Hz).
@@ -2541,7 +2490,6 @@ adsl2LConfProfModeSpecRowStatus  OBJECT-TYPE
 adsl2ChConfProfileTable  OBJECT-TYPE
    SYNTAX      SEQUENCE  OF  Adsl2ChConfProfileEntry
    MAX-ACCESS  not-accessible
-
    STATUS      current
    DESCRIPTION
       "The table adsl2ChConfProfileTable contains ADSL2 channel
@@ -2590,7 +2538,6 @@ Adsl2ChConfProfileEntry  ::=
 
 adsl2ChConfProfProfileName  OBJECT-TYPE
    SYNTAX      SnmpAdminString (SIZE(1..32))
-
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
@@ -2639,7 +2586,6 @@ adsl2ChConfProfMinResDataRateUs  OBJECT-TYPE
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
-
       "Minimum Reserved Data Rate on Upstream direction.  The minimum
        reserved net data rate for the bearer channel, coded in
        bits/second.  This parameter is used only if the Rate
@@ -2688,7 +2634,6 @@ adsl2ChConfProfMaxDelayDs  OBJECT-TYPE
    UNITS       "milliseconds"
    MAX-ACCESS  read-create
    STATUS      current
-
    DESCRIPTION
       "Maximum Interleave Delay on Downstream direction.  The maximum
        one-way interleaving delay introduced by the PMS-TC on
@@ -2737,7 +2682,6 @@ adsl2ChConfProfMinProtectionDs  OBJECT-TYPE
 adsl2ChConfProfMinProtectionUs  OBJECT-TYPE
    SYNTAX      Adsl2SymbolProtection
    UNITS       "symbols"
-
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
@@ -2786,7 +2730,6 @@ adsl2ChConfProfUsDataRateDs  OBJECT-TYPE
    UNITS       "bits/second"
    MAX-ACCESS  read-create
    STATUS      current
-
    DESCRIPTION
       "Data Rate Threshold Up shift for downstream direction.  An
        'Up-shift rate change' event is triggered when the actual
@@ -2835,7 +2778,6 @@ adsl2ChConfProfDsDataRateUs  OBJECT-TYPE
        upstream data rate is below the data rate at the last entry
        into Showtime, by more than the threshold.  The parameter is
        coded in bits/second."
-
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.2.6"
    ::= { adsl2ChConfProfileEntry 18 }
 
@@ -2883,7 +2825,6 @@ adsl2LineAlarmConfTemplateTable  OBJECT-TYPE
        Entries in this table MUST be maintained in a
        persistent manner."
    ::= { adsl2ProfileAlarmConf 1 }
-
 adsl2LineAlarmConfTemplateEntry  OBJECT-TYPE
    SYNTAX      Adsl2LineAlarmConfTemplateEntry
    MAX-ACCESS  not-accessible
@@ -2932,7 +2873,6 @@ adsl2LAlarmConfTempLineProfile  OBJECT-TYPE
 
 adsl2LAlarmConfTempChan1ConfProfile  OBJECT-TYPE
    SYNTAX      SnmpAdminString (SIZE(1..32))
-
    MAX-ACCESS  read-create
    STATUS      current
    DESCRIPTION
@@ -2981,7 +2921,6 @@ adsl2LAlarmConfTempChan3ConfProfile  OBJECT-TYPE
    ::= { adsl2LineAlarmConfTemplateEntry 5 }
 
 adsl2LAlarmConfTempChan4ConfProfile  OBJECT-TYPE
-
    SYNTAX      SnmpAdminString (SIZE(0..32))
    MAX-ACCESS  read-create
    STATUS      current
@@ -3030,7 +2969,6 @@ adsl2LineAlarmConfProfileTable  OBJECT-TYPE
 
        Entries in this table MUST be maintained in a
        persistent manner."
-
      ::= { adsl2ProfileAlarmConf 2 }
 
 adsl2LineAlarmConfProfileEntry  OBJECT-TYPE
@@ -3079,7 +3017,6 @@ Adsl2LineAlarmConfProfileEntry ::=
 
 adsl2LineAlarmConfProfileName  OBJECT-TYPE
      SYNTAX      SnmpAdminString (SIZE(1..32))
-
      MAX-ACCESS  not-accessible
      STATUS      current
      DESCRIPTION
@@ -3127,7 +3064,6 @@ adsl2LineAlarmConfProfileAtucThresh15MinSes  OBJECT-TYPE
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.1"
    DEFVAL       { 0 }
      ::= { adsl2LineAlarmConfProfileEntry 4 }
-
 adsl2LineAlarmConfProfileAtucThresh15MinLoss  OBJECT-TYPE
      SYNTAX      HCPerfIntervalThreshold
      UNITS       "seconds"
@@ -3176,7 +3112,6 @@ adsl2LineAlarmConfProfileAturThresh15MinEs  OBJECT-TYPE
      MAX-ACCESS  read-create
      STATUS      current
      DESCRIPTION
-
      "A threshold for the adsl2PMLCurr15MEs counter,
      when adsl2PMLCurrUnit is atur(2).
      The value 0 means that no threshold is specified for the
@@ -3225,7 +3160,6 @@ adsl2LineAlarmConfProfileAturThresh15MinUas  OBJECT-TYPE
      associated counter."
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.1"
    DEFVAL       { 0 }
-
      ::= { adsl2LineAlarmConfProfileEntry 11 }
 
 adsl2LineAlarmConfProfileThresh15MinFailedFullInt  OBJECT-TYPE
@@ -3274,7 +3208,6 @@ adsl2LineAlarmConfProfileRowStatus  OBJECT-TYPE
 
 ------------------------------------------------
 --      adsl2ChAlarmConfProfileTable        --
-
 ------------------------------------------------
 
 adsl2ChAlarmConfProfileTable  OBJECT-TYPE
@@ -3322,7 +3255,6 @@ adsl2ChAlarmConfProfileName  OBJECT-TYPE
      DESCRIPTION
      "This object identifies a row in this table."
      ::= { adsl2ChAlarmConfProfileEntry 1 }
-
 adsl2ChAlarmConfProfileAtucThresh15MinCodingViolations OBJECT-TYPE
      SYNTAX      Unsigned32
      MAX-ACCESS  read-create
@@ -3371,7 +3303,6 @@ adsl2ChAlarmConfProfileAturThresh15MinCorrected  OBJECT-TYPE
      counter, when adsl2PMChCurrUnit is atur(2).
      The value 0 means that no threshold is specified for the
      associated counter."
-
    REFERENCE    "ITU-T G.997.1, paragraph 7.3.2"
    DEFVAL       { 0 }
      ::= { adsl2ChAlarmConfProfileEntry 5 }
@@ -3420,7 +3351,6 @@ adsl2PMLineCurrEntry  OBJECT-TYPE
        agent itself is reset or reinitialized."
    INDEX  { ifIndex, adsl2PMLCurrUnit }
    ::= { adsl2PMLineCurrTable 1 }
-
 Adsl2PMLineCurrEntry  ::=
    SEQUENCE {
       adsl2PMLCurrUnit                    Adsl2Unit,
@@ -3469,7 +3399,6 @@ adsl2PMLCurrInvalidIntervals  OBJECT-TYPE
 adsl2PMLCurr15MTimeElapsed  OBJECT-TYPE
    SYNTAX      HCPerfTimeElapsed
    UNITS       "seconds"
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -3518,7 +3447,6 @@ adsl2PMLCurr15MSes  OBJECT-TYPE
           ATU-R: (FEBE summed over all bearer channels) >= 18 OR
                  LOS-FE >= 1 OR RDI >= 1 OR LPR-FE >= 1 .
        This parameter is inhibited during UAS."
-
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.1"
    ::= { adsl2PMLineCurrEntry 7 }
 
@@ -3567,7 +3495,6 @@ adsl2PMLCurr1DayTimeElapsed  OBJECT-TYPE
    SYNTAX      HCPerfTimeElapsed
    UNITS       "seconds"
    MAX-ACCESS  read-only
-
    STATUS      current
    DESCRIPTION
       "Total elapsed seconds since this PM interval began.
@@ -3616,7 +3543,6 @@ adsl2PMLCurr1DaySes  OBJECT-TYPE
                  LOS-FE >= 1 OR RDI >= 1 OR LPR-FE >= 1
        This parameter is inhibited during UAS."
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.1"
-
    ::= { adsl2PMLineCurrEntry 15 }
 
 adsl2PMLCurr1DayLoss  OBJECT-TYPE
@@ -3665,7 +3591,6 @@ adsl2PMLineCurrInitEntry  OBJECT-TYPE
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
-
       "The table adsl2PMLineCurrInitTable contains current
        initialization counters of the ADSL2 line.
        The index of this table consists of an interface index, where
@@ -3714,7 +3639,6 @@ adsl2PMLCurrInit15MFailedFullInits  OBJECT-TYPE
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
    STATUS      current
-
    DESCRIPTION
       "Count of failed full initializations on the line during this
        interval."
@@ -3762,7 +3686,6 @@ adsl2PMLCurrInit1DayFullInits  OBJECT-TYPE
        (successful and failed) during this interval."
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.1"
    ::= { adsl2PMLineCurrInitEntry 7 }
-
 adsl2PMLCurrInit1DayFailedFullInits  OBJECT-TYPE
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
@@ -3811,7 +3734,6 @@ adsl2PMLineHist15MinEntry  OBJECT-TYPE
    SYNTAX      Adsl2PMLineHist15MinEntry
    MAX-ACCESS  not-accessible
    STATUS      current
-
    DESCRIPTION
       "The table adsl2PMLineHist15MinTable contains PM line history
        for 15min intervals of the ADSL2 line.
@@ -3860,7 +3782,6 @@ adsl2PMLHist15MMonitoredTime  OBJECT-TYPE
    DESCRIPTION
       "Total seconds monitored in this interval."
    ::= { adsl2PMLineHist15MinEntry 3 }
-
 adsl2PMLHist15MFecs  OBJECT-TYPE
    SYNTAX      Counter32
    UNITS       "seconds"
@@ -3909,7 +3830,6 @@ adsl2PMLHist15MLoss  OBJECT-TYPE
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
-
       "Count of seconds during this interval where there was LOS (or
        LOS-FE for ATU-R)."
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.1"
@@ -3958,7 +3878,6 @@ adsl2PMLineHist1DayEntry  OBJECT-TYPE
    DESCRIPTION
       "The table adsl2PMLineHist1DayTable contains PM line history
        for 24-hour intervals of the ADSL2 line.
-
        The index of this table consists of an interface index, where
        the interface has an ifType of adsl2plus(238), along with a
        termination unit, and an interval number."
@@ -4007,7 +3926,6 @@ adsl2PMLHist1DMonitoredTime  OBJECT-TYPE
 
 adsl2PMLHist1DFecs  OBJECT-TYPE
    SYNTAX      Counter32
-
    UNITS       "seconds"
    MAX-ACCESS  read-only
    STATUS      current
@@ -4056,7 +3974,6 @@ adsl2PMLHist1DLoss  OBJECT-TYPE
    DESCRIPTION
       "Count of seconds during this interval where there was LOS (or
        LOS-FE for ATU-R)."
-
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.1"
    ::= { adsl2PMLineHist1DayEntry 7 }
 
@@ -4105,7 +4022,6 @@ adsl2PMLineInitHist15MinEntry  OBJECT-TYPE
    STATUS      current
    DESCRIPTION
       "The table adsl2PMLineInitHist15MinTable contains PM line
-
        initialization history for 15 minutes intervals of the ADSL2
        line.
        The index of this table consists of an interface index, where
@@ -4154,7 +4070,6 @@ adsl2PMLHistInit15MFullInits  OBJECT-TYPE
    ::= { adsl2PMLineInitHist15MinEntry 3 }
 
 adsl2PMLHistInit15MFailedFullInits  OBJECT-TYPE
-
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
    STATUS      current
@@ -4203,7 +4118,6 @@ adsl2PMLineInitHist1DayTable       OBJECT-TYPE
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
-
       "The table adsl2PMLineInitHist1DayTable contains PM line
        initialization history for 24-hour intervals of the ADSL2
        line."
@@ -4251,7 +4165,6 @@ adsl2PMLHistinit1DMonitoredTime  OBJECT-TYPE
    DESCRIPTION
       "Total seconds monitored in this interval."
    ::= { adsl2PMLineInitHist1DayEntry 2 }
-
 adsl2PMLHistinit1DFullInits  OBJECT-TYPE
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
@@ -4300,7 +4213,6 @@ adsl2PMLHistinit1DValidInterval  OBJECT-TYPE
       "This variable indicates if the data for this interval is
        valid."
    ::= { adsl2PMLineInitHist1DayEntry 7 }
-
 ---------------------------------------------------
 --          PM channel current counters          --
 ---------------------------------------------------
@@ -4349,7 +4261,6 @@ adsl2PMChCurrUnit  OBJECT-TYPE
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
-
    "The termination unit."
    ::= { adsl2PMChCurrEntry 1 }
 
@@ -4398,7 +4309,6 @@ adsl2PMChCurr15MCodingViolations  OBJECT-TYPE
 adsl2PMChCurr15MCorrectedBlocks  OBJECT-TYPE
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
-
    STATUS      current
    DESCRIPTION
       "Count of FEC (FFEC for ATU-R) anomalies (corrected code words)
@@ -4447,7 +4357,6 @@ adsl2PMChCurr1DayCodingViolations  OBJECT-TYPE
        channel during the interval.  This parameter is inhibited
        during UAS or SES.  If the CRC is applied over multiple
        channels, then each related CRC-8 (or FEBE) anomaly should
-
        increment each of the counters related to the individual
        channels."
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.2"
@@ -4496,7 +4405,6 @@ adsl2PMChHist15MinEntry  OBJECT-TYPE
             adsl2PMChHist15MUnit,
             adsl2PMChHist15MInterval }
    ::= { adsl2PMChHist15MinTable 1 }
-
 Adsl2PMChHist15MinEntry  ::=
    SEQUENCE {
       adsl2PMChHist15MUnit                     Adsl2Unit,
@@ -4545,7 +4453,6 @@ adsl2PMChHist15MCodingViolations  OBJECT-TYPE
        channels."
    REFERENCE    "ITU-T G.997.1, paragraph 7.2.2"
    ::= { adsl2PMChHist15MinEntry 4 }
-
 adsl2PMChHist15MCorrectedBlocks  OBJECT-TYPE
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
@@ -4594,7 +4501,6 @@ adsl2PMChHist1DEntry  OBJECT-TYPE
        the interface has an ifType value that is applicable
        for a DSL channel, along with a termination unit, and the
        interval number."
-
    INDEX  { ifIndex,
             adsl2PMChHist1DUnit,
             adsl2PMChHist1DInterval }
@@ -4643,7 +4549,6 @@ adsl2PMChHist1DCodingViolations  OBJECT-TYPE
       "Count of CRC-8 (FEBE for ATU-R) anomalies occurring in the
        channel during the interval.  This parameter is inhibited
        during UAS or SES.  If the CRC is applied over multiple
-
        channels, then each related CRC-8 (or FEBE) anomaly should
        increment each of the counters related to the individual
        channels."
@@ -4692,7 +4597,6 @@ adsl2LinePerfFECSThreshAtuc NOTIFICATION-TYPE
 adsl2LinePerfFECSThreshAtur NOTIFICATION-TYPE
    OBJECTS
    {
-
    adsl2PMLCurr15MFecs,
    adsl2LineAlarmConfProfileAturThresh15MinFecs
    }
@@ -4741,7 +4645,6 @@ adsl2LinePerfSESThreshAtuc NOTIFICATION-TYPE
 adsl2LinePerfSESThreshAtur NOTIFICATION-TYPE
    OBJECTS
    {
-
    adsl2PMLCurr15MSes,
    adsl2LineAlarmConfProfileAturThresh15MinSes
    }
@@ -4790,7 +4693,6 @@ adsl2LinePerfUASThreshAtuc NOTIFICATION-TYPE
 adsl2LinePerfUASThreshAtur NOTIFICATION-TYPE
    OBJECTS
    {
-
    adsl2PMLCurr15MUas,
    adsl2LineAlarmConfProfileAturThresh15MinUas
    }
@@ -4839,7 +4741,6 @@ adsl2LinePerfCorrectedThreshAtuc NOTIFICATION-TYPE
 
 adsl2LinePerfCorrectedThreshAtur NOTIFICATION-TYPE
    OBJECTS
-
    {
    adsl2PMChCurr15MCorrectedBlocks,
    adsl2ChAlarmConfProfileAturThresh15MinCorrected
@@ -4887,7 +4788,6 @@ adsl2LineStatusChangeAtuc NOTIFICATION-TYPE
      "This notification indicates that a status change is
       detected for the referred ATU-C."
    ::= { adsl2Notifications 17 }
-
 adsl2LineStatusChangeAtur NOTIFICATION-TYPE
    OBJECTS
    {
@@ -4936,7 +4836,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
    GROUP  adsl2ChannelStatusAtmGroup
       DESCRIPTION
         "The group of status objects required when the data path
-
         is ATM."
 
    GROUP  adsl2ChannelStatusPtmGroup
@@ -4985,7 +4884,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
         interval's short initializations."
 
    GROUP  adsl2PMLineInitHist1DayShortGroup
-
       DESCRIPTION
         "The group of PM counters for the previous 24-hour
         interval's short initializations."
@@ -5034,7 +4932,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2LineStatusActPsdDs,
           adsl2LineStatusActPsdUs,
           adsl2LineStatusActAtpDs,
-
           adsl2LineStatusActAtpUs
           }
       STATUS     current
@@ -5083,7 +4980,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           {
           adsl2SCStatusMtime,
           adsl2SCStatusSnr,
-
           adsl2SCStatusBitsAlloc,
           adsl2SCStatusGainAlloc,
           adsl2SCStatusTssi,
@@ -5132,7 +5028,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2LConfTempChan2ConfProfile,
           adsl2LConfTempChan2RaRatioDs,
           adsl2LConfTempChan2RaRatioUs,
-
           adsl2LConfTempChan3ConfProfile,
           adsl2LConfTempChan3RaRatioDs,
           adsl2LConfTempChan3RaRatioUs,
@@ -5181,7 +5076,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2LConfProfRaUsTimeDs,
           adsl2LConfProfRaUsTimeUs,
           adsl2LConfProfRaDsNrmsDs,
-
           adsl2LConfProfRaDsNrmsUs,
           adsl2LConfProfRaDsTimeDs,
           adsl2LConfProfRaDsTimeUs
@@ -5230,7 +5124,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2ChConfProfMinDataRateUs,
           adsl2ChConfProfMaxDataRateDs,
           adsl2ChConfProfMaxDataRateUs,
-
           adsl2ChConfProfMinDataRateLowPwrDs,
           adsl2ChConfProfMaxDelayDs,
           adsl2ChConfProfMaxDelayUs,
@@ -5279,7 +5172,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2LAlarmConfTempLineProfile,
           adsl2LAlarmConfTempChan1ConfProfile,
           adsl2LAlarmConfTempChan2ConfProfile,
-
           adsl2LAlarmConfTempChan3ConfProfile,
           adsl2LAlarmConfTempChan4ConfProfile,
           adsl2LAlarmConfTempRowStatus
@@ -5328,7 +5220,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
 
    adsl2PMLineCurrGroup OBJECT-GROUP
       OBJECTS
-
           {
           adsl2PMLCurrValidIntervals,
           adsl2PMLCurrInvalidIntervals,
@@ -5377,7 +5268,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2PMLCurrInit1DayShortInits,
           adsl2PMLCurrInit1DayFailedShortInits
           }
-
       STATUS     current
       DESCRIPTION
         "The group of objects that report the short
@@ -5426,7 +5316,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
           adsl2PMLHistInit15MFailedFullInits,
           adsl2PMLHistInit15MValidInterval
           }
-
       STATUS     current
       DESCRIPTION
         "The group of PM counters for the previous 15-minute
@@ -5475,7 +5364,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
       OBJECTS
           {
           adsl2PMChCurrValidIntervals,
-
           adsl2PMChCurrInvalidIntervals,
           adsl2PMChCurr15MTimeElapsed,
           adsl2PMChCurr15MCodingViolations,
@@ -5524,7 +5412,6 @@ adsl2LineStatusChangeAtur NOTIFICATION-TYPE
       OBJECTS
           {
           adsl2ScalarSCMaxInterfaces,
-
           adsl2ScalarSCAvailInterfaces
           }
       STATUS     current

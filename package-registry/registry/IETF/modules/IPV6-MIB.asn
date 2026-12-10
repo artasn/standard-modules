@@ -42,7 +42,6 @@
 
         Copyright (c) 2017 IETF Trust and the persons identified
         as authors of the code. All rights reserved.
-
         Redistribution and use in source and binary forms, with or
         without modification, is permitted pursuant to, and subject
         to the license terms contained in, the Simplified BSD License
@@ -89,7 +88,6 @@
 
         This object is obsoleted by IP-MIB::ipv6IpForwarding."
       ::= { ipv6MIBObjects 1 }
-
  ipv6DefaultHopLimit OBJECT-TYPE
      SYNTAX      INTEGER(0..255)
      MAX-ACCESS  read-write
@@ -138,7 +136,6 @@ ipv6IfTableLastChange OBJECT-TYPE
 ipv6IfTable OBJECT-TYPE
      SYNTAX     SEQUENCE OF Ipv6IfEntry
      MAX-ACCESS not-accessible
-
      STATUS     obsolete
      DESCRIPTION
        "The IPv6 Interfaces table contains information
@@ -187,7 +184,6 @@ ipv6IfTable OBJECT-TYPE
         the particular IPv6 interface.
 
         This object is obsoleted.  In the IP-MIB,
-
         interfaces are simply identified by IfIndex."
      ::= { ipv6IfEntry 1 }
 
@@ -236,7 +232,6 @@ ipv6IfTable OBJECT-TYPE
       "The size of the largest IPv6 packet which can be
       sent/received on the interface, specified in
       octets.
-
       This object is obsolete.  The value of IF-MIB::ifMtu
       for the corresponding value of ifIndex represents the
       MTU of the interface."
@@ -284,7 +279,6 @@ ipv6IfTable OBJECT-TYPE
        of IP-MIB::ipv6InterfaceIdentifier; Interface Identifiers
        that are not an even number of octets are not supported."
      ::= { ipv6IfEntry 7 }
-
  ipv6IfPhysicalAddress OBJECT-TYPE
      SYNTAX      PhysAddress
      MAX-ACCESS  read-only
@@ -333,7 +327,6 @@ ipv6IfOperStatus OBJECT-TYPE
              noIfIdentifier(3), -- no interface identifier
 
                                 -- status can not be
-
                                 -- determined for some
              unknown(4),        -- reason
 
@@ -381,7 +374,6 @@ ipv6IfLastChange OBJECT-TYPE
     ::= { ipv6IfEntry 11 }
 
  --  IPv6 Interface Statistics table
-
  ipv6IfStatsTable OBJECT-TYPE
      SYNTAX     SEQUENCE OF Ipv6IfStatsEntry
      MAX-ACCESS not-accessible
@@ -430,7 +422,6 @@ ipv6IfLastChange OBJECT-TYPE
          ipv6IfStatsOutDiscards
              Counter32,
          ipv6IfStatsOutFragOKs
-
              Counter32,
          ipv6IfStatsOutFragFails
              Counter32,
@@ -479,7 +470,6 @@ ipv6IfLastChange OBJECT-TYPE
      STATUS      obsolete
      DESCRIPTION
        "The number of input datagrams that could not be
-
        forwarded because their size exceeded the link MTU
        of outgoing interface.
 
@@ -528,7 +518,6 @@ ipv6IfLastChange OBJECT-TYPE
         received successfully but discarded because of an
         unknown or unsupported protocol.  This counter is
         incremented at the interface to which these
-
         datagrams were addressed which might not be
         necessarily the input interface for some of
         the datagrams.
@@ -576,7 +565,6 @@ ipv6IfLastChange OBJECT-TYPE
 
       This object is obsoleted by IP-MIB::ipIfStatsHCInDelivers."
      ::= { ipv6IfStatsEntry 9 }
-
  ipv6IfStatsOutForwDatagrams OBJECT-TYPE
      SYNTAX      Counter32
      MAX-ACCESS  read-only
@@ -625,7 +613,6 @@ ipv6IfLastChange OBJECT-TYPE
 
          This object is obsoleted by IP-MIB::ipIfStatsOutDiscards."
      ::= { ipv6IfStatsEntry 12 }
-
  ipv6IfStatsOutFragOKs OBJECT-TYPE
      SYNTAX      Counter32
      MAX-ACCESS  read-only
@@ -674,7 +661,6 @@ ipv6IfLastChange OBJECT-TYPE
          the fragments.
 
          This object is obsoleted by IP-MIB::ipIfStatsReasmReqds."
-
      ::= { ipv6IfStatsEntry 16 }
 
  ipv6IfStatsReasmOKs OBJECT-TYPE
@@ -723,7 +709,6 @@ ipv6IfLastChange OBJECT-TYPE
      ::= { ipv6IfStatsEntry 19 }
 
  ipv6IfStatsOutMcastPkts OBJECT-TYPE
-
      SYNTAX      Counter32
      MAX-ACCESS  read-only
      STATUS      obsolete
@@ -772,7 +757,6 @@ ipv6IfLastChange OBJECT-TYPE
       ipv6AddrPrefixAutonomousFlag       TruthValue,
       ipv6AddrPrefixAdvPreferredLifetime Unsigned32,
       ipv6AddrPrefixAdvValidLifetime     Unsigned32
-
      }
 
  ipv6AddrPrefix OBJECT-TYPE
@@ -821,7 +805,6 @@ ipv6IfLastChange OBJECT-TYPE
        a local interface address.
 
        This object is obsoleted by
-
        IP-MIB::ipAddressPrefixAutonomousFlag."
      ::= { ipv6AddrPrefixEntry 4 }
 
@@ -870,7 +853,6 @@ ipv6IfLastChange OBJECT-TYPE
  -- addressing information.
 
  ipv6AddrTable OBJECT-TYPE
-
     SYNTAX      SEQUENCE OF Ipv6AddrEntry
     MAX-ACCESS  not-accessible
     STATUS      obsolete
@@ -919,7 +901,6 @@ ipv6IfLastChange OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      obsolete
     DESCRIPTION
-
       "The length of the prefix (in bits) associated with
       the IPv6 address of this entry.
 
@@ -968,7 +949,6 @@ ipv6IfLastChange OBJECT-TYPE
      ::= { ipv6AddrEntry 4 }
 
  ipv6AddrStatus OBJECT-TYPE
-
     SYNTAX      INTEGER {
              preferred(1),
              deprecated(2),
@@ -1017,7 +997,6 @@ ipv6IfLastChange OBJECT-TYPE
      STATUS      obsolete
      DESCRIPTION
        "The number of routing entries which were chosen
-
         to be discarded even though they are valid.  One
         possible reason for discarding such an entry could
         be to free-up buffer space for other routing
@@ -1066,7 +1045,6 @@ ipv6IfLastChange OBJECT-TYPE
          ipv6RouteProtocol       INTEGER,
          ipv6RoutePolicy         Integer32,
          ipv6RouteAge            Unsigned32,
-
          ipv6RouteNextHopRDI     Unsigned32,
          ipv6RouteMetric         Unsigned32,
          ipv6RouteWeight         Unsigned32,
@@ -1115,7 +1093,6 @@ ipv6IfLastChange OBJECT-TYPE
 
  ipv6RouteIfIndex OBJECT-TYPE
      SYNTAX     Ipv6IfIndexOrZero
-
      MAX-ACCESS read-only
      STATUS     obsolete
      DESCRIPTION
@@ -1164,7 +1141,6 @@ ipv6IfLastChange OBJECT-TYPE
      }
      MAX-ACCESS read-only
      STATUS     obsolete
-
      DESCRIPTION
         "The type of route.  Note that 'local(3)' refers
         to a route for which the next hop is the final
@@ -1213,7 +1189,6 @@ ipv6IfLastChange OBJECT-TYPE
      SYNTAX     Integer32
      MAX-ACCESS read-only
      STATUS     obsolete
-
      DESCRIPTION
       "The general set of conditions that would cause the
       selection of one multipath route (set of next hops
@@ -1262,7 +1237,6 @@ ipv6IfLastChange OBJECT-TYPE
         This object is obsolete, and it has no replacement.
         The Routing Domain ID concept did not catch on."
      ::= { ipv6RouteEntry 10 }
-
  ipv6RouteMetric OBJECT-TYPE
      SYNTAX     Unsigned32
      MAX-ACCESS read-only
@@ -1310,7 +1284,6 @@ ipv6IfLastChange OBJECT-TYPE
         and any implementation conforming to ASN.1
         and the Basic Encoding Rules must be able to
         generate and recognize this value.
-
         This object is obsoleted, and it has not been replaced."
      ::= { ipv6RouteEntry 13 }
 
@@ -1359,7 +1332,6 @@ ipv6IfLastChange OBJECT-TYPE
 
        This table is obsoleted by IP-MIB::ipNetToPhysicalTable."
      ::= { ipv6MIBObjects 12 }
-
  ipv6NetToMediaEntry OBJECT-TYPE
      SYNTAX     Ipv6NetToMediaEntry
      MAX-ACCESS not-accessible
@@ -1408,7 +1380,6 @@ ipv6IfLastChange OBJECT-TYPE
 
        This object is obsoleted by IP-MIB::ipNetToPhysicalPhysAddress."
      ::= { ipv6NetToMediaEntry 2 }
-
  ipv6NetToMediaType OBJECT-TYPE
      SYNTAX     INTEGER {
                  other(1),    -- none of the following
@@ -1457,7 +1428,6 @@ ipv6IfNetToMediaState OBJECT-TYPE
 
         This object is obsoleted by IP-MIB::ipNetToPhysicalState."
     ::= { ipv6NetToMediaEntry 4 }
-
 ipv6IfNetToMediaLastUpdated OBJECT-TYPE
     SYNTAX      TimeStamp
     MAX-ACCESS  read-only
@@ -1506,7 +1476,6 @@ ipv6Notifications      OBJECT IDENTIFIER
      ::= { ipv6MIB 2 }
 ipv6NotificationPrefix OBJECT IDENTIFIER
      ::= { ipv6Notifications 0 }
-
 ipv6IfStateChange NOTIFICATION-TYPE
      OBJECTS {
               ipv6IfDescr,
@@ -1555,7 +1524,6 @@ ipv6Compliance MODULE-COMPLIANCE
                "An agent is not required to provide write
                 access to this object"
           OBJECT    ipv6IfDescr
-
             MIN-ACCESS  read-only
             DESCRIPTION
                "An agent is not required to provide write
@@ -1604,7 +1572,6 @@ ipv6GeneralGroup OBJECT-GROUP
               ipv6IfOperStatus,
               ipv6IfLastChange,
               ipv6IfStatsInReceives,
-
               ipv6IfStatsInHdrErrors,
               ipv6IfStatsInTooBigErrors,
               ipv6IfStatsInNoRoutes,
@@ -1653,7 +1620,6 @@ ipv6GeneralGroup OBJECT-GROUP
     STATUS    obsolete
     DESCRIPTION
          "The IPv6 group of objects providing for basic
-
           management of IPv6 entities.
 
           This group is obsoleted by various groups in

@@ -22,7 +22,6 @@ IMPORTS
                { pppSecurityProtocols 1 }
      pppSecurityChapMD5Protocol OBJECT IDENTIFIER ::=
                { pppSecurityProtocols 2 }
-
 -- PPP Security Group
 -- Implementation of this group is optional.
 
@@ -71,7 +70,6 @@ pppSecurityConfigLink   OBJECT-TYPE
      STATUS    mandatory
      DESCRIPTION
                "The value of ifIndex that identifies the entry
-
                in the interface table that is associated with
                the local PPP entity's link for which this
                particular security algorithm shall be
@@ -120,7 +118,6 @@ pppSecurityConfigStatus   OBJECT-TYPE
                "Setting this object to the value invalid(1)
                has the effect of invalidating the
                corresponding entry in the
-
                pppSecurityConfigTable. It is an
                implementation-specific matter as to whether
                the agent removes an invalidated entry from the
@@ -168,7 +165,6 @@ pppSecuritySecretsEntry   OBJECT-TYPE
      INDEX     { pppSecuritySecretsLink,
                pppSecuritySecretsIdIndex }
      ::= { pppSecuritySecretsTable 1 }
-
 PppSecuritySecretsEntry ::= SEQUENCE {
      pppSecuritySecretsLink
           INTEGER,
@@ -217,7 +213,6 @@ pppSecuritySecretsDirection   OBJECT-TYPE
                remote-to-local(2)
           }
      ACCESS    read-write
-
      STATUS    mandatory
      DESCRIPTION
                "This object defines the direction in which a
@@ -266,7 +261,6 @@ pppSecuritySecretsSecret   OBJECT-TYPE
      SYNTAX    OCTET STRING (SIZE(0..255))
      ACCESS    read-write
      STATUS    mandatory
-
      DESCRIPTION
                "The secret of the ID/Secret pair.  The actual
                format, semantics, and use of

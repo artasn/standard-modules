@@ -37,7 +37,6 @@ aes OBJECT IDENTIFIER ::= { joint-iso-itu-t(2) country(16) us(840)
 cea-aes128-CCM CONTENT-ENCRYPTION ::= {
         IDENTIFIER id-aes128-CCM
         PARAMS TYPE CCMParameters ARE required
-
         SMIME-CAPS { IDENTIFIED BY id-aes128-CCM }
 }
 id-aes128-CCM OBJECT IDENTIFIER ::= { aes 7 }
@@ -86,7 +85,6 @@ CCMParameters ::= SEQUENCE {
 AES-CCM-ICVlen ::= INTEGER (4 | 6 | 8 | 10 | 12 | 14 | 16)
 
 GCMParameters ::= SEQUENCE {
-
     aes-nonce        OCTET STRING, -- recommended size is 12 octets
     aes-ICVlen       AES-GCM-ICVlen DEFAULT 12 }
 

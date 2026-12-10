@@ -36,7 +36,6 @@ identTable OBJECT-TYPE
             connections on a managed system.  The
             corresponding instance of tcpConnState (defined in
             MIB-II) indicates the state of a particular
-
             connection."
         ::= { identInfo 1 }
 
@@ -85,7 +84,6 @@ identOpSys OBJECT-TYPE
             In addition to identifying an operating system,
             each assignment made for this purpose also
             (implicitly) identifies the textual format and
-
             maximum size of the corresponding identUserid and
             identMisc objects.
 

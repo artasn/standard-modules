@@ -7,7 +7,6 @@ DEFINITIONS EXPLICIT TAGS ::=
 BEGIN
 
 -- EXPORTS ALL --
-
 IMPORTS
 
 informationFramework, certificateExtensions, selectedAttributeTypes,
@@ -55,7 +54,6 @@ id-pda-countryOfResidence   AttributeType ::= { id-pda 5 }
 
 id-pe-biometricInfo         OBJECT IDENTIFIER ::= { id-pe 2 }
 id-pe-qcStatements          OBJECT IDENTIFIER ::= { id-pe 3 }
-
 -- QC statements
 
 id-qcs-pkixQCSyntax-v1      OBJECT IDENTIFIER ::= { id-qcs 1 }
@@ -104,7 +102,6 @@ BiometricData ::= SEQUENCE {
 
 TypeOfBiometricData ::= CHOICE {
     predefinedBiometricType PredefinedBiometricType,
-
     biometricDataOid        OBJECT IDENTIFIER }
 
 PredefinedBiometricType ::= INTEGER {
@@ -153,7 +150,6 @@ SemanticsInformation ::= SEQUENCE {
     nameRegistrationAuthorities NameRegistrationAuthorities OPTIONAL
     }(WITH COMPONENTS {..., semanticsIdentifier PRESENT}|
       WITH COMPONENTS {..., nameRegistrationAuthorities PRESENT})
-
 NameRegistrationAuthorities ::= SEQUENCE SIZE (1..MAX) OF GeneralName
 
 -- The following information object set is defined to constrain the

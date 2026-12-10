@@ -21,7 +21,6 @@ Certificate, CertificateList
 FROM PKIX1Explicit-2009
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-explicit-02(51)}
-
 GeneralName, KeyIdentifier
 FROM PKIX1Implicit-2009
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
@@ -69,7 +68,6 @@ PKIMessage ::= SEQUENCE {
     protection   [0] PKIProtection OPTIONAL,
     extraCerts   [1] SEQUENCE SIZE (1..MAX) OF CMPCertificate
                   OPTIONAL }
-
 PKIMessages ::= SEQUENCE SIZE (1..MAX) OF PKIMessage
 
 PKIHeader ::= SEQUENCE {
@@ -118,7 +116,6 @@ PKIBody ::= CHOICE {       -- message-specific body elements
     ip       [1]  CertRepMessage,         --Initialization Response
     cr       [2]  CertReqMessages,        --Certification Request
     cp       [3]  CertRepMessage,         --Certification Response
-
     p10cr    [4]  CertificationRequest,   --imported from [PKCS10]
     popdecc  [5]  POPODecKeyChallContent, --pop Challenge
     popdecr  [6]  POPODecKeyRespContent,  --pop Response
@@ -167,7 +164,6 @@ PBMParameter ::= SEQUENCE {
     mac                 AlgorithmIdentifier{MAC-ALGORITHM, {...}}
     -- the MAC AlgId (e.g., DES-MAC, Triple-DES-MAC [PKCS11],
     -- or HMAC [RFC2104, RFC2202])
-
 }
 
 id-DHBasedMac OBJECT IDENTIFIER ::= { iso(1) member-body(2)
@@ -216,7 +212,6 @@ PKIFailureInfo ::= BIT STRING {
     badTime             (3),
     -- messageTime was not sufficiently close to the system time,
     -- as defined by local policy
-
     badCertId           (4),
     -- no certificate could be found matching the provided criteria
     badDataFormat       (5),
@@ -265,7 +260,6 @@ PKIFailureInfo ::= BIT STRING {
     systemUnavail       (24),
     -- the request cannot be handled due to system unavailability
     systemFailure       (25),
-
     -- the request cannot be handled due to system failure
     duplicateCertReq    (26)
     -- certificate cannot be issued because a duplicate
@@ -313,7 +307,6 @@ Challenge ::= SEQUENCE {
     --       - the sender's name (as included in PKIHeader)
     --   }
 }
-
 POPODecKeyRespContent ::= SEQUENCE OF INTEGER
 -- One INTEGER per encryption key certification request (in the
 -- same order as these requests appear in CertReqMessages).  The
@@ -362,7 +355,6 @@ RevDetails ::= SEQUENCE {
     -- the cert. for which revocation is requested
     -- (e.g., for cases in which serialNumber is not available)
     crlEntryDetails     Extensions{{...}}    OPTIONAL
-
     -- requested crlEntryExtensions
 }
 
@@ -411,7 +403,6 @@ SupportedInfoSet INFO-TYPE-AND-VALUE ::= { ... }
 -- Example InfoTypeAndValue contents include, but are not limited
 -- to, the following (uncomment in this ASN.1 module and use as
 -- appropriate for a given environment):
-
 --
 --   id-it-caProtEncCert    OBJECT IDENTIFIER ::= {id-it 1}
 --      CAProtEncCertValue      ::= CMPCertificate
@@ -459,7 +450,6 @@ SupportedInfoSet INFO-TYPE-AND-VALUE ::= { ... }
 -- specific environments.
 
 GenMsgContent ::= SEQUENCE OF InfoTypeAndValue
-
 -- May be sent by EE, RA, or CA (depending on message content).
 -- The OPTIONAL infoValue parameter of InfoTypeAndValue will
 -- typically be omitted for some of the examples given above.

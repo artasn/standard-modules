@@ -38,7 +38,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
         General Discussion: adslmib@ietf.org
         To Subscribe: adslmib-request@ietf.org
         In Body: subscribe your_email_address
-
        Chair: Menachem Dodge
       Postal: ECI Telecom, Ltd.
               30 Hasivim St.
@@ -85,7 +84,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
         GBS-C  - Generic Bonding Sub-layer, CO side
         GBS-R  - Generic Bonding Sub-layer, Remote Terminal (CPE) side
         SNR    - Signal to Noise Ratio
-
      Copyright (c) 2013 IETF Trust and the persons identified as
      authors of the code.  All rights reserved.
 
@@ -134,7 +132,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        The value of this object is a concatenation of zero or more (up
        to 60) octets, where each octet contains an 8-bit
        G9983SvcIndex value, identifying a particular service.
-
        An octet's position reflects the associated service position
        and its priority in the G.Bond/TDIM frame, with the first octet
        being the first service of highest priority.
@@ -183,7 +180,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983PortConfSvcUpDownEnable object.
 
        This object maps to the TR-159 notification nServiceUp."
-
      REFERENCE
        "[TR-159], Section 5.5.5.7"
      ::= { g9983PortNotifications 1 }
@@ -232,7 +228,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "An entry in the G.Bond/TDIM Port Configuration table.
        Each entry represents a G.Bond/TDIM port indexed by the
-
        ifIndex.  Additional configuration parameters are available
        via the gBondPortConfEntry of the GBOND-MIB.
        Note that a G.Bond/TDIM port runs on top of a single or
@@ -280,7 +275,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.4.5; [G.998.3], Appendix II, B-X"
      ::= { g9983PortConfEntry 1 }
-
    g9983PortConfFecWordSize  OBJECT-TYPE
      SYNTAX      Unsigned32 (0|20..255)
      UNITS       "octets"
@@ -328,7 +322,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
        This object maps to the TR-159/G.998.3 attribute
        aFECRedundancySize."
-
      REFERENCE
        "[TR-159], Section 5.5.4.8; [G.998.3], Appendix II, B-XII"
      ::= { g9983PortConfEntry 3 }
@@ -375,7 +368,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
        A value of zero SHALL be returned if the FEC function is
        disabled (via g9983PortConfFecAdminState) or not supported.
-
        Changing of the Interleaver depth MUST be performed when the
        FEC-enabled link is 'down'.  Attempts to change this object MUST
        be rejected if the link is 'up' or initializing or if the FEC
@@ -424,7 +416,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      SYNTAX      TruthValue
      MAX-ACCESS  read-write
      STATUS      current
-
      DESCRIPTION
        "Indicates whether g9983SvcUp and g9983SvcDown
        notifications should be generated for this interface.
@@ -471,7 +462,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983PortCapFecInterleaverTypeSupported INTEGER,
        g9983PortCapFecMaxInterleaverDepth      Unsigned32
      }
-
    g9983PortCapFecSupported  OBJECT-TYPE
      SYNTAX      TruthValue
      MAX-ACCESS  read-only
@@ -520,7 +510,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
        This object maps to the TR-159 attribute
        aFECMaxRedundancySize."
-
      REFERENCE
        "[TR-159], Section 5.5.4.12; [G.998.3], Appendix II, B-XII"
      ::= { g9983PortCapEntry 3 }
@@ -567,7 +556,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.4.14; [G.998.3], Appendix II, B-XIV"
      ::= { g9983PortCapEntry 5 }
-
    g9983PortStatTable OBJECT-TYPE
      SYNTAX      SEQUENCE OF G9983PortStatEntry
      MAX-ACCESS  not-accessible
@@ -616,7 +604,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        A value of 'false' indicates that the FEC function is
        disabled.  A value of 'true' indicates that the FEC function
        is enabled (and supported).
-
        This object maps to the TR-159 attribute aFECOperState."
      REFERENCE
        "[TR-159], Section 5.5.4.6"
@@ -664,7 +651,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.4.1; [G.998.3], Appendix II, B-VII"
      ::= { g9983PortStatEntry 3 }
-
    g9983PortStatCrc6Errors  OBJECT-TYPE
      SYNTAX      Counter32
      MAX-ACCESS  read-only
@@ -713,7 +699,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        port.  This table reflects current actual service configuration,
        set by the g9983PortConfAdminServices object.  The number of
        entries (services) in this table therefore can vary between
-
        0, when no services are configured, and 60, for the maximum
        number of services.
        This table contains live data from the equipment.  As such,
@@ -760,7 +745,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        3 for the third, etc.
 
        This objects maps to the TR-159/G.998.3 attribute aServiceID."
-
      REFERENCE
        "[TR-159], Section 5.5.5.1; [G.998.3], Appendix II, C-I"
      ::= { g9983OperSvcEntry 1 }
@@ -807,7 +791,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        Entries in this table MUST be maintained in a persistent
        manner."
      ::= { g9983Port 5 }
-
    g9983SvcEntry OBJECT-TYPE
      SYNTAX      G9983SvcEntry
      MAX-ACCESS  not-accessible
@@ -856,7 +839,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      SYNTAX      INTEGER {
        ds1(0),
        e1(1),
-
        nxds0(2),
        nxe0(3),
        ds3(4),
@@ -905,7 +887,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "Service size, in octets, per bonding sub-block for a specific
        service identified by g9983SvcIdx.
-
        For TDM (synchronous) services with variable size
        (e.g., fractional DS1/E1), this object represents the number of
        DS0/E0 channels.
@@ -954,7 +935,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
    g9983PortPmCurTable OBJECT-TYPE
      SYNTAX      SEQUENCE OF G9983PortPmCurEntry
      MAX-ACCESS  not-accessible
-
      STATUS      current
      DESCRIPTION
        "This table contains current Performance Monitoring information
@@ -1001,7 +981,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        (re)started recently, in which case the value will be the
        number of complete 15-minute intervals for which there are at
        least some data.
-
        In certain cases, it is possible that some intervals are
        unavailable.  In this case, this object reports the maximum
        interval number for which data is available.
@@ -1050,7 +1029,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "A read-only count of CRC-4 errors (frame header errors) on all
        active pairs in the G.Bond/TDIM port during the current
-
        15-minute performance interval.
        Simultaneous errors on M lines SHOULD be counted M times.
 
@@ -1098,7 +1076,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.4.3"
      ::= { g9983PortPmCurEntry 6}
-
    g9983PortPmCur1DayValidIntervals  OBJECT-TYPE
      SYNTAX      Unsigned32 (0..7)
      MAX-ACCESS  read-only
@@ -1145,7 +1122,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      SYNTAX      HCPerfCurrentCount
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of CRC-4 errors on the G.Bond/TDIM port in
        the current 1-day performance interval.
@@ -1193,7 +1169,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      SYNTAX      G9983PortPm15MinEntry
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
        "An entry in the G.Bond/TDIM Port historical 15-minute PM table.
        Each entry represents Performance Monitoring data for a G.Bond
@@ -1242,7 +1217,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
    g9983PortPm15MinIntervalCrc4s  OBJECT-TYPE
      SYNTAX      HCPerfIntervalCount
-
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
@@ -1290,7 +1264,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        history buckets in its database.  In such a case, this object
        is not required, as only valid history buckets are available
        while invalid history buckets are simply not in the database.
-
        This object partially maps to the TR-159 attribute
        aGroupPerf15MinIntervalValid."
      REFERENCE
@@ -1339,7 +1312,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "Performance data interval number.  1 is the most recent
        previous interval; interval 7 is 7 days ago.
-
        Intervals 2..7 are OPTIONAL.
 
        This object partially maps to the TR-159 attribute
@@ -1387,7 +1359,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
        This object is inhibited during Unavailable Seconds (UAS)."
      ::= { g9983PortPm1DayEntry 4 }
-
    g9983PortPm1DayIntervalCrc8s  OBJECT-TYPE
      SYNTAX      HCPerfIntervalCount
      MAX-ACCESS  read-only
@@ -1436,7 +1407,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
    g9983SvcPmCurEntry OBJECT-TYPE
      SYNTAX      G9983SvcPmCurEntry
-
      MAX-ACCESS  not-accessible
      STATUS      current
      DESCRIPTION
@@ -1485,7 +1455,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      SYNTAX      HCPerfInvalidIntervals
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only number of 15-minute intervals for which the
        performance data was not always available.  The value will
@@ -1532,7 +1501,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      UNITS       "days"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only number of 1-day performance history intervals for
        which the data was collected.  The value of this object will be
@@ -1578,7 +1546,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
      UNITS       "seconds"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of seconds in the current 1-day performance
        interval during which a particular TDIM service was
@@ -1625,7 +1592,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983SvcPm15MinIntervalDowns      HCPerfIntervalCount,
        g9983SvcPm15MinIntervalValid      TruthValue
      }
-
    g9983SvcPm15MinIntervalIndex  OBJECT-TYPE
      SYNTAX      Unsigned32 (1..96)
      MAX-ACCESS  not-accessible
@@ -1674,7 +1640,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        "A read-only object indicating whether or not this history
        bucket contains valid data.  A valid bucket is reported as
        true(1) and an invalid bucket as false(2).
-
        If this history bucket is invalid, the BTU-C MUST NOT produce
        notifications based upon the value of the counters in this
        bucket.
@@ -1723,7 +1688,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983SvcPm1DayIntervalIndex       Unsigned32,
        g9983SvcPm1DayIntervalMoniTime    HCPerfTimeElapsed,
        g9983SvcPm1DayIntervalDowns       HCPerfIntervalCount,
-
        g9983SvcPm1DayIntervalValid       TruthValue
      }
 
@@ -1771,7 +1735,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
 
        This object is inhibited during Unavailable Seconds (UAS)."
      ::= { g9983SvcPm1DayEntry 3 }
-
    g9983SvcPm1DayIntervalValid  OBJECT-TYPE
      SYNTAX      TruthValue
      MAX-ACCESS  read-only
@@ -1817,7 +1780,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983OperSvcState,
        g9983SvcIfIdx,
        g9983SvcType,
-
        g9983SvcSize,
        g9983SvcRowStatus,
        g9983PortStatFltStatus
@@ -1865,7 +1827,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983SvcDown
      }
      STATUS      current
-
      DESCRIPTION
        "This group supports notifications of significant conditions
        associated with G.Bond/TDIM ports."
@@ -1912,7 +1873,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        g9983SvcPm15MinIntervalValid
      }
      STATUS      current
-
      DESCRIPTION
        "A collection of objects supporting OPTIONAL historical
        Performance Monitoring information for G.Bond/TDIM ports, during
@@ -1959,7 +1919,6 @@ G9983-MIB DEFINITIONS ::= BEGIN
        }
 
        GROUP       g9983FecGroup
-
        DESCRIPTION
          "Support for this group is only required for implementations
          supporting the G.Bond/TDIM FEC and Interleaver function."

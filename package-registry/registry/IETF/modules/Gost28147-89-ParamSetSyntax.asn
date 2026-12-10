@@ -22,7 +22,6 @@ BEGIN
               cryptographic-Gost-Useful-Definitions(0) 1 }
         Gost28147-89-UZ,
         Gost28147-89-ParamSet,
-
         id-Gost28147-89-TestParamSet,
         id-Gost28147-89-CryptoPro-A-ParamSet,
         id-Gost28147-89-CryptoPro-B-ParamSet,

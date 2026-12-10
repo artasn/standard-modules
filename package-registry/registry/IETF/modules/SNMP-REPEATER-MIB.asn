@@ -44,7 +44,6 @@ snmpRptrMod MODULE-IDENTITY
             refers to IEEE 802.3/ISO 8802-3 Information
             processing systems - Local area networks -
             Part 3: Carrier sense multiple access with
-
             collision detection (CSMA/CD) access method
             and physical layer specifications (1993).
 
@@ -93,7 +92,6 @@ snmpRptrMod MODULE-IDENTITY
         Examples of implementation might be
         backplane busses in modular hubs, or
         chaining cables in stacks of hubs.
-
         Stack - A scalable system that may include
         managed repeaters, in which modularity is
         achieved by interconnecting a number of
@@ -142,7 +140,6 @@ rptrBasicPackage
   rptrRptrInfo
         OBJECT IDENTIFIER ::= { rptrBasicPackage 1 }
   rptrGroupInfo
-
         OBJECT IDENTIFIER ::= { rptrBasicPackage 2 }
   rptrPortInfo
         OBJECT IDENTIFIER ::= { rptrBasicPackage 3 }
@@ -191,7 +188,6 @@ rptrTopNPackage
 -- In a system containing a single managed repeater,
 -- configuration, status, and control objects for the overall
 -- repeater.
-
 --
 -- The objects contained under the rptrRptrInfo subtree are
 -- intended for backwards compatibility with implementations of
@@ -240,7 +236,6 @@ rptrOperStatus OBJECT-TYPE
                   groupFailure(4),     -- group-related failure
                   portFailure(5),      -- port-related failure
                   generalFailure(6)    -- failure, unspecified type
-
                 }
     MAX-ACCESS  read-only
     STATUS      deprecated
@@ -289,7 +284,6 @@ rptrReset OBJECT-TYPE
     SYNTAX      INTEGER {
                   noReset(1),
                   reset(2)
-
                 }
     MAX-ACCESS  read-write
     STATUS      deprecated
@@ -338,7 +332,6 @@ rptrNonDisruptTest OBJECT-TYPE
     SYNTAX      INTEGER {
                   noSelfTest(1),
                   selfTest(2)
-
                 }
     MAX-ACCESS  read-write
     STATUS      deprecated
@@ -386,7 +379,6 @@ rptrTotalPartitionedPorts OBJECT-TYPE
             rptrPortAdminStatus is enabled(1), and
             rptrPortAutoPartitionState is autoPartitioned(2)."
     ::= { rptrRptrInfo 6 }
-
 -- Basic information at the group level.
 --
 -- Configuration and status objects for each
@@ -435,7 +427,6 @@ rptrGroupIndex OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "This object identifies the group within the
-
             system for which this entry contains
             information."
     REFERENCE
@@ -484,7 +475,6 @@ rptrGroupObjectID OBJECT-TYPE
 rptrGroupOperStatus OBJECT-TYPE
     SYNTAX      INTEGER {
                   other(1),
-
                   operational(2),
                   malfunctioning(3),
                   notPresent(4),
@@ -533,7 +523,6 @@ rptrGroupLastOperStatusChange OBJECT-TYPE
 rptrGroupPortCapacity OBJECT-TYPE
     SYNTAX      Integer32 (1..2147483647)
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "The rptrGroupPortCapacity is the number of ports
@@ -582,7 +571,6 @@ rptrPortEntry OBJECT-TYPE
     DESCRIPTION
             "An entry in the table, containing information
             about a single port."
-
     INDEX    { rptrPortGroupIndex, rptrPortIndex }
     ::= { rptrPortTable 1 }
 
@@ -631,7 +619,6 @@ rptrPortAdminStatus OBJECT-TYPE
     SYNTAX      INTEGER {
                   enabled(1),
                   disabled(2)
-
                 }
     MAX-ACCESS  read-write
     STATUS      current
@@ -680,7 +667,6 @@ rptrPortAutoPartitionState OBJECT-TYPE
             9 and 27 of [IEEE 802.3 Std].  They are not
             differentiated here."
     REFERENCE
-
             "[IEEE 802.3 Mgt], 30.4.3.1.3, aAutoPartitionState."
     ::= { rptrPortEntry 4 }
 
@@ -729,7 +715,6 @@ rptrPortRptrId OBJECT-TYPE
 -- each managed repeater in the system.
 
 rptrInfoTable OBJECT-TYPE
-
     SYNTAX      SEQUENCE OF RptrInfoEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -778,7 +763,6 @@ rptrInfoId OBJECT-TYPE
 rptrInfoRptrType OBJECT-TYPE
     SYNTAX      INTEGER {
                   other(1),                -- undefined or unknown
-
                   tenMb(2),
                   onehundredMbClassI(3),
                   onehundredMbClassII(4)
@@ -827,7 +811,6 @@ rptrInfoReset OBJECT-TYPE
 
             After receiving a request to set this variable to
             reset(2), the agent is allowed to delay the reset
-
             for a short period.  For example, the implementor
             may choose to delay the reset long enough to allow
             the SNMP response to be transmitted.  In any
@@ -876,7 +859,6 @@ rptrInfoLastChange OBJECT-TYPE
             conditions occurred:
               1) agent cold- or warm-started;
               2) this instance of repeater was created
-
                  (such as when a device or module was
                  added to the system);
               3) a change in the value of rptrInfoOperStatus;
@@ -925,7 +907,6 @@ rptrMonitorTransmitCollisions OBJECT-TYPE
             incremented every time the repeater core state
             diagram enters the Jam state as a result of
             Activity(ALL) > 1 (fig 27-2 [IEEE 802.3 Std]).
-
             The approximate minimum time for rollover of this
             counter is 16 hours in a 10Mb/s repeater and 1.6
             hours in a 100Mb/s repeater."
@@ -974,7 +955,6 @@ rptrMonitorGroupEntry OBJECT-TYPE
             included in each sum.
 
             Note:  Group-level counters are
-
             deprecated in this MIB.  It is recommended
             that management applications instead use
             the repeater-level counters contained in
@@ -1023,7 +1003,6 @@ rptrMonitorGroupTotalFrames OBJECT-TYPE
 
             This statistic provides one of the parameters
             necessary for obtaining the packet error rate.
-
             The approximate minimum time for rollover of this
             counter is 80 hours in a 10Mb/s repeater."
     ::= { rptrMonitorGroupEntry 2 }
@@ -1072,7 +1051,6 @@ rptrMonitorPortTable OBJECT-TYPE
     DESCRIPTION
             "Table of performance and error statistics for the
             ports.  The number of entries is the same as that
-
             in the rptrPortTable.
 
             The columnar object rptrMonitorPortLastChange
@@ -1121,7 +1099,6 @@ RptrMonitorPortEntry ::=
         rptrMonitorPortAutoPartitions
             Counter32,
         rptrMonitorPortTotalErrors
-
             Counter32,
         rptrMonitorPortLastChange
             TimeStamp
@@ -1170,7 +1147,6 @@ rptrMonitorPortReadableFrames OBJECT-TYPE
             The approximate minimum time for rollover of this
             counter is 80 hours at 10Mb/s."
     REFERENCE
-
             "[IEEE 802.3 Mgt], 30.4.3.1.4, aReadableFrames."
     ::= { rptrMonitorPortEntry 3 }
 
@@ -1219,7 +1195,6 @@ rptrMonitorPortFCSErrors OBJECT-TYPE
             received on this port with the FCSError signal
             asserted and the FramingError and CollisionEvent
             signals deasserted and whose OctetCount is greater
-
             than or equal to minFrameSize and less than or
             equal to maxFrameSize (Ref: 4.4.2.1, IEEE 802.3
             Std).
@@ -1268,7 +1243,6 @@ rptrMonitorPortFrameTooLongs OBJECT-TYPE
     DESCRIPTION
             "This counter is incremented by one for each frame
             received on this port whose OctetCount is greater
-
             than maxFrameSize (Ref: 4.4.2.1, IEEE 802.3 Std).
             If rptrMonitorPortFrameTooLongs is incremented
             then neither the rptrMonitorPortAlignmentErrors
@@ -1317,7 +1291,6 @@ rptrMonitorPortShortEvents OBJECT-TYPE
             The significance of this attribute is different
             in 10 and 100 Mb/s collision domains.  Clause 9
             repeaters perform fragment extension of short
-
             events which would be counted as runts on the
             interconnect ports of other repeaters.  Clause
             27 repeaters do not perform fragment extension.
@@ -1366,7 +1339,6 @@ rptrMonitorPortRunts OBJECT-TYPE
             associated with large diameter networks a
             percentage of collision fragments may exceed
             ValidPacketMinTime.
-
             A discontinuity may occur in the value
             when the value of object
             rptrMonitorPortLastChange changes.
@@ -1415,7 +1387,6 @@ rptrMonitorPortLateEvents OBJECT-TYPE
             LateEventThreshold.  For a clause 27 repeater
             port, this counter is incremented by one on
             entering the Collision Count Increment state
-
             of the  partition state diagram (fig 27-8)
             while the  ActivityDuration is greater than
             the LateEvent- Threshold.  Such a CarrierEvent
@@ -1464,7 +1435,6 @@ rptrMonitorPortVeryLongEvents OBJECT-TYPE
     ::= { rptrMonitorPortEntry 12 }
 
 rptrMonitorPortDataRateMismatches OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -1513,7 +1483,6 @@ rptrMonitorPortDataRateMismatches OBJECT-TYPE
 rptrMonitorPortAutoPartitions OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "This counter is incremented by one for
@@ -1562,7 +1531,6 @@ rptrMonitorPortTotalErrors OBJECT-TYPE
             object as a means of tracking the health of a port
             provides a considerable optimization of network
             management traffic over the otherwise necessary
-
             retrieval of the summed counters.
 
             Note that rptrMonitorPortRunts is not included
@@ -1611,7 +1579,6 @@ rptrMonitor100PortEntry OBJECT-TYPE
     SYNTAX      RptrMonitor100PortEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
             "An entry in the table, containing performance
             and error statistics for a single 100Mb/s port."
@@ -1660,7 +1627,6 @@ rptrMonitorPortSymbolErrors OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "This counter is incremented by one each time when
-
             valid length packet was received at the port and
             there was at least one occurrence of an invalid
             data symbol. This can increment only once per valid
@@ -1709,7 +1675,6 @@ rptrMonitorPortUpper32Octets OBJECT-TYPE
             A discontinuity may occur in the value
             when the value of object
             rptrMonitorPortLastChange changes."
-
     ::= { rptrMonitor100PortEntry 3 }
 
 rptrMonitorPortHCReadableOctets OBJECT-TYPE
@@ -1758,7 +1723,6 @@ rptrMonitorPortHCReadableOctets OBJECT-TYPE
 
 rptrMonTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF RptrMonEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -1807,7 +1771,6 @@ rptrMonTxCollisions OBJECT-TYPE
 
             For a clause 27 repeater, this counter is
             incremented every time the repeater core state
-
             diagram enters the Jam state as a result of
             Activity(ALL) > 1 (fig 27-2 [IEEE 802.3 Std]).
 
@@ -1856,7 +1819,6 @@ rptrMonTotalErrors OBJECT-TYPE
     ::= { rptrMonEntry 4 }
 
 rptrMonTotalOctets OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -1905,7 +1867,6 @@ rptrMon100Table OBJECT-TYPE
 rptrMon100Entry OBJECT-TYPE
     SYNTAX      RptrMon100Entry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "An entry in the table, containing information
@@ -1954,7 +1915,6 @@ rptrMonUpper32TotalOctets OBJECT-TYPE
             may implement this object across all ports,
             including 10Mb/s.  If this object is implemented,
             it must be according to the definition in the first
-
             paragraph of this description; that is, the value
             of this object MUST be a valid count."
     ::= { rptrMon100Entry 1 }
@@ -2003,7 +1963,6 @@ rptrMonHCTotalOctets OBJECT-TYPE
 -- this function.  Section 4, "Topology Mapping",
 -- contains a description of an algorithm which can
 -- make use of this table, in combination with the
-
 -- forwarding databases of managed bridges/switches
 -- in the network, to map network topology.
 --
@@ -2051,7 +2010,6 @@ rptrAddrSearchTable OBJECT-TYPE
 
                 if (rptrAddrSearchState == single)
                     get (rptrAddrSearchGroup, rptrAddrSearchPort)
-
                 /* release the lock, making sure not to overwrite
                    anyone else's lock */
                 set (rptrAddrSearchLock = lock_value+1,
@@ -2100,7 +2058,6 @@ rptrAddrSearchEntry OBJECT-TYPE
     MAX-ACCESS not-accessible
     STATUS     current
     DESCRIPTION
-
             "An entry containing objects for invoking an address
             search on a repeater."
     INDEX      { rptrInfoId }
@@ -2149,7 +2106,6 @@ rptrAddrSearchAddress OBJECT-TYPE
     MAX-ACCESS read-write
     STATUS     current
     DESCRIPTION
-
             "This object is used to search for a specified MAC
             address.  When this object is set, an address search
             begins.  This automatically sets the corresponding
@@ -2198,7 +2154,6 @@ rptrAddrSearchGroup OBJECT-TYPE
             of rptrAddrSearchAddress has been received.  The
             value of this object is undefined when the
             corresponding instance of rptrAddrSearchState is
-
             equal to 'none' or 'multiple'."
     ::= { rptrAddrSearchEntry 5 }
 
@@ -2247,7 +2202,6 @@ rptrAddrTrackEntry OBJECT-TYPE
     SYNTAX      RptrAddrTrackEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
             "An entry in the table, containing address mapping
             information about a single port."
@@ -2296,7 +2250,6 @@ rptrAddrTrackLastSourceAddress OBJECT-TYPE
     STATUS      deprecated
     DESCRIPTION
             "********* THIS OBJECT IS DEPRECATED **********
-
             This object is the SourceAddress of the last
             readable frame (i.e., counted by
             rptrMonitorPortReadableFrames) received by this
@@ -2345,7 +2298,6 @@ rptrAddrTrackNewLastSrcAddress OBJECT-TYPE
             length zero."
     REFERENCE
             "[IEEE 802.3 Mgt], 30.4.3.1.18, aLastSourceAddress."
-
     ::= { rptrAddrTrackEntry 5 }
 
 rptrAddrTrackCapacity OBJECT-TYPE
@@ -2394,7 +2346,6 @@ rptrExtAddrTrackTable OBJECT-TYPE
 
 rptrExtAddrTrackEntry OBJECT-TYPE
     SYNTAX      RptrExtAddrTrackEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -2442,7 +2393,6 @@ rptrExtAddrTrackSourceAddress OBJECT-TYPE
 
 
 -- The Repeater Top "N" Port Group
-
 -- The Repeater Top N Port group is used to prepare reports that
 -- describe a list of ports ordered by one of the statistics in the
 -- Repeater Monitor Port Table.  The statistic chosen by the
@@ -2491,7 +2441,6 @@ rptrTopNPortControlEntry OBJECT-TYPE
     ::= { rptrTopNPortControlTable 1 }
 
 RptrTopNPortControlEntry ::= SEQUENCE {
-
     rptrTopNPortControlIndex
         Integer32,
     rptrTopNPortRepeaterId
@@ -2539,7 +2488,6 @@ rptrTopNPortRepeaterId OBJECT-TYPE
             The value of this object may not be modified if the
             associated rptrTopNPortRowStatus object is equal to
             active(1).
-
             If, for a particular row in this table, the repeater
             specified by the value of this object goes away (is
             removed from the rptrInfoTable) while the associated
@@ -2588,7 +2536,6 @@ rptrTopNPortTimeRemaining OBJECT-TYPE
     SYNTAX      Integer32 (0..2147483647)
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
             "The number of seconds left in the report
             currently being collected.  When this object
@@ -2637,7 +2584,6 @@ rptrTopNPortDuration OBJECT-TYPE
 
             This value shall be zero if no reports have been
             requested for this rptrTopNPortControlEntry."
-
      ::= { rptrTopNPortControlEntry 5 }
 
 rptrTopNPortRequestedSize OBJECT-TYPE
@@ -2686,7 +2632,6 @@ rptrTopNPortStartTime OBJECT-TYPE
     ::= { rptrTopNPortControlEntry 8 }
 
 rptrTopNPortOwner OBJECT-TYPE
-
     SYNTAX      OwnerString
     MAX-ACCESS  read-create
     STATUS      current
@@ -2735,7 +2680,6 @@ rptrTopNPortEntry OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
             "A set of statistics for a repeater port that is
             part of a top N report."
     INDEX    { rptrTopNPortControlIndex,
@@ -2784,7 +2728,6 @@ rptrTopNPortGroupIndex OBJECT-TYPE
 
 rptrTopNPortPortIndex OBJECT-TYPE
     SYNTAX      Integer32 (1..2147483647)
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -2833,7 +2776,6 @@ rptrHealth NOTIFICATION-TYPE
             least a five-second gap between traps of this
             type.  When traps are throttled, they are dropped,
             not queued for sending at a future time.  (Note
-
             that 'generating' a trap means sending to all
             configured recipients.)"
     REFERENCE
@@ -2882,7 +2824,6 @@ rptrResetEvent NOTIFICATION-TYPE
             as an a transition to the START state of Fig 9-2
             in section 9 [IEEE 802.3 Std], when triggered by a
             management command (e.g., an SNMP Set on the
-
             rptrReset object).
 
             The agent must throttle the generation of
@@ -2931,7 +2872,6 @@ rptrInfoHealth NOTIFICATION-TYPE
             a five-second gap between notifications of this type.
             When notifications are throttled, they are dropped,
             not queued for sending at a future time.  (Note
-
             that 'generating' a notification means sending
             to all configured recipients.)"
     REFERENCE
@@ -2980,7 +2920,6 @@ rptrInfoResetEvent NOTIFICATION-TYPE
 
 snmpRptrModConf
         OBJECT IDENTIFIER ::= { snmpRptrMod 1 }
-
   snmpRptrModCompls
         OBJECT IDENTIFIER ::= { snmpRptrModConf 1 }
   snmpRptrModObjGrps
@@ -3028,7 +2967,6 @@ snmpRptrGrpMonitor1516 OBJECT-GROUP
                   rptrMonitorGroupTotalFrames,
                   rptrMonitorGroupTotalOctets,
                   rptrMonitorGroupTotalErrors,
-
                   rptrMonitorPortGroupIndex,
                   rptrMonitorPortIndex,
                   rptrMonitorPortReadableFrames,
@@ -3076,7 +3014,6 @@ snmpRptrGrpAddrTrack1516 OBJECT-GROUP
     STATUS      deprecated
     DESCRIPTION
         "********* THIS GROUP IS DEPRECATED **********
-
         Address tracking group from RFC 1516.
 
         NOTE: this object group is DEPRECATED and
@@ -3125,7 +3062,6 @@ snmpRptrGrpMonitor OBJECT-GROUP
                   rptrMonitorPortDataRateMismatches,
                   rptrMonitorPortAutoPartitions,
                   rptrMonitorPortTotalErrors,
-
                   rptrMonitorPortLastChange,
 
                   rptrMonTxCollisions,
@@ -3174,7 +3110,6 @@ snmpRptrGrpAddrTrack OBJECT-GROUP
     DESCRIPTION
         "Passive address tracking group for post-RFC 1516
         version of the MIB module."
-
     ::= { snmpRptrModObjGrps 9 }
 
 snmpRptrGrpExtAddrTrack OBJECT-GROUP
@@ -3223,7 +3158,6 @@ snmpRptrGrpTopNPort OBJECT-GROUP
 
 
 -- Compliances
-
 snmpRptrModComplRFC1368 MODULE-COMPLIANCE
     STATUS      obsolete
     DESCRIPTION
@@ -3272,7 +3206,6 @@ snmpRptrModComplRFC1516 MODULE-COMPLIANCE
             "Implementation of this group is
             recommended for systems which have
             the necessary instrumentation."
-
     ::= { snmpRptrModCompls 2 }
 
 snmpRptrModCompl MODULE-COMPLIANCE
@@ -3321,7 +3254,6 @@ snmpRptrModCompl MODULE-COMPLIANCE
         DESCRIPTION
             "Implementation of this group is
             recommended for systems which have
-
             the necessary resources to support
             TopN statistics reporting."
 

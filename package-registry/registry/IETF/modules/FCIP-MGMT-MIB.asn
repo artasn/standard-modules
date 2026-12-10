@@ -24,7 +24,6 @@ fcipMIB MODULE-IDENTITY
                   Accton Technology Corporation
                   5 Mount Royal Ave
                   Marlboro, MA 01752 USA.
-
                   Ravi Natarajan
                   F5 Networks
                   2460 North First Street, Suite 100
@@ -73,7 +72,6 @@ FcipEntityMode ::= TEXTUAL-CONVENTION
                 ePortMode(1),
                 bPortMode(2)
                    }
-
 FcipEntityId  ::= TEXTUAL-CONVENTION
     STATUS current
     DESCRIPTION
@@ -122,7 +120,6 @@ fcipEntitySACKOption   OBJECT-TYPE
         "Indication of whether the TCP Selective Acknowledgement
          Option is enabled at this FCIP device to let the receiver
          acknowledge multiple lost packets in a single ACK for faster
-
          recovery."
     REFERENCE
         "The Selective Ack option is defined in RFC 2883."
@@ -171,7 +168,6 @@ FcipEntityInstanceEntry ::=
 fcipEntityId   OBJECT-TYPE
     SYNTAX FcipEntityId
     MAX-ACCESS not-accessible
-
     STATUS current
     DESCRIPTION
         "The FCIP entity identifier."
@@ -220,7 +216,6 @@ fcipEntityTcpConnPort   OBJECT-TYPE
 
 fcipEntitySeqNumWrap   OBJECT-TYPE
     SYNTAX TruthValue
-
     MAX-ACCESS read-only
     STATUS current
     DESCRIPTION
@@ -264,7 +259,6 @@ fcipEntityStatus   OBJECT-TYPE
          rows corresponding to the specified FCIP entity from the
          fcipLinkTable and fcipTcpConnTable tables."
     ::= { fcipEntityInstanceEntry 8 }
-
 -- ******************************************************************
 -- The FCIP Link Table
 --
@@ -313,7 +307,6 @@ fcipLinkIndex     OBJECT-TYPE
         "An arbitrary integer that uniquely identifies one FCIP link
          within an FCIP entity."
     ::= { fcipLinkEntry 1 }
-
 fcipLinkIfIndex     OBJECT-TYPE
     SYNTAX InterfaceIndex
     MAX-ACCESS read-only
@@ -362,7 +355,6 @@ fcipLinkLocalFcipEntityAddress   OBJECT-TYPE
 
 fcipLinkRemFcipEntityWWN   OBJECT-TYPE
     SYNTAX FcNameIdOrZero
-
     MAX-ACCESS read-create
     STATUS current
     DESCRIPTION
@@ -411,7 +403,6 @@ fcipLinkStatus   OBJECT-TYPE
          The values of objects fcipLinkLocalFcipEntityAddressType,
          fcipLinkLocalFcipEntityAddress, fcipLinkRemFcipEntityWWN,
          fcipLinkRemFcipEntityId, fcipLinkRemFcipEntityAddressType,
-
          and fcipLinkRemFcipEntityAddress can be changed if the row
          is in active(1) state.  The object fcipLinkCost is set to
          the value zero(0) if no value is supplied at the time of row
@@ -460,7 +451,6 @@ fcipTcpConnEntry OBJECT-TYPE
             fcipTcpConnLocalPort,
             fcipTcpConnRemPort}
     ::= { fcipTcpConnTable 1 }
-
 FcipTcpConnEntry ::=
     SEQUENCE {
                 fcipTcpConnLocalPort      InetPortNumber,
@@ -501,7 +491,6 @@ fcipTcpConnMSS     OBJECT-TYPE
     DESCRIPTION
         "The TCP Maximum Segment Size (MSS) for this TCP connection."
     ::= { fcipTcpConnEntry 4 }
-
 -- ******************************************************************
 -- The Dynamic Route Table
 --
@@ -550,7 +539,6 @@ fcipDynamicRouteLinkIndex    OBJECT-TYPE
     STATUS current
     DESCRIPTION
         "The FCIP Link used to reach the domain specified by the
-
          corresponding instance of fcipDynamicRouteDID.  The link
          identified by a value of this object is the same FCIP link
          as identified by the same value of fcipLinkIndex for the
@@ -599,7 +587,6 @@ FcipStaticRouteEntry ::=
 
 fcipStaticRouteDID    OBJECT-TYPE
     SYNTAX FcipDomainIdInOctetForm
-
     MAX-ACCESS not-accessible
     STATUS current
     DESCRIPTION
@@ -648,7 +635,6 @@ fcipDiscoveryDomainTable OBJECT-TYPE
          Discovery Domain is associated with one or more FCIP
          entities."
     ::= { fcipConfig 9 }
-
 fcipDiscoveryDomainEntry OBJECT-TYPE
     SYNTAX FcipDiscoveryDomainEntry
     MAX-ACCESS not-accessible
@@ -686,7 +672,6 @@ fcipDiscoveryDomainName   OBJECT-TYPE
     REFERENCE
         "RFC 3822, Section 4.1.1, FCIP Discovery Domains"
     ::= { fcipDiscoveryDomainEntry 2 }
-
 -- ******************************************************************
 -- The FCIP Link Errors
 --
@@ -735,7 +720,6 @@ fcipLinkFcipLossofFcSynchs OBJECT-TYPE
     STATUS     current
     DESCRIPTION
         "The number of times FC synchronization was lost on this FCIP
-
          Link.  The last discontinuity of this counter is indicated
          by fcipLinkCreateTime."
     ::= { fcipLinkErrorsEntry 1 }
@@ -784,7 +768,6 @@ fcipLinkFcipSfInvalidNonces OBJECT-TYPE
 
 fcipLinkFcipReceivedSfDuplicates OBJECT-TYPE
     SYNTAX     Counter32
-
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
@@ -833,7 +816,6 @@ fcipLinkTcpTooManyErrors OBJECT-TYPE
         "The number of TCP connections that closed down on this
          FCIP Link due to too many errors on the connection.  The
          last discontinuity of this counter is indicated by
-
          fcipLinkCreateTime."
     ::= { fcipLinkErrorsEntry 10  }
 
@@ -882,7 +864,6 @@ fcipCompliance MODULE-COMPLIANCE
             fcipTcpConnGroup,
             fcipDiscoveryDomainGroup,
             fcipLinkErrorsGroup
-
         }
 
         GROUP   fcipDynamicRouteGroup
@@ -931,7 +912,6 @@ fcipCompliance MODULE-COMPLIANCE
 
        OBJECT   fcipLinkRemFcipEntityAddress
        SYNTAX   InetAddress (SIZE(4|16))
-
        DESCRIPTION
            "Size of FCIP entity's IP address depends on the address
             type.  FCIP entity address size is four if the IP address
@@ -980,7 +960,6 @@ fcipLinkGroup OBJECT-GROUP
                 fcipLinkStatus,
                 fcipLinkCreateTime
     }
-
     STATUS current
     DESCRIPTION
         "A collection of objects providing information about FCIP
@@ -1028,7 +1007,6 @@ fcipLinkErrorsGroup OBJECT-GROUP
         "A collection of objects providing information about FCIP
          link errors."
 ::= { fcipGroups 6 }
-
 fcipDynamicRouteGroup OBJECT-GROUP
     OBJECTS {
                 fcipDynamicRouteLinkIndex

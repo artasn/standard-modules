@@ -44,7 +44,6 @@ td-dh-parameters INTEGER ::=             109
 PA-PK-AS-REQ ::= SEQUENCE {
    signedAuthPack          [0] IMPLICIT OCTET STRING,
             -- Contains a CMS type ContentInfo encoded
-
             -- according to [RFC3852].
             -- The contentType field of the type ContentInfo
             -- is id-signedData (1.2.840.113549.1.7.2),
@@ -93,7 +92,6 @@ ExternalPrincipalIdentifier ::= SEQUENCE {
             -- Identifies the subject's public key by a key
             -- identifier.  When an X.509 certificate is
             -- referenced, this key identifier matches the X.509
-
             -- subjectKeyIdentifier extension value.  When other
             -- certificate formats are referenced, the documents
             -- that specify the certificate format and their use
@@ -142,7 +140,6 @@ PKAuthenticator ::= SEQUENCE {
    paChecksum              [3] OCTET STRING OPTIONAL,
             -- MUST be present.
             -- Contains the SHA1 checksum, performed over
-
             -- KDC-REQ-BODY.
    ...
 }
@@ -191,7 +188,6 @@ PA-PK-AS-REP ::= CHOICE {
             -- type ReplyKeyPack.
             -- ReplyKeyPack is defined below.
    ...
-
 }
 
 DHRepInfo ::= SEQUENCE {
@@ -240,7 +236,6 @@ ReplyKeyPack ::= SEQUENCE {
            -- Contains the checksum of the AS-REQ
            -- corresponding to the containing AS-REP.
            -- The checksum is performed over the type AS-REQ.
-
            -- The protocol key [RFC3961] of the checksum is the
            -- replyKey and the key usage number is 6.
            -- If the replyKey's enctype is "newer" [RFC4120]

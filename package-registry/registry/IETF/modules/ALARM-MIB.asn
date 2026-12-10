@@ -28,7 +28,6 @@ IMPORTS
            "WG EMail: disman@ietf.org
            Subscribe: disman-request@ietf.org
            http://www.ietf.org/html.charters/disman-charter.html
-
            Chair:     Randy Presuhn
                       randy_presuhn@mindspring.com
 
@@ -76,7 +75,6 @@ alarmClear OBJECT IDENTIFIER ::= { alarmObjects 3 }
  -- ResourceId is intended to be a general textual convention
  -- that can be used outside of the set of MIBs related to
  -- Alarm Management.
-
 ResourceId ::= TEXTUAL-CONVENTION
     STATUS current
     DESCRIPTION
@@ -125,7 +123,6 @@ alarmModelLastChanged  OBJECT-TYPE
          since the last re-initialization of the local network
          management subsystem, then the value of this object
          MUST be zero."
-
       ::= { alarmModel 1 }
 
 alarmModelTable OBJECT-TYPE
@@ -174,7 +171,6 @@ alarmModelState OBJECT-TYPE
    SYNTAX  Unsigned32 (1..4294967295)
    MAX-ACCESS not-accessible
    STATUS       current
-
    DESCRIPTION
         "A value of 1 MUST indicate a clear alarm state.
         The value of this object MUST be less than the
@@ -223,7 +219,6 @@ alarmModelVarbindIndex  OBJECT-TYPE
 alarmModelVarbindValue OBJECT-TYPE
    SYNTAX  Integer32
    MAX-ACCESS   read-create
-
    STATUS       current
    DESCRIPTION
      "The value that the varbind indicated by
@@ -272,7 +267,6 @@ alarmModelSpecificPointer OBJECT-TYPE
         in order, is compared to the value of this object.
         If the name is equal to or a subtree of the value
         of this object, for purposes of computing the value
-
         of AlarmActiveResourceID the 'prefix' will be the
         matching portion, and the 'indexes' will be any
         remainder.  The examination of varbinds ends with
@@ -320,7 +314,6 @@ alarmModelRowStatus OBJECT-TYPE
     referenced by a value of alarmActiveModelPointer.  This results
     in the deletion of this entry and entries in the active alarms
     referencing this entry via an alarmActiveModelPointer.
-
     As all read-create objects in this table have a DEFVAL clause,
     there is no requirement that any object be explicitly set
     before this row can become active.  Note that a row consisting
@@ -369,7 +362,6 @@ alarmActiveEntry OBJECT-TYPE
         are removed when the alarm is cleared.
 
         If under extreme resource constraint the system is unable to
-
         add any more entries into this table, then the
         alarmActiveOverflow statistic will be increased by one."
    INDEX       { alarmListName, alarmActiveDateAndTime,
@@ -418,7 +410,6 @@ alarmActiveDateAndTime OBJECT-TYPE
        "The local date and time when the error occurred.
 
        This object facilitates retrieving all instances of
-
        alarms that have been raised or have changed state
        since a given point in time.
 
@@ -467,7 +458,6 @@ alarmActiveEngineAddress OBJECT-TYPE
 
     This object MUST always be instantiated, even if the list
     can contain alarms from only one engine."
-
    ::= { alarmActiveEntry 6 }
 
 alarmActiveContextName OBJECT-TYPE
@@ -515,7 +505,6 @@ alarmActiveResourceId    OBJECT-TYPE
       If there is no corresponding resource, then
       the value of this object MUST be 0.0."
    ::= { alarmActiveEntry 10 }
-
 alarmActiveDescription    OBJECT-TYPE
    SYNTAX      SnmpAdminString
    MAX-ACCESS  read-only
@@ -564,7 +553,6 @@ alarmActiveSpecificPointer OBJECT-TYPE
      the system this object is `0.0'.  When a model-specific Alarm
      MIB is supported, this object is the instance pointer to the
      specific model-specific active alarm list."
-
    ::= { alarmActiveEntry 14 }
 
 -- Active Alarm Variable Table --
@@ -613,7 +601,6 @@ AlarmActiveVariableEntry ::= SEQUENCE {
    alarmActiveVariableIpAddressVal          IpAddress,
    alarmActiveVariableOidVal                OBJECT IDENTIFIER,
    alarmActiveVariableCounter64Val          Counter64,
-
    alarmActiveVariableOpaqueVal             Opaque }
 
 alarmActiveVariableIndex OBJECT-TYPE
@@ -661,7 +648,6 @@ alarmActiveVariableCounter32Val OBJECT-TYPE
    DESCRIPTION
        "The value when alarmActiveVariableType is 'counter32'."
    ::= { alarmActiveVariableEntry 4 }
-
 alarmActiveVariableUnsigned32Val OBJECT-TYPE
    SYNTAX      Unsigned32
    MAX-ACCESS  read-only
@@ -709,7 +695,6 @@ alarmActiveVariableOidVal OBJECT-TYPE
    DESCRIPTION
        "The value when alarmActiveVariableType is 'objectId'."
    ::= { alarmActiveVariableEntry 10 }
-
 alarmActiveVariableCounter64Val OBJECT-TYPE
    SYNTAX      Counter64
    MAX-ACCESS  read-only
@@ -758,7 +743,6 @@ AlarmActiveStatsEntry ::=
            alarmActiveStatsActiveCurrent  Gauge32,
            alarmActiveStatsActives        ZeroBasedCounter32,
            alarmActiveStatsLastRaise      TimeTicks,
-
            alarmActiveStatsLastClear      TimeTicks
                 }
 
@@ -807,7 +791,6 @@ alarmActiveStatsLastClear  OBJECT-TYPE
 alarmClearMaximum OBJECT-TYPE
  SYNTAX Unsigned32
  MAX-ACCESS read-write
-
  STATUS current
  DESCRIPTION
    "This object specifies the maximum number of cleared
@@ -856,7 +839,6 @@ alarmClearIndex OBJECT-TYPE
    STATUS     current
    DESCRIPTION
        "An integer which acts as the index of entries within
-
        the named alarm list.  It wraps back to 1 after it
        reaches its maximum value.
 
@@ -905,7 +887,6 @@ alarmClearEngineAddress OBJECT-TYPE
    DESCRIPTION
     "The Address of the SNMP engine on which the alarm was
     occurring.  This is used to identify the source of an SNMPv1
-
     trap, since an alarmActiveEngineId cannot be extracted from the
     SNMPv1 trap PDU.
 
@@ -954,7 +935,6 @@ alarmClearLogIndex OBJECT-TYPE
    SYNTAX     Unsigned32 (0..4294967295)
    MAX-ACCESS read-only
    STATUS     current
-
    DESCRIPTION
        "This number MUST be the same as the log index of the
        applicable row in the notification log MIB, if it exists.
@@ -1003,7 +983,6 @@ alarmClearState NOTIFICATION-TYPE
    DESCRIPTION
      "An instance of the alarm indicated by
      alarmActiveModelPointer has been cleared against
-
      the entity indicated by alarmActiveResourceId.
 
     The agent must throttle the generation of
@@ -1052,7 +1031,6 @@ alarmModelGroup OBJECT-GROUP
    OBJECTS {
        alarmModelLastChanged,
        alarmModelNotificationId,
-
        alarmModelVarbindIndex,
        alarmModelVarbindValue,
        alarmModelDescription,
@@ -1101,7 +1079,6 @@ alarmActiveGroup OBJECT-GROUP
     alarmActiveStatsGroup  OBJECT-GROUP
           OBJECTS  {
                    alarmActiveStatsActives,
-
                    alarmActiveStatsActiveCurrent,
                    alarmActiveStatsLastRaise,
                    alarmActiveStatsLastClear

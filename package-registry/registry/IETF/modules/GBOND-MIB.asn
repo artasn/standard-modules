@@ -34,7 +34,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
       FROM  IANA-GBOND-TC-MIB
     ;
 ------------------------------------------------------------------------
-
   gBondMIB MODULE-IDENTITY
     LAST-UPDATED "201302200000Z"  -- 20 February 2013
     ORGANIZATION "IETF ADSL MIB Working Group"
@@ -79,7 +78,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
       This MIB module MUST be used in conjunction with a bonding
       scheme-specific MIB module, that is, G9981-MIB, G9982-MIB,
       or G9983-MIB.
-
       The following references are used throughout this MIB module:
 
       [G.998.1] refers to:
@@ -126,7 +124,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
 
    -- Sections of the module
    -- Structured as recommended by RFC 4181, Appendix D
-
    gBondObjects     OBJECT IDENTIFIER ::= { gBondMIB 1 }
 
    gBondConformance OBJECT IDENTIFIER ::= { gBondMIB 2 }
@@ -175,7 +172,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        (rate equals the threshold or is below it) and from low to
        normal.  This notification is not applicable to the -R
        subtypes.
-
        It is RECOMMENDED that a small debouncing period of 2.5 sec,
        between the detection of the condition and notification,
        be implemented to prevent simultaneous LinkUp/LinkDown and
@@ -223,7 +219,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        between the detection of the condition and notification,
        be implemented to prevent simultaneous LinkUp/LinkDown and
        gBondLowDnRateCrossing notifications from being sent.
-
        The adaptive nature of the G.Bond technology allows the port
        to adapt itself to the changes in the copper environment;
        e.g., an impulse noise, alien crosstalk, or a
@@ -271,7 +266,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        gBondPortPmTcaProfileThresh15MinSES
      }
      STATUS      current
-
      DESCRIPTION
        "This notification indicates that the Severely Errored Seconds
        threshold, specified by gBondPortPmTcaProfileThresh15MinSES,
@@ -320,7 +314,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        "This notification indicates that the Errored Seconds threshold,
        specified by gBondPortPmTcaProfileThresh1DayES, has been
        reached or exceeded for the GBS port.
-
        Generation of this notification is controlled by the
        gBondPortConfPmTcaEnable and
        gBondPortPmTcaProfileThresh1DayES objects.
@@ -368,7 +361,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        Generation of this notification is controlled by the
        gBondPortConfPmTcaEnable and
        gBondPortPmTcaProfileThresh1DayUAS objects.
-
        This object maps to the TR-159 notification
        nGroupPerfTca1DayUAS."
      REFERENCE
@@ -416,7 +408,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      SYNTAX      IANAgBondScheme
      MAX-ACCESS  read-write
      STATUS      current
-
      DESCRIPTION
        "A desired bonding scheme for a G.Bond GBS port.
        The following values instruct the port to use the corresponding
@@ -465,7 +456,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        SNMP, with the error inconsistentValue), if the link is 'up' or
        initializing.  Attempts to change this object to an unsupported
        bonding scheme (see gBondPortCapPeerSchemesSupported) SHALL be
-
        rejected (in the case of SNMP, with the error wrongValue).
        Setting this object to the value of 'none' must be rejected for
        GBS ports with multiple BCEs (with the error inconsistentValue).
@@ -514,7 +504,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      UNITS       "Kbps"
      MAX-ACCESS  read-write
      STATUS      current
-
      DESCRIPTION
        "A desired G.Bond port data rate in the upstream direction,
        in Kbps, to be achieved during initialization, under
@@ -563,7 +552,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        initializing.
 
        This object maps to the TR-159 attribute aGroupTargetUpRate."
-
      REFERENCE
        "[TR-159], Section 5.5.1.17; RFC 2863, IF-MIB, ifAdminStatus"
      ::= { gBondPortConfEntry 4 }
@@ -612,7 +600,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        It is irrelevant for the -R subtypes -- attempts to read or
        change this object for such ports MUST be rejected (in the case
        of SNMP, with the error inconsistentValue).
-
        Changing of the target downstream data rate MUST be performed
        when the link is administratively 'down', as indicated by the
        ifAdminStatus object in the IF-MIB.
@@ -661,7 +648,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        exceeds this threshold, a gBondLowDnRateCrossing notification
        MAY be generated if enabled by
        gBondPortConfLowRateCrossingEnable.
-
        This object is read-write for the -O subtype G.Bond ports.
        It is irrelevant for the -R subtypes -- attempts to read or
        change this object for such ports MUST be rejected (in the case
@@ -708,7 +694,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        which applies to this GBS port."
      DEFVAL  { "DEFVAL" }
      ::= { gBondPortConfEntry 9 }
-
    gBondPortConfPmTcaEnable  OBJECT-TYPE
      SYNTAX      TruthValue
      MAX-ACCESS  read-write
@@ -755,7 +740,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        gBondPortCapCapacity                  Unsigned32,
        gBondPortCapPeerCapacity              Unsigned32
      }
-
    gBondPortCapSchemesSupported          OBJECT-TYPE
      SYNTAX      IANAgBondSchemeList
      MAX-ACCESS  read-only
@@ -802,7 +786,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        gBondPortConfPeerAdminScheme object.  The current operating
        bonding scheme is reflected in the gBondPortStatPeerOperScheme
        object.
-
        This object maps to the TR-159 attribute
        aGroupPeerBondSchemesSupported."
      REFERENCE
@@ -851,7 +834,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
 
        This table contains live data from the equipment.  As such,
        it is NOT persistent."
-
      ::= { gBondPort 3 }
 
    gBondPortStatEntry OBJECT-TYPE
@@ -899,7 +881,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      SYNTAX      IANAgBondScheme
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "Current operating bonding scheme of a G.Bond port link partner.
        The possible values are:
@@ -948,7 +929,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        direction, in bps.
        This object represents an estimation of the sum of individual
        BCE downstream data rates, modified to compensate for
-
        fragmentation and encapsulation overhead (e.g., for an
        Ethernet service, the target data rate of 10 Mbps SHALL allow
        lossless transmission of full-duplex 10-Mbps Ethernet frame
@@ -994,7 +974,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
                                   has reached or dropped below
                                   gBondPortConfThreshLowUpRate/
                                   gBondPortConfThreshLowDnRate.
-
          init                   - The link is initializing, as a result
                                   of ifAdminStatus being set to 'up'
                                   for a particular BCE or a GBS
@@ -1043,7 +1022,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        "Number of BCEs that are currently aggregated by the local GBS
        (assigned to the G.Bond port using the ifStackTable).
        This number is never greater than gBondPortCapCapacity.
-
        This object SHALL be automatically incremented or decremented
        when a BCE is added or deleted to/from the G.Bond port using
        the ifStackTable.
@@ -1092,7 +1070,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        gBondPortPmCur15MinSES                HCPerfCurrentCount,
        gBondPortPmCur15MinUAS                HCPerfCurrentCount,
        gBondPortPmCur1DayValidIntervals      Unsigned32,
-
        gBondPortPmCur1DayInvalidIntervals    Unsigned32,
        gBondPortPmCur1DayTimeElapsed         HCPerfTimeElapsed,
        gBondPortPmCur1DayES                  HCPerfCurrentCount,
@@ -1139,7 +1116,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        specific for each bonding scheme, e.g.,
          - 234 lost cells for the ATM bonding with 10-Mbps nominal link
            rate
-
          - 60 lost/discarded fragments for the Ethernet bonding with
            10-Mbps nominal link rate and fixed 192-byte-long fragment
            size
@@ -1186,7 +1162,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        unless the measurement was (re)started recently, in which case
        the value will be the number of complete 15-minute intervals
        for which there are at least some data.
-
        In certain cases, it is possible that some intervals are
        unavailable.  In this case, this object reports the maximum
        interval number for which data is available.
@@ -1235,7 +1210,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "A count of Errored Seconds (ES) on the GBS in the current
        15-minute performance interval.
-
        This object maps to the TR-159 attribute aGroupPerfCurr15MinES."
      REFERENCE
        "[TR-159], Section 5.5.1.35"
@@ -1284,7 +1258,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        In certain cases, it is possible that some intervals are
        unavailable.  In this case, this object reports the maximum
        interval number for which data is available.
-
        This object maps to the TR-159 attribute
        aGroupPerf1DayValidIntervals."
      REFERENCE
@@ -1332,7 +1305,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        performance interval.
 
        This object maps to the TR-159 attribute aGroupPerfCurr1DayES."
-
      REFERENCE
        "[TR-159], Section 5.5.1.48"
      ::= { gBondPortPmCurEntry 13 }
@@ -1381,7 +1353,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
    gBondPortPm15MinEntry OBJECT-TYPE
      SYNTAX      GBondPortPm15MinEntry
      MAX-ACCESS  not-accessible
-
      STATUS      current
      DESCRIPTION
        "An entry in the G.Bond Port historical 15-minute PM table.
@@ -1427,7 +1398,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        (900 seconds), except in a situation where performance data
        could not be collected for any reason."
      ::= { gBondPortPm15MinEntry 2 }
-
    gBondPortPm15MinIntervalES  OBJECT-TYPE
      SYNTAX      HCPerfIntervalCount
      UNITS       "seconds"
@@ -1476,7 +1446,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
    gBondPortPm15MinIntervalValid  OBJECT-TYPE
      SYNTAX      TruthValue
      MAX-ACCESS  read-only
-
      STATUS      current
      DESCRIPTION
        "A read-only object indicating whether or not this history
@@ -1525,7 +1494,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      SEQUENCE {
        gBondPortPm1DayIntervalIndex          Unsigned32,
        gBondPortPm1DayIntervalMoniTime       HCPerfTimeElapsed,
-
        gBondPortPm1DayIntervalES             HCPerfIntervalCount,
        gBondPortPm1DayIntervalSES            HCPerfIntervalCount,
        gBondPortPm1DayIntervalUAS            HCPerfIntervalCount,
@@ -1572,7 +1540,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "A count of Errored Seconds (ES) on the GBS in the 1-day
        performance history interval.
-
        This object maps to the TR-159 attribute
        aGroupPerf1DayIntervalES."
      REFERENCE
@@ -1620,7 +1587,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        If this history bucket is invalid, the BTU-C MUST NOT produce
        notifications based upon the value of the counters in this
        bucket.
-
        Note that an implementation may decide not to store invalid
        history buckets in its database.  In such a case, this object
        is not required, as only valid history buckets are available
@@ -1665,7 +1631,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        unless otherwise specified in this document."
      INDEX  { gBondPortPmTcaProfileName }
      ::= { gBondPortPmTcaProfileTable 1 }
-
    GBondPortPmTcaProfileEntry ::=
      SEQUENCE {
        gBondPortPmTcaProfileName           SnmpAdminString,
@@ -1714,7 +1679,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      UNITS       "seconds"
      MAX-ACCESS  read-create
      STATUS      current
-
      DESCRIPTION
        "A desired threshold for the number of Severely Errored Seconds
        (SES) within any given 15-minute performance data collection
@@ -1763,7 +1727,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "A desired threshold for the number of Errored Seconds (ES)
        within any given 1-day performance data collection interval.
-
        If the number of ESs in a particular 1-day collection interval
        reaches or exceeds this value, a gBondPmTca1DayESCrossing
        notification MAY be generated if enabled by
@@ -1812,7 +1775,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        If the number of UASs in a particular 1-day collection interval
        reaches or exceeds this value, a gBondPmTca1DayUASCrossing
        notification MAY be generated if enabled by
-
        gBondPortConfPmTcaEnable.
        At most one notification can be sent per interval.
        Setting this attribute to zero (default) effectively disables
@@ -1861,7 +1823,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
    gBondBceConfEntry OBJECT-TYPE
      SYNTAX      GBondBceConfEntry
      MAX-ACCESS  not-accessible
-
      STATUS      current
      DESCRIPTION
        "An entry in the G.Bond BCE Configuration table.
@@ -1909,7 +1870,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
 
        This object maps to the TR-159 attribute
        aLineRemoteDiscoveryCode."
-
      REFERENCE
        "[TR-159], Section 5.5.6.7"
      ::= { gBondBceConfEntry 1 }
@@ -1956,7 +1916,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        "A collection of objects supporting OPTIONAL G.Bond discovery
        in G.Bond ports."
      ::= { gBondGroups 2 }
-
    gBondMultiSchemeGroup OBJECT-GROUP
      OBJECTS {
        gBondPortConfAdminScheme,
@@ -2005,7 +1964,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        gBondPortPmCur15MinUAS,
        gBondPortPmCur1DayValidIntervals,
        gBondPortPmCur1DayInvalidIntervals,
-
        gBondPortPmCur1DayTimeElapsed,
        gBondPortPmCur1DayES,
        gBondPortPmCur1DaySES,
@@ -2054,7 +2012,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        gBondPortPmTcaProfileThresh15MinES,
        gBondPortPmTcaProfileThresh15MinSES,
        gBondPortPmTcaProfileThresh15MinUAS,
-
        gBondPortPmTcaProfileThresh1DayES,
        gBondPortPmTcaProfileThresh1DaySES,
        gBondPortPmTcaProfileThresh1DayUAS,
@@ -2103,7 +2060,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        ----------             --------------------
        IF-INVERTED-STACK-MIB  ifInvCompliance
        IF-CAP-STACK-MIB       ifCapStackCompliance"
-
      MODULE  -- this module
        MANDATORY-GROUPS {
          gBondBasicGroup,
@@ -2152,7 +2108,6 @@ GBOND-MIB DEFINITIONS ::= BEGIN
        SYNTAX      IANAgBondSchemeList
        DESCRIPTION
          "Support for all bonding scheme types is not required.
-
          However, at least one value SHALL be supported."
 
        OBJECT      gBondPortCapPeerSchemesSupported

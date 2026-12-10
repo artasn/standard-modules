@@ -44,7 +44,6 @@ dsmonMIB MODULE-IDENTITY
               * Per Counter Aggregation Group
               * Per Protocol Per Counter Aggregation Group
               * Per Counter Aggregation Group Per Host
-
               * Per Counter Aggregation Group Per Host-Pair
 
             In order to maintain the RMON 'look-and-feel' and semantic
@@ -93,7 +92,6 @@ DsmonCounterAggGroupIndex ::= TEXTUAL-CONVENTION
 
 DsmonCounterAggProfileIndex ::= TEXTUAL-CONVENTION
     STATUS current
-
     DESCRIPTION
             "This TC describes a data type which identifies a DSMON
             counter aggregation profile, which is a set of counter
@@ -141,7 +139,6 @@ dsmonCapabilities OBJECT-TYPE
 -- *   A G G R E G A T I O N   C O N T R O L   G R O U P S   *
 -- *                                                         *
 -- ***********************************************************
-
 dsmonMaxAggGroups OBJECT-TYPE
     SYNTAX      Integer32 (2..64)
     MAX-ACCESS  read-only
@@ -190,7 +187,6 @@ dsmonAggControlLocked OBJECT-TYPE
             the possibility that a single Set PDU will contain multiple
             varbinds which are in conflict, such as a PDU which both
             modifies the dsmonAggProfileTable and locks the
-
             dsmonAggProfileTable at the same time.
 
             Note that the agent is not required to validate the entire
@@ -239,7 +235,6 @@ dsmonAggControlLastChangeTime OBJECT-TYPE
 
             This object shall be updated with the current value of
             sysUpTime, if the dsmonAggControlLocked object changes from
-
             'false' to 'true', or from 'true' to 'false'.
 
             Upon system initialization, this object shall contain the
@@ -288,7 +283,6 @@ dsmonAggControlTable OBJECT-TYPE
 dsmonAggControlEntry OBJECT-TYPE
     SYNTAX      DsmonAggControlEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "A conceptual row in the dsmonAggControlTable."
@@ -337,7 +331,6 @@ dsmonAggControlOwner OBJECT-TYPE
     DESCRIPTION
             "The entity that configured this entry and is therefore
             using the resources assigned to it."
-
     ::= { dsmonAggControlEntry 3 }
 
 dsmonAggControlStatus OBJECT-TYPE
@@ -385,7 +378,6 @@ dsmonAggProfileTable OBJECT-TYPE
             table, then upon system initialization, this table SHOULD be
             initialized with the saved values."
     ::= { dsmonAggObjects 6 }
-
 dsmonAggProfileEntry OBJECT-TYPE
     SYNTAX      DsmonAggProfileEntry
     MAX-ACCESS  not-accessible
@@ -433,7 +425,6 @@ dsmonAggGroupIndex OBJECT-TYPE
 --
 -- Counter Aggregation Group Table
 --
-
 dsmonAggGroupTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF DsmonAggGroupEntry
     MAX-ACCESS  not-accessible
@@ -482,7 +473,6 @@ dsmonAggGroupEntry OBJECT-TYPE
             aggregation profile associated with each entry, identified
             by the dsmonAggControlEntry and dsmonAggProfileEntries with
             the same index value.
-
             The agent SHOULD support non-volatile configuration of this
             table, and upon system initialization, the table SHOULD be
             initialized with the saved values.
@@ -528,7 +518,6 @@ dsmonAggGroupStatus OBJECT-TYPE
             This object MUST NOT be modified if the
             dsmonAggControlLocked object is equal to 'true'."
     ::= { dsmonAggGroupEntry 2 }
-
 -- *************************************************************
 -- *                                                           *
 -- *     P E R - D A T A S O U R C E   C O L L E C T I O N S   *
@@ -577,7 +566,6 @@ dsmonStatsControlEntry OBJECT-TYPE
 
 DsmonStatsControlEntry ::= SEQUENCE {
     dsmonStatsControlIndex                Integer32,
-
     dsmonStatsControlDataSource           DataSource,
     dsmonStatsControlAggProfile           DsmonCounterAggProfileIndex,
     dsmonStatsControlDroppedFrames        Counter32,
@@ -626,7 +614,6 @@ dsmonStatsControlAggProfile OBJECT-TYPE
             for this entry to remain active.  It is possible for the
             counter aggregation configuration to change from a valid to
             invalid state for this dsmonStats collection.  In this case,
-
             the associated dsmonStatsControlStatus object will be
             changed to the 'notReady' state, and data collection will
             not occur on behalf of this control entry.
@@ -675,7 +662,6 @@ dsmonStatsControlOwner OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
             "The entity that configured this entry and is therefore
             using the resources assigned to it."
     ::= { dsmonStatsControlEntry 6 }
@@ -724,7 +710,6 @@ dsmonStatsTable OBJECT-TYPE
             If the dsmonAggControlLocked object is equal to 'false',
             then all entries in this table will be deleted and the agent
             will not process packets on behalf of any
-
             dsmonStatsControlEntry."
     ::= { dsmonStatsObjects 2 }
 
@@ -773,7 +758,6 @@ DsmonStatsEntry ::= SEQUENCE {
 dsmonStatsInPkts OBJECT-TYPE
     SYNTAX      ZeroBasedCounter32
     UNITS       "packets"
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -822,7 +806,6 @@ dsmonStatsInHCPkts OBJECT-TYPE
     UNITS       "packets"
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "The 64-bit version of the dsmonStatsInPkts object.
 
@@ -871,7 +854,6 @@ dsmonStatsOutOvflPkts OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      deprecated
     DESCRIPTION
-
             "The number of times the associated dsmonStatsOutPkts
             counter has overflowed.  Note that this object will only be
             instantiated if the associated dsmonStatsOutHCPkts object is
@@ -920,7 +902,6 @@ dsmonStatsOutHCOctets OBJECT-TYPE
 -- *     P E R - P R O T O C O L    C O L L E C T I O N S    *
 -- *                                                         *
 -- ***********************************************************
-
 --
 -- DSCP Per-Protocol Statistics Control Table
 --
@@ -969,7 +950,6 @@ DsmonPdistCtlEntry ::= SEQUENCE {
     dsmonPdistCtlDroppedFrames        Counter32,
     dsmonPdistCtlInserts              Counter32,
     dsmonPdistCtlDeletes              Counter32,
-
     dsmonPdistCtlCreateTime           LastCreateTime,
     dsmonPdistCtlOwner                OwnerString,
     dsmonPdistCtlStatus               RowStatus
@@ -1017,7 +997,6 @@ dsmonPdistCtlAggProfile OBJECT-TYPE
             Note that an agent MAY choose to limit the actual number of
             counter aggregation profiles which may be applied to a
             particular data source.
-
             This object MUST NOT be modified if the associated
             dsmonPdistCtlStatus object is equal to active(1)."
     ::= { dsmonPdistCtlEntry 3 }
@@ -1066,7 +1045,6 @@ dsmonPdistCtlInserts OBJECT-TYPE
     UNITS      "table entries"
     MAX-ACCESS read-only
     STATUS     current
-
     DESCRIPTION
             "The number of times a dsmonPdist entry has been inserted
             into the dsmonPdistTable.  If an entry is inserted, then
@@ -1115,7 +1093,6 @@ dsmonPdistCtlCreateTime OBJECT-TYPE
             activated.  This can be used by the management station to
             detect if the table has been deleted and recreated between
             polls."
-
     ::= { dsmonPdistCtlEntry 8 }
 
 dsmonPdistCtlOwner OBJECT-TYPE
@@ -1164,7 +1141,6 @@ dsmonPdistStatsEntry OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
             "A list of information on Differentiated Services DSCP
             usage, containing packet and octet counters for each counter
             aggregation group configured for collection, and each
@@ -1213,7 +1189,6 @@ dsmonPdistTimeMark OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
             "The Time Filter index for this table.  This object may be
             used by a management station to retrieve only rows which
             have been created or modified since a particular time.  Note
@@ -1262,7 +1237,6 @@ dsmonPdistStatsOvflPkts OBJECT-TYPE
     ::= { dsmonPdistStatsEntry 4 }
 
 dsmonPdistStatsOvflOctets OBJECT-TYPE
-
     SYNTAX      ZeroBasedCounter32
     MAX-ACCESS  read-only
     STATUS      deprecated
@@ -1309,7 +1283,6 @@ dsmonPdistStatsCreateTime OBJECT-TYPE
             management station to detect if the entry has been deleted
             and recreated between polls."
     ::= { dsmonPdistStatsEntry 8 }
-
 --
 -- Per-Protocol Statistics TopN Control Table
 --
@@ -1358,7 +1331,6 @@ DsmonPdistTopNCtlEntry ::= SEQUENCE {
     dsmonPdistTopNCtlTimeRemaining    Integer32,
     dsmonPdistTopNCtlGeneratedReprts  Counter32,
     dsmonPdistTopNCtlDuration         Integer32,
-
     dsmonPdistTopNCtlRequestedSize    Integer32,
     dsmonPdistTopNCtlGrantedSize      Integer32,
     dsmonPdistTopNCtlStartTime        TimeStamp,
@@ -1407,7 +1379,6 @@ dsmonPdistTopNCtlRateBase OBJECT-TYPE
             dsmonPdistTopNRate and dsmonPdistTopNHCRate variables are
             based upon.  Each dsmonPdistTopN report generated on behalf
             of this control entry will be ranked in descending order,
-
             based on the associated dsmonPdistStatsTable counter,
             identified by this object.
 
@@ -1455,7 +1426,6 @@ dsmonPdistTopNCtlTimeRemaining OBJECT-TYPE
             object decrements to zero, the report is made accessible in
             the dsmonPdistTopNTable, overwriting any report that may be
             there.
-
             When this object is modified by the management station, any
             associated entries in the dsmonPdistTopNTable shall be
             deleted."
@@ -1504,7 +1474,6 @@ dsmonPdistTopNCtlRequestedSize OBJECT-TYPE
             as is possible for the particular probe implementation and
             available resources."
     DEFVAL { 150 }
-
     ::= { dsmonPdistTopNCtlEntry 7 }
 
 dsmonPdistTopNCtlGrantedSize OBJECT-TYPE
@@ -1553,7 +1522,6 @@ dsmonPdistTopNCtlOwner OBJECT-TYPE
     DESCRIPTION
             "The entity that configured this entry and is therefore
             using the resources assigned to it."
-
     ::= { dsmonPdistTopNCtlEntry 10 }
 
 dsmonPdistTopNCtlStatus OBJECT-TYPE
@@ -1602,7 +1570,6 @@ dsmonPdistTopNEntry OBJECT-TYPE
     MAX-ACCESS not-accessible
     STATUS     current
     DESCRIPTION
-
             "A conceptual row in the dsmonPdistTopNTable.
 
             The dsmonPdistTopNCtlIndex value in the index identifies the
@@ -1651,7 +1618,6 @@ dsmonPdistTopNPDLocalIndex OBJECT-TYPE
 
 dsmonPdistTopNAggGroup OBJECT-TYPE
     SYNTAX      DsmonCounterAggGroupIndex
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -1699,7 +1665,6 @@ dsmonPdistTopNRateOvfl OBJECT-TYPE
             The agent MAY choose not to instantiate this object if High
             Capacity monitoring is not supported."
     ::= { dsmonPdistTopNEntry 5 }
-
 dsmonPdistTopNHCRate OBJECT-TYPE
     SYNTAX     CounterBasedGauge64
     MAX-ACCESS read-only
@@ -1748,7 +1713,6 @@ dsmonHostCtlTable OBJECT-TYPE
     ::= { dsmonHostObjects 1 }
 
 dsmonHostCtlEntry OBJECT-TYPE
-
     SYNTAX      DsmonHostCtlEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -1797,7 +1761,6 @@ dsmonHostCtlDataSource OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
             "The source of data for the associated dsmonHostTable.
 
             Note that only packets that contain a network protocol
@@ -1846,7 +1809,6 @@ dsmonHostCtlMaxDesiredEntries OBJECT-TYPE
             will not create more than this number of associated entries
             in the table, but MAY choose to create fewer entries in this
             table for any reason including the lack of resources.
-
             If this value is set to -1, the probe MAY create any number
             of entries in this table.
 
@@ -1895,7 +1857,6 @@ dsmonHostCtlIPv6PrefixLen OBJECT-TYPE
 
             If this object has a value less than 128, then 'm' rightmost
             bits, where 'm' is equal to '128 -
-
             dsmonHostCtlIPv6PrefixLen', will be cleared to zero for
             counting purposes only.  The 'leftmost' bit is the most
             significant bit of the first network-byte-order octet of the
@@ -1943,7 +1904,6 @@ dsmonHostCtlInserts OBJECT-TYPE
             into the dsmonHost table.  If an entry is inserted, then
             deleted, and then inserted, this counter will be incremented
             by 2.
-
             To allow for efficient implementation strategies, agents MAY
             delay updating this object for short periods of time.  For
             example, an implementation strategy may allow internal data
@@ -1992,7 +1952,6 @@ dsmonHostCtlOwner OBJECT-TYPE
     SYNTAX      OwnerString
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
             "The entity that configured this entry and is therefore
             using the resources assigned to it."
@@ -2041,7 +2000,6 @@ dsmonHostEntry OBJECT-TYPE
     SYNTAX      DsmonHostEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
             "A list of information on Differentiated Services DSCP
             usage, containing packet and octet counters for each counter
@@ -2090,7 +2048,6 @@ DsmonHostEntry ::= SEQUENCE {
     dsmonHostOutHCPkts             ZeroBasedCounter64,
     dsmonHostOutHCOctets           ZeroBasedCounter64,
     dsmonHostCreateTime            LastCreateTime
-
 }
 
 dsmonHostTimeMark OBJECT-TYPE
@@ -2139,7 +2096,6 @@ dsmonHostInPkts OBJECT-TYPE
     ::= { dsmonHostEntry 3 }
 
 dsmonHostInOctets OBJECT-TYPE
-
     SYNTAX      ZeroBasedCounter32
     UNITS       "octets"
     MAX-ACCESS  read-only
@@ -2188,7 +2144,6 @@ dsmonHostInHCPkts OBJECT-TYPE
             "The 64-bit version of the dsmonHostInPkts object.
 
             Note that this object will only be instantiated if the RMON
-
             agent supports High Capacity monitoring for a particular
             dataSource."
     ::= { dsmonHostEntry 7 }
@@ -2237,7 +2192,6 @@ dsmonHostOutOctets OBJECT-TYPE
             protocol frames, but includes the entire packet that
             contained the protocol."
     ::= { dsmonHostEntry 10 }
-
 dsmonHostOutOvflPkts OBJECT-TYPE
     SYNTAX      ZeroBasedCounter32
     MAX-ACCESS  read-only
@@ -2285,7 +2239,6 @@ dsmonHostOutHCOctets OBJECT-TYPE
             agent supports High Capacity monitoring for a particular
             dataSource."
     ::= { dsmonHostEntry 14 }
-
 dsmonHostCreateTime OBJECT-TYPE
     SYNTAX     LastCreateTime
     MAX-ACCESS read-only
@@ -2334,7 +2287,6 @@ dsmonHostTopNCtlEntry OBJECT-TYPE
             initialized with the saved values.
 
             Activation of a control row in this table will cause an
-
             associated dsmonHostTopNTable to be created and maintained
             by the agent."
     INDEX { dsmonHostTopNCtlIndex }
@@ -2383,7 +2335,6 @@ dsmonHostTopNCtlRateBase OBJECT-TYPE
     SYNTAX     INTEGER {
                   dsmonHostTopNInPkts(1),
                   dsmonHostTopNInOctets(2),
-
                   dsmonHostTopNOutPkts(3),
                   dsmonHostTopNOutOctets(4),
                   dsmonHostTopNTotalPkts(5),
@@ -2432,7 +2383,6 @@ dsmonHostTopNCtlRateBase OBJECT-TYPE
 
             dsmonHostTopNInHCPkts
             dsmonHostTopNInHCOctets
-
             dsmonHostTopNOutHCPkts
             dsmonHostTopNOutHCOctets
             dsmonHostTopNTotalHCPkts
@@ -2481,7 +2431,6 @@ dsmonHostTopNCtlTimeRemaining OBJECT-TYPE
             one per second until it reaches zero.  At the time that this
             object decrements to zero, the report is made accessible in
             the dsmonHostTopNTable, overwriting any report that may be
-
             there.
 
             When this object is modified by the management station, any
@@ -2530,7 +2479,6 @@ dsmonHostTopNCtlRequestedSize OBJECT-TYPE
             When this object is created or modified, the probe SHOULD
             set dsmonHostTopNCtlGrantedSize as closely to this object as
             is possible for the particular probe implementation and
-
             available resources."
     DEFVAL { 150 }
     ::= { dsmonHostTopNCtlEntry 7 }
@@ -2579,7 +2527,6 @@ dsmonHostTopNCtlOwner OBJECT-TYPE
     MAX-ACCESS read-create
     STATUS     current
     DESCRIPTION
-
             "The entity that configured this entry and is therefore
             using the resources assigned to it."
     ::= { dsmonHostTopNCtlEntry 10 }
@@ -2628,7 +2575,6 @@ dsmonHostTopNTable OBJECT-TYPE
 dsmonHostTopNEntry OBJECT-TYPE
     SYNTAX     DsmonHostTopNEntry
     MAX-ACCESS not-accessible
-
     STATUS     current
     DESCRIPTION
             "A conceptual row in the dsmonHostTopNTable.
@@ -2677,7 +2623,6 @@ dsmonHostTopNPDLocalIndex OBJECT-TYPE
             protocolDirLocalIndex with the same value as this object is
             de-activated or deleted, then the agent MUST delete this
             dsmonHostTopN entry."
-
     ::= { dsmonHostTopNEntry 2 }
 
 dsmonHostTopNAddress OBJECT-TYPE
@@ -2726,7 +2671,6 @@ dsmonHostTopNRateOvfl OBJECT-TYPE
     DESCRIPTION
             "The most significant 32 bits of the associated
             dsmonHostTopNHCRate object.
-
             If the associated dsmonHostTopNCtlRateBase is equal to any
             of the High Capacity monitoring enumerations (e.g.
             'dsmonHostTopNInHCPkts'), then this object will contain the
@@ -2775,7 +2719,6 @@ dsmonMatrixCtlTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF DsmonMatrixCtlEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
             "Controls setup of per counter aggregation group, per host-
             pair, application protocol distribution statistics.
@@ -2824,7 +2767,6 @@ DsmonMatrixCtlEntry ::= SEQUENCE {
 dsmonMatrixCtlIndex OBJECT-TYPE
     SYNTAX      Integer32 (1..65535)
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "An arbitrary and unique index for this
@@ -2873,7 +2815,6 @@ dsmonMatrixCtlAggProfile OBJECT-TYPE
             This object MUST NOT be modified if the associated
             dsmonMatrixCtlStatus object is equal to active(1)."
     ::= { dsmonMatrixCtlEntry 3 }
-
 dsmonMatrixCtlMaxDesiredEntries OBJECT-TYPE
     SYNTAX      Integer32 (-1 | 1..2147483647)
     UNITS       "table entries"
@@ -2922,7 +2863,6 @@ dsmonMatrixCtlInserts OBJECT-TYPE
     SYNTAX     Counter32
     UNITS      "table entries"
     MAX-ACCESS read-only
-
     STATUS     current
     DESCRIPTION
             "The number of times a dsmonMatrix entry has been inserted
@@ -2970,7 +2910,6 @@ dsmonMatrixCtlDeletes OBJECT-TYPE
             dsmonMatrixDSTable sizes can be determined by subtracting
             dsmonMatrixCtlDeletes from dsmonMatrixCtlInserts."
     ::= { dsmonMatrixCtlEntry 7 }
-
 dsmonMatrixCtlCreateTime OBJECT-TYPE
     SYNTAX     LastCreateTime
     MAX-ACCESS read-only
@@ -3019,7 +2958,6 @@ dsmonMatrixSDTable OBJECT-TYPE
             statistics for conversations of a particular application
             protocol between two network-level addresses.  This table is
             indexed first by the source address and then by the
-
             destination address to make it convenient to collect all
             statistics from a particular address.
 
@@ -3068,7 +3006,6 @@ DsmonMatrixSDEntry ::= SEQUENCE {
 }
 
 dsmonMatrixTimeMark OBJECT-TYPE
-
     SYNTAX      TimeFilter
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -3117,7 +3054,6 @@ dsmonMatrixDestAddress OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "The network destination address for this dsmonMatrix entry.
-
             This is represented as an octet string with specific
             semantics and length as identified by the dsmonMatrixNLIndex
             component of the index.
@@ -3166,7 +3102,6 @@ dsmonMatrixSDOvflPkts OBJECT-TYPE
             "The number of times the associated dsmonMatrixSDPkts
             counter has overflowed, since this entry was added to the
             dsmonMatrixSDTable."
-
     ::= { dsmonMatrixSDEntry 7 }
 
 dsmonMatrixSDHCPkts OBJECT-TYPE
@@ -3215,7 +3150,6 @@ dsmonMatrixSDHCOctets OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
             "The 64-bit version of the dsmonMatrixSDPkts object.
 
             Note that this object will only be instantiated if the RMON
@@ -3264,7 +3198,6 @@ dsmonMatrixDSEntry OBJECT-TYPE
             "A conceptual row in the dsmonMatrixDSTable.  Note that this
             table is conceptually a re-ordered version of the
             dsmonMatrixSDTable.  Therefore, all of the index values from
-
             that table are used by reference, and their semantics are
             exactly as described in the dsmonMatrixSDTable.
 
@@ -3313,7 +3246,6 @@ DsmonMatrixDSEntry ::= SEQUENCE {
     dsmonMatrixDSOvflOctets             ZeroBasedCounter32,
     dsmonMatrixDSHCOctets               ZeroBasedCounter64,
     dsmonMatrixDSCreateTime             LastCreateTime
-
 }
 
 dsmonMatrixDSPkts OBJECT-TYPE
@@ -3362,7 +3294,6 @@ dsmonMatrixDSOctets OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "The number of octets in packets of this protocol type
-
             transmitted from the source address to the destination
             address since this entry was added to the dsmonMatrixDSTable
             (excluding framing bits but including FCS octets), excluding
@@ -3410,7 +3341,6 @@ dsmonMatrixDSCreateTime OBJECT-TYPE
 --
 -- Per-Protocol Per-Matrix Statistics TopN Control Table
 --
-
 dsmonMatrixTopNCtlTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF DsmonMatrixTopNCtlEntry
     MAX-ACCESS  not-accessible
@@ -3459,7 +3389,6 @@ DsmonMatrixTopNCtlEntry ::= SEQUENCE {
     dsmonMatrixTopNCtlGrantedSize      Integer32,
     dsmonMatrixTopNCtlStartTime        TimeStamp,
     dsmonMatrixTopNCtlOwner            OwnerString,
-
     dsmonMatrixTopNCtlStatus           RowStatus
 }
 
@@ -3508,7 +3437,6 @@ dsmonMatrixTopNCtlRateBase OBJECT-TYPE
             counters associated with each enumeration:
 
             Enumeration                 RateBase MIB Objects
-
             -----------                 --------------------
             dsmonMatrixTopNPkts         dsmonMatrixSDPkts
             dsmonMatrixTopNOctets       dsmonMatrixSDOctets
@@ -3557,7 +3485,6 @@ dsmonMatrixTopNCtlTimeRemaining OBJECT-TYPE
             deleted."
     DEFVAL { 1800 }
     ::= { dsmonMatrixTopNCtlEntry 4 }
-
 dsmonMatrixTopNCtlGeneratedRpts OBJECT-TYPE
     SYNTAX     Counter32
     UNITS      "reports"
@@ -3606,7 +3533,6 @@ dsmonMatrixTopNCtlGrantedSize OBJECT-TYPE
     SYNTAX     Integer32 (0..2147483647)
     UNITS      "table entries"
     MAX-ACCESS read-only
-
     STATUS     current
     DESCRIPTION
             "The maximum number of dsmonMatrix entries in this report.
@@ -3655,7 +3581,6 @@ dsmonMatrixTopNCtlStatus OBJECT-TYPE
     SYNTAX     RowStatus
     MAX-ACCESS read-create
     STATUS     current
-
     DESCRIPTION
             "The status of this dsmonMatrixTopNCtlEntry.
 
@@ -3703,7 +3628,6 @@ dsmonMatrixTopNEntry OBJECT-TYPE
             The dsmonMatrixTopNCtlIndex value in the index identifies
             the dsmonMatrixTopNCtlEntry on whose behalf this entry was
             created.
-
             Entries in this table are ordered from 1 to 'N', where lower
             numbers represent higher values of the rate base object,
             over the report interval."
@@ -3752,7 +3676,6 @@ dsmonMatrixTopNAggGroup OBJECT-TYPE
             dsmonAggGroupEntry with the same dsmonAggControlIndex value
             as the associated dsmonMatrixCtlAggProfile object and the
             same dsmonAggGroupIndex value as this object."
-
     ::= { dsmonMatrixTopNEntry 2 }
 
 dsmonMatrixTopNNLIndex OBJECT-TYPE
@@ -3801,7 +3724,6 @@ dsmonMatrixTopNALIndex OBJECT-TYPE
             application protocol associated with this entry.
 
             If the protocolDirEntry associated with the
-
             protocolDirLocalIndex with the same value as this object is
             de-activated or deleted, then the agent MUST delete this
             dsmonMatrixTopN entry."
@@ -3850,7 +3772,6 @@ dsmonMatrixTopNHCPktRate OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
             "The number of packets seen of this protocol from the source
             host to the destination host during this sampling interval,
             counted using the rules for counting the dsmonMatrixSDHCPkts
@@ -3899,7 +3820,6 @@ dsmonMatrixTopNRevPktRateOvfl OBJECT-TYPE
 
 dsmonMatrixTopNHCRevPktRate OBJECT-TYPE
     SYNTAX     CounterBasedGauge64
-
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
@@ -3948,7 +3868,6 @@ dsmonMatrixTopNOctetRateOvfl OBJECT-TYPE
             dsmonMatrixTopNHCPkts or dsmonMatrixTopNHCOctets, then this
             object will contain the most significant 32 bits of the
             associated dsmonMatrixTopNHCOctetRate object, otherwise this
-
             object will contain the value zero.
 
             The agent MAY choose not to instantiate this object if High
@@ -3997,7 +3916,6 @@ dsmonMatrixTopNRevOctetRateOvfl OBJECT-TYPE
             dsmonMatrixTopNHCRevOctetRate object.
 
             If the associated dsmonMatrixTopNCtlRateBase is equal to
-
             dsmonMatrixTopNHCPkts or dsmonMatrixTopNHCOCtets, then this
             object will contain the most significant 32 bits of the
             associated dsmonMatrixTopNHCRevPktRate object, otherwise
@@ -4046,7 +3964,6 @@ dsmonCompliance MODULE-COMPLIANCE
                            dsmonCounterAggControlGroup,
                            dsmonStatsGroup,
                            dsmonCapsGroup
-
                          }
 
         GROUP   dsmonStatsHCGroup
@@ -4094,7 +4011,6 @@ dsmonCompliance MODULE-COMPLIANCE
 --
 -- Compliance for agents that support HC and Counter64
 --
-
 dsmonHCCompliance MODULE-COMPLIANCE
     STATUS  current
     DESCRIPTION
@@ -4143,7 +4059,6 @@ dsmonHCCompliance MODULE-COMPLIANCE
         DESCRIPTION
             "The dsmonMatrixHCGroup is mandatory for systems which
             implement RMON-2 alMatrix based application protocol
-
             monitoring."
 
     ::= { dsmonCompliances 2 }
@@ -4192,7 +4107,6 @@ dsmonHCNoC64Compliance MODULE-COMPLIANCE
         GROUP  dsmonHostGroup
         DESCRIPTION
             "The dsmonHostGroup is mandatory for systems which implement
-
             RMON-2 nlHostTable based network protocol monitoring."
 
         GROUP  dsmonHostOvflGroup
@@ -4241,7 +4155,6 @@ dsmonCounterAggControlGroup OBJECT-GROUP
     }
     STATUS  current
     DESCRIPTION
-
             "A collection of objects used to configure and manage
             counter aggregation groups for DSMON collection purposes."
     ::= { dsmonGroups 1 }
@@ -4290,7 +4203,6 @@ dsmonStatsHCGroup OBJECT-GROUP
             "A collection of objects providing per DSCP statistics for
             high capacity data sources."
     ::= { dsmonGroups 4 }
-
 dsmonPdistGroup OBJECT-GROUP
     OBJECTS {
             dsmonPdistCtlDataSource,
@@ -4339,7 +4251,6 @@ dsmonPdistOvflGroup OBJECT-GROUP
     ::= { dsmonGroups 6 }
 
 dsmonPdistHCGroup OBJECT-GROUP
-
     OBJECTS {
             dsmonPdistStatsHCPkts,
             dsmonPdistStatsHCOctets,
@@ -4388,7 +4299,6 @@ dsmonHostGroup OBJECT-GROUP
     STATUS  current
     DESCRIPTION
             "A collection of objects providing per Host monitoring
-
             functions."
     ::= { dsmonGroups 8 }
 
@@ -4437,7 +4347,6 @@ dsmonMatrixGroup OBJECT-GROUP
             dsmonMatrixCtlAggProfile,
             dsmonMatrixCtlMaxDesiredEntries,
             dsmonMatrixCtlDroppedFrames,
-
             dsmonMatrixCtlInserts,
             dsmonMatrixCtlDeletes,
             dsmonMatrixCtlCreateTime,
@@ -4486,7 +4395,6 @@ dsmonMatrixOvflGroup OBJECT-GROUP
             dsmonMatrixTopNOctetRateOvfl,
             dsmonMatrixTopNRevOctetRateOvfl
     }
-
     STATUS  deprecated
     DESCRIPTION
             "A collection of objects providing per conversation

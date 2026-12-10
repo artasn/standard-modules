@@ -12,7 +12,8 @@ IMPORTS
 
   id-asx, id-at, id-ce, id-mr, id-oc,
   ATTRIBUTE, Attribute{}, AttributeType, AttributeTypeAndValue, directoryString,
-  MATCHING-RULE,   OBJECT-CLASS, SYNTAX-NAME, top, TimeSpecification,
+  MATCHING-RULE,   OBJECT-CLASS, SupportedAttributes, SYNTAX-NAME, top, TimeSpecification,
+  -- TSB: informal correction agreed with the editor (not in the Cor.3 text): SupportedAttributes added
   UnboundedDirectoryString
     FROM UsefulDefinitions
       {joint-iso-itu-t ds(5) module(1) usefulDefinitions(0) 10} WITH SUCCESSORS
@@ -167,10 +168,6 @@ timeSpecification EXTENSION ::= {
   SYNTAX         TimeSpecification
   IDENTIFIED BY  id-ce-timeSpecification }
 
-timeSpecificationMatch MATCHING-RULE ::= {
-  SYNTAX  TimeSpecification
-  ID      id-mr-timeSpecMatch }
-
 targetingInformation EXTENSION ::= {
   SYNTAX         SEQUENCE SIZE (1..MAX) OF Targets
   IDENTIFIED BY  id-ce-targetingInformation }
@@ -229,13 +226,9 @@ sOAIdentifier EXTENSION ::= {
   SYNTAX         NULL
   IDENTIFIED BY  id-ce-sOAIdentifier }
 
-sOAIdentifierMatch MATCHING-RULE ::= {
-  SYNTAX  NULL
-  ID      id-mr-sOAIdentifierMatch }
-
 attributeDescriptor EXTENSION ::= {
   SYNTAX         AttributeDescriptorSyntax
-  IDENTIFIED BY  {id-ce-attributeDescriptor} }
+  IDENTIFIED BY  id-ce-attributeDescriptor } -- X.509 (2019) Cor.3 (2026) DR 440
 
 AttributeDescriptorSyntax ::= SEQUENCE {
   identifier             AttributeIdentifier,
@@ -258,13 +251,9 @@ PrivilegePolicyIdentifier ::= SEQUENCE {
   privPolSyntax    InfoSyntax,
   ... }
 
-attDescriptor MATCHING-RULE ::= {
-  SYNTAX  AttributeDescriptorSyntax
-  ID      id-mr-attDescriptorMatch }
-
 roleSpecCertIdentifier EXTENSION ::= {
   SYNTAX         RoleSpecCertIdentifierSyntax
-  IDENTIFIED BY  {id-ce-roleSpecCertIdentifier} }
+  IDENTIFIED BY  id-ce-roleSpecCertIdentifier } -- X.509 (2019) Cor.3 (2026) DR 440
 
 RoleSpecCertIdentifierSyntax ::=
   SEQUENCE SIZE (1..MAX) OF RoleSpecCertIdentifier
@@ -276,30 +265,18 @@ RoleSpecCertIdentifier ::= SEQUENCE {
   roleCertLocator       [3]  GeneralNames OPTIONAL,
   ... }
 
-roleSpecCertIdMatch MATCHING-RULE ::= {
-  SYNTAX  RoleSpecCertIdentifierSyntax
-  ID      id-mr-roleSpecCertIdMatch }
-
 basicAttConstraints EXTENSION ::= {
   SYNTAX         BasicAttConstraintsSyntax
-  IDENTIFIED BY  {id-ce-basicAttConstraints} }
+  IDENTIFIED BY  id-ce-basicAttConstraints } -- X.509 (2019) Cor.3 (2026) DR 440
 
 BasicAttConstraintsSyntax ::= SEQUENCE {
   authority          BOOLEAN DEFAULT FALSE,
   pathLenConstraint  INTEGER(0..MAX) OPTIONAL,
   ... }
 
-basicAttConstraintsMatch MATCHING-RULE ::= {
-  SYNTAX  BasicAttConstraintsSyntax
-  ID      id-mr-basicAttConstraintsMatch }
-
 delegatedNameConstraints EXTENSION ::= {
   SYNTAX         NameConstraintsSyntax
   IDENTIFIED BY  id-ce-delegatedNameConstraints }
-
-delegatedNameConstraintsMatch MATCHING-RULE ::= {
-  SYNTAX  NameConstraintsSyntax
-  ID      id-mr-delegatedNameConstraintsMatch }
 
 acceptableCertPolicies EXTENSION ::= {
   SYNTAX         AcceptableCertPoliciesSyntax
@@ -309,21 +286,13 @@ AcceptableCertPoliciesSyntax ::= SEQUENCE SIZE (1..MAX) OF CertPolicyId
 
 CertPolicyId ::= OBJECT IDENTIFIER
 
-acceptableCertPoliciesMatch MATCHING-RULE ::= {
-  SYNTAX  AcceptableCertPoliciesSyntax
-  ID      id-mr-acceptableCertPoliciesMatch }
-
 authorityAttributeIdentifier EXTENSION ::= {
   SYNTAX         AuthorityAttributeIdentifierSyntax
-  IDENTIFIED BY  {id-ce-authorityAttributeIdentifier} }
+  IDENTIFIED BY  id-ce-authorityAttributeIdentifier } -- X.509 (2019) Cor.3 (2026) DR 440
 
 AuthorityAttributeIdentifierSyntax ::= SEQUENCE SIZE (1..MAX) OF AuthAttId
 
 AuthAttId ::= IssuerSerial
-
-authAttIdMatch MATCHING-RULE ::= {
-  SYNTAX  AuthorityAttributeIdentifierSyntax
-  ID      id-mr-authAttIdMatch }
 
 indirectIssuer EXTENSION ::= {
   SYNTAX         NULL
@@ -532,7 +501,7 @@ AttCertPath ::= SEQUENCE OF AttributeCertificate
 -- Start X.509 (2019) Cor. 2 update
 privPolicy ATTRIBUTE ::= {
   WITH SYNTAX  PolicySyntax
-  LDAP-SYNTAX             x509PolicySyntax.&id
+  LDAP-SYNTAX             ldapPolicySyntax.&id -- TSB: informal correction agreed with the editor (not in the Cor.3 text): was x509PolicySyntax
   LDAP-NAME               {"privPolicy"}
   LDAP-DESC               "X.509 privPolicy"
   ID           id-at-privPolicy }
@@ -710,15 +679,15 @@ id-ce-holderNameConstraints              OBJECT IDENTIFIER ::= {id-ce 69}
 id-mr-attributeCertificateMatch          OBJECT IDENTIFIER ::= {id-mr 42}
 id-mr-attributeCertificateExactMatch     OBJECT IDENTIFIER ::= {id-mr 45}
 id-mr-holderIssuerMatch                  OBJECT IDENTIFIER ::= {id-mr 46}
-id-mr-authAttIdMatch                     OBJECT IDENTIFIER ::= {id-mr 53}
-id-mr-roleSpecCertIdMatch                OBJECT IDENTIFIER ::= {id-mr 54}
-id-mr-basicAttConstraintsMatch           OBJECT IDENTIFIER ::= {id-mr 55}
-id-mr-delegatedNameConstraintsMatch      OBJECT IDENTIFIER ::= {id-mr 56}
-id-mr-timeSpecMatch                      OBJECT IDENTIFIER ::= {id-mr 57}
-id-mr-attDescriptorMatch                 OBJECT IDENTIFIER ::= {id-mr 58}
-id-mr-acceptableCertPoliciesMatch        OBJECT IDENTIFIER ::= {id-mr 59}
+-- id-mr-authAttIdMatch                     OBJECT IDENTIFIER ::= {id-mr 53} obsolete, X.509 (2019) Cor.3 (2026) DR 441
+-- id-mr-roleSpecCertIdMatch                OBJECT IDENTIFIER ::= {id-mr 54} obsolete, X.509 (2019) Cor.3 (2026) DR 441
+-- id-mr-basicAttConstraintsMatch           OBJECT IDENTIFIER ::= {id-mr 55} obsolete, X.509 (2019) Cor.3 (2026) DR 441
+-- id-mr-delegatedNameConstraintsMatch      OBJECT IDENTIFIER ::= {id-mr 56} obsolete, X.509 (2019) Cor.3 (2026) DR 441
+-- id-mr-timeSpecMatch                      OBJECT IDENTIFIER ::= {id-mr 57} obsolete, X.509 (2019) Cor.3 (2026) DR 441
+-- id-mr-attDescriptorMatch                 OBJECT IDENTIFIER ::= {id-mr 58} obsolete, X.509 (2019) Cor.3 (2026) DR 441
+-- id-mr-acceptableCertPoliciesMatch        OBJECT IDENTIFIER ::= {id-mr 59} obsolete, X.509 (2019) Cor.3 (2026) DR 441
 id-mr-delegationPathMatch                OBJECT IDENTIFIER ::= {id-mr 61}
-id-mr-sOAIdentifierMatch                 OBJECT IDENTIFIER ::= {id-mr 66}
+-- id-mr-sOAIdentifierMatch                 OBJECT IDENTIFIER ::= {id-mr 66} obsolete, X.509 (2019) Cor.3 (2026) DR 441
 id-mr-extensionPresenceMatch             OBJECT IDENTIFIER ::= {id-mr 67}
 id-mr-dualStringMatch                    OBJECT IDENTIFIER ::= {id-mr 69}
 

@@ -10,7 +10,7 @@ IMPORTS
 
   -- from Rec. ITU-T X.501 | ISO/IEC 9594-2
 
-  id-ce, ATTRIBUTE, SYNTAX-NAME
+  id-ce, ATTRIBUTE -- TSB: SYNTAX-NAME no longer imported, informal correction agreed with the editor (not in the Cor.3 text)
     FROM UsefulDefinitions
       {joint-iso-itu-t ds(5) module(1) usefulDefinitions(0) 10} WITH SUCCESSORS
 
@@ -28,7 +28,8 @@ IMPORTS
   issuingDistributionPoint, keyUsage, nameConstraints, orderedList,
   policyConstraints, policyMappings, privateKeyUsagePeriod, reasonCode, revokedGroups,
   statusReferrals, subjectAltName, subjectAltPublicKeyInfo, subjectDirectoryAttributes,
-  subjectKeyIdentifier, toBeRevoked
+  subjectKeyIdentifier, toBeRevoked,
+  protRestrict -- TSB: informal correction agreed with the editor (not in the Cor.3 text)
      FROM CertificateExtensions
        {joint-iso-itu-t ds(5) module(1) certificateExtensions(26) 10} WITH SUCCESSORS
 
@@ -36,7 +37,8 @@ IMPORTS
   attributeDescriptor, attributeMappings, authorityAttributeIdentifier,
   basicAttConstraints, delegatedNameConstraints, groupAC, holderNameConstraints,
   issuedOnBehalfOf, noAssertion, noRevAvail, roleSpecCertIdentifier, singleUse,
-  sOAIdentifier, targetingInformation, timeSpecification, userNotice
+  sOAIdentifier, targetingInformation, timeSpecification, userNotice,
+  indirectIssuer -- TSB: informal correction agreed with the editor (not in the Cor.3 text)
      FROM AttributeCertificateDefinitions
        {joint-iso-itu-t ds(5) module(1) attributeCertificateDefinitions(32) 10}  WITH SUCCESSORS ;
 
@@ -50,14 +52,9 @@ ExtensionAttribute ::= SEQUENCE {
     ... },
   ... }
 
-extensionSyntax {EXTENSION:extension-attribute} SYNTAX-NAME ::= {
-  LDAP-DESC         extension-attribute.&ldap-description
-  DIRECTORY SYNTAX  SEQUENCE {
-    mandatory    [0]  BOOLEAN DEFAULT FALSE,
-    critical     [1]  BOOLEAN DEFAULT FALSE,
-    ext          [2]  extension-attribute.&ExtnType,
-    ... }
-  ID                extension-attribute.&id }
+-- TSB: extensionSyntax deleted (it referred to a field &ldap-description not defined in the
+-- EXTENSION class, and is not used), informal correction agreed with the editor (not in the
+-- Cor.3 text), pending a defect report
 
 -- The list of extension attribute types
 
@@ -128,7 +125,7 @@ a-basicConstraints ATTRIBUTE ::= {
   ID                id-ce-a-basicConstraints }
 
 a-nameConstraints ATTRIBUTE ::= {
-  WITH SYNTAX       policyConstraints.&ExtnType
+  WITH SYNTAX       nameConstraints.&ExtnType -- TSB: informal correction agreed with the editor (not in the Cor.3 text)
   LDAP-SYNTAX       id-asx-nameConstraints
   LDAP-NAME         {"Name Constraints"}
   ID                id-ce-a-nameConstraints }

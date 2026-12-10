@@ -39,7 +39,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
 
                Editor:      Hans Sjostrand
                Email:       hans@ipunplugged.com
-
                Editor:      Joachim Buerkle
                Email:       joachim.buerkle@nortelnetworks.com
 
@@ -88,7 +87,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
             "A 8-bit quantity. The format of the Partition ID is not
             defined in GSMP. If desired, the Partition ID can be
             divided into multiple sub-identifiers within a single
-
             partition. For example: the Partition ID could be
             subdivided into a 6-bit partition number and a 2-bit
             sub-identifier which would allow a switch to support 64
@@ -137,7 +135,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
              Entities. An entry in this table needs to be configured
              (created) before a GSMP session might be started."
           ::= { gsmpObjects 1 }
-
     gsmpControllerEntry OBJECT-TYPE
           SYNTAX          GsmpControllerEntry
         MAX-ACCESS      not-accessible
@@ -186,7 +183,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
              in this session. The version is negotiated by the
              adjacency protocol."
        DEFVAL { 3 }
-
        ::= { gsmpControllerEntry 2 }
 
    gsmpControllerTimer OBJECT-TYPE
@@ -235,7 +231,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
           to the session by setting the Partition Type to
           fixedPartitionRequest(2). A controller can let the switch
           decide whether it wants to assign a fixed partition ID or
-
           not, by setting the Partition Type to noPartition(1)."
        ::= { gsmpControllerEntry 6 }
 
@@ -284,7 +279,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
            by the Switch Controller. If the bit is set to 1 a
            notification should be sent. The handling and filtering of
            the SNMP notifications are then further specified in the
-
            SNMP notification originator application. "
        DEFVAL {{ sessionDown, sessionUp,
               sendFailureIndication, receivedFailureIndication }}
@@ -332,7 +326,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
               for that row except the gsmpControllerNotificationMap
               and the gsmpControllerRowStatus objects."
           ::= { gsmpControllerEntry 12 }
-
     --
     -- Switch Entity table
     --
@@ -381,7 +374,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
 
     gsmpSwitchEntityId OBJECT-TYPE
         SYNTAX         GsmpNameType
-
         MAX-ACCESS     not-accessible
         STATUS         current
         DESCRIPTION
@@ -430,7 +422,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
        MAX-ACCESS      read-create
        STATUS          current
        DESCRIPTION
-
            "The local port number for this Switch Entity."
        REFERENCE
           "General Switch Management Protocol V3: Section 3.1.2"
@@ -479,7 +470,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
                              sendFailureIndication(2),
                              receivedFailureIndication(3),
                              portUpEvent(4),
-
                              portDownEvent(5),
                              invalidLabelEvent(6),
                              newPortEvent(7),
@@ -528,7 +518,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
        SYNTAX           INTEGER {
                                    null(1),
                                    synsent(2),
-
                                    synrcvd(3),
                                    estab(4)
                                   }
@@ -577,7 +566,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
     --
 
     gsmpAtmEncapTable OBJECT-TYPE
-
           SYNTAX           SEQUENCE OF GsmpAtmEncapEntry
           MAX-ACCESS       not-accessible
           STATUS           current
@@ -626,7 +614,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
              channel for LLC/SNAP encapsulated GSMP messages on an
              ATM data link layer."
         ::= { gsmpAtmEncapEntry 2 }
-
     gsmpAtmEncapVpi OBJECT-TYPE
         SYNTAX         AtmVpIdentifier
         MAX-ACCESS     read-create
@@ -674,7 +661,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
               possible to modify the value of any object
               for that row except the gsmpAtmEncapRowStatus object."
           ::= { gsmpAtmEncapEntry 6 }
-
     --
     -- GSMP TCP/IP Encapsulation Table
     --
@@ -723,7 +709,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS     read-create
         STATUS         current
         DESCRIPTION
-
              "The type of address in gsmpTcpIpEncapAddress."
         ::= { gsmpTcpIpEncapEntry 2 }
 
@@ -772,7 +757,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
 
     --**************************************************************
     -- GSMP Session Objects
-
     --**************************************************************
 
     --
@@ -821,7 +805,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
         gsmpSessionStatPortDownEvents             ZeroBasedCounter32,
         gsmpSessionStatInvLabelEvents             ZeroBasedCounter32,
         gsmpSessionStatNewPortEvents              ZeroBasedCounter32,
-
         gsmpSessionStatDeadPortEvents             ZeroBasedCounter32,
         gsmpSessionStatAdjUpdateEvents            ZeroBasedCounter32
         }
@@ -869,7 +852,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
            protocol loss of synchronisation may be declared. The
            timer is specified in units of 100ms."
        ::= { gsmpSessionEntry 4 }
-
    gsmpSessionPartitionId OBJECT-TYPE
        SYNTAX          GsmpPartitionIdType
        MAX-ACCESS      read-only
@@ -918,7 +900,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
            "The instance number used for the link during this
            session. The Instance number is a 24-bit number
            that should be guaranteed to be unique within
-
            the recent past and to change when the link
            or node comes back up after going down. Zero is not
            a valid instance number."
@@ -967,7 +948,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
            and failure response messages.
            When the counter suffers any discontinuity, then
            the gsmpSessionDiscontinuityTime object indicates when it
-
            happened."
        ::= { gsmpSessionEntry 13 }
 
@@ -1015,7 +995,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
        REFERENCE
           "General Switch Management Protocol V3: Section 12.1"
        ::= { gsmpSessionEntry 16 }
-
    gsmpSessionStatPortUpEvents OBJECT-TYPE
        SYNTAX         ZeroBasedCounter32
        MAX-ACCESS     read-only
@@ -1064,7 +1043,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
        STATUS         current
        DESCRIPTION
            "The number of New Port events that have been sent or
-
            received on this session.
            When the counter suffers any discontinuity, then
            the gsmpSessionDiscontinuityTime object indicates when it
@@ -1113,7 +1091,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
    gsmpEventPort OBJECT-TYPE
          SYNTAX         Unsigned32
          MAX-ACCESS     accessible-for-notify
-
          STATUS         current
          DESCRIPTION
             "This object specifies the Port Number that is
@@ -1162,7 +1139,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
                    gsmpSessionStatPortUpEvents,
                    gsmpSessionStatPortDownEvents,
                    gsmpSessionStatInvLabelEvents,
-
                    gsmpSessionStatNewPortEvents,
                    gsmpSessionStatDeadPortEvents,
                    gsmpSessionStatAdjUpdateEvents
@@ -1211,7 +1187,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
             The new session is identified by the gsmpSessionThisSideId
             and gsmpSessionFarSideId which could be inferred from the
             Object Identifier of the gsmpSessionFarSideInstance object
-
             contained in the notification."
     ::= { gsmpNotifications 2 }
 
@@ -1260,7 +1235,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
             Object Identifiers of the objects contained in the
             notification."
     ::= { gsmpNotifications 4 }
-
     gsmpPortUpEvent NOTIFICATION-TYPE
         OBJECTS {
                   gsmpSessionStatPortUpEvents,
@@ -1309,7 +1283,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
         OBJECTS {
                   gsmpSessionStatInvLabelEvents,
                   gsmpEventPort,
-
                   gsmpEventLabel,
                   gsmpEventSequenceNumber
                   }
@@ -1358,7 +1331,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
                   gsmpEventSequenceNumber
                   }
         STATUS current
-
         DESCRIPTION
             "When it has been enabled, this notification is
             generated when a Dead Port Event occurs.
@@ -1399,7 +1371,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
             or the gsmpSessionStatAdjUpdateEvents object contained
             in the notification."
     ::= { gsmpNotifications 10 }
-
     --**************************************************************
     -- GSMP Compliance
     --**************************************************************
@@ -1448,7 +1419,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
         SYNTAX InetAddress (SIZE(0|4|8|16|20))
         DESCRIPTION
            "An implementation is only required to support
-
            IPv4 addresses. Supporting addresses with zone index or IPv6
            addresses are optional."
 
@@ -1497,7 +1467,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
     gsmpControllerGroup OBJECT-GROUP
         OBJECTS {
         gsmpControllerMaxVersion,
-
         gsmpControllerTimer,
         gsmpControllerPort,
         gsmpControllerInstance,
@@ -1546,7 +1515,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
         gsmpAtmEncapRowStatus
         }
        STATUS       current
-
        DESCRIPTION
              "Objects that apply to GSMP implementations that
              supports ATM for GSMP encapsulation."
@@ -1595,7 +1563,6 @@ GSMP-MIB DEFINITIONS ::= BEGIN
        DESCRIPTION
              "The notifications which indicate specific changes
              in the value of objects gsmpSessionTable"
-
        ::= { gsmpGroups 7 }
 
 END

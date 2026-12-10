@@ -44,7 +44,6 @@ IMPORTS
        The PWE3 Working Group (email distribution pwe3@ietf.org,
        http://www.ietf.org/html.charters/pwe3-charter.html)
        "
-
   DESCRIPTION
       "This MIB contains managed object definitions for
        encapsulating TDM (T1,E1, T3, E3, NxDS0) as
@@ -93,7 +92,6 @@ IMPORTS
        SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
        This version of this MIB module is part of RFC 5604;
-
        see the RFC itself for full legal notices.
        "
 
@@ -142,7 +140,6 @@ pwTDMEntry OBJECT-TYPE
        (in the PW-STD-MIB).
 
          - The PwIndex.
-
        An entry is created in this table by the agent for every
        entry in the pwTable with a pwType equal to one of the
        following:
@@ -191,7 +188,6 @@ pwTDMRate OBJECT-TYPE
        d) Satop T3 - 699
        For all kinds of structure-aware emulation, this parameter
        MUST be set to N where N is the number of DS0 channels
-
        in the corresponding attachment circuit."
   REFERENCE
    "TDMCP-EXT"
@@ -240,7 +236,6 @@ pwRelTDMCfgIndex OBJECT-TYPE
        a single configuration entry of the relevant type.
        The value 0 implies no entry in other related MIBs."
   ::= { pwTDMEntry 4 }
-
 pwTDMConfigError OBJECT-TYPE
   SYNTAX BITS {
         notApplicable                 ( 0),
@@ -285,7 +280,6 @@ pwTDMValidIntervals OBJECT-TYPE
    SYNTAX  Integer32 (0..96)
    MAX-ACCESS  read-only
    STATUS  current
-
    DESCRIPTION
        "The number of previous 15-minute intervals for which data
         was collected.
@@ -331,7 +325,6 @@ pwTDMCfgIndexNext OBJECT-TYPE
   SYNTAX            Unsigned32
   MAX-ACCESS        read-only
   STATUS            current
-
   DESCRIPTION
       "This object contains the value to be used for
        pwTDMCfgIndex when creating entries in the
@@ -380,7 +373,6 @@ PwTDMCfgEntry ::= SEQUENCE {
 
      pwTDMCfgConsecPktsInSynch        Unsigned32,
      pwTDMCfgConsecMissPktsOutSynch   Unsigned32,
-
      pwTDMCfgSetUp2SynchTimeOut       Unsigned32,
 
      pwTDMCfgPktReplacePolicy         INTEGER,
@@ -426,7 +418,6 @@ pwTDMCfgPayloadSize OBJECT-TYPE
   SYNTAX        Unsigned32
   MAX-ACCESS    read-create
   STATUS        current
-
   DESCRIPTION
       "The value of this object indicates the PayLoad Size (in bytes)
        to be defined during the PW setUp.  Upon TX, implementation
@@ -473,7 +464,6 @@ pwTDMCfgJtrBfrDepth OBJECT-TYPE
       "The size of this buffer SHOULD be locally
        configured to allow accommodation to the PSN-specific packet
        delay variation.
-
        If configured to a value not supported by the
        implementation, the agent MUST return an error code
        'jtrBfrDepth' in 'pwTDMConfigError'.
@@ -522,7 +512,6 @@ pwTDMCfgConsecMissPktsOutSynch  OBJECT-TYPE
   STATUS        current
   DESCRIPTION
       "The number of consecutive missing packets that are
-
        required to enter the LOPS.
        Object MAY be changed only when the related PW is
        defined as not active."
@@ -571,7 +560,6 @@ pwTDMCfgPktReplacePolicy OBJECT-TYPE
        for any reason.  This byte pattern is sent (played) on
        the TDM line.  Selecting implementationSpecific(2) implies an
        agent-specific algorithm.  Selecting filler(3) requires
-
        the setting of pwTDMCfgPktFiller.
        Object MAY be changed only when the related PW is
        defined as not active."
@@ -620,7 +608,6 @@ pwTDMCfgAlarmThreshold OBJECT-TYPE
 
 pwTDMCfgClearAlarmThreshold OBJECT-TYPE
   SYNTAX        Unsigned32
-
   UNITS         "milisec"
   MAX-ACCESS    read-create
   STATUS        current
@@ -669,7 +656,6 @@ pwTDMCfgTimestampMode  OBJECT-TYPE
         quality timing source, and this source is used for timestamp
         generation.  Support of this mode is OPTIONAL.
         Object MAY be changed only when the related PW is
-
         defined as not active."
   ::= { pwTDMCfgEntry 18 }
 
@@ -718,7 +704,6 @@ pwTDMCfgName OBJECT-TYPE
 -- or not the TDM PW is in Loss of Packet State (LOPS).
 
 -- TDM PW Performance Current Table
-
 pwTDMPerfCurrentTable OBJECT-TYPE
   SYNTAX        SEQUENCE OF PwTDMPerfCurrentEntry
   MAX-ACCESS    not-accessible
@@ -767,7 +752,6 @@ pwTDMPerfCurrentMissingPkts OBJECT-TYPE
   DESCRIPTION
       "Number of missing packets (as detected via control word
        sequence number gaps)."
-
   ::= { pwTDMPerfCurrentEntry 1 }
 
 pwTDMPerfCurrentPktsReOrder OBJECT-TYPE
@@ -816,7 +800,6 @@ pwTDMPerfCurrentESs OBJECT-TYPE
        "The counter associated with the number of Error
         Seconds encountered.  Any malformed packet, sequence error,
         LOPS, and the like are considered as Error Seconds."
-
    ::= { pwTDMPerfCurrentEntry 6 }
 
 pwTDMPerfCurrentSESs OBJECT-TYPE
@@ -860,7 +843,6 @@ pwTDMPerfIntervalTable OBJECT-TYPE
   SYNTAX        SEQUENCE OF PwTDMPerfIntervalEntry
   MAX-ACCESS    not-accessible
   STATUS        current
-
   DESCRIPTION
       "This table provides performance information per TDM PW
        similar to the pwTDMPerfCurrentTable above.  However,
@@ -909,7 +891,6 @@ pwTDMPerfIntervalNumber OBJECT-TYPE
       "A number (normally between 1 and 96 to cover a 24 hour
        period) that identifies the interval for which the set
        of statistics is available.  The interval identified by 1
-
        is the most recently completed 15-minute interval, and
        the interval identified by N is the interval immediately
        preceding the one identified by N-1.  The minimum range of
@@ -958,7 +939,6 @@ pwTDMPerfIntervalPktsReOrder OBJECT-TYPE
        Note: some implementations may not support this
        feature."
   ::= { pwTDMPerfIntervalEntry 5 }
-
 pwTDMPerfIntervalJtrBfrUnderruns OBJECT-TYPE
   SYNTAX        PerfIntervalCount
   MAX-ACCESS    read-only
@@ -1005,7 +985,6 @@ pwTDMPerfIntervalSESs OBJECT-TYPE
       "The counter associated with the number of
        Severely Error Seconds encountered."
   ::= { pwTDMPerfIntervalEntry 10 }
-
 pwTDMPerfIntervalUASs OBJECT-TYPE
   SYNTAX        PerfIntervalCount
   MAX-ACCESS    read-only
@@ -1053,7 +1032,6 @@ pwTDMPerf1DayIntervalEntry OBJECT-TYPE
        for every entry in the pwTDMTable table."
 
   INDEX  { pwIndex,pwTDMPerf1DayIntervalNumber }
-
      ::= { pwTDMPerf1DayIntervalTable 1 }
 
 PwTDMPerf1DayIntervalEntry ::= SEQUENCE {
@@ -1102,7 +1080,6 @@ pwTDMPerf1DayIntervalDuration OBJECT-TYPE
      cause the interval to be greater or less than the
      normal value.  Therefore, this actual interval value
      is provided."
-
   ::= { pwTDMPerf1DayIntervalEntry 3 }
 
 pwTDMPerf1DayIntervalMissingPkts OBJECT-TYPE
@@ -1151,7 +1128,6 @@ pwTDMPerf1DayIntervalMalformedPkt OBJECT-TYPE
   DESCRIPTION
       "Number of packets detected with unexpected size or
        bad headers' stack."
-
   ::= { pwTDMPerf1DayIntervalEntry 8 }
 
 pwTDMPerf1DayIntervalESs OBJECT-TYPE
@@ -1199,7 +1175,6 @@ pwTDMPerf1DayIntervalFC OBJECT-TYPE
 -- End of PW TDM Performance table
 
 -- Conformance Information
-
 pwTDMCompliances OBJECT IDENTIFIER ::= { pwTDMConformance 1 }
 pwTDMGroups      OBJECT IDENTIFIER ::= { pwTDMConformance 2 }
 
@@ -1247,7 +1222,6 @@ pwTDMModuleCompliance MODULE-COMPLIANCE
                   DESCRIPTION
                       "The ability to set this object is not
                        required."
-
                   OBJECT pwTDMCfgPktReplacePolicy
                   MIN-ACCESS read-only
                   DESCRIPTION
@@ -1296,7 +1270,6 @@ pwTDMGroup OBJECT-GROUP
            pwTDMCfgPktReorder,
            pwTDMCfgRtpHdrUsed,
            pwTDMCfgJtrBfrDepth,
-
            pwTDMCfgPayloadSuppression,
            pwTDMCfgConsecPktsInSynch,
            pwTDMCfgConsecMissPktsOutSynch,
@@ -1344,7 +1317,6 @@ pwTDMPerfIntervalGroup OBJECT-GROUP
   OBJECTS {
            pwTDMPerfIntervalValidData,
            pwTDMPerfIntervalDuration,
-
            pwTDMPerfIntervalMissingPkts,
            pwTDMPerfIntervalPktsReOrder,
            pwTDMPerfIntervalJtrBfrUnderruns,

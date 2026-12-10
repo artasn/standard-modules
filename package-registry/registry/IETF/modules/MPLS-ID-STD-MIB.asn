@@ -35,7 +35,6 @@ mplsIdStdMIB MODULE-IDENTITY
             2330 Central Express Way,
             Santa Clara, CA 95051, USA
       Email:  aldrin.ietf@gmail.com
-
             Thomas D. Nadeau
       Email: tnadeau@lucidvision.com
     "
@@ -84,7 +83,6 @@ mplsIdGlobalId OBJECT-TYPE
           for mapping Global_ID::Node_ID with the local identifier,
           then this object value MUST NOT be changed."
     ::= { mplsIdObjects 1 }
-
 mplsIdNodeId OBJECT-TYPE
      SYNTAX      MplsNodeId
      MAX-ACCESS  read-write
@@ -133,7 +131,6 @@ mplsIdIcc OBJECT-TYPE
     REFERENCE
          "MPLS-TP Identifiers Following ITU-T Conventions,
           RFC 6923, Section 3"
-
         ::= { mplsIdObjects 4 }
 
  -- Module compliance.
@@ -178,7 +175,6 @@ mplsIdModuleFullCompliance MODULE-COMPLIANCE
                read-only support for the MPLS-ID-STD-MIB module."
 
       MODULE -- this module
-
       GROUP mplsIdIpOperatorGroup
       DESCRIPTION
           "This group is mandatory for devices that support
@@ -222,7 +218,6 @@ mplsIdModuleFullCompliance MODULE-COMPLIANCE
                 "The objects in this group are optional for an
                  ICC-based node."
             ::= { mplsIdGroups 1 }
-
       mplsIdIccOperatorGroup OBJECT-GROUP
             OBJECTS { mplsIdNodeId,
                       mplsIdCc,

@@ -40,7 +40,6 @@ mplsLcAtmStdMIB MODULE-IDENTITY
         Copyright (C) The Internet Society (2006).  This
         version of this MIB module is part of RFC 4368; see
         the RFC itself for full legal notices."
-
    -- Revision history.
    REVISION
         "200601120000Z"  -- 12 January 2006
@@ -89,7 +88,6 @@ mplsLcAtmStdInterfaceConfEntry OBJECT-TYPE
 MplsLcAtmStdInterfaceConfEntry ::= SEQUENCE {
    mplsLcAtmStdCtrlVpi                 AtmVpIdentifier,
    mplsLcAtmStdCtrlVci                 MplsAtmVcIdentifier,
-
    mplsLcAtmStdUnlabTrafVpi            AtmVpIdentifier,
    mplsLcAtmStdUnlabTrafVci            MplsAtmVcIdentifier,
    mplsLcAtmStdVcMerge                 TruthValue,
@@ -138,7 +136,6 @@ mplsLcAtmStdUnlabTrafVci OBJECT-TYPE
         LSR is willing to accept unlabeled traffic
         on this interface."
    ::= { mplsLcAtmStdInterfaceConfEntry 4 }
-
 mplsLcAtmStdVcMerge OBJECT-TYPE
    SYNTAX      TruthValue
    MAX-ACCESS  read-create
@@ -187,7 +184,6 @@ mplsLcAtmStdIfConfRowStatus OBJECT-TYPE
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
-
        "This object is used to create and
         delete entries in this table.  When configuring
         entries in this table, the corresponding
@@ -236,7 +232,6 @@ mplsLcAtmStdModuleFullCompliance MODULE-COMPLIANCE
         full support for MPLS-LC-ATM-STD-MIB.  Such
         devices can be monitored and also be configured
         using this MIB module."
-
    MODULE -- this module
       MANDATORY-GROUPS {
          mplsLcAtmStdIfGroup
@@ -285,7 +280,6 @@ mplsLcAtmStdModuleReadOnlyCompliance MODULE-COMPLIANCE
           "Write access is not required."
 
       OBJECT      mplsLcAtmStdUnlabTrafVci
-
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
@@ -334,7 +328,6 @@ mplsLcAtmStdIfGroup OBJECT-GROUP
    STATUS  current
    DESCRIPTION
           "Collection of objects needed for MPLS LC-ATM
-
            interface configuration."
    ::= { mplsLcAtmStdGroups 1 }
 

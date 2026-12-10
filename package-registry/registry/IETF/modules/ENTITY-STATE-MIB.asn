@@ -16,7 +16,6 @@ ENTITY-STATE-MIB DEFINITIONS ::= BEGIN
   entityStateMIB MODULE-IDENTITY
       LAST-UPDATED "200511220000Z"
       ORGANIZATION "IETF Entity MIB Working Group"
-
       CONTACT-INFO
               " General Discussion: entmib@ietf.org
                 To Subscribe:
@@ -65,7 +64,6 @@ ENTITY-STATE-MIB DEFINITIONS ::= BEGIN
         entPhysicalClass [RFC4133] that in this implementation
         are able to report any of the state or status stored in
         this table.
-
         "
    ::= { entStateObjects 1 }
 
@@ -113,7 +111,6 @@ entStateAdmin OBJECT-TYPE
        STATUS      current
        DESCRIPTION
             "The administrative state for this entity.
-
              This object refers to an entities administrative
              permission to service both other entities within
              its containment hierarchy as well other users of
@@ -162,7 +159,6 @@ entStateAdmin OBJECT-TYPE
 
             A value of 'enabled' means that an entity is fully or
             partially operable and able to provide service both to
-
             entities within its containment hierarchy, or to other
             receivers of its service as defined in ways outside the
             scope of this MIB.
@@ -211,7 +207,6 @@ entStateAdmin OBJECT-TYPE
             containment hierarchy.
 
             A value of 'unknown' means that this entity is
-
             unable to report alarm state.  Note that this differs
             from 'indeterminate', which means that alarm state
             is supported and there are alarms against this entity,
@@ -259,7 +254,6 @@ entStateOperEnabled NOTIFICATION-TYPE
             time that may explain why the physical entity has become
             operationally disabled."
   ::= { entStateNotifications 1 }
-
 entStateOperDisabled NOTIFICATION-TYPE
    OBJECTS { entStateAdmin,
              entStateAlarm }
@@ -307,7 +301,6 @@ entStateCompliance MODULE-COMPLIANCE
    ::= { entStateCompliances 1 }
 
 entStateGroups OBJECT IDENTIFIER ::= { entStateConformance 2 }
-
 entStateGroup OBJECT-GROUP
    OBJECTS {
            entStateLastChanged,

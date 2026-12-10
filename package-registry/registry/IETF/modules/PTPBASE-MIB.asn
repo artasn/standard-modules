@@ -43,7 +43,6 @@ ptpbaseMIB MODULE-IDENTITY
            Greg Dowd
            Microsemi Inc.
            Email: greg.dowd@microsemi.com"
-
     DESCRIPTION
         "The MIB module for PTP version 2
 
@@ -91,7 +90,6 @@ ptpbaseMIB MODULE-IDENTITY
         managed objects to be defined to monitor and measure the
         performance of the PTP devices and telecom clocks supporting
         specific PTP profiles.
-
         Some other PTP profiles have their own MIB modules defined as
         part of the profile, and this MIB module is not intended to
         replace those MIB modules.
@@ -139,7 +137,6 @@ ptpbaseMIB MODULE-IDENTITY
                       as RFC 8173."
 
       ::= { mib-2 241 }
-
 -- Textual Conventions
 
 PtpClockDomainType ::= TEXTUAL-CONVENTION
@@ -188,7 +185,6 @@ PtpClockIntervalBase2 ::= TEXTUAL-CONVENTION
         "The interval included in message types Announce, Sync,
         Delay_Req, and Pdelay_Req as indicated in Section 7.7.2.1 of
         [IEEE-1588-2008]."
-
     REFERENCE   "Section 7.7.2.1 ('General interval specification') of
                 [IEEE-1588-2008]"
     SYNTAX      Integer32 (-128..127)
@@ -237,7 +233,6 @@ PtpClockPortState ::= TEXTUAL-CONVENTION
                         disabled(3),
                         listening(4),
                         preMaster(5),
-
                         master(6),
                         passive(7),
                         uncalibrated(8),
@@ -285,7 +280,6 @@ PtpClockQualityAccuracyType ::= TEXTUAL-CONVENTION
 
         The following values are not represented in the enumerated
         values.
-
                  0x01-0x1F Reserved
                  0x32-0x7F Reserved
 
@@ -334,7 +328,6 @@ PtpClockQualityClassType ::= TEXTUAL-CONVENTION
                      -- reserved(0), 0x00
                      -- reserved(1:5), 0x01 to 0x05
                         clockclass6(6), -- 0x06
-
                         clockclass7(7), -- 0x07
                         -- reserved(8), 0x08
                         -- reserved(9:10), 0x09 to 0x0A
@@ -383,7 +376,6 @@ PtpClockStateType ::= TEXTUAL-CONVENTION
                         holdover(2),
                         acquiring(3),
                         frequencyLocked(4),
-
                         phaseAligned(5)
                     }
 
@@ -430,7 +422,6 @@ PtpClockTimeSourceType ::= TEXTUAL-CONVENTION
                         other(144), -- 0x90
                         internalOscillator(160) -- 0xA0
                     }
-
 PtpClockTxModeType ::= TEXTUAL-CONVENTION
     STATUS          current
     DESCRIPTION
@@ -473,7 +464,6 @@ ptpbaseMIBSystemInfo  OBJECT IDENTIFIER
 
 ptpbaseMIBClockInfo  OBJECT IDENTIFIER
     ::= { ptpbaseMIBObjects 2 }
-
 ptpbaseSystemTable OBJECT-TYPE
     SYNTAX          SEQUENCE OF PtpbaseSystemEntry
     MAX-ACCESS      not-accessible
@@ -521,7 +511,6 @@ ptpDomainIndex OBJECT-TYPE
         4 - 127     User-defined domains
         128 - 255   Reserved"
     ::= { ptpbaseSystemEntry 1 }
-
 ptpInstanceIndex OBJECT-TYPE
     SYNTAX          PtpClockInstanceType
     MAX-ACCESS      not-accessible
@@ -567,7 +556,6 @@ PtpbaseSystemDomainEntry ::= SEQUENCE {
         ptpbaseSystemDomainClockTypeIndex PtpClockType,
         ptpbaseSystemDomainTotals         Unsigned32
 }
-
 ptpbaseSystemDomainClockTypeIndex OBJECT-TYPE
     SYNTAX          PtpClockType
     MAX-ACCESS      not-accessible
@@ -616,7 +604,6 @@ ptpbaseClockCurrentDSEntry OBJECT-TYPE
         PTP clock currentDS for a domain."
     REFERENCE
         "Section 8.2.2 ('currentDS data set member
-
         specifications') of [IEEE-1588-2008]"
     INDEX           {
                         ptpbaseClockCurrentDSDomainIndex,
@@ -660,7 +647,6 @@ ptpbaseClockCurrentDSInstanceIndex OBJECT-TYPE
         "This object specifies the instance of the clock for this clock
         type in the given domain."
     ::= { ptpbaseClockCurrentDSEntry 3 }
-
 ptpbaseClockCurrentDSStepsRemoved OBJECT-TYPE
     SYNTAX          Unsigned32
     UNITS           "Steps"
@@ -705,7 +691,6 @@ ptpbaseClockCurrentDSMeanPathDelay OBJECT-TYPE
         "Section 8.2.2.4 ('currentDS.meanPathDelay')
         of [IEEE-1588-2008]"
     ::= { ptpbaseClockCurrentDSEntry 6 }
-
 ptpbaseClockParentDSTable OBJECT-TYPE
     SYNTAX          SEQUENCE OF PtpbaseClockParentDSEntry
     MAX-ACCESS      not-accessible
@@ -748,7 +733,6 @@ PtpbaseClockParentDSEntry ::= SEQUENCE {
 PtpClockQualityAccuracyType,
     ptpbaseClockParentDSGMClockQualityOffset   Unsigned32
 }
-
 ptpbaseClockParentDSDomainIndex OBJECT-TYPE
     SYNTAX          PtpClockDomainType
     MAX-ACCESS      not-accessible
@@ -788,7 +772,6 @@ ptpbaseClockParentDSParentPortIdentity OBJECT-TYPE
         "Section 8.2.3.2 ('parentDS.parentPortIdentity') of
          [IEEE-1588-2008]"
     ::= { ptpbaseClockParentDSEntry 4 }
-
 ptpbaseClockParentDSParentStats OBJECT-TYPE
     SYNTAX          TruthValue
     MAX-ACCESS      read-only
@@ -834,7 +817,6 @@ ptpbaseClockParentDSClockPhChRate OBJECT-TYPE
         ('parentDS.observedParentClockPhaseChangeRate') of
         [IEEE-1588-2008]"
     ::= { ptpbaseClockParentDSEntry 7 }
-
 ptpbaseClockParentDSGMClockIdentity OBJECT-TYPE
     SYNTAX          PtpClockIdentity
     MAX-ACCESS      read-only
@@ -882,7 +864,6 @@ ptpbaseClockParentDSGMClockQualityClass OBJECT-TYPE
         "Section 8.2.3.7 ('parentDS.grandmasterClockQuality') of
          [IEEE-1588-2008]"
     ::= { ptpbaseClockParentDSEntry 11 }
-
 ptpbaseClockParentDSGMClockQualityAccuracy OBJECT-TYPE
     SYNTAX          PtpClockQualityAccuracyType
     MAX-ACCESS      read-only
@@ -931,7 +912,6 @@ ptpbaseClockDefaultDSEntry OBJECT-TYPE
     ::= { ptpbaseClockDefaultDSTable 1 }
 
 PtpbaseClockDefaultDSEntry ::= SEQUENCE {
-
         ptpbaseClockDefaultDSDomainIndex     PtpClockDomainType,
         ptpbaseClockDefaultDSClockTypeIndex  PtpClockType,
         ptpbaseClockDefaultDSInstanceIndex   PtpClockInstanceType,
@@ -980,7 +960,6 @@ ptpbaseClockDefaultDSTwoStepFlag OBJECT-TYPE
     DESCRIPTION
         "This object specifies whether the two-step process is used."
     ::= { ptpbaseClockDefaultDSEntry 4 }
-
 ptpbaseClockDefaultDSClockIdentity OBJECT-TYPE
     SYNTAX          PtpClockIdentity
     MAX-ACCESS      read-only
@@ -1028,7 +1007,6 @@ ptpbaseClockDefaultDSQualityAccuracy OBJECT-TYPE
     DESCRIPTION
         "This object specifies the defaultDS Quality Accuracy."
     ::= { ptpbaseClockDefaultDSEntry 10 }
-
 ptpbaseClockDefaultDSQualityOffset OBJECT-TYPE
     SYNTAX          Integer32
     MAX-ACCESS      read-only
@@ -1068,7 +1046,6 @@ PtpbaseClockRunningEntry ::= SEQUENCE {
         ptpbaseClockRunningPacketsSent     Counter64,
         ptpbaseClockRunningPacketsReceived Counter64
 }
-
 ptpbaseClockRunningDomainIndex OBJECT-TYPE
     SYNTAX          PtpClockDomainType
     MAX-ACCESS      not-accessible
@@ -1114,7 +1091,6 @@ ptpbaseClockRunningPacketsSent OBJECT-TYPE
         multicast packets that have been sent out for this clock in this
         domain for this type.  These counters are discontinuous."
     ::= { ptpbaseClockRunningEntry 5 }
-
 ptpbaseClockRunningPacketsReceived OBJECT-TYPE
     SYNTAX          Counter64
     MAX-ACCESS      read-only
@@ -1163,7 +1139,6 @@ PtpClockInstanceType,
   ptpbaseClockTimePropertiesDSTimeTraceable         TruthValue,
   ptpbaseClockTimePropertiesDSFreqTraceable         TruthValue,
   ptpbaseClockTimePropertiesDSPTPTimescale          TruthValue,
-
   ptpbaseClockTimePropertiesDSSource
 PtpClockTimeSourceType
 }
@@ -1211,7 +1186,6 @@ ptpbaseClockTimePropertiesDSCurrentUTCOffset OBJECT-TYPE
     SYNTAX          Integer32
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
         "This object specifies the timePropertiesDS value of
         the current UTC offset.
@@ -1260,7 +1234,6 @@ ptpbaseClockTimePropertiesDSTimeTraceable OBJECT-TYPE
         "Section 8.2.4.6 ('timePropertiesDS.timeTraceable') of
         [IEEE-1588-2008]"
     ::= { ptpbaseClockTimePropertiesDSEntry 8 }
-
 ptpbaseClockTimePropertiesDSFreqTraceable OBJECT-TYPE
     SYNTAX          TruthValue
     MAX-ACCESS      read-only
@@ -1305,7 +1278,6 @@ ptpbaseClockTransDefaultDSTable OBJECT-TYPE
         "Table of information about the PTP transparentClockDefaultDS
         for all domains."
     ::= { ptpbaseMIBClockInfo 6 }
-
 ptpbaseClockTransDefaultDSEntry OBJECT-TYPE
     SYNTAX          PtpbaseClockTransDefaultDSEntry
     MAX-ACCESS      not-accessible
@@ -1353,7 +1325,6 @@ ptpbaseClockTransDefaultDSClockIdentity OBJECT-TYPE
     SYNTAX          PtpClockIdentity
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
         "This object specifies the value of the clockIdentity attribute
         of the local clock."
@@ -1399,7 +1370,6 @@ ptpbaseClockTransDefaultDSPrimaryDomain OBJECT-TYPE
         "Section 8.3.2.3.2 ('transparentClockDefaultDS.primaryDomain')
         of [IEEE-1588-2008]"
     ::= { ptpbaseClockTransDefaultDSEntry 6 }
-
 ptpbaseClockPortTable OBJECT-TYPE
     SYNTAX          SEQUENCE OF PtpbaseClockPortEntry
     MAX-ACCESS      not-accessible
@@ -1446,7 +1416,6 @@ ptpbaseClockPortDomainIndex OBJECT-TYPE
         "This object specifies the domain number used to create a
         logical group of PTP devices."
     ::= { ptpbaseClockPortEntry 1 }
-
 ptpbaseClockPortClockTypeIndex OBJECT-TYPE
     SYNTAX          PtpClockType
     MAX-ACCESS      not-accessible
@@ -1495,7 +1464,6 @@ ptpbaseClockPortSyncTwoStep OBJECT-TYPE
     SYNTAX          TruthValue
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
         "This object specifies that two-step clock operation between
         the PTP master and slave device is enabled."
@@ -1539,7 +1507,6 @@ ptpbaseClockPortDSTable OBJECT-TYPE
         "Table of information about the clock's portDS for a
         particular domain."
     ::= { ptpbaseMIBClockInfo 8 }
-
 ptpbaseClockPortDSEntry OBJECT-TYPE
     SYNTAX          PtpbaseClockPortDSEntry
     MAX-ACCESS      not-accessible
@@ -1586,7 +1553,6 @@ ptpbaseClockPortDSClockTypeIndex OBJECT-TYPE
     SYNTAX          PtpClockType
     MAX-ACCESS      not-accessible
     STATUS          current
-
     DESCRIPTION
         "This object specifies the clock type as defined in the
         textual convention description."
@@ -1635,7 +1601,6 @@ ptpbaseClockPortDSlogAnnouncementInterval OBJECT-TYPE
         "This object specifies the Announce message transmission
         interval associated with this clock port."
     ::= { ptpbaseClockPortDSEntry 7 }
-
 ptpbaseClockPortDSAnnounceRctTimeout OBJECT-TYPE
     SYNTAX          Integer32
     MAX-ACCESS      read-only
@@ -1681,7 +1646,6 @@ ptpbaseClockPortDSDelayMech OBJECT-TYPE
         is an end-to-end clock, the value is e2e; if the
         clock is a peer to-peer clock, the value is p2p."
     ::= { ptpbaseClockPortDSEntry 12 }
-
 ptpbaseClockPortDSPeerMeanPathDelay OBJECT-TYPE
     SYNTAX          PtpClockTimeInterval
     UNITS           "Time Interval"
@@ -1725,7 +1689,6 @@ ptpbaseClockPortRunningEntry OBJECT-TYPE
     DESCRIPTION
         "A table entry that contains running dataset information
         about a single clock port."
-
     INDEX           {
                         ptpbaseClockPortRunningDomainIndex,
                         ptpbaseClockPortRunningClockTypeIndex,
@@ -1773,7 +1736,6 @@ ptpbaseClockPortRunningClockInstanceIndex OBJECT-TYPE
     SYNTAX          PtpClockInstanceType
     MAX-ACCESS      not-accessible
     STATUS          current
-
     DESCRIPTION
         "This object specifies the instance of the clock for this clock
         type in the given domain."
@@ -1821,7 +1783,6 @@ ptpbaseClockPortRunningRole OBJECT-TYPE
     DESCRIPTION
         "This object specifies the Clock Role."
     ::= { ptpbaseClockPortRunningEntry 7 }
-
 ptpbaseClockPortRunningInterfaceIndex OBJECT-TYPE
     SYNTAX          InterfaceIndexOrZero
     MAX-ACCESS      read-only
@@ -1870,7 +1831,6 @@ ptpbaseClockPortRunningRxMode OBJECT-TYPE
         unicast:       Using unicast communication channel
         multicast:     Using multicast communication channel
         multicast-mix: Using multicast-unicast communication channel"
-
     ::= { ptpbaseClockPortRunningEntry 12 }
 
 ptpbaseClockPortRunningPacketsReceived OBJECT-TYPE
@@ -1915,7 +1875,6 @@ ptpbaseClockPortTransDSEntry OBJECT-TYPE
                         ptpbaseClockPortTransDSPortNumberIndex
                     }
     ::= { ptpbaseClockPortTransDSTable 1 }
-
 PtpbaseClockPortTransDSEntry ::= SEQUENCE {
         ptpbaseClockPortTransDSDomainIndex        PtpClockDomainType,
         ptpbaseClockPortTransDSInstanceIndex      PtpClockInstanceType,
@@ -1959,7 +1918,6 @@ ptpbaseClockPortTransDSPortIdentity OBJECT-TYPE
     SYNTAX          PtpClockIdentity
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
         "This object specifies the value of the PortIdentity
         attribute of the local port."
@@ -2008,7 +1966,6 @@ ptpbaseClockPortTransDSPeerMeanPathDelay OBJECT-TYPE
         "Section 8.3.3.3.3 ('transparentClockPortDS.peerMeanPathDelay')
         of [IEEE-1588-2008]"
     ::= { ptpbaseClockPortTransDSEntry 7 }
-
 ptpbaseClockPortAssociateTable OBJECT-TYPE
     SYNTAX          SEQUENCE OF PtpbaseClockPortAssociateEntry
     MAX-ACCESS      not-accessible
@@ -2055,7 +2012,6 @@ ptpbaseTransportTypeDeviceNET OBJECT-IDENTITY
     DESCRIPTION
         "Device NET"
      ::= { ptpbaseWellKnownTransportTypes 4 }
-
 ptpbaseTransportTypeControlNET OBJECT-IDENTITY
    STATUS current
     DESCRIPTION
@@ -2100,7 +2056,6 @@ ptpbaseEncapsulationTypePWUDPIPLSP OBJECT-IDENTITY
      DESCRIPTION
         "UDP/IP Pseudowire over MPLS Encapsulation type."
      ::= { ptpbaseWellKnownEncapsulationTypes 4 }
-
 ptpbaseEncapsulationTypePWEthernetLSP OBJECT-IDENTITY
    STATUS current
      DESCRIPTION
@@ -2145,7 +2100,6 @@ ptpClockPortCurrentDomainIndex OBJECT-TYPE
     DESCRIPTION
         "This object specifies the given port's domain number."
     ::= { ptpbaseClockPortAssociateEntry 1 }
-
 ptpClockPortCurrentClockTypeIndex OBJECT-TYPE
     SYNTAX          PtpClockType
     MAX-ACCESS      not-accessible
@@ -2190,7 +2144,6 @@ ptpbaseClockPortAssociateAddressType OBJECT-TYPE
         OID of ptpbaseWellKnownTransportTypes will be used in the values
         contained in the OCTET STRING."
     ::= { ptpbaseClockPortAssociateEntry 6 }
-
 ptpbaseClockPortAssociateAddress OBJECT-TYPE
     SYNTAX          PtpClockPortTransportTypeAddress
     MAX-ACCESS      read-only
@@ -2239,7 +2192,6 @@ ptpbaseClockPortAssociateOutErrors OBJECT-TYPE
         "This object specifies the output errors associated with the
         peer port.  These counters are discontinuous."
     ::= { ptpbaseClockPortAssociateEntry 11 }
-
 -- Conformance Information Definition
 
 ptpbaseMIBCompliances  OBJECT IDENTIFIER
@@ -2283,7 +2235,6 @@ ptpbaseMIBCompliancesClockInfo MODULE-COMPLIANCE
                         ptpbaseMIBClockTimepropertiesGroup
                     }
     ::= { ptpbaseMIBCompliances 2 }
-
 ptpbaseMIBCompliancesClockPortInfo MODULE-COMPLIANCE
     STATUS          current
     DESCRIPTION
@@ -2332,7 +2283,6 @@ ptpbaseMIBSystemInfoGroup OBJECT-GROUP
         "Group that aggregates objects describing system-wide
         information"
     ::= { ptpbaseMIBGroups 1 }
-
 ptpbaseMIBClockCurrentDSGroup OBJECT-GROUP
     OBJECTS         {
                         ptpbaseClockCurrentDSStepsRemoved,
@@ -2380,7 +2330,6 @@ ptpbaseMIBClockDefaultDSGroup OBJECT-GROUP
         "Group that aggregates objects describing PTP defaultDS
         information"
     ::= { ptpbaseMIBGroups 4 }
-
 ptpbaseMIBClockRunningGroup OBJECT-GROUP
     OBJECTS         {
                         ptpbaseClockRunningState,
@@ -2429,7 +2378,6 @@ ptpbaseMIBClockPortGroup OBJECT-GROUP
                         ptpbaseClockPortSyncTwoStep,
                         ptpbaseClockPortCurrentPeerAddress,
                         ptpbaseClockPortNumOfAssociatedPorts,
-
                         ptpbaseClockPortCurrentPeerAddressType,
                         ptpbaseClockPortRole
                     }
@@ -2477,7 +2425,6 @@ ptpbaseMIBClockPortRunningGroup OBJECT-GROUP
         "Group that aggregates objects describing PTP running interface
         information"
     ::= { ptpbaseMIBGroups 10 }
-
 ptpbaseMIBClockPortTransDSGroup OBJECT-GROUP
     OBJECTS         {
                         ptpbaseClockPortTransDSPortIdentity,

@@ -27,7 +27,6 @@ id-aria128-cbc OID ::= { id-sea aria128-cbc(2)}
 id-aria128-cfb OID ::= { id-sea aria128-cfb(3)}
 id-aria128-ofb OID ::= { id-sea aria128-ofb(4)}
 id-aria128-ctr OID ::= { id-sea aria128-ctr(5)}
-
 id-aria192-ecb OID ::= { id-sea aria192-ecb(6)}
 id-aria192-cbc OID ::= { id-sea aria192-cbc(7)}
 id-aria192-cfb OID ::= { id-sea aria192-cfb(8)}
@@ -70,7 +69,6 @@ id-aria256-kw OID ::= { id-sea aria256-kw(42)}
 id-aria128-kwp OID ::= { id-sea aria128-kwp(43)}
 id-aria192-kwp OID ::= { id-sea aria192-kwp(44)}
 id-aria256-kwp OID ::= { id-sea aria256-kwp(45)}
-
 AriaModeOfOperation ::= AlgorithmIdentifier
 { {AriaModeOfOperationAlgorithms} }
 
@@ -109,7 +107,6 @@ aria192ofb  ALGORITHM ::=
 { OID id-aria192-ofb PARAMS AriaOfbParameters }
 aria192ctr  ALGORITHM ::=
 { OID id-aria192-ctr PARAMS AriaCtrParameters }
-
 aria256ecb  ALGORITHM ::=
 { OID id-aria256-ecb PARAMS AriaEcbParameters }
 aria256cbc  ALGORITHM ::=
@@ -156,7 +153,6 @@ aria256kw   ALGORITHM ::= { OID id-aria256-kw }
 aria128kwp   ALGORITHM ::= { OID id-aria128-kwp }
 aria192kwp   ALGORITHM ::= { OID id-aria192-kwp }
 aria256kwp   ALGORITHM ::= { OID id-aria256-kwp }
-
 AriaPadAlgo ::= CHOICE {
     specifiedPadAlgo   RELATIVE-OID,
     generalPadAlgo     OID
@@ -202,7 +198,6 @@ AriaGcmParameters  ::= SEQUENCE {
     s       INTEGER,   -- bit-length of starting variable
     t       INTEGER    -- bit-length of authentication tag
 }
-
 AriaCcmParameters  ::= SEQUENCE {
     w      INTEGER (2|3|4|5|6|7|8),
     -- length of message length field in octets

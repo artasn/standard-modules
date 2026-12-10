@@ -41,7 +41,6 @@ RFC1098-SNMP DEFINITIONS ::= BEGIN
                          trap
                              Trap-PDU
                      }
-
      -- PDUs
 
      GetRequest-PDU ::=
@@ -90,7 +89,6 @@ RFC1098-SNMP DEFINITIONS ::= BEGIN
 
 
                      OBJECT IDENTIFIER,
-
                  agent-addr        -- address of object generating
                      NetworkAddress, -- trap
 

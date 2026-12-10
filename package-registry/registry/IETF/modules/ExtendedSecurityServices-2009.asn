@@ -8,7 +8,6 @@ IMPORTS
 AttributeSet{}, ATTRIBUTE, SECURITY-CATEGORY, SecurityCategory{}
 FROM PKIX-CommonTypes-2009
     { iso(1) identified-organization(3) dod(6) internet(1) security(5)
-
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkixCommon-02(57) }
 
 AlgorithmIdentifier{}, ALGORITHM, DIGEST-ALGORITHM
@@ -56,7 +55,6 @@ EssContentTypes CONTENT-TYPE ::= { ct-receipt, ... }
 -- that suits their environment.
 
 -- Section 2.7
-
 aa-receiptRequest ATTRIBUTE ::=
     { TYPE ReceiptRequest IDENTIFIED BY id-aa-receiptRequest}
 
@@ -104,7 +102,6 @@ Receipt ::= SEQUENCE {
 }
 
 ESSVersion ::= INTEGER  { v1(1) }
-
 -- Section 2.9
 
 aa-contentHint ATTRIBUTE ::=
@@ -152,7 +149,6 @@ ESSSecurityLabel ::= SET {
     security-classification SecurityClassification OPTIONAL,
     privacy-mark ESSPrivacyMark OPTIONAL,
     security-categories SecurityCategories OPTIONAL }
-
 SecurityPolicyIdentifier ::= OBJECT IDENTIFIER
 
 SecurityClassification ::= INTEGER {
@@ -201,7 +197,6 @@ id-aa-mlExpandHistory OBJECT IDENTIFIER ::=
 
 MLExpansionHistory ::= SEQUENCE
     SIZE (1..ub-ml-expansion-history) OF MLData
-
 ub-ml-expansion-history INTEGER ::= 64
 
 MLData ::= SEQUENCE {
@@ -250,7 +245,6 @@ HashAlgorithm ::= AlgorithmIdentifier{DIGEST-ALGORITHM,
 ESSCertIDv2 ::= SEQUENCE {
     hashAlgorithm    HashAlgorithm
                         DEFAULT { algorithm mda-sha256.&id },
-
     certHash        Hash,
     issuerSerial    IssuerSerial OPTIONAL
 }

@@ -43,7 +43,6 @@ rdbmsDbTable    OBJECT-TYPE
     DESCRIPTION
         "The table of databases installed on a system."
     ::= { rdbmsObjects 1 }
-
 rdbmsDbEntry    OBJECT-TYPE
     SYNTAX      RdbmsDbEntry
     MAX-ACCESS  not-accessible
@@ -92,7 +91,6 @@ rdbmsDbPrivateMibOID    OBJECT-TYPE
         subidentifiers>} for Sybase databases, etc.
 
         If no OBJECT IDENTIFIER exists for the private MIB, attempts
-
         to access this object will return noSuchName (SNMPv1)
         or noSuchInstance (SNMPv2)."
     ::= { rdbmsDbEntry  2 }
@@ -137,7 +135,6 @@ rdbmsDbContact  OBJECT-TYPE
          allow write access to this object."
 
     ::= { rdbmsDbEntry 5 }
-
 ----------------------------------------------------------------
 
 rdbmsDbInfoTable    OBJECT-TYPE
@@ -186,7 +183,6 @@ rdbmsDbInfoProductName  OBJECT-TYPE
 rdbmsDbInfoVersion  OBJECT-TYPE
     SYNTAX          DisplayString
     MAX-ACCESS      read-only
-
     STATUS          current
     DESCRIPTION
         "The version number of the server that created or last
@@ -235,7 +231,6 @@ rdbmsDbInfoSizeAllocated    OBJECT-TYPE
 --       agents might cache the value to increase performance.
 
     ::= { rdbmsDbInfoEntry 4 }
-
 rdbmsDbInfoSizeUsed     OBJECT-TYPE
     SYNTAX              INTEGER (1..2147483647)
     MAX-ACCESS          read-only
@@ -284,7 +279,6 @@ rdbmsDbParamTable       OBJECT-TYPE
                  RDBMS tracks changes in access/allocation failures
                  related to the parameter, but the failure has no
                  significant impact on RDBMS performance or
-
                  availability.
              (e) The current value is numeric and dynamic, the
                  RDBMS tracks changes in access/allocation failures
@@ -333,7 +327,6 @@ RdbmsDbParamEntry ::=
 rdbmsDbParamName        OBJECT-TYPE
     SYNTAX              DisplayString (SIZE (1..64))
     MAX-ACCESS          not-accessible
-
     STATUS              current
     DESCRIPTION
         "The name of a configuration parameter for a database.  This
@@ -382,7 +375,6 @@ rdbmsDbParamCurrValue OBJECT-TYPE
         "The value for a configuration parameter now in effect, the
          actual setting for the database.  While there may multiple
          values in the temporal domain of interest (for instance, the
-
          value to take effect at the next restart), this is the
          current setting.
 
@@ -430,7 +422,6 @@ rdbmsDbLimitedResourceEntry     OBJECT-TYPE
 
          Limited resources that are shared across databases, are best
          put in the rdbmsSvrLimitedResourceTable instead of this one.
-
          If the database is not actively opened, then attempts to
          access corresponding instances in this table may result in
          either noSuchName (SNMPv1) or noSuchInstance (SNMPv2).
@@ -479,7 +470,6 @@ rdbmsDbLimitedResourceLimit         OBJECT-TYPE
     SYNTAX          INTEGER (1..2147483647)
     MAX-ACCESS      read-write
     STATUS          current
-
     DESCRIPTION
         "The maximum value the resource use may attain.
 
@@ -528,7 +518,6 @@ rdbmsDbLimitedResourceDescription           OBJECT-TYPE
     SYNTAX          DisplayString
     MAX-ACCESS      read-write
     STATUS          current
-
     DESCRIPTION
         "A description of the resource and the meaning of the integer
          units used for Limit, Current, and Highwater.
@@ -577,7 +566,6 @@ rdbmsSrvPrivateMibOID   OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
         "The authoritative identification for the private MIB for this
          server, presumably based on the vendor, e.g., { enterprises
          111 <optional subidentifiers>} for Oracle servers, {
@@ -626,7 +614,6 @@ rdbmsSrvContact OBJECT-TYPE
          allow write access to this object."
 
     ::= { rdbmsSrvEntry 4 }
-
 ----------------------------------------------------------------
 
 rdbmsSrvInfoTable   OBJECT-TYPE
@@ -675,7 +662,6 @@ rdbmsSrvInfoTable   OBJECT-TYPE
          MIB.
 
          applLastInboundActivity is the time the most recent local or
-
          remote conversation was attempted or disconnected.
 
          applLastOutboundActivity is not provided by this MIB.
@@ -724,7 +710,6 @@ RdbmsSrvInfoEntry ::=
 rdbmsSrvInfoStartupTime  OBJECT-TYPE
     SYNTAX              DateAndTime
     MAX-ACCESS          read-only
-
     STATUS              current
     DESCRIPTION
         "The date and time at which this server was last started."
@@ -773,7 +758,6 @@ rdbmsSrvInfoDiskWrites  OBJECT-TYPE
         "The total number of writes to database files issued to the
          operating system by this server since startup.  Numbers are
          not comparable between products."
-
     ::= { rdbmsSrvInfoEntry 5 }
 
 rdbmsSrvInfoLogicalWrites  OBJECT-TYPE
@@ -822,7 +806,6 @@ rdbmsSrvInfoDiskOutOfSpaces OBJECT-TYPE
     MAX-ACCESS              read-only
     STATUS                  current
     DESCRIPTION
-
         "The total number of times the server has been unable to
          obtain disk space that it wanted, since server startup.  This
          would be inspected by an agent on receipt of an
@@ -871,7 +854,6 @@ rdbmsSrvInfoRequestSends        OBJECT-TYPE
         "The number of send operations made processing requests
          handled on inbound associations.  The meaning of operations
          is product specific, and is not comparable between products.
-
          This is intended to capture lower-level i/o operations than
          shown by HandledRequests, between between clients and
          servers, or between peers.  It might roughly correspond to
@@ -920,7 +902,6 @@ rdbmsSrvParamTable      OBJECT-TYPE
              (a) The parameter has a non-numeric value;
              (b) The current value is numeric, but it only changes due
                  to human intervention;
-
              (c) The current value is numeric and dynamic, but the
                  RDBMS does not track access/allocation failures
                  related to the parameter;
@@ -969,7 +950,6 @@ RdbmsSrvParamEntry ::=
         rdbmsSrvParamName           DisplayString,
         rdbmsSrvParamSubIndex       INTEGER,
         rdbmsSrvParamID             AutonomousType,
-
         rdbmsSrvParamCurrValue      DisplayString,
         rdbmsSrvParamComment        DisplayString
     }
@@ -1018,7 +998,6 @@ rdbmsSrvParamID         OBJECT-TYPE
 rdbmsSrvParamCurrValue  OBJECT-TYPE
     SYNTAX              DisplayString
     MAX-ACCESS          read-write
-
     STATUS              current
     DESCRIPTION
         "The value for a configuration parameter now in effect, the
@@ -1067,7 +1046,6 @@ rdbmsSrvLimitedResourceEntry    OBJECT-TYPE
          the rbmsSrvParamTable.  Examples would be the number of
          available locks, or number of concurrent executions allowed
          in a server.  Arrays of resources are supported through an
-
          integer subindex, which should have the value of one for
          single-instance names.
 
@@ -1112,7 +1090,6 @@ rdbmsSrvLimitedResourceLimit        OBJECT-TYPE
     SYNTAX          INTEGER (1..2147483647)
     MAX-ACCESS      read-write
     STATUS          current
-
     DESCRIPTION
         "The maximum value the resource use may attain.
 
@@ -1159,7 +1136,6 @@ rdbmsSrvLimitedResourceDescription    OBJECT-TYPE
          allow write access to this object."
 
     ::= { rdbmsSrvLimitedResourceEntry  7 }
-
 ----------------------------------------------------------------
 
 rdbmsRelTable   OBJECT-TYPE
@@ -1208,7 +1184,6 @@ rdbmsRelState   OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "The state of this server's access to this database.
          Active(2) means the server is actively using the database.
          Available(3) means the server could use the database if
@@ -1257,7 +1232,6 @@ rdbmsStateChange    NOTIFICATION-TYPE
     OBJECTS         { rdbmsRelState }
     STATUS          current
     DESCRIPTION
-
         "An rdbmsStateChange trap signifies that one of the database
          server/databases managed by this agent has changed its
          rdbmsRelState in a way that makes it less accessible for use.
@@ -1306,7 +1280,6 @@ rdbmsCompliance     MODULE-COMPLIANCE
         OBJECT      rdbmsDbContact
         MIN-ACCESS  read-only
         DESCRIPTION
-
             "A compliant system need not allow write-access to this
             object."
         OBJECT      rdbmsDbParamCurrValue
@@ -1355,7 +1328,6 @@ rdbmsCompliance     MODULE-COMPLIANCE
             "A compliant system need not allow write-access to this
             object."
         OBJECT      rdbmsSrvLimitedResourceDescription
-
         MIN-ACCESS  read-only
         DESCRIPTION
             "A compliant system need not allow write-access to this
@@ -1404,7 +1376,6 @@ rdbmsGroup   OBJECT-GROUP
                 rdbmsSrvLimitedResourceLimit,
                 rdbmsSrvLimitedResourceCurrent,
                 rdbmsSrvLimitedResourceHighwater,
-
                 rdbmsSrvLimitedResourceFailures,
                 rdbmsSrvLimitedResourceDescription,
 

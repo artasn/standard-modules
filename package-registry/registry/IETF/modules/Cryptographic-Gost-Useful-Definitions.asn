@@ -42,7 +42,6 @@ BEGIN
     id-CryptoPro-policyQt OBJECT IDENTIFIER ::=
         { id-CryptoPro policyQt(39) }
     id-CryptoPro-pkixcmp-infos OBJECT IDENTIFIER ::=
-
         { id-CryptoPro-algorithms pkixcmp-infos(41) }
     id-CryptoPro-audit-service-types OBJECT IDENTIFIER ::=
         { id-CryptoPro-algorithms audit-service-types(42) }
@@ -91,7 +90,6 @@ BEGIN
     gost28147-89-ParamSetSyntax OBJECT IDENTIFIER ::=
         { id-CryptoPro-modules gost28147-89-ParamSetSyntax(6) 1 }
   -- Extended Key Usage for Crypto-Pro
-
     gost-CryptoPro-ExtendedKeyUsage OBJECT IDENTIFIER ::=
         { id-CryptoPro-modules
           gost-CryptoPro-ExtendedKeyUsage(13) 1 }

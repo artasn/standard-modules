@@ -40,7 +40,6 @@ IMPORTS
       policyIdentifier         AcPolicyId,
       policyQualifiers         SEQUENCE SIZE (1..MAX) OF
                                PolicyQualifierInfo OPTIONAL }
-
    AcPolicyId ::=           OBJECT IDENTIFIER
 
    PolicyQualifierInfo ::=  SEQUENCE {

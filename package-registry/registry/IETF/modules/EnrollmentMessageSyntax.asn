@@ -39,7 +39,6 @@ IMPORTS
   -- Global Types
      UTF8String ::= [UNIVERSAL 12] IMPLICIT OCTET STRING
        -- The content of this type conforms to RFC 2279.
-
  id-pkix OBJECT IDENTIFIER  ::= { iso(1) identified-organization(3)
      dod(6) internet(1) security(5) mechanisms(5) pkix(7) }
 
@@ -83,7 +82,6 @@ PKIData ::= SEQUENCE {
  bodyIdMax INTEGER ::= 4294967295
 
  BodyPartID ::= INTEGER(0..bodyIdMax)
-
 TaggedAttribute ::= SEQUENCE {
     bodyPartID         BodyPartID,
     attrType           OBJECT IDENTIFIER,
@@ -128,7 +126,6 @@ OtherMsg ::= SEQUENCE {
     bodyPartID        BodyPartID,
     otherMsgType      OBJECT IDENTIFIER,
     otherMsgValue     ANY DEFINED BY otherMsgType }
-
 --  This defines the response message in the protocol
 id-cct-PKIResponse OBJECT IDENTIFIER ::= { id-cct 3 }
 
@@ -172,7 +169,6 @@ CMCStatus ::= INTEGER {
 -- Note:
 -- The spelling of unsupportedExt is corrected in this version.
 -- In RFC 2797, it was unsuportedExt.
-
 CMCFailInfo ::= INTEGER {
     badAlg          (0),
     badMessageCheck (1),
@@ -218,7 +214,6 @@ DecryptedPOP ::= SEQUENCE {
 }
 
  id-cmc-lraPOPWitness OBJECT IDENTIFIER ::= {id-cmc 11}
-
  LraPopWitness ::= SEQUENCE {
      pkiDataBodyid   BodyPartID,
      bodyIds         SEQUENCE OF BodyPartID
@@ -267,7 +262,6 @@ ExtensionReq ::= SEQUENCE SIZE (1..MAX) OF Extension
 id-alg-noSignature OBJECT IDENTIFIER ::= {id-pkix id-alg(6) 2}
 
 NoSignatureValue ::= OCTET STRING
-
 --  Unauthenticated attribute to carry removable data.
 --    This could be used in an update of "CMC Extensions: Server Side
 --    Key Generation and Key Escrow" (February 2005) and in other
@@ -309,7 +303,6 @@ BodyPartReference ::= CHOICE {
 }
 
 BodyPartPath ::= SEQUENCE SIZE (1..MAX) OF BodyPartID
-
 --  Allow for distribution of trust anchors
 --
 
@@ -357,7 +350,6 @@ id-cmc-controlProcessed OBJECT IDENTIFIER ::= {id-cmc 32}
 ControlsProcessed ::= SEQUENCE {
     bodyList              SEQUENCE SIZE(1..MAX) OF BodyPartReference
 }
-
 --  Identity Proof control w/ algorithm agility
 
 id-cmc-identityProofV2 OBJECT IDENTIFIER ::= { id-cmc 34 }

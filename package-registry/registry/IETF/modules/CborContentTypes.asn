@@ -1,0 +1,31 @@
+CborContentTypes { iso(1) member-body(2) usa(840)
+        rsadsi(113549) pkcs(1) pkcs9(9) smime(16) modules(0)
+        id-mod-cbor-2019(71) }
+DEFINITIONS EXPLICIT TAGS ::= BEGIN
+
+IMPORTS
+    CONTENT-TYPE
+    FROM  CryptographicMessageSyntax-2010
+      { iso(1) member-body(2) us(840) rsadsi(113549)
+         pkcs(1) pkcs-9(9) smime(16) modules(0) id-mod-cms-2009(58) }
+    ;
+
+    id-ct-cbor OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+        us(840) rsadsi(113549) pkcs(1) pkcs9(9) smime(16) ct(1)
+        44 }
+
+    id-ct-cborSequence OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+        us(840) rsadsi(113549) pkcs(1) pkcs9(9) smime(16) ct(1)
+        45 }
+
+    -- Content is encoded directly and does not have any ASN.1
+    --    structure
+    ct-Cbor CONTENT-TYPE ::= { IDENTIFIED BY id-ct-cbor }
+
+    -- Content is encoded directly and does not have any ASN.1
+    --    structure
+    ct-CborSequence CONTENT-TYPE ::= {
+        IDENTIFIED BY id-ct-cborSequence
+    }
+
+END

@@ -28,7 +28,6 @@ rserpoolMIB MODULE-IDENTITY
          Phone:   +49-201-183-7637
          Fax:     +49-201-183-7673
          Email:   dreibh@iem.uni-due.de
-
       JAIWANT-MULIK
 
          Postal:  Delaware State University
@@ -77,7 +76,6 @@ rserpoolMIB MODULE-IDENTITY
           OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
           SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
           DAMAGE.
-
           This version of this MIB module is part of RFC 5525;
           see the RFC itself for full legal notices."
 
@@ -123,7 +121,6 @@ RSerPoolPolicyLoadTC ::= TEXTUAL-CONVENTION
    STATUS       current
    DESCRIPTION  "The load status of a pool element"
    SYNTAX       Unsigned32 (0..4294967295)
-
 RSerPoolPolicyWeightTC ::= TEXTUAL-CONVENTION
    DISPLAY-HINT "d"
    STATUS       current
@@ -169,7 +166,6 @@ rserpoolENRPEntry OBJECT-TYPE
    SYNTAX     RserpoolENRPEntry
    MAX-ACCESS not-accessible
    STATUS     current
-
    DESCRIPTION
       "An ENRP server entry in the table listing of ENRP
       servers."
@@ -217,7 +213,6 @@ rserpoolENRPIdentifier OBJECT-TYPE
    REFERENCE
       "Section 3.1 of RFC 5351 explains the ENRP server identifier."
    ::= { rserpoolENRPEntry 3 }
-
 rserpoolENRPDescription OBJECT-TYPE
    SYNTAX     OCTET STRING (SIZE (0..255))
    MAX-ACCESS read-write
@@ -264,7 +259,6 @@ rserpoolENRPASAPAnnounceAddrType OBJECT-TYPE
    SYNTAX     InetAddressType { ipv4(1), ipv6(2) }
    MAX-ACCESS read-only
    STATUS     current
-
    DESCRIPTION
       "The network-layer protocol over which ASAP multicast announce
       messages are sent."
@@ -313,7 +307,6 @@ rserpoolENRPENRPAnnounceAddrType OBJECT-TYPE
 rserpoolENRPENRPAnnounceAddr OBJECT-TYPE
    SYNTAX     InetAddress (SIZE(4|16))
    MAX-ACCESS read-only
-
    STATUS     current
    DESCRIPTION
       "The destination multicast IP address to which ENRP multicast
@@ -362,7 +355,6 @@ rserpoolENRPPoolHandle OBJECT-TYPE
       "The pool handle of this pool."
    REFERENCE
       "Section 1.2 of RFC 3237 defines the term pool handle."
-
    ::= { rserpoolENRPPoolEntry 2 }
 
 -- ## Definition of the pool element table ########################
@@ -406,7 +398,6 @@ rserpoolENRPPoolElementIndex OBJECT-TYPE
    SYNTAX     Unsigned32 (1..4294967295)
    MAX-ACCESS not-accessible
    STATUS     current
-
    DESCRIPTION
       "An integer to uniquely identify a pool element.  Note,
       that uniqueness of a pool element identifier in the pool
@@ -455,7 +446,6 @@ rserpoolENRPUserTransportPort OBJECT-TYPE
    DESCRIPTION
       "The transport protocol's port number of the service
       endpoint of this pool element."
-
    REFERENCE
       "Section 3.10 of RFC 5354 defines the User Transport Parameter of
       which the port number is given here."
@@ -503,7 +493,6 @@ rserpoolENRPPolicyWeight OBJECT-TYPE
       "Section 3.8 of RFC 5354 defines the Member Selection Policy
       Parameter of which the policy's weight parameter is given here."
    ::= { rserpoolENRPPoolElementEntry 9 }
-
 rserpoolENRPPolicyLoad OBJECT-TYPE
    SYNTAX     RSerPoolPolicyLoadTC
    MAX-ACCESS read-only
@@ -552,7 +541,6 @@ rserpoolENRPHomeENRPServer OBJECT-TYPE
 -- ## Definition of the ASAP transport address list table #########
 rserpoolENRPASAPAddrTable OBJECT-TYPE
    SYNTAX     SEQUENCE OF RserpoolENRPASAPAddrTableEntry
-
    MAX-ACCESS not-accessible
    STATUS     current
    DESCRIPTION
@@ -601,7 +589,6 @@ rserpoolENRPASAPL3Type OBJECT-TYPE
       "The network-layer protocol (IPv4 or IPv6) of an IP address of
       an ASAP transport endpoint."
    REFERENCE
-
       "Section 3.10 of RFC 5354 defines the ASAP Transport Parameter of
       which the network-layer protocol number is given here."
    ::= { rserpoolENRPASAPAddrTableEntry 2 }
@@ -650,7 +637,6 @@ rserpoolENRPUserAddrTableEntry  OBJECT-TYPE
 RserpoolENRPUserAddrTableEntry ::= SEQUENCE {
    rserpoolENRPUserAddrTableIndex Unsigned32,
    rserpoolENRPUserL3Type         InetAddressType,
-
    rserpoolENRPUserL3Addr         InetAddress,
    rserpoolENRPUserL3Opaque       RSerPoolOpaqueAddressTC }
 
@@ -697,7 +683,6 @@ rserpoolENRPUserL3Opaque OBJECT-TYPE
    REFERENCE
       "Section 3.16 of RFC 5354 defines the opaque transport address."
    ::= { rserpoolENRPUserAddrTableEntry 4 }
-
 -- ## Definition of ENRP address list table #######################
 rserpoolENRPENRPAddrTable OBJECT-TYPE
    SYNTAX     SEQUENCE OF RserpoolENRPENRPAddrTableEntry
@@ -743,7 +728,6 @@ rserpoolENRPENRPL3Type OBJECT-TYPE
    REFERENCE
       "RFC 5353 defines the ENRP protocol."
    ::= { rserpoolENRPENRPAddrTableEntry 2 }
-
 rserpoolENRPENRPL3Addr OBJECT-TYPE
    SYNTAX     InetAddress (SIZE(4|16))
    MAX-ACCESS read-only
@@ -792,7 +776,6 @@ rserpoolENRPPeerIdentifier OBJECT-TYPE
    SYNTAX     RSerPoolENRPServerIdentifierTC
    MAX-ACCESS read-only
    STATUS     current
-
    DESCRIPTION
       "The ENRP identifier of this peer."
    REFERENCE
@@ -841,7 +824,6 @@ rserpoolENRPPeerAddrTableEntry  OBJECT-TYPE
       rserpoolENRPPeerIndex,
       rserpoolENRPPeerAddrTableIndex }
    ::= { rserpoolENRPPeerAddrTable 1 }
-
 RserpoolENRPPeerAddrTableEntry ::= SEQUENCE {
    rserpoolENRPPeerAddrTableIndex Unsigned32,
    rserpoolENRPPeerL3Type         InetAddressType,
@@ -890,7 +872,6 @@ rserpoolPETable OBJECT-TYPE
    DESCRIPTION
       "The table listing of pool elements."
    ::= { rserpoolPoolElements 1 }
-
 rserpoolPEEntry OBJECT-TYPE
    SYNTAX     RserpoolPEEntry
    MAX-ACCESS not-accessible
@@ -939,7 +920,6 @@ rserpoolPEOperationScope OBJECT-TYPE
    REFERENCE
       "Section 1.2 of RFC 3237 defines the term operation scope."
    ::= { rserpoolPEEntry 2 }
-
 rserpoolPEPoolHandle OBJECT-TYPE
    SYNTAX     RSerPoolPoolHandleTC
    MAX-ACCESS read-write
@@ -988,7 +968,6 @@ rserpoolPEASAPTransportPort OBJECT-TYPE
    MAX-ACCESS read-only
    STATUS     current
    DESCRIPTION
-
       "The SCTP port number of the ASAP endpoint of this pool element."
    REFERENCE
       "Section 3.10 of RFC 5354 defines the ASAP Transport Parameter of
@@ -1037,7 +1016,6 @@ rserpoolPEPolicyID OBJECT-TYPE
    DESCRIPTION
       "The pool policy of this pool element.  Changing this object
       will update the pool element's policy and result in a
-
       re-registration.
 
       This object SHOULD be maintained in a persistent manner."
@@ -1081,7 +1059,6 @@ rserpoolPEPolicyLoad OBJECT-TYPE
       "Section 3.8 of RFC 5354 defines the Member Selection Policy
       Parameter of which the policy's load parameter is given here."
    ::= { rserpoolPEEntry 14 }
-
 rserpoolPEPolicyLoadDeg OBJECT-TYPE
    SYNTAX     RSerPoolPolicyLoadTC
    MAX-ACCESS read-write
@@ -1128,7 +1105,6 @@ rserpoolPEASAPAddrTable OBJECT-TYPE
    SYNTAX     SEQUENCE OF RserpoolPEASAPAddrTableEntry
    MAX-ACCESS not-accessible
    STATUS     current
-
    DESCRIPTION
       "A table listing of all IP addresses of the ASAP transport
       endpoint."
@@ -1176,7 +1152,6 @@ rserpoolPEASAPL3Type OBJECT-TYPE
       "Section 3.10 of RFC 5354 defines the ASAP Transport Parameter of
       which the network-layer protocol number is given here."
    ::= { rserpoolPEASAPAddrTableEntry 2 }
-
 rserpoolPEASAPL3Addr OBJECT-TYPE
    SYNTAX     InetAddress (SIZE(4|16))
    MAX-ACCESS read-only
@@ -1225,7 +1200,6 @@ RserpoolPEUserAddrTableEntry ::= SEQUENCE {
 rserpoolPEUserAddrTableIndex OBJECT-TYPE
    SYNTAX     Unsigned32 (1..4294967295)
    MAX-ACCESS not-accessible
-
    STATUS     current
    DESCRIPTION
       "A unique identifier for the IP address of a user transport
@@ -1274,7 +1248,6 @@ rserpoolPEUserL3Opaque OBJECT-TYPE
 rserpoolPUTable OBJECT-TYPE
    SYNTAX     SEQUENCE OF RserpoolPUEntry
    MAX-ACCESS not-accessible
-
    STATUS     current
    DESCRIPTION
       "The table listing of pool users."
@@ -1318,7 +1291,6 @@ rserpoolPUPoolHandle OBJECT-TYPE
    SYNTAX     RSerPoolPoolHandleTC
    MAX-ACCESS read-write
    STATUS     current
-
    DESCRIPTION
       "The pool handle of this pool user.  Changing this object
       will update the pool user's pool handle for all future
@@ -1367,7 +1339,6 @@ rserpoolMIBCompliance MODULE-COMPLIANCE
       rserpoolENRPGroup,
       rserpoolPEGroup,
       rserpoolPUGroup }
-
    ::= { rserpoolMIBCompliances 1 }
 
 rserpoolENRPGroup OBJECT-GROUP
@@ -1416,7 +1387,6 @@ rserpoolENRPGroup OBJECT-GROUP
       rserpoolENRPPeerL3Addr }
    STATUS current
    DESCRIPTION
-
       "The group contains all ENRP server instances
       running on the system"
    ::= { rserpoolMIBGroups 1 }

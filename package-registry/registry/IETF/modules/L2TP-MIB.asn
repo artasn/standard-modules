@@ -27,7 +27,6 @@ l2tp    MODULE-IDENTITY
            Email:  evan@occamnetworks.com
 
            Pat R. Calhoun
-
            Postal: Black Storm Networks
                    110 Nortech Parkway
                    San Jose, CA, 95143
@@ -76,7 +75,6 @@ L2tpMilliSeconds ::=  TEXTUAL-CONVENTION
 --
 --      Definitions of significant branches
 --
-
 l2tpNotifications   OBJECT IDENTIFIER  ::= { l2tp 0 }
 l2tpObjects         OBJECT IDENTIFIER  ::= { l2tp 1 }
 l2tpTransports      OBJECT IDENTIFIER  ::= { l2tp 3 }
@@ -125,7 +123,6 @@ l2tpDrainTunnels        OBJECT-TYPE
         SYNTAX          TruthValue
         MAX-ACCESS      read-write
         STATUS          current
-
         DESCRIPTION
            "Setting this object to 'true' will prevent any new
             tunnels and/or sessions to be either initiated or
@@ -174,7 +171,6 @@ l2tpVendorName          OBJECT-TYPE
 l2tpFirmwareRev         OBJECT-TYPE
         SYNTAX          Integer32
         MAX-ACCESS      read-only
-
         STATUS          current
         DESCRIPTION
            "This object defines the firmware revision for the
@@ -223,7 +219,6 @@ L2tpDomainConfigEntry ::=
             l2tpDomainConfigId
                 SnmpAdminString,
             l2tpDomainConfigAdminState
-
                 INTEGER,
             l2tpDomainConfigDrainTunnels
                 TruthValue,
@@ -272,7 +267,6 @@ l2tpDomainConfigId OBJECT-TYPE
             the domain's tunnel configuration requirements.
             For example; three rows in this table have
             l2tpDomainConfigId values of 'lac1.isp.com',
-
             'isp.com' and 'com'. A tunnel endpoint then identifies
             itself as 'lac1.isp.com' which would match the
             'lac1.isp.com' entry in this table. A second tunnel
@@ -321,7 +315,6 @@ l2tpDomainConfigDrainTunnels OBJECT-TYPE
             false(2).  Setting this object to false(2) when
             the L2TP object l2tpDrainTunnels is true(1) has
             no affect, all domains and their tunnels will
-
             continue to drain."
         DEFVAL { false }
         ::= { l2tpDomainConfigEntry 3 }
@@ -370,7 +363,6 @@ l2tpDomainConfigTunnelSecurity OBJECT-TYPE
         DESCRIPTION
            "This object defines whether this tunnel domain
             requires that all tunnels are to be secured. The
-
             value of ipsec(3) indicates that all tunnel packets,
             control and session, have IP Security headers. The
             type of IP Security headers (AH, ESP etc) and how
@@ -419,7 +411,6 @@ l2tpDomainConfigControlRWS OBJECT-TYPE
         STATUS          current
         DESCRIPTION
            "This object defines the control channel receive
-
             window size for tunnels belonging to this domain. It
             specifies the maximum number of packets the tunnel
             peer belonging to this domain can send without waiting
@@ -468,7 +459,6 @@ l2tpDomainConfigPayloadSeq OBJECT-TYPE
             to initiate payload sequencing when necessary based
             on local information (e.g: during LCP/NCP negotiations
             or for CCP). The value never(2) indicates that L2TP
-
             will never initiate sequencing but will do sequencing
             if asked. The value always(3) indicates that L2TP
             will send the Sequencing Required AVP during session
@@ -517,7 +507,6 @@ l2tpDomainConfigStorageType  OBJECT-TYPE
             allow write-access at a minimum to:
 
             - l2tpDomainConfigAdminState and
-
               l2tpDomainConfigDrainTunnels at all times
             - l2tpDomainConfigSecret if l2tpDomainConfigAuth
               has been configured as 'challenge'
@@ -566,7 +555,6 @@ l2tpDomainStatsEntry    OBJECT-TYPE
             may correspond to a single endpoint or a group of
             tunnel endpoints."
         AUGMENTS { l2tpDomainConfigEntry }
-
         ::= { l2tpDomainStatsTable 1 }
 
 L2tpDomainStatsEntry ::=
@@ -615,7 +603,6 @@ L2tpDomainStatsEntry ::=
                 Counter64,
             l2tpDomainStatsPayloadHCRxOctets
                 Counter64,
-
             l2tpDomainStatsPayloadHCRxPkts
                 Counter64,
             l2tpDomainStatsPayloadHCRxDiscs
@@ -664,7 +651,6 @@ l2tpDomainStatsActiveTunnels OBJECT-TYPE
         DESCRIPTION
            "This object returns the number of tunnels that
             are currently active for this domain."
-
         ::= { l2tpDomainStatsEntry 4 }
 
 l2tpDomainStatsTotalSessions OBJECT-TYPE
@@ -713,7 +699,6 @@ l2tpDomainStatsControlRxOctets OBJECT-TYPE
         DESCRIPTION
            "This object returns the number of control channel
             octets received for this tunnel domain."
-
         ::= { l2tpDomainStatsEntry 9 }
 
 l2tpDomainStatsControlRxPkts OBJECT-TYPE
@@ -762,7 +747,6 @@ l2tpDomainStatsPayloadRxPkts OBJECT-TYPE
            "This object returns the number of payload packets
             that were received for this tunnel domain."
         ::= { l2tpDomainStatsEntry 14 }
-
 l2tpDomainStatsPayloadRxDiscs OBJECT-TYPE
         SYNTAX          Counter32
         MAX-ACCESS      read-only
@@ -811,7 +795,6 @@ l2tpDomainStatsControlHCRxOctets OBJECT-TYPE
 
 l2tpDomainStatsControlHCRxPkts OBJECT-TYPE
         SYNTAX          Counter64
-
         MAX-ACCESS      read-only
         STATUS          current
         DESCRIPTION
@@ -860,7 +843,6 @@ l2tpDomainStatsPayloadHCRxDiscs OBJECT-TYPE
         MAX-ACCESS      read-only
         STATUS          current
         DESCRIPTION
-
            "This object is a 64-bit version of
             l2tpDomainStatsPayloadRxDiscs."
         ::= { l2tpDomainStatsEntry 24 }
@@ -909,7 +891,6 @@ l2tpTunnelConfigEntry   OBJECT-TYPE
         MAX-ACCESS      not-accessible
         STATUS          current
         DESCRIPTION
-
            "A L2TP tunnel interface configuration entry.
             Entries in this table come and go as a result
             of protocol interactions or on management
@@ -958,7 +939,6 @@ l2tpTunnelConfigIfIndex OBJECT-TYPE
         SYNTAX          InterfaceIndex
         MAX-ACCESS      not-accessible
         STATUS          current
-
         DESCRIPTION
            "This value for this object is equal to the value
             of ifIndex of the Interfaces MIB for tunnel
@@ -1007,7 +987,6 @@ l2tpTunnelConfigSecret  OBJECT-TYPE
         DESCRIPTION
            "This object is used to configure the shared secret
             used during the tunnel authentication phase of
-
             tunnel establishment. This object cannot be modified
             when the tunnel is in a connecting or connected
             state. This object MUST be accessible only via
@@ -1056,7 +1035,6 @@ l2tpTunnelConfigIdleTimeout OBJECT-TYPE
         MAX-ACCESS      read-write
         STATUS          current
         DESCRIPTION
-
            "This object defines the period of time that an
             established tunnel with no sessions will wait
             before disconnecting the tunnel. A value of
@@ -1105,7 +1083,6 @@ l2tpTunnelConfigControlMaxRetxTO OBJECT-TYPE
         DESCRIPTION
            "This object defines the maximum retransmission timeout
             interval which the tunnel will wait before retrans-
-
             mitting a control packet that has not been acknowledged.
             Modifications to this object have immediate effect."
         DEFVAL { 16 }
@@ -1153,7 +1130,6 @@ l2tpTunnelConfigReassemblyTO OBJECT-TYPE
             to this object have immediate effect."
         DEFVAL { 0 }
         ::= { l2tpTunnelConfigEntry 12 }
-
 l2tpTunnelConfigTransport OBJECT-TYPE
         SYNTAX          INTEGER {
                            other(1),
@@ -1202,7 +1178,6 @@ l2tpTunnelConfigProxyPPPAuth OBJECT-TYPE
            "This object is used to configure the sending
             or acceptance of the session PPP Proxy
             Authentication AVP's on the LAC or LNS."
-
         DEFVAL { true }
         ::= { l2tpTunnelConfigEntry 15 }
 
@@ -1251,7 +1226,6 @@ L2tpTunnelStatsEntry ::=
                 Integer32,
             l2tpTunnelStatsRemoteProtocolVer
                 OCTET STRING,
-
             l2tpTunnelStatsInitialRemoteRWS
                 Integer32,
             l2tpTunnelStatsBearerCaps
@@ -1300,7 +1274,6 @@ L2tpTunnelStatsEntry ::=
 
 l2tpTunnelStatsLocalTID OBJECT-TYPE
         SYNTAX          Integer32 (0..65535)
-
         MAX-ACCESS      read-only
         STATUS          current
         DESCRIPTION
@@ -1349,7 +1322,6 @@ l2tpTunnelStatsRemoteHostName OBJECT-TYPE
         STATUS          current
         DESCRIPTION
            "This object contains the host name as discovered
-
             during the tunnel establishment phase (via the Host
             Name AVP) of the L2TP peer. If the tunnel is idle
             this object should maintain its value from the last
@@ -1398,7 +1370,6 @@ l2tpTunnelStatsInitialRemoteRWS OBJECT-TYPE
             receive window size as indicated by the tunnel peer
             (in the RWS AVP) during the tunnel establishment
             phase. If the tunnel is idle this object should
-
             maintain its value from the last time it was
             connected."
         ::= { l2tpTunnelStatsEntry 9 }
@@ -1447,7 +1418,6 @@ l2tpTunnelStatsControlRxPkts OBJECT-TYPE
 l2tpTunnelStatsControlRxZLB OBJECT-TYPE
         SYNTAX          Counter32
         MAX-ACCESS      read-only
-
         STATUS          current
         DESCRIPTION
            "This object returns a count of the number of Zero
@@ -1496,7 +1466,6 @@ l2tpTunnelStatsControlTxZLB OBJECT-TYPE
         DESCRIPTION
            "This object contains the number of Zero Length
             Body control packets transmitted to the tunnel
-
             peer."
         ::= { l2tpTunnelStatsEntry 17 }
 
@@ -1545,7 +1514,6 @@ l2tpTunnelStatsTxSeqAck OBJECT-TYPE
 
 l2tpTunnelStatsRxSeq  OBJECT-TYPE
         SYNTAX          Integer32 (0..65535)
-
         MAX-ACCESS      read-only
         STATUS          current
         DESCRIPTION
@@ -1594,7 +1562,6 @@ l2tpTunnelStatsActiveSessions OBJECT-TYPE
         ::= { l2tpTunnelStatsEntry 26 }
 
 l2tpTunnelStatsLastResultCode OBJECT-TYPE
-
         SYNTAX          Integer32 (0..65535)
         MAX-ACCESS      read-only
         STATUS          current
@@ -1643,7 +1610,6 @@ l2tpTunnelStatsDrainingTunnel OBJECT-TYPE
 --
 --      The L2TP Session Status and Statistics Table
 --
-
 l2tpSessionStatsTable   OBJECT-TYPE
         SYNTAX          SEQUENCE OF L2tpSessionStatsEntry
         MAX-ACCESS      not-accessible
@@ -1692,7 +1658,6 @@ L2tpSessionStatsEntry ::=
             l2tpSessionStatsFramingType
                 INTEGER,
             l2tpSessionStatsPhysChanId
-
                 Unsigned32,
             l2tpSessionStatsDNIS
                 SnmpAdminString,
@@ -1741,7 +1706,6 @@ l2tpSessionStatsIfIndex OBJECT-TYPE
 l2tpSessionStatsLocalSID OBJECT-TYPE
         SYNTAX          Integer32 (1..65535)
         MAX-ACCESS      not-accessible
-
         STATUS          current
         DESCRIPTION
            "This object contains the local assigned session
@@ -1790,7 +1754,6 @@ l2tpSessionStatsState   OBJECT-TYPE
 l2tpSessionStatsCallType OBJECT-TYPE
         SYNTAX          INTEGER {
                             lacIncoming(1),
-
                             lnsIncoming(2),
                             lacOutgoing(3),
                             lnsOutgoing(4)
@@ -1839,7 +1802,6 @@ l2tpSessionStatsRxConnectSpeed OBJECT-TYPE
 l2tpSessionStatsCallBearerType OBJECT-TYPE
         SYNTAX          INTEGER {
                             none(1),
-
                             digital(2),
                             analog(3)
                         }
@@ -1888,7 +1850,6 @@ l2tpSessionStatsCLID    OBJECT-TYPE
         MAX-ACCESS      read-only
         STATUS          current
         DESCRIPTION
-
            "This object identifies the Calling Line ID
             that the LAC obtained from the network for
             the session. If no CLID was provided then a
@@ -1937,7 +1898,6 @@ l2tpSessionStatsAuthMethod OBJECT-TYPE
                             pppMsChapV2(7),
                             other(8)
                         }
-
         MAX-ACCESS      read-only
         STATUS          current
         DESCRIPTION
@@ -1986,7 +1946,6 @@ l2tpSessionStatsTxSeq OBJECT-TYPE
         SYNTAX          Integer32 (0..65535)
         MAX-ACCESS      read-only
         STATUS          current
-
         DESCRIPTION
            "This object contains the next send sequence number
             for for this session."
@@ -2035,7 +1994,6 @@ L2tpTunnelMapEntry ::=
 
 l2tpTunnelMapLocalTID   OBJECT-TYPE
         SYNTAX          Integer32 (1..65535)
-
         MAX-ACCESS      not-accessible
         STATUS          current
         DESCRIPTION
@@ -2084,7 +2042,6 @@ L2tpSessionMapEntry ::=
             l2tpSessionMapTunnelIfIndex
                 InterfaceIndex,
             l2tpSessionMapLocalSID
-
                 Integer32,
             l2tpSessionMapStatus
                 RowStatus
@@ -2133,7 +2090,6 @@ l2tpSessionMapStatus    OBJECT-TYPE
 
 --
 --      { l2tpIpUdpObjects 1 } reserved for future use
-
 --
 --      The L2TP UDP/IP Transport Status and Statistics Table
 --
@@ -2182,7 +2138,6 @@ l2tpUdpStatsIfIndex     OBJECT-TYPE
 l2tpUdpStatsPeerPort    OBJECT-TYPE
         SYNTAX          Integer32 (0..65535)
         MAX-ACCESS      read-only
-
         STATUS          current
         DESCRIPTION
            "This object reflects the peer's UDP port number
@@ -2231,7 +2186,6 @@ l2tpMIBFullCompliance MODULE-COMPLIANCE
         DESCRIPTION
            "When this MIB is implemented with support for
             read-create and read-write, then such an
-
             implementation can claim full compliance. Such
             an implementation can then be both monitored
             and configured with this MIB."
@@ -2280,7 +2234,6 @@ l2tpMIBFullCompliance MODULE-COMPLIANCE
        ::= { l2tpCompliances 1 }
 
 l2tpMIBReadOnlyCompliance MODULE-COMPLIANCE
-
         STATUS          current
         DESCRIPTION
            "When this MIB is implemented without support for
@@ -2329,7 +2282,6 @@ l2tpMIBReadOnlyCompliance MODULE-COMPLIANCE
            "Write access is not required."
 
         OBJECT   l2tpTunnelConfigControlMaxRetx
-
         MIN-ACCESS read-only
         DESCRIPTION
            "Write access is not required."
@@ -2378,7 +2330,6 @@ l2tpMIBReadOnlyCompliance MODULE-COMPLIANCE
 
         OBJECT   l2tpDomainConfigAdminState
         MIN-ACCESS read-only
-
         DESCRIPTION
            "Write access is not required."
 
@@ -2426,7 +2377,6 @@ l2tpMIBReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS read-only
         DESCRIPTION
            "Write access is not required."
-
         OBJECT   l2tpDomainConfigStorageType
         MIN-ACCESS read-only
         DESCRIPTION
@@ -2474,7 +2424,6 @@ l2tpMIBReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS read-only
         DESCRIPTION
            "Write access is not required."
-
         OBJECT   l2tpTunnelConfigAuth
         MIN-ACCESS read-only
         DESCRIPTION
@@ -2523,7 +2472,6 @@ l2tpConfigGroup OBJECT-GROUP
            "A collection of objects providing configuration
             information of the L2TP protocol, tunnels and
             sessions."
-
         ::= { l2tpGroups 1 }
 
 l2tpStatsGroup OBJECT-GROUP
@@ -2572,7 +2520,6 @@ l2tpStatsGroup OBJECT-GROUP
             l2tpSessionStatsRxConnectSpeed,
             l2tpSessionStatsCallBearerType,
             l2tpSessionStatsFramingType,
-
             l2tpSessionStatsPhysChanId,
             l2tpSessionStatsDNIS,
             l2tpSessionStatsCLID,
@@ -2621,7 +2568,6 @@ l2tpDomainGroup OBJECT-GROUP
             l2tpDomainStatsTotalTunnels,
             l2tpDomainStatsFailedTunnels,
             l2tpDomainStatsFailedAuths,
-
             l2tpDomainStatsActiveTunnels,
             l2tpDomainStatsTotalSessions,
             l2tpDomainStatsFailedSessions,
@@ -2669,7 +2615,6 @@ l2tpSecurityGroup OBJECT-GROUP
            "A collection of objects providing L2TP security
             configuration."
         ::= { l2tpGroups 6 }
-
 l2tpTrapGroup NOTIFICATION-GROUP
         NOTIFICATIONS {
             l2tpTunnelAuthFailure

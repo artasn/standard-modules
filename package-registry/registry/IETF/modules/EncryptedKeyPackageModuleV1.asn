@@ -38,7 +38,6 @@ ContentSet CONTENT-TYPE ::= {
   ct-encrypted-key-package,
   ... -- Expect additional content types --
 }
-
 ct-encrypted-key-package CONTENT-TYPE ::=
     { TYPE EncryptedKeyPackage
       IDENTIFIED BY id-ct-KP-encryptedKeyPkg }

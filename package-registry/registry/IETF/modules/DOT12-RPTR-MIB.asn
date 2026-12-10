@@ -44,7 +44,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS not-accessible
         STATUS     current
         DESCRIPTION
-
                 "A table of information about each 802.12 repeater
                 in the managed system."
         ::= { vgRptrBasicRptr 1 }
@@ -93,7 +92,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 "The MAC address used by the repeater when it
                 initiates training on the uplink port.  Repeaters
                 are allowed to train with an assigned MAC address
-
                 or a null (all zeroes) MAC address."
         REFERENCE
                 "IEEE Standard 802.12-1995, 13.2.4.2.1,
@@ -142,7 +140,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS read-only
         STATUS     current
         DESCRIPTION
-
                 "The type of framing this repeater is capable of
                 supporting."
         REFERENCE
@@ -190,7 +187,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 "Setting this object to reset(2) causes the
                 repeater to transition to its initial state as
                 specified in clause 12 [IEEE Std 802.12].
-
                 Setting this object to noReset(1) has no effect.
                 The agent will always return the value noReset(1)
                 when this object is read.
@@ -239,7 +235,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                     2) this instance of repeater was created
                        (such as when a device or module was
                        added to the system);
-
                     3) a change in the value of
                        vgRptrInfoOperStatus;
                     4) ports were added or removed as members of
@@ -288,7 +283,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 The numbering scheme for groups is implementation
                 specific."
         REFERENCE
-
                 "IEEE Standard 802.12-1995, 13.2.4.4.1,
                 aGroupID."
         ::= { vgRptrBasicGroupEntry 1 }
@@ -337,7 +331,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
 
                 A status of operational(2) indicates that the
                 group is functioning, and a status of
-
                 malfunctioning(3) indicates that the group is
                 malfunctioning in some way."
         ::= { vgRptrBasicGroupEntry 3 }
@@ -386,7 +379,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
 
                 When a broadcast or multicast packet is received
                 from a port on this group that is not a
-
                 promiscuous or cascaded port, the packet will be
                 buffered completely before being repeated if
                 this object is set to 'someCablesBundled(1)'.
@@ -435,7 +427,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         ::= { vgRptrBasicPortTable 1 }
 
     VgRptrBasicPortEntry ::=
-
         SEQUENCE {
             vgRptrPortIndex                 Integer32,
             vgRptrPortType                  INTEGER,
@@ -484,7 +475,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                                       physical connections which
                                       are externally visible
                     cascadeInternal - Port is an uplink with
-
                                       physical connections which
                                       are not externally visible,
                                       such as a connection to an
@@ -533,7 +523,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 The value of this object should be preserved
                 across repeater resets and power failures."
         REFERENCE
-
                 "IEEE Standard 802.12-1995, 13.2.4.5.1,
                 aPortAdministrativeState."
         ::= { vgRptrBasicPortEntry 3 }
@@ -582,7 +571,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS read-only
         STATUS     current
         DESCRIPTION
-
                 "This object describes whether the port hardware
                 is capable of supporting promiscuous mode, single
                 address mode (i.e., repeater filters unicasts not
@@ -630,7 +618,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 manager to configure what type of device is
                 permitted to connect to the port.  One of the
                 following values:
-
                     allowEndNodesOnly        - only non-
                                                promiscuous end
                                                nodes permitted.
@@ -679,7 +666,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 by the hardware would still leave at least one
                 configuration that could successfully train on the
                 port.
-
                 The value of this object should be preserved
                 across repeater resets and power failures."
         REFERENCE
@@ -727,7 +713,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                  +-+-+-+-+-+-+-+-+-----------------------------+
                  |0|0|0|0|0|0|V|G| allowed configuration field |
                  +-+-+-+-+-+-+-+-+-----------------------------+
-
                     V:   Valid: set when at least one error-free
                          training frame has been received.
                          Indicates the 16 training configuration
@@ -776,7 +761,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 the repeater will service high priority requests
                 received on the port as high priority or normal
                 priority.  When 'false', high priority requests
-
                 on this port will be serviced as normal priority.
 
                 The setting of this object has no effect on a
@@ -825,7 +809,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 is used to indicate possible discontinuities of
                 the counters in this table that are associated
                 with the same repeater."
-
         ::= { vgRptrMonRepeater 1 }
 
     vgRptrMonitorEntry OBJECT-TYPE
@@ -874,7 +857,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 "The total number of octets contained in good
                 frames that have been received on all ports in
                 this repeater.  If an implementation cannot
-
                 obtain a count of octets as seen by the repeater
                 itself, this counter may be implemented as the
                 summation of the values of the
@@ -923,7 +905,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         SYNTAX     Counter64
         MAX-ACCESS read-only
         STATUS     current
-
         DESCRIPTION
                 "The total number of octets contained in good
                 frames that have been received on all ports in
@@ -972,7 +953,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
     vgRptrMonPortTable OBJECT-TYPE
         SYNTAX     SEQUENCE OF VgRptrMonPortEntry
         MAX-ACCESS not-accessible
-
         STATUS     current
         DESCRIPTION
                 "A table of performance and error statistics for
@@ -1020,7 +1000,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
             vgRptrPortTransitionToTrainings Counter32,
             vgRptrPortLastChange            TimeStamp
         }
-
     vgRptrPortReadableFrames OBJECT-TYPE
         SYNTAX     Counter32
         MAX-ACCESS read-only
@@ -1068,7 +1047,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 64-bit counters (e.g. SNMPv1).  Note that
                 retrieval of these two counters in the same PDU
                 is NOT guaranteed to be atomic.
-
                 This counter may experience a discontinuity when
                 the value of the corresponding instance of
                 vgRptrPortLastChange changes."
@@ -1117,7 +1095,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 vgRptrPortReadableOctets.  It should be used by
                 Network Management protocols which support 64 bit
                 counters (e.g. SNMPv2).
-
                 This counter may experience a discontinuity when
                 the value of the corresponding instance of
                 vgRptrPortLastChange changes."
@@ -1166,7 +1143,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
     vgRptrPortUnreadOctetRollovers OBJECT-TYPE
         SYNTAX     Counter32
         MAX-ACCESS read-only
-
         STATUS     current
         DESCRIPTION
                 "This object is a count of the number of times
@@ -1215,7 +1191,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         REFERENCE
                 "IEEE Standard 802.12-1995, 13.2.4.5.1,
                 aOctetsInUnreadableFramesRcvd."
-
         ::= { vgRptrMonPortEntry 7 }
 
     vgRptrPortHighPriorityFrames OBJECT-TYPE
@@ -1264,7 +1239,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 64-bit counters (e.g. SNMPv1).  Note that
                 retrieval of these two counters in the same PDU
                 is NOT guaranteed to be atomic.
-
                 This counter may experience a discontinuity when
                 the value of the corresponding instance of
                 vgRptrPortLastChange changes."
@@ -1313,7 +1287,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 vgRptrPortHighPriorityOctets.  It should be used
                 by Network Management protocols which support
                 64 bit counters (e.g. SNMPv2).
-
                 This counter may experience a discontinuity when
                 the value of the corresponding instance of
                 vgRptrPortLastChange changes."
@@ -1362,7 +1335,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 object, or to use the 64-bit counter defined by
                 vgRptrPortHCNormPriorityOctets instead of the two
                 32-bit counters.
-
                 This two-counter mechanism is provided for those
                 network management protocols that do not support
                 64-bit counters (e.g. SNMPv1).  Note that
@@ -1411,7 +1383,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 contained in normal priority frames that have
                 been received on this port.  This counter is
                 incremented by OctetCount for each frame received
-
                 on this port which is counted by
                 vgRptrPortNormPriorityFrames.
 
@@ -1460,7 +1431,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 received on this port whose destination MAC
                 address has the group address bit set, but is not
                 the broadcast address.  Frames counted by this
-
                 counter are also counted by
                 vgRptrPortReadableFrames, but not by
                 vgRptrPortBroadcastFrames.  Note that when the
@@ -1509,7 +1479,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 invalid packet marker and no PMI errors.  A
                 repeater will write an invalid packet marker to
                 the end of a frame containing errors as it is
-
                 forwarded through the repeater to the other
                 ports.  This counter is incremented by one for
                 each frame received on this port which has had an
@@ -1558,7 +1527,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 "IEEE Standard 802.12-1995, 13.2.4.5.1,
                 aOversizeFramesReceived."
         ::= { vgRptrMonPortEntry 20 }
-
     vgRptrPortDataErrorFrames OBJECT-TYPE
         SYNTAX     Counter32
         MAX-ACCESS read-only
@@ -1607,7 +1575,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         ::= { vgRptrMonPortEntry 22 }
 
     vgRptrPortTransitionToTrainings OBJECT-TYPE
-
         SYNTAX     Counter32
         MAX-ACCESS read-only
         STATUS     current
@@ -1656,7 +1623,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         OBJECT IDENTIFIER ::= { vgRptrAddrTrack 3 }
 
     vgRptrAddrTrackTable OBJECT-TYPE
-
         SYNTAX     SEQUENCE OF VgRptrAddrTrackEntry
         MAX-ACCESS not-accessible
         STATUS     current
@@ -1705,7 +1671,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         SYNTAX     Counter32
         MAX-ACCESS read-only
         STATUS     current
-
         DESCRIPTION
                 "This counter is incremented by one for each time
                 that the vgRptrAddrLastTrainedAddress object for
@@ -1754,7 +1719,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
         STATUS     current
         DESCRIPTION
                 "This object can be set by a management station
-
                 when it detects that there is a duplicate MAC
                 address.  This object is OR'd with
                 vgRptrRptrDetectedDupAddress to form the value of
@@ -1803,7 +1767,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                 consecutive vgRptrHealth traps so that there is at
                 least a five-second gap between traps of this
                 type.  When traps are throttled, they are dropped,
-
                 not queued for sending at a future time.  (Note
                 that 'generating' a trap means sending to all
                 configured recipients.)"
@@ -1852,7 +1815,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                  OBJECT IDENTIFIER ::= { vgRptrConformance 1 }
 
     vgRptrGroups OBJECT IDENTIFIER ::= { vgRptrConformance 2 }
-
     -- compliance statements
 
     vgRptrCompliance MODULE-COMPLIANCE
@@ -1901,7 +1863,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                      vgRptrInfoReset,
                      vgRptrInfoLastChange,
                      vgRptrGroupObjectID,
-
                      vgRptrGroupOperStatus,
                      vgRptrGroupPortCapacity,
                      vgRptrGroupCablesBundled,
@@ -1950,7 +1911,6 @@ DOT12-RPTR-MIB DEFINITIONS ::= BEGIN
                      vgRptrPortLastChange
                    }
         STATUS     current
-
         DESCRIPTION
                 "A collection of objects for providing statistics
                 for IEEE 802.12 repeaters.  Systems which support

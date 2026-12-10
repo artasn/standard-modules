@@ -43,7 +43,6 @@ Version  ::=  INTEGER  {  v1(0) }
 Request ::=     SEQUENCE {
     reqCert                    CertID,
     singleRequestExtensions    [0] EXPLICIT Extensions OPTIONAL }
-
 CertID ::= SEQUENCE {
     hashAlgorithm            AlgorithmIdentifier,
     issuerNameHash     OCTET STRING, -- Hash of Issuer's DN
@@ -92,7 +91,6 @@ SingleResponse ::= SEQUENCE {
    certID                       CertID,
    certStatus                   CertStatus,
    thisUpdate                   GeneralizedTime,
-
    nextUpdate           [0]     EXPLICIT GeneralizedTime OPTIONAL,
    singleExtensions     [1]     EXPLICIT Extensions OPTIONAL }
 

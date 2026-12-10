@@ -29,7 +29,6 @@ IANAifType ::= TEXTUAL-CONVENTION
             "This data type is used as the syntax of the ifType
             object in the (updated) definition of MIB-II's
             ifTable.
-
             The definition of this textual convention with the
             addition of newly assigned values is published
             periodically by the IANA, in either the Assigned
@@ -78,7 +77,6 @@ IANAifType ::= TEXTUAL-CONVENTION
                 softwareLoopback(24),
                 eon(25),            -- CLNP over IP (RFC 1070)
                 ethernet3Mbit(26),
-
                 nsip(27),           -- XNS over IP
                 slip(28),           -- generic SLIP
                 ultra(29),          -- ULTRA technologies

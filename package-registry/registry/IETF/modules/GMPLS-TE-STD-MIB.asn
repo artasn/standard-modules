@@ -27,7 +27,6 @@ IMPORTS
   mplsStdMIB
     FROM MPLS-TC-STD-MIB                              -- RFC 3811
 ;
-
 gmplsTeStdMIB MODULE-IDENTITY
       LAST-UPDATED
          "200702270000Z" -- 27 February 2007 00:00:00 GMT
@@ -76,7 +75,6 @@ gmplsTunnelsConfigured OBJECT-TYPE
   STATUS  current
   DESCRIPTION
     "The number of GMPLS tunnels configured on this device.  A GMPLS
-
      tunnel is considered configured if an entry for the tunnel
      exists in the gmplsTunnelTable and the associated
      mplsTunnelRowStatus is active(1)."
@@ -122,7 +120,6 @@ gmplsTunnelTable OBJECT-TYPE
     "1. Multiprotocol Label Switching (MPLS) Traffic Engineering (TE)
         Management Information Base (MIB), RFC 3812."
 ::= { gmplsTeObjects 1 }
-
 gmplsTunnelEntry OBJECT-TYPE
   SYNTAX  GmplsTunnelEntry
   MAX-ACCESS not-accessible
@@ -171,7 +168,6 @@ gmplsTunnelUnnumIf OBJECT-TYPE
     "Denotes whether or not this tunnel corresponds to an unnumbered
      interface represented by an entry in the interfaces group table
      (the ifTable) with ifType set to mpls(166).
-
      This object is only used if mplsTunnelIsIf is set to 'true'.
 
      If both this object and the mplsTunnelIsIf object are set to
@@ -219,7 +215,6 @@ gmplsTunnelLSPEncoding OBJECT-TYPE
      not in use.  Some objects in this MIB module may be of use for
      MPLS signaling extensions that do not use GMPLS signaling.  By
      setting this object to 'tunnelLspNotGmpls', an application may
-
      indicate that only those objects meaningful in MPLS should be
      examined.
 
@@ -267,7 +262,6 @@ gmplsTunnelLinkProtection OBJECT-TYPE
        that are protecting other (primary) traffic.  Such LSPs may be
        preempted when the links carrying the (primary) traffic being
        protected fail.
-
      unprotected
        This flag is set to indicate that the LSP should not use any
        link layer protection.
@@ -315,7 +309,6 @@ gmplsTunnelGPid OBJECT-TYPE
      set to 'tunnelLspNotGmpls'."
   DEFVAL  { unknown }
 ::= { gmplsTunnelEntry 6 }
-
 gmplsTunnelSecondary OBJECT-TYPE
   SYNTAX  TruthValue
   MAX-ACCESS read-create
@@ -364,7 +357,6 @@ gmplsTunnelPathComp OBJECT-TYPE
      dynamicFull
        The user specifies at least the source and
        destination of the path and expects that the Constrained
-
        Shortest Path First (CSPF) will calculate the remainder
        of the path.
 
@@ -413,7 +405,6 @@ gmplsTunnelUpstreamNotifyRecipient OBJECT-TYPE
   MAX-ACCESS read-create
   STATUS  current
   DESCRIPTION
-
     "Indicates the address of the upstream recipient for Notify
      messages relating to this tunnel and issued by this LSR.  This
      information is typically received from an upstream LSR in a Path
@@ -462,7 +453,6 @@ gmplsTunnelSendResvNotifyRecipient OBJECT-TYPE
 
      This object is interpreted in the context of the value of
      gmplsTunnelSendResvNotifyRecipientType. If this object is set to
-
      0, the value of gmplsTunnelSendResvNotifyRecipientType MUST be
      set to unknown(0)."
   REFERENCE
@@ -511,7 +501,6 @@ gmplsTunnelSendPathNotifyRecipientType OBJECT-TYPE
   MAX-ACCESS read-create
   STATUS  current
   DESCRIPTION
-
    "This object is used to aid in interpretation of
     gmplsTunnelSendPathNotifyRecipient."
   DEFVAL { unknown }
@@ -560,7 +549,6 @@ gmplsTunnelAdminStatusFlags OBJECT-TYPE
       This value of this object can be modified when the
       corresponding mplsTunnelRowStatus and mplsTunnelAdminStatus
       is active(1).  By doing so, a new signaling message will be
-
       triggered including the requested Admin Status object or
       TLV."
   REFERENCE
@@ -609,7 +597,6 @@ gmplsTunnelHopTable  OBJECT-TYPE
      The row status of an entry in this table is controlled by
      mplsTunnelHopRowStatus in the corresponding entry in the
      mplsTunnelHopTable.  That is, it is not permitted to create a row
-
      in this table, or to modify an existing row, when the
      corresponding mplsTunnelHopRowStatus has the value active(1)."
   REFERENCE
@@ -658,7 +645,6 @@ gmplsTunnelHopLabelStatuses OBJECT-TYPE
      gmplsTunnelHopExplicitForwardLabel or
      gmplsTunnelHopExplicitForwardLabelPtr, and
      gmplsTunnelHopExplicitReverseLabel or
-
      gmplsTunnelHopExplicitReverseLabelPtr objects.
 
      For the Present bits, a set bit indicates that a label is
@@ -707,7 +693,6 @@ gmplsTunnelHopExplicitReverseLabel OBJECT-TYPE
      zeroDotZero, then the label to use on this hop is found in
      this object encoded as a 32-bit integer."
 ::= { gmplsTunnelHopEntry 4 }
-
 gmplsTunnelHopExplicitReverseLabelPtr OBJECT-TYPE
   SYNTAX  RowPointer
   MAX-ACCESS read-create
@@ -756,7 +741,6 @@ gmplsTunnelARHopTable  OBJECT-TYPE
      read-only."
   REFERENCE
     "1. Extensions to RSVP for LSP Tunnels, RFC 3209.
-
      2. Generalized MPLS Signaling - RSVP-TE Extensions, RFC 3473.
      3. Multiprotocol Label Switching (MPLS) Traffic Engineering (TE)
         Management Information Base (MIB), RFC 3812."
@@ -805,7 +789,6 @@ gmplsTunnelARHopLabelStatuses OBJECT-TYPE
     forwardGlobal(2),
     reverseGlobal(3)
   }
-
   MAX-ACCESS read-only
   STATUS  current
   DESCRIPTION
@@ -852,7 +835,6 @@ gmplsTunnelARHopExplicitForwardLabelPtr OBJECT-TYPE
      zeroDotZero, then the label in use on this hop is found in the
      gmplsTunnelARHopExplicitForwardLabel object."
 ::= { gmplsTunnelARHopEntry 3 }
-
 gmplsTunnelARHopExplicitReverseLabel OBJECT-TYPE
   SYNTAX  Unsigned32
   MAX-ACCESS read-only
@@ -901,7 +883,6 @@ gmplsTunnelARHopProtection  OBJECT-TYPE
        in use to maintain this tunnel (usually in the face of an
        outage of the link it was previously routed over)."
   REFERENCE
-
     "1. RSVP-TE: Extensions to RSVP for LSP Tunnels, RFC 3209,
         section 4.4.1."
 ::= { gmplsTunnelARHopEntry 6 }
@@ -950,7 +931,6 @@ gmplsTunnelCHopEntry  OBJECT-TYPE
 
      At a transit LSR, this table (if the table is supported) MAY
      contain the path computed by a path computation engine on (or on
-
      behalf of) the transit LSR."
   INDEX {
     mplsTunnelCHopListIndex,
@@ -999,7 +979,6 @@ gmplsTunnelCHopExplicitForwardLabel OBJECT-TYPE
 gmplsTunnelCHopExplicitForwardLabelPtr OBJECT-TYPE
   SYNTAX  RowPointer
   MAX-ACCESS read-only
-
   STATUS  current
   DESCRIPTION
     "If the gmplsTunnelCHopLabelStatuses object indicates that a
@@ -1048,7 +1027,6 @@ gmplsTunnelReversePerfTable  OBJECT-TYPE
   MAX-ACCESS not-accessible
   STATUS  current
   DESCRIPTION
-
     "This table augments the gmplsTunnelTable to provide
      per-tunnel packet performance information for the reverse
      direction of a bidirectional tunnel.  It can be seen as
@@ -1096,7 +1074,6 @@ gmplsTunnelReversePerfPackets OBJECT-TYPE
      This object represents the 32-bit value of the least
      significant part of the 64-bit value if both
      gmplsTunnelReversePerfHCPackets and this object are returned.
-
      For links that do not transport packets, this packet counter
      cannot be maintained.  For such links, this value will return
      noSuchInstance."
@@ -1145,7 +1122,6 @@ gmplsTunnelReversePerfBytes OBJECT-TYPE
 
 gmplsTunnelReversePerfHCBytes OBJECT-TYPE
   SYNTAX  Counter64
-
   MAX-ACCESS read-only
   STATUS  current
 
@@ -1194,7 +1170,6 @@ gmplsTunnelErrorEntry OBJECT-TYPE
      the value of gmplsTunnelErrorLastTime did not change and
      thereby ensure that all data read belongs to the same error
      event."
-
   AUGMENTS { mplsTunnelEntry }
 ::= { gmplsTunnelErrorTable 1 }
 
@@ -1243,7 +1218,6 @@ gmplsTunnelErrorLastErrorType OBJECT-TYPE
      by the local node but that will not be reported through
      signaling."
 ::= { gmplsTunnelErrorEntry 1 }
-
 gmplsTunnelErrorLastTime OBJECT-TYPE
   SYNTAX  TimeStamp
   MAX-ACCESS read-only
@@ -1292,7 +1266,6 @@ gmplsTunnelErrorReporter OBJECT-TYPE
   REFERENCE
     "1. Textual Conventions for Internet Network Addresses, RFC 4001,
         section 4, Usage Hints."
-
 ::= { gmplsTunnelErrorEntry 4 }
 
 gmplsTunnelErrorCode OBJECT-TYPE
@@ -1341,7 +1314,6 @@ gmplsTunnelErrorTLVs OBJECT-TYPE
   SYNTAX  OCTET STRING (SIZE(0..65535))
   MAX-ACCESS read-only
   STATUS  current
-
   DESCRIPTION
     "The sequence of interface identifier TLVs reported with the
      error by the protocol code.  The interpretation of the TLVs and
@@ -1390,7 +1362,6 @@ DESCRIPTION
 
       The objects in this notification provide additional error
       information that indicates the reason why the tunnel has
-
       transitioned to down(2).
 
       Note that an implementation MUST only issue one of
@@ -1439,7 +1410,6 @@ DESCRIPTION
       The mandatory group has to be implemented by all LSRs that
       originate, terminate, or act as transit for TE-LSPs/tunnels.
       In addition, depending on the type of tunnels supported, other
-
       groups become mandatory as explained below."
 
   MODULE MPLS-TE-STD-MIB -- The MPLS-TE-STD-MIB, RFC 3812
@@ -1488,7 +1458,6 @@ gmplsTeModuleReadOnlyCompliance MODULE-COMPLIANCE
 
 -- The mandatory group has to be implemented by all LSRs that
 -- originate, terminate, or act as transit for TE-LSPs/tunnels.
-
 -- In addition, depending on the type of tunnels supported, other
 -- groups become mandatory as explained below.
 
@@ -1537,7 +1506,6 @@ OBJECT gmplsTunnelSwitchingType
 OBJECT gmplsTunnelLinkProtection
   MIN-ACCESS  read-only
   DESCRIPTION
-
     "Write access is not required."
 
 OBJECT gmplsTunnelGPid
@@ -1586,7 +1554,6 @@ OBJECT gmplsTunnelSendResvNotifyRecipient
 
 OBJECT gmplsTunnelDownstreamNotifyRecipientType
   SYNTAX       InetAddressType { unknown(0), ipv4(1), ipv6(2) }
-
   MIN-ACCESS read-only
   DESCRIPTION "Only unknown(0), ipv4(1), and ipv6(2) support
                is required."
@@ -1635,7 +1602,6 @@ OBJECT gmplsTunnelHopExplicitReverseLabel
   MIN-ACCESS  read-only
   DESCRIPTION
     "Write access is not required."
-
 OBJECT gmplsTunnelHopExplicitReverseLabelPtr
   MIN-ACCESS  read-only
   DESCRIPTION
@@ -1684,7 +1650,6 @@ gmplsTunnelGroup OBJECT-GROUP
   }
   STATUS  current
   DESCRIPTION
-
     "Necessary, but not sufficient, set of objects to implement
      tunnels.  In addition, depending on the type of the tunnels
      supported (for example, manually configured or signaled,
@@ -1733,7 +1698,6 @@ gmplsTunnelScalarGroup OBJECT-GROUP
 
 gmplsTunnelOptionalGroup OBJECT-GROUP
   OBJECTS {
-
     gmplsTunnelExtraParamsPtr,
     gmplsTunnelARHopLabelStatuses,
     gmplsTunnelARHopExplicitForwardLabel,

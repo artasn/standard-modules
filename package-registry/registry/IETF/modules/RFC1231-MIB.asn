@@ -40,7 +40,6 @@ MacAddress ::= OCTET STRING (SIZE (6))    -- a 6 octet
 -- systems having 802.5 interfaces implement this table in
 -- addition to the generic interfaces table [4,6] and its
 -- generic extensions [11].
-
 dot5Table  OBJECT-TYPE
            SYNTAX  SEQUENCE OF Dot5Entry
            ACCESS  not-accessible
@@ -89,7 +88,6 @@ dot5IfIndex  OBJECT-TYPE
            STATUS  mandatory
            DESCRIPTION
                    "The value of this object identifies the
-
                     802.5 interface for which this entry
                     contains management information.  The
                     value of this object for a particular
@@ -138,7 +136,6 @@ dot5RingStatus OBJECT-TYPE
                    "The current interface status which can
                    be used to diagnose fluctuating problems
                    that can occur on token rings, after a
-
                    station has successfully been added to
                    the ring.
                       Before an open is completed, this
@@ -187,7 +184,6 @@ dot5RingOpenStatus  OBJECT-TYPE
                          noOpen(1),     -- no open attempted
                          badParam(2),
                          lobeFailed(3),
-
                          signalLoss(4),
                          insertionTimeout(5),
                          ringFailed(6),
@@ -236,7 +232,6 @@ dot5ActMonParticipate OBJECT-TYPE
            STATUS  mandatory
            DESCRIPTION
                    "If this object has a value of true(1) then
-
                    this interface will participate in the
                    active monitor selection process.  If the
                    value is false(2) then it will not.
@@ -285,7 +280,6 @@ dot5StatsEntry  OBJECT-TYPE
            ACCESS  not-accessible
            STATUS  mandatory
            DESCRIPTION
-
                    "An entry contains the 802.5 statistics
                     for a particular interface."
            INDEX   { dot5StatsIfIndex }
@@ -332,7 +326,6 @@ Dot5StatsEntry
             dot5StatsFreqErrors
                 Counter
         }
-
 dot5StatsIfIndex  OBJECT-TYPE
            SYNTAX  INTEGER
            ACCESS  read-only
@@ -381,7 +374,6 @@ dot5StatsACErrors OBJECT-TYPE
                    receives an AMP or SMP frame in which A is
                    equal to C is equal to 0, and then receives
                    another SMP frame with A is equal to C is
-
                    equal to 0 without first receiving an AMP
                    frame. It denotes a station that cannot set
                    the AC bits properly."
@@ -430,7 +422,6 @@ dot5StatsReceiveCongestions OBJECT-TYPE
                    buffer space indicating that the station
                    is congested."
            ::= { dot5StatsEntry 8 }
-
 dot5StatsFrameCopiedErrors OBJECT-TYPE
            SYNTAX  Counter
            ACCESS  read-only
@@ -479,7 +470,6 @@ dot5StatsHardErrors OBJECT-TYPE
                    transmitting or receiving beacon MAC
                    frames."
            ::= { dot5StatsEntry 12 }
-
 dot5StatsSignalLoss OBJECT-TYPE
            SYNTAX  Counter
            ACCESS  read-only
@@ -528,7 +518,6 @@ dot5StatsRemoves OBJECT-TYPE
            SYNTAX  Counter
            ACCESS  read-only
            STATUS  mandatory
-
            DESCRIPTION
                    "The number of times the interface has
                    received a Remove Ring Station MAC frame
@@ -577,7 +566,6 @@ dot5TimerTable  OBJECT-TYPE
            DESCRIPTION
                    "This table contains Token Ring interface
                    timer values, one entry per 802.5
-
                    interface."
            ::= { dot5 5 }
 
@@ -626,7 +614,6 @@ dot5TimerIfIndex  OBJECT-TYPE
                     802.5 interface for which this entry
                     contains timer values.  The value of
                     this object for a particular interface
-
                     has the same value as the ifIndex
                     object, defined in [4,6], for the same
                     interface."
@@ -675,7 +662,6 @@ dot5TimerQueuePDU  OBJECT-TYPE
                    equal to 0, in units of 100
                    micro-seconds.
                        Implementors are encouraged to provide
-
                    read-write access to this object if that is
                    possible/useful in their system, but giving
                    due consideration to the dangers of
@@ -724,7 +710,6 @@ dot5TimerActiveMon  OBJECT-TYPE
                    "The time-out value used by the active
                    monitor to stimulate the enqueuing of an
                    AMP PDU for transmission, in units of
-
                    100 micro-seconds.
                        Implementors are encouraged to provide
                    read-write access to this object if that is
@@ -773,7 +758,6 @@ dot5TimerBeaconTransmit  OBJECT-TYPE
            DESCRIPTION
                    "The time-out value which determines how
                    long a station shall remain in the state
-
                    of transmitting Beacon frames before
                    entering the Bypass state, in units of
                    100 micro-seconds.
@@ -822,7 +806,6 @@ dot5Tests         OBJECT IDENTIFIER ::= { dot5 3 }
 -- chip set's internal logic and back to memory, thus
 -- checking the proper functioning of the systems's
 -- interface to the chip set.
-
 -- The Insert Function test is defined by:
 
 testInsertFunc    OBJECT IDENTIFIER ::= { dot5Tests 1 }

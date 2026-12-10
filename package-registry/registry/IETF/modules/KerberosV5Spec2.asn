@@ -44,7 +44,6 @@ HostAddress     ::= SEQUENCE  {
 -- NOTE: HostAddresses is always used as an OPTIONAL field and
 -- should not be empty.
 HostAddresses   -- NOTE: subtly different from rfc1510,
-
                 -- but has a value mapping and encodes the same
         ::= SEQUENCE OF HostAddress
 
@@ -93,7 +92,6 @@ EncTicketPart   ::= [APPLICATION 3] SEQUENCE {
         flags                   [0] TicketFlags,
         key                     [1] EncryptionKey,
         crealm                  [2] Realm,
-
         cname                   [3] PrincipalName,
         transited               [4] TransitedEncoding,
         authtime                [5] KerberosTime,
@@ -142,7 +140,6 @@ KDC-REQ         ::= SEQUENCE {
 
 KDC-REQ-BODY    ::= SEQUENCE {
         kdc-options             [0] KDCOptions,
-
         cname                   [1] PrincipalName OPTIONAL
                                     -- Used only in AS-REQ --,
         realm                   [2] Realm
@@ -190,7 +187,6 @@ KDCOptions      ::= KerberosFlags
 AS-REP          ::= [APPLICATION 11] KDC-REP
 
 TGS-REP         ::= [APPLICATION 13] KDC-REP
-
 KDC-REP         ::= SEQUENCE {
         pvno            [0] INTEGER (5),
         msg-type        [1] INTEGER (11 -- AS -- | 13 -- TGS --),
@@ -239,7 +235,6 @@ AP-REQ          ::= [APPLICATION 14] SEQUENCE {
 APOptions       ::= KerberosFlags
         -- reserved(0),
         -- use-session-key(1),
-
         -- mutual-required(2)
 
 -- Unencrypted authenticator
@@ -288,7 +283,6 @@ KRB-PRIV        ::= [APPLICATION 21] SEQUENCE {
         pvno            [0] INTEGER (5),
         msg-type        [1] INTEGER (21),
                         -- NOTE: there is no [2] tag
-
         enc-part        [3] EncryptedData -- EncKrbPrivPart
 }
 
@@ -337,7 +331,6 @@ KRB-ERROR       ::= [APPLICATION 30] SEQUENCE {
         ctime           [2] KerberosTime OPTIONAL,
         cusec           [3] Microseconds OPTIONAL,
         stime           [4] KerberosTime,
-
         susec           [5] Microseconds,
         error-code      [6] Int32,
         crealm          [7] Realm OPTIONAL,
@@ -386,7 +379,6 @@ AD-KDCIssued            ::= SEQUENCE {
         i-realm         [1] Realm OPTIONAL,
         i-sname         [2] PrincipalName OPTIONAL,
         elements        [3] AuthorizationData
-
 }
 
 AD-AND-OR               ::= SEQUENCE {

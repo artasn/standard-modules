@@ -7,26 +7,28 @@ DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
 
 IMPORTS
-   AlgorithmIdentifier FROM PKIX1Explicit88 -- RFC 3280
+   AlgorithmIdentifier FROM PKIX1Explicit88 -- RFC 5280
      { iso(1) identified-organization(3) dod(6) internet(1)
        security(5) mechanisms(5) pkix(7) id-mod(0)
        id-pkix1-explicit(18) };
 
-
--- Logotype Extension OID
+-- Logotype Certificate Extension OID
 
 id-pe-logotype  OBJECT IDENTIFIER  ::=
    { iso(1) identified-organization(3) dod(6) internet(1)
      security(5) mechanisms(5) pkix(7) id-pe(1) 12 }
 
 
--- Logotype Extension Syntax
+-- Logotype Certificate Extension Syntax
 
 LogotypeExtn ::= SEQUENCE {
    communityLogos  [0] EXPLICIT SEQUENCE OF LogotypeInfo OPTIONAL,
    issuerLogo      [1] EXPLICIT LogotypeInfo OPTIONAL,
    subjectLogo     [2] EXPLICIT LogotypeInfo OPTIONAL,
-   otherLogos      [3] EXPLICIT SEQUENCE OF OtherLogotypeInfo OPTIONAL }
+   otherLogos      [3] EXPLICIT SEQUENCE OF OtherLogotypeInfo
+                          OPTIONAL }
+
+-- Note: At least one of the OPTIONAL components MUST be present
 
 LogotypeInfo ::= CHOICE {
    direct          [0] LogotypeData,
@@ -35,6 +37,8 @@ LogotypeInfo ::= CHOICE {
 LogotypeData ::= SEQUENCE {
    image           SEQUENCE OF LogotypeImage OPTIONAL,
    audio           [1] SEQUENCE OF LogotypeAudio OPTIONAL }
+
+-- Note: At least one of the OPTIONAL components MUST be present
 
 LogotypeImage ::= SEQUENCE {
    imageDetails    LogotypeDetails,
@@ -45,31 +49,32 @@ LogotypeAudio ::= SEQUENCE {
    audioInfo       LogotypeAudioInfo OPTIONAL }
 
 LogotypeDetails ::= SEQUENCE {
-   mediaType       IA5String, -- MIME media type name and optional
+   mediaType       IA5String, -- Media type name and optional
                               -- parameters
    logotypeHash    SEQUENCE SIZE (1..MAX) OF HashAlgAndValue,
    logotypeURI     SEQUENCE SIZE (1..MAX) OF IA5String }
 
 LogotypeImageInfo ::= SEQUENCE {
    type            [0] LogotypeImageType DEFAULT color,
-   fileSize        INTEGER,  -- In octets
+   fileSize        INTEGER,  -- In octets, 0=unspecified
    xSize           INTEGER,  -- Horizontal size in pixels
    ySize           INTEGER,  -- Vertical size in pixels
    resolution      LogotypeImageResolution OPTIONAL,
-   language        [4] IA5String OPTIONAL }  -- RFC 3066 Language Tag
+   language        [4] IA5String OPTIONAL }  -- RFC 5646 Language Tag
 
 LogotypeImageType ::= INTEGER { grayScale(0), color(1) }
 
 LogotypeImageResolution ::= CHOICE {
-   numBits         [1] INTEGER,   -- Resolution in bits
+   numBits         [1] INTEGER,   -- Resolution in bits per pixel
    tableSize       [2] INTEGER }  -- Number of colors or grey tones
 
 LogotypeAudioInfo ::= SEQUENCE {
-   fileSize        INTEGER,  -- In octets
-   playTime        INTEGER,  -- In milliseconds
-   channels        INTEGER,  -- 1=mono, 2=stereo, 4=quad
+   fileSize        INTEGER,  -- In octets, 0=unspecified
+   playTime        INTEGER,  -- In milliseconds, 0=unspecified
+   channels        INTEGER,  -- 0=unspecified,
+                             -- 1=mono, 2=stereo, 4=quad
    sampleRate      [3] INTEGER OPTIONAL,  -- Samples per second
-   language        [4] IA5String OPTIONAL }  -- RFC 3066 Language Tag
+   language        [4] IA5String OPTIONAL }  -- RFC 5646 Language Tag
 
 OtherLogotypeInfo ::= SEQUENCE {
    logotypeType    OBJECT IDENTIFIER,
@@ -78,10 +83,11 @@ OtherLogotypeInfo ::= SEQUENCE {
 LogotypeReference ::= SEQUENCE {
    refStructHash   SEQUENCE SIZE (1..MAX) OF HashAlgAndValue,
    refStructURI    SEQUENCE SIZE (1..MAX) OF IA5String }
-                      -- Places to get the same "LTD" file
+                    -- Places to get the same LogotypeData
+                    -- image or audio object
 
--- Note: The content of referenced "LTD" files is defined by the
---       LogotypeData type
+-- Note: The referenced LogotypeData binary file contains a
+--       DER-encoded LogotypeData type
 
 HashAlgAndValue ::= SEQUENCE {
    hashAlg         AlgorithmIdentifier,
@@ -95,6 +101,5 @@ id-logo OBJECT IDENTIFIER ::= { iso(1) identified-organization(3)
 id-logo-loyalty    OBJECT IDENTIFIER ::= { id-logo 1 }
 
 id-logo-background OBJECT IDENTIFIER ::= { id-logo 2 }
-
 
 END

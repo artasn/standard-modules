@@ -17,7 +17,6 @@ scsiMIB MODULE-IDENTITY
      ORGANIZATION "IETF"
      CONTACT-INFO "
           Michele Hallak-Stamler
-
           Sanrad Intelligent Network
           27 Habarzel Street
           Tel Aviv, Israel
@@ -66,7 +65,6 @@ scsiMIB MODULE-IDENTITY
 
 --****************** Textual Conventions **************************
 ScsiLUN  ::= TEXTUAL-CONVENTION
-
      STATUS current
      DESCRIPTION
         "This textual convention represents a SCSI Logical Unit
@@ -115,7 +113,6 @@ ScsiIndexValueOrZero ::= TEXTUAL-CONVENTION
      SYNTAX Unsigned32 (0..4294967295)
 
 ScsiIdentifier ::= TEXTUAL-CONVENTION
-
      STATUS current
      DESCRIPTION
        "This textual convention represents a generic SCSI port
@@ -164,7 +161,6 @@ ScsiLuNameOrZero  ::= TEXTUAL-CONVENTION
 
 
 ScsiDeviceOrPort ::= TEXTUAL-CONVENTION
-
      STATUS current
      DESCRIPTION
        "This type specifies whether a particular configuration is
@@ -213,7 +209,6 @@ ScsiIdType ::= TEXTUAL-CONVENTION
      DESCRIPTION
       "This textual convention specifies the type for the identifier
        contained in an Identification Descriptor returned in a
-
        logical unit's Device Identification Page, and is formatted
        as defined in T10 SPC-2 (see REFERENCE) table 174 - Identifier
        Type."
@@ -262,7 +257,6 @@ scsiTransportTypes   OBJECT IDENTIFIER ::= { scsiAdmin 1 }
 scsiGeneral          OBJECT IDENTIFIER ::= { scsiObjects 1 }
 scsiInitiatorDevice  OBJECT IDENTIFIER ::= { scsiObjects 2 }
 scsiTargetDevice     OBJECT IDENTIFIER ::= { scsiObjects 3 }
-
 scsiLogicalUnit      OBJECT IDENTIFIER ::= { scsiObjects 4 }
 
 --****************** Transport Types *******************************
@@ -311,7 +305,6 @@ scsiTransportSRP  OBJECT-IDENTITY
 scsiTransportISCSI   OBJECT-IDENTITY
    STATUS   current
    DESCRIPTION
-
      "This identity identifies an iSCSI transport."
    REFERENCE
      "IETF IPS WG - Internet Small Computer Systems Interface
@@ -359,7 +352,6 @@ scsiInstanceEntry OBJECT-TYPE
      a particular SCSI instance."
    INDEX { scsiInstIndex }
 ::= { scsiInstanceTable 1 }
-
 ScsiInstanceEntry ::= SEQUENCE {
    scsiInstIndex              ScsiIndexValue,
    scsiInstAlias              SnmpAdminString,
@@ -408,7 +400,6 @@ scsiInstVendorVersion OBJECT-TYPE
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
-
      "This object represents a text string set by the manufacturer
      describing the version of this instance.  The format of this
      string is determined solely by the manufacturer and is for
@@ -457,7 +448,6 @@ scsiInstStorageType OBJECT-TYPE
 --******************** Device Table ********************************
 scsiDeviceTable  OBJECT-TYPE
    SYNTAX           SEQUENCE OF ScsiDeviceEntry
-
    MAX-ACCESS       not-accessible
    STATUS           current
    DESCRIPTION
@@ -506,7 +496,6 @@ scsiDeviceAlias OBJECT-TYPE
 ::= { scsiDeviceEntry 2 }
 
 scsiDeviceRole OBJECT-TYPE
-
    SYNTAX      BITS {
          target(0),
          initiator(1)
@@ -554,7 +543,6 @@ ScsiPortEntry ::= SEQUENCE {
    scsiPortTransportPtr    RowPointer,
    scsiPortBusyStatuses Counter32
 }
-
 scsiPortIndex OBJECT-TYPE
    SYNTAX      ScsiIndexValue
    MAX-ACCESS  not-accessible
@@ -603,7 +591,6 @@ scsiPortBusyStatuses OBJECT-TYPE
 scsiTransportTable OBJECT-TYPE
    SYNTAX      SEQUENCE OF ScsiTransportEntry
    MAX-ACCESS  not-accessible
-
    STATUS      current
    DESCRIPTION
      "This table contains the device transport-specific information
@@ -652,7 +639,6 @@ scsiTransportType OBJECT-TYPE
 scsiTransportPointer OBJECT-TYPE
    SYNTAX      RowPointer
    MAX-ACCESS  read-only
-
    STATUS      current
    DESCRIPTION
      "This object represents a pointer to a conceptual row in a
@@ -701,7 +687,6 @@ ScsiIntrDevEntry ::= SEQUENCE {
 
 scsiIntrDevTgtAccessMode   OBJECT-TYPE
    SYNTAX      INTEGER {
-
          unknown(1),
          autoEnable(2),
          manualEnable(3)
@@ -750,7 +735,6 @@ scsiIntrPortTable OBJECT-TYPE
    MAX-ACCESS      not-accessible
    STATUS          current
    DESCRIPTION
-
      "This table contains all the SCSI initiator ports for each
      local SCSI initiator or target/initiator devices in each SCSI
      instance."
@@ -799,7 +783,6 @@ scsiIntrPortIdentifier OBJECT-TYPE
 scsiIntrPortOutCommands OBJECT-TYPE
    SYNTAX      Counter32
    UNITS       "commands"
-
    MAX-ACCESS  read-only
    STATUS      current
    DESCRIPTION
@@ -846,7 +829,6 @@ scsiIntrPortHSOutCommands  OBJECT-TYPE
      Discontinuities in the value of this counter can occur at re-
      initialization of the management system."
 ::= { scsiIntrPortEntry 6 }
-
 --******************** Discovered SCSI Target Device group ********
 scsiRemoteTgtDev OBJECT IDENTIFIER ::= { scsiInitiatorDevice 3 }
 
@@ -895,7 +877,6 @@ ScsiDscTgtEntry ::= SEQUENCE {
    scsiDscTgtInCommands    Counter32,
    scsiDscTgtWrittenMegaBytes Counter32,
    scsiDscTgtReadMegaBytes Counter32,
-
    scsiDscTgtHSInCommands  Counter64,
    scsiDscTgtLastCreation  TimeStamp,
    scsiDscTgtRowStatus     RowStatus
@@ -944,7 +925,6 @@ scsiDscTgtName OBJECT-TYPE
      discovered SCSI target device or port depending on the value
      of scsiDscTgtDevOrPort."
    ::= { scsiDscTgtEntry 4 }
-
 scsiDscTgtConfigured OBJECT-TYPE
    SYNTAX      TruthValue
    MAX-ACCESS  read-create
@@ -993,7 +973,6 @@ scsiDscTgtWrittenMegaBytes OBJECT-TYPE
    UNITS       "Megabytes"
    MAX-ACCESS  read-only
    STATUS      current
-
    DESCRIPTION
      "This object represents the amount of megabytes of data sent as
      the result of WRITE commands to this SCSI target port or device.
@@ -1042,7 +1021,6 @@ scsiDscTgtLastCreation OBJECT-TYPE
 scsiDscTgtRowStatus OBJECT-TYPE
    SYNTAX      RowStatus
    MAX-ACCESS  read-create
-
    STATUS      current
    DESCRIPTION
      "This object allows an administrator to configure dynamically a
@@ -1091,7 +1069,6 @@ scsiDscLunEntry OBJECT-TYPE
      Note that when an entry in the scsiDscTgtTable is deleted,
      all corresponding entries in this table should automatically be
      deleted."
-
    INDEX { scsiInstIndex, scsiDeviceIndex, scsiDscTgtIntrPortIndex,
    scsiDscTgtIndex, scsiDscLunIndex }
 ::= { scsiDscLunTable 1 }
@@ -1140,7 +1117,6 @@ scsiDscLunIdEntry OBJECT-TYPE
    MAX-ACCESS       not-accessible
    STATUS           current
    DESCRIPTION
-
      "An entry (row) represents the LU identifier of a discovered
      LUN at a particular SCSI target device (scsiDscTgtIndex), where
      the LUN was discovered by a particular local SCSI initiator
@@ -1189,7 +1165,6 @@ scsiDscLunIdAssociation OBJECT-TYPE
    MAX-ACCESS      read-only
    STATUS          current
    DESCRIPTION
-
      "This object specifies what the identifier is associated with
      (e.g., with the addressed physical/logical device or with a
      particular port).  The value is represented in the same format
@@ -1238,7 +1213,6 @@ scsiDscLunIdValue OBJECT-TYPE
 scsiAttTgtPortTable OBJECT-TYPE
    SYNTAX   SEQUENCE OF ScsiAttTgtPortEntry
    MAX-ACCESS  not-accessible
-
    STATUS      current
    DESCRIPTION
      "This table includes all the remote (not in the local system)
@@ -1287,7 +1261,6 @@ scsiAttTgtPortDscTgtIdx OBJECT-TYPE
      this currently attached SCSI target port.  If the currently
      attached SCSI target port is not represented in the
      scsiDscTgtTable, then the value of this object is zero."
-
 ::= { scsiAttTgtPortEntry 2 }
 
 scsiAttTgtPortName OBJECT-TYPE
@@ -1336,7 +1309,6 @@ ScsiTgtDevEntry ::= SEQUENCE {
    scsiTgtDeviceStatus     INTEGER,
    scsiTgtDevNonAccessibleLUs Gauge32,
    scsiTgtDevResets        Counter32
-
 }
 
 scsiTgtDevNumberOfLUs OBJECT-TYPE
@@ -1385,7 +1357,6 @@ scsiTgtDeviceStatus  OBJECT-TYPE
           within the SCSI device have failed; nevertheless, the SCSI
           device is operational (i.e., no logical units have an
           abnormal or readying status).
-
           - nonAddrFailReadying(7): One or more non-addressable
           devices within the SCSI device have failed; nevertheless,
           one or more logical units within the SCSI device are being
@@ -1434,7 +1405,6 @@ scsiTgtPortTable OBJECT-TYPE
    DESCRIPTION
      "This table includes all the local SCSI target ports of all the
      local SCSI target devices."
-
 ::= { scsiTargetDevice 2 }
 
 scsiTgtPortEntry OBJECT-TYPE
@@ -1483,7 +1453,6 @@ scsiTgtPortInCommands OBJECT-TYPE
    DESCRIPTION
      "This object represents the number of commands received by this
      SCSI target port.
-
      Discontinuities in the value of this counter can occur at re-
      initialization of the management system."
 ::= { scsiTgtPortEntry 3 }
@@ -1532,7 +1501,6 @@ scsiRemoteIntrDev OBJECT IDENTIFIER ::= { scsiTargetDevice 3 }
 -- ports and on which an administrator would like to keep permanent
 -- information and long term statistics even when not currently
 -- attached.
-
 scsiAuthorizedIntrTable OBJECT-TYPE
    SYNTAX   SEQUENCE OF ScsiAuthorizedIntrEntry
    MAX-ACCESS  not-accessible
@@ -1581,7 +1549,6 @@ ScsiAuthorizedIntrEntry ::= SEQUENCE {
 
 scsiAuthIntrTgtPortIndex OBJECT-TYPE
    SYNTAX      ScsiPortIndexValueOrZero
-
    MAX-ACCESS  not-accessible
    STATUS      current
    DESCRIPTION
@@ -1630,7 +1597,6 @@ scsiAuthIntrLunMapIndex OBJECT-TYPE
      "This object identifies the set of entries in the
      scsiLunMapTable for which scsiLunMapIndex has the same value as
      the value of this object.  The identified set of entries
-
      constitutes the LUN map to be used for accessing logical units
      when the remote SCSI initiator port or device corresponding to
      this entry is attached to any local SCSI target port or device
@@ -1679,7 +1645,6 @@ scsiAuthIntrReadMegaBytes  OBJECT-TYPE
      entry has read from the local SCSI target device or port
      corresponding to this entry.
      Discontinuities in the value of this counter can occur at re-
-
      initialization of the management system, and at other times as
      indicated by the value of scsiAuthIntrLastCreation."
 ::= { scsiAuthorizedIntrEntry 8 }
@@ -1728,7 +1693,6 @@ scsiAuthIntrLastCreation OBJECT-TYPE
 scsiAuthIntrRowStatus OBJECT-TYPE
    SYNTAX      RowStatus
    MAX-ACCESS  read-create
-
    STATUS      current
    DESCRIPTION
      "This object allows an administrator to create or delete this
@@ -1777,7 +1741,6 @@ ScsiAttIntrPortEntry ::= SEQUENCE {
    scsiAttIntrPortName     ScsiName,
    scsiAttIntrPortIdentifier       ScsiIdentifier
 }
-
 scsiAttIntrPortIndex OBJECT-TYPE
    SYNTAX      ScsiIndexValue
    MAX-ACCESS  not-accessible
@@ -1826,7 +1789,6 @@ scsiLuTable OBJECT-TYPE
    DESCRIPTION
      "This table contains the logical units exposed by local SCSI
      target devices.
-
      It includes attributes for the World Wide Name (WWN),
      scsiLuVendorId, scsiLuProductId, and scsiLuRevisionId, which may
      also appear in the scsiLuIdTable.  If an implementation exposes
@@ -1875,7 +1837,6 @@ scsiLuIndex OBJECT-TYPE
      "This object represents an arbitrary integer used to uniquely
      identify a particular logical unit within a particular SCSI
      target device within a particular SCSI instance."
-
 ::= { scsiLuEntry 1 }
 
 scsiLuDefaultLun OBJECT-TYPE
@@ -1924,7 +1885,6 @@ scsiLuProductId OBJECT-TYPE
 ::= { scsiLuEntry 5 }
 
 scsiLuRevisionId OBJECT-TYPE
-
    SYNTAX      SnmpAdminString
    MAX-ACCESS  read-only
    STATUS      current
@@ -1973,7 +1933,6 @@ scsiLuStatus   OBJECT-TYPE
        - broken(4): The logical unit has failed and cannot respond
        to SCSI commands.
        - readying(5): The logical unit is being initialized and
-
        access is temporarily limited.
        - abnormal(6): The logical unit has state information
        available that indicates it is operating with limits.  The
@@ -2022,7 +1981,6 @@ scsiLuState OBJECT-TYPE
                a rebuild operation.  In this state all data is
                protected.
           6 Protection disabled: Within the logical unit the data
-
                protection method has been disabled.
                In this state all data is still valid; however,
                loss of data or data availability is unavoidable
@@ -2071,7 +2029,6 @@ scsiLuWrittenMegaBytes OBJECT-TYPE
    SYNTAX      Counter32
    UNITS       "Megabytes"
    MAX-ACCESS  read-only
-
    STATUS      current
    DESCRIPTION
      "This object represents the amount of data in megabytes written
@@ -2120,7 +2077,6 @@ scsiLuHSInCommands OBJECT-TYPE
    UNITS       "commands"
    MAX-ACCESS  read-only
    STATUS      current
-
    DESCRIPTION
      "This object represents the number of commands received by this
      logical unit.  This object provides support for systems that can
@@ -2169,7 +2125,6 @@ ScsiLuIdEntry ::= SEQUENCE {
    scsiLuIdType         ScsiIdType,
    scsiLuIdValue        ScsiIdValue
 }
-
 scsiLuIdIndex  OBJECT-TYPE
    SYNTAX          ScsiIndexValue
    MAX-ACCESS      not-accessible
@@ -2218,7 +2173,6 @@ scsiLuIdType   OBJECT-TYPE
    STATUS           current
    DESCRIPTION
      "This object specifies the type of the identifier.
-
      The value is represented in the same format as is contained in
      the identifier's Identification Descriptor within the logical
      unit's Device Identification Page."
@@ -2267,7 +2221,6 @@ scsiLunMapEntry OBJECT-TYPE
    STATUS          current
    DESCRIPTION
      "An entry containing information about the mapping of a
-
      particular logical unit to a particular LUN.  The set of
      entries that all have the same values of scsiInstIndex,
      scsiDeviceIndex and scsiLunMapIndex constitutes a LUN map
@@ -2316,7 +2269,6 @@ scsiLunMapLuIndex OBJECT-TYPE
      identified logical unit is the one mapped to a LUN by this
      row."
 ::= { scsiLunMapEntry 3 }
-
 scsiLunMapRowStatus  OBJECT-TYPE
    SYNTAX          RowStatus
    MAX-ACCESS      read-create
@@ -2365,7 +2317,6 @@ scsiLuStatusChanged NOTIFICATION-TYPE
 scsiCompliances OBJECT IDENTIFIER ::= { scsiConformance 1 }
 
 scsiCompliance MODULE-COMPLIANCE
-
    STATUS current
    DESCRIPTION
      "Describes the requirements for compliance to this SCSI MIB
@@ -2414,7 +2365,6 @@ scsiCompliance MODULE-COMPLIANCE
      OBJECT scsiAuthIntrDevOrPort
      MIN-ACCESS   read-only
      DESCRIPTION
-
       "Write access is not required."
 
      OBJECT scsiAuthIntrName
@@ -2463,7 +2413,6 @@ scsiCompliance MODULE-COMPLIANCE
 
       OBJECT scsiLunMapLuIndex
       MIN-ACCESS read-only
-
       DESCRIPTION
         "Write access is not mandatory."
 
@@ -2512,7 +2461,6 @@ scsiCompliance MODULE-COMPLIANCE
 -- initiator device side.
 
      GROUP scsiInitiatorDevStatsGroup
-
      DESCRIPTION
        "This group is mandatory for all SCSI implementations that
        can gather statistics at SCSI initiator device side."
@@ -2561,7 +2509,6 @@ scsiCompliance MODULE-COMPLIANCE
 -- gather statistics at the SCSI target side.
      GROUP scsiTargetDevHSStatsGroup
      DESCRIPTION
-
        "This group is mandatory for all SCSI implementations that
        can gather statistics at SCSI target devices in high speed
        systems, meaning speed of 4 Gbit/second or higher."
@@ -2610,7 +2557,6 @@ scsiInitiatorDeviceGroup OBJECT-GROUP
    STATUS current
    DESCRIPTION
      "This group is relevant for s SCSI initiator device and port."
-
 ::= { scsiGroups 2 }
 
 scsiDiscoveryGroup OBJECT-GROUP
@@ -2659,7 +2605,6 @@ scsiTargetDeviceGroup OBJECT-GROUP
    }
    STATUS current
    DESCRIPTION
-
      "This group is relevant for a SCSI target device and port."
 ::= { scsiGroups 4 }
 
@@ -2708,7 +2653,6 @@ scsiTargetDevHSStatsGroup OBJECT-GROUP
      "This group is a collection of high speed statistics for all
      implementations of the SCSI MIB module that contain SCSI target
      devices."
-
 ::= { scsiGroups 7}
 
 scsiLunMapStatsGroup OBJECT-GROUP
@@ -2757,7 +2701,6 @@ scsiInitiatorDevHSStatsGroup OBJECT-GROUP
    STATUS current
    DESCRIPTION
      "This group is a collection of high speed statistics for all
-
      implementations of the SCSI MIB module that contain SCSI
      initiator devices."
 ::= { scsiGroups 11}
@@ -2806,5 +2749,4 @@ scsiTgtDevLuNotificationsGroup NOTIFICATION-GROUP
      "A collection of notifications regarding status change of SCSI
      target devices and logical units."
 ::= { scsiGroups 15 }
-
 END

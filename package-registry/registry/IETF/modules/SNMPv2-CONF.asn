@@ -1,5 +1,8 @@
 SNMPv2-CONF DEFINITIONS ::= BEGIN
 
+IMPORTS ObjectName, NotificationName, ObjectSyntax
+                                               FROM SNMPv2-SMI;
+
 -- definitions for conformance groups
 
 OBJECT-GROUP MACRO ::=
@@ -19,8 +22,7 @@ BEGIN
                   Object
                 | Objects "," Object
     Object ::=
-
-                  value(Name ObjectName)
+                  value(ObjectName)
 
     Status ::=
                   "current"
@@ -31,10 +33,9 @@ BEGIN
                   "REFERENCE" Text
                 | empty
 
-    -- uses the NVT ASCII character set
-    Text ::= """" string """"
+    -- a character string as defined in [2]
+    Text ::= value(IA5String)
 END
-
 
 -- more definitions for conformance groups
 
@@ -55,7 +56,7 @@ BEGIN
                   Notification
                 | Notifications "," Notification
     Notification ::=
-                  value(Name NotificationName)
+                  value(NotificationName)
 
     Status ::=
                   "current"
@@ -66,12 +67,9 @@ BEGIN
                   "REFERENCE" Text
                 | empty
 
-    -- uses the NVT ASCII character set
-    Text ::= """" string """"
-
+    -- a character string as defined in [2]
+    Text ::= value(IA5String)
 END
-
-
 -- definitions for compliance statements
 
 MODULE-COMPLIANCE MACRO ::=
@@ -91,12 +89,11 @@ BEGIN
                 | "obsolete"
 
     ReferPart ::=
-                "REFERENCE" Text
-              | empty
+                  "REFERENCE" Text
+                | empty
 
     ModulePart ::=
                   Modules
-                | empty
     Modules ::=
                   Module
                 | Modules Module
@@ -107,24 +104,24 @@ BEGIN
                   CompliancePart
 
     ModuleName ::=
-                  modulereference ModuleIdentifier
-                -- must not be empty unless contained
-                -- in MIB Module
+                  -- identifier must start with uppercase letter
+                  identifier ModuleIdentifier
+                  -- must not be empty unless contained
+                  -- in MIB Module
                 | empty
     ModuleIdentifier ::=
-                  value(ModuleID OBJECT IDENTIFIER)
+                  value(OBJECT IDENTIFIER)
                 | empty
 
     MandatoryPart ::=
                   "MANDATORY-GROUPS" "{" Groups "}"
-
                 | empty
 
     Groups ::=
                   Group
                 | Groups "," Group
     Group ::=
-                  value(Group OBJECT IDENTIFIER)
+                  value(OBJECT IDENTIFIER)
 
     CompliancePart ::=
                   Compliances
@@ -138,25 +135,35 @@ BEGIN
                 | Object
 
     ComplianceGroup ::=
-                  "GROUP" value(Name OBJECT IDENTIFIER)
+                  "GROUP" value(OBJECT IDENTIFIER)
                   "DESCRIPTION" Text
 
     Object ::=
-                  "OBJECT" value(Name ObjectName)
+                  "OBJECT" value(ObjectName)
                   SyntaxPart
                   WriteSyntaxPart
                   AccessPart
                   "DESCRIPTION" Text
 
     -- must be a refinement for object's SYNTAX clause
-    SyntaxPart ::=
-                  "SYNTAX" type(SYNTAX)
+    SyntaxPart ::= "SYNTAX" Syntax
                 | empty
 
     -- must be a refinement for object's SYNTAX clause
-    WriteSyntaxPart ::=
-                  "WRITE-SYNTAX" type(WriteSYNTAX)
+    WriteSyntaxPart ::= "WRITE-SYNTAX" Syntax
                 | empty
+
+    Syntax ::=    -- Must be one of the following:
+                       -- a base type (or its refinement),
+                       -- a textual convention (or its refinement), or
+                       -- a BITS pseudo-type
+                  type
+                | "BITS" "{" NamedBits "}"
+
+    NamedBits ::= NamedBit
+                | NamedBits "," NamedBit
+
+    NamedBit ::= identifier "(" number ")" -- number is nonnegative
 
     AccessPart ::=
                   "MIN-ACCESS" Access
@@ -166,13 +173,11 @@ BEGIN
                 | "accessible-for-notify"
                 | "read-only"
                 | "read-write"
-
                 | "read-create"
 
-    -- uses the NVT ASCII character set
-    Text ::= """" string """"
+    -- a character string as defined in [2]
+    Text ::= value(IA5String)
 END
-
 
 -- definitions for capabilities statements
 
@@ -193,8 +198,8 @@ BEGIN
                 | "obsolete"
 
     ReferPart ::=
-                "REFERENCE" Text
-              | empty
+                  "REFERENCE" Text
+                | empty
 
     ModulePart ::=
                   Modules
@@ -209,17 +214,17 @@ BEGIN
                   VariationPart
 
     ModuleName ::=
+                  -- identifier must start with uppercase letter
                   identifier ModuleIdentifier
     ModuleIdentifier ::=
-                  value(ModuleID OBJECT IDENTIFIER)
+                  value(OBJECT IDENTIFIER)
                 | empty
 
     Groups ::=
-
                   Group
                 | Groups "," Group
     Group ::=
-                  value(Name OBJECT IDENTIFIER)
+                  value(OBJECT IDENTIFIER)
 
     VariationPart ::=
                   Variations
@@ -233,12 +238,12 @@ BEGIN
                 | NotificationVariation
 
     NotificationVariation ::=
-                  "VARIATION" value(Name NotificationName)
+                  "VARIATION" value(NotificationName)
                   AccessPart
                   "DESCRIPTION" Text
 
     ObjectVariation ::=
-                  "VARIATION" value(Name ObjectName)
+                  "VARIATION" value(ObjectName)
                   SyntaxPart
                   WriteSyntaxPart
                   AccessPart
@@ -247,14 +252,23 @@ BEGIN
                   "DESCRIPTION" Text
 
     -- must be a refinement for object's SYNTAX clause
-    SyntaxPart ::=
-                  "SYNTAX" type(SYNTAX)
+    SyntaxPart ::= "SYNTAX" Syntax
                 | empty
 
-    -- must be a refinement for object's SYNTAX clause
-    WriteSyntaxPart ::=
-                  "WRITE-SYNTAX" type(WriteSYNTAX)
+    WriteSyntaxPart ::= "WRITE-SYNTAX" Syntax
                 | empty
+
+    Syntax ::=    -- Must be one of the following:
+                       -- a base type (or its refinement),
+                       -- a textual convention (or its refinement), or
+                       -- a BITS pseudo-type
+                  type
+                | "BITS" "{" NamedBits "}"
+
+    NamedBits ::= NamedBit
+                | NamedBits "," NamedBit
+
+    NamedBit ::= identifier "(" number ")" -- number is nonnegative
 
     AccessPart ::=
                   "ACCESS" Access
@@ -264,7 +278,6 @@ BEGIN
                   "not-implemented"
                 -- only "not-implemented" for notifications
                 | "accessible-for-notify"
-
                 | "read-only"
                 | "read-write"
                 | "read-create"
@@ -274,21 +287,30 @@ BEGIN
     CreationPart ::=
                   "CREATION-REQUIRES" "{" Cells "}"
                 | empty
-
     Cells ::=
                   Cell
                 | Cells "," Cell
-
     Cell ::=
-                  value(Cell ObjectName)
+                  value(ObjectName)
 
-    DefValPart ::=
-                  "DEFVAL" "{" value(Defval ObjectSyntax) "}"
+    DefValPart ::= "DEFVAL" "{" Defvalue "}"
                 | empty
 
-    -- uses the NVT ASCII character set
-    Text ::= """" string """"
-END
+    Defvalue ::=  -- must be valid for the object's syntax
+                  -- in this macro's SYNTAX clause, if present,
+                  -- or if not, in object's OBJECT-TYPE macro
+                  value(ObjectSyntax)
+                | "{" BitsValue "}"
 
+    BitsValue ::= BitNames
+                | empty
+
+    BitNames ::=  BitName
+                | BitNames "," BitName
+
+    BitName ::= identifier
+    -- a character string as defined in [2]
+    Text ::= value(IA5String)
+END
 
 END

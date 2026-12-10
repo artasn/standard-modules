@@ -35,7 +35,6 @@ docsIfMib MODULE-IDENTITY
      LAST-UPDATED    "200605240000Z" -- May 24, 2006
      ORGANIZATION    "IETF IPCDN Working Group"
      CONTACT-INFO
-
          "        David Raftus
           Postal: ATI Technologies Inc.
                   340 Terry Fox Drive, Suite 202
@@ -84,7 +83,6 @@ docsIfMib MODULE-IDENTITY
           Euro-DOCSIS downstream interleave values.
           Adjustments to RFC 2670 definitions based on
           the MIB review guidelines from the IETF
-
           Operations and Management Area (OPS)."
 
      REVISION "199908190000Z"
@@ -133,7 +131,6 @@ DocsisVersion ::= TEXTUAL-CONVENTION
     }
 
 DocsisQosVersion ::= TEXTUAL-CONVENTION
-
     STATUS          current
     DESCRIPTION
         "Indicates the referenced quality-of-service
@@ -182,7 +179,6 @@ DocsisUpstreamType ::= TEXTUAL-CONVENTION
            Following are the equalizer coefficients:
            First, forward taps coefficients:
            2 bytes F1 (real),  2 bytes  F1 (imag)
-
            ...
            2 bytes Fn (real),  2 bytes  Fn (imag)
 
@@ -231,7 +227,6 @@ docsIfDownstreamChannelTable OBJECT-TYPE
          "This table describes the attributes of downstream
           channels (frequency bands)."
      REFERENCE
-
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Tables 6-16, and 6-17."
@@ -280,7 +275,6 @@ docsIfDownChannelFrequency OBJECT-TYPE
      DESCRIPTION
          "The center of the downstream frequency associated with
           this channel.  This object will return the current tuner
-
           frequency.  If a CMTS provides IF output, this object
           will return 0, unless this CMTS is in control of the
           final downstream frequency.  See the associated
@@ -329,7 +323,6 @@ docsIfDownChannelModulation OBJECT-TYPE
           modulation profiles implied by qam64 and qam256."
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
-
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Table 6-17."
      ::= { docsIfDownstreamChannelEntry 4 }
@@ -378,7 +371,6 @@ docsIfDownChannelInterleave OBJECT-TYPE
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
-
           Table 6-15."
      ::= { docsIfDownstreamChannelEntry 5 }
 
@@ -427,7 +419,6 @@ docsIfDownChannelAnnex OBJECT-TYPE
 docsIfDownChannelStorageType OBJECT-TYPE
      SYNTAX       StorageType
      MAX-ACCESS   read-only
-
      STATUS       current
      DESCRIPTION
          "The storage type for this conceptual row.
@@ -475,7 +466,6 @@ docsIfUpstreamChannelEntry OBJECT-TYPE
              management interface with their corresponding
              ifStack hierarchy and are not administratively
              created by this table.
-
            o Upstream Temporary Interfaces: A fictitious
              interface created for the purpose of manipulating
              physical interface parameters offline, then
@@ -524,7 +514,6 @@ docsIfUpChannelId OBJECT-TYPE
      DESCRIPTION
          "The CMTS identification of the upstream channel."
      ::= { docsIfUpstreamChannelEntry 1 }
-
 docsIfUpChannelFrequency OBJECT-TYPE
      SYNTAX      Integer32 (0..1000000000)
      UNITS       "hertz"
@@ -573,7 +562,6 @@ docsIfUpChannelModulationProfile OBJECT-TYPE
           the docsIfCmtsModulationTable entry does not exist or is
           empty.  See the associated conformance object for write
           conditions and limitations.
-
           Setting this object returns an 'inconsistentValue'
           error if the following conditions are not satisfied:
           1. All the IUC entries in the selected modulation profile
@@ -622,7 +610,6 @@ docsIfUpChannelTxTimingOffset OBJECT-TYPE
           timing of CM upstream transmissions to ensure synchronized
           arrivals at the CMTS.
           Units are one 64th fraction of 6.25 microseconds."
-
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
@@ -671,7 +658,6 @@ docsIfUpChannelTxBackoffStart OBJECT-TYPE
           at the CMTS indicates that a proprietary adaptive retry
           mechanism is to be used.  See the associated conformance
           object for write conditions and limitations."
-
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
@@ -720,7 +706,6 @@ docsIfUpChannelScdmaCodesPerSlot OBJECT-TYPE
          "Applicable for SCDMA channel types only.
           The number of SCDMA codes per mini-slot.
           Returns zero if the value is undefined or unknown or in
-
           case of a TDMA or ATDMA channel."
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
@@ -769,7 +754,6 @@ docsIfUpChannelType OBJECT-TYPE
           for the modulation profile selected in
           docsIfUpChannelModulationProfile for this row."
      REFERENCE
-
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Section 6.2.1."
@@ -818,7 +802,6 @@ docsIfUpChannelUpdate OBJECT-TYPE
           temporary interface entry to the physical interface
           indicated by the docsIfUpChannelCloneFrom object.  The
           transfer is initiated through an SNMP SET to 'true' of
-
           this object.
           A SET to 'true' fails and returns error 'commitFailed'
           if docsIfUpChannelStatus value is 'notInService', which
@@ -867,7 +850,6 @@ docsIfUpChannelStatus OBJECT-TYPE
              docsIfUpChannelStatus reports 'notInService'.
           3. Change the upstream parameters to the desired values
              in the temporary row.
-
           4. Validate that all parameters are consistent by setting
              docsIfUpChannelStatus to 'active'.  A failure to set the
              RowStatus to 'active' returns the error 'commitFailed',
@@ -916,7 +898,6 @@ docsIfQosProfileTable OBJECT-TYPE
 
 docsIfQosProfileEntry OBJECT-TYPE
      SYNTAX      DocsIfQosProfileEntry
-
      MAX-ACCESS  not-accessible
      STATUS      current
      DESCRIPTION
@@ -965,7 +946,6 @@ DocsIfQosProfileEntry ::= SEQUENCE {
 
 docsIfQosProfIndex OBJECT-TYPE
      SYNTAX      Integer32 (1..16383)
-
      MAX-ACCESS  not-accessible
      STATUS      current
      DESCRIPTION
@@ -1014,7 +994,6 @@ docsIfQosProfGuarUpBandwidth OBJECT-TYPE
      STATUS      current
      DESCRIPTION
          "Minimum guaranteed upstream bandwidth, in bits per second,
-
           allowed for a service with this service class.
           MUST NOT be changed while this row is active."
      REFERENCE
@@ -1063,7 +1042,6 @@ docsIfQosProfMaxTxBurst OBJECT-TYPE
           C.1.1.4."
      DEFVAL { 0 }
      ::= { docsIfQosProfileEntry 6 }
-
 docsIfQosProfBaselinePrivacy OBJECT-TYPE
      SYNTAX      TruthValue
      MAX-ACCESS  read-create
@@ -1112,7 +1090,6 @@ docsIfQosProfStorageType OBJECT-TYPE
      DESCRIPTION
          "The storage type for this conceptual row.
           Entries with this object set to permanent(4)
-
           do not require write operations for writable
           objects."
      ::= { docsIfQosProfileEntry 10 }
@@ -1161,7 +1138,6 @@ DocsIfSignalQualityEntry ::= SEQUENCE {
      }
 
 docsIfSigQIncludesContention OBJECT-TYPE
-
      SYNTAX      TruthValue
      MAX-ACCESS  read-only
      STATUS      current
@@ -1210,7 +1186,6 @@ docsIfSigQCorrecteds OBJECT-TYPE
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Sections 6.2.4, and 6.3.6."
-
      ::= { docsIfSignalQualityEntry 3 }
 
 docsIfSigQUncorrectables OBJECT-TYPE
@@ -1259,7 +1234,6 @@ docsIfSigQMicroreflections OBJECT-TYPE
           the signal level.
           This object is not assumed to return an absolutely
           accurate value, but it gives a rough indication
-
           of microreflections received on this interface.
           It is up to the implementer to provide information
           as accurately as possible."
@@ -1308,7 +1282,6 @@ docsIfSigQExtUnerroreds OBJECT-TYPE
           ifCounterDiscontinuityTime for the associated ifIndex."
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
-
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Sections 6.2.4, and 6.3.6."
      ::= { docsIfSignalQualityEntry 8 }
@@ -1356,7 +1329,6 @@ docsIfSigQExtUncorrectables OBJECT-TYPE
 --
 -- DOCSIS Version of the device
 --
-
 docsIfDocsisBaseCapability OBJECT-TYPE
         SYNTAX      DocsisVersion
         MAX-ACCESS  read-only
@@ -1404,7 +1376,6 @@ DocsIfCmMacEntry ::= SEQUENCE {
          docsIfCmRangingRespTimeout    TimeTicks,
          docsIfCmRangingTimeout        TimeInterval
       }
-
 docsIfCmCmtsAddress OBJECT-TYPE
      SYNTAX      MacAddress
      MAX-ACCESS  read-only
@@ -1452,7 +1423,6 @@ docsIfCmRangingRespTimeout OBJECT-TYPE
           Section 9.1.6."
      DEFVAL { 20 }
      ::= { docsIfCmMacEntry 3 }
-
 docsIfCmRangingTimeout OBJECT-TYPE
      SYNTAX      TimeInterval
      UNITS       "HundredOfSeconds"
@@ -1501,7 +1471,6 @@ DocsIfCmStatusEntry ::= SEQUENCE {
          docsIfCmStatusTxPower             TenthdBmV,
          docsIfCmStatusResets              Counter32,
          docsIfCmStatusLostSyncs           Counter32,
-
          docsIfCmStatusInvalidMaps         Counter32,
          docsIfCmStatusInvalidUcds         Counter32,
          docsIfCmStatusInvalidRangingResponses   Counter32,
@@ -1550,7 +1519,6 @@ docsIfCmStatusValue OBJECT-TYPE
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Section 11.2.
           Data-Over-Cable Service Interface Specifications:
-
           Operations Support System Interface Specification
           SP-OSSIv2.0-I09-050812, Section 6.3.4.2."
      ::= { docsIfCmStatusEntry 1 }
@@ -1599,7 +1567,6 @@ docsIfCmStatusResets OBJECT-TYPE
           interface.
           Discontinuities in the value of this counter can occur
           at reinitialization of the managed system, and at other
-
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
      ::= { docsIfCmStatusEntry 4 }
@@ -1648,7 +1615,6 @@ docsIfCmStatusInvalidUcds OBJECT-TYPE
           Discontinuities in the value of this counter can occur
           at reinitialization of the managed system, and at other
           times as indicated by the value of
-
           ifCounterDiscontinuityTime for the associated ifIndex."
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
@@ -1697,7 +1663,6 @@ docsIfCmStatusT1Timeouts OBJECT-TYPE
      UNITS       "timeouts"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
          "Number of times counter T1 expired in the CM.
           Discontinuities in the value of this counter can occur
@@ -1746,7 +1711,6 @@ docsIfCmStatusT3Timeouts OBJECT-TYPE
 
 docsIfCmStatusT4Timeouts OBJECT-TYPE
      SYNTAX      Counter32
-
      UNITS       "timeouts"
      MAX-ACCESS  read-only
      STATUS      current
@@ -1795,7 +1759,6 @@ docsIfCmStatusDocsisOperMode OBJECT-TYPE
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Annex G."
-
      ::= { docsIfCmStatusEntry 15 }
 
 docsIfCmStatusModulationType OBJECT-TYPE
@@ -1844,7 +1807,6 @@ docsIfCmStatusUCCs OBJECT-TYPE
 docsIfCmStatusUCCFails OBJECT-TYPE
      SYNTAX          Counter32
      UNITS           "attempts"
-
      MAX-ACCESS      read-only
      STATUS          current
      DESCRIPTION
@@ -1893,7 +1855,6 @@ DocsIfCmServiceEntry ::= SEQUENCE {
          docsIfCmServiceRqExceededs      Counter32,
          docsIfCmServiceExtTxSlotsImmed  Counter64,
          docsIfCmServiceExtTxSlotsDed    Counter64
-
       }
 
 docsIfCmServiceId OBJECT-TYPE
@@ -1942,7 +1903,6 @@ docsIfCmServiceTxSlotsImmed OBJECT-TYPE
      ::= { docsIfCmServiceEntry 3 }
 
 docsIfCmServiceTxSlotsDed OBJECT-TYPE
-
      SYNTAX      Counter32
      UNITS       "mini-slots"
      MAX-ACCESS  read-only
@@ -1991,7 +1951,6 @@ docsIfCmServiceTxExceededs OBJECT-TYPE
           Discontinuities in the value of this counter can occur
           at reinitialization of the managed system, and at other
           times as indicated by the value of
-
           ifCounterDiscontinuityTime for the associated ifIndex."
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
@@ -2040,7 +1999,6 @@ docsIfCmServiceExtTxSlotsImmed OBJECT-TYPE
      UNITS       "mini-slots"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
          "The number of upstream mini-slots that have been used to
           transmit data PDUs in immediate (contention) mode.  This
@@ -2089,7 +2047,6 @@ docsIfCmtsMacTable OBJECT-TYPE
      SYNTAX      SEQUENCE OF DocsIfCmtsMacEntry
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
          "Describes the attributes of each CMTS MAC interface,
           extending the information available from ifEntry.
@@ -2138,7 +2095,6 @@ docsIfCmtsCapabilities OBJECT-TYPE
      ::= { docsIfCmtsMacEntry 1 }
 
 docsIfCmtsSyncInterval OBJECT-TYPE
-
      SYNTAX      Integer32 (1..200)
      UNITS       "Milliseconds"
      MAX-ACCESS  read-write
@@ -2187,7 +2143,6 @@ docsIfCmtsInsertionInterval OBJECT-TYPE
           grants are used to allow new cable modems to join the
           network.  Zero indicates that a vendor-specific algorithm
           is used instead of a fixed time.  The maximum amount of
-
           time permitted by the specification is 2 seconds.
           This object has been obsoleted and replaced by
           docsIfCmtsInsertInterval to fix a SYNTAX typing problem."
@@ -2236,7 +2191,6 @@ docsIfCmtsMacStorageType OBJECT-TYPE
      STATUS       current
      DESCRIPTION
          "The storage type for this conceptual row.
-
           Entries with this object set to permanent(4)
           do not require write operations for read-write
           objects."
@@ -2285,7 +2239,6 @@ docsIfCmtsStatusInvalidRangeReqs OBJECT-TYPE
          "This object counts invalid RNG-REQ messages received on
           this interface.
           Discontinuities in the value of this counter can occur
-
           at reinitialization of the managed system, and at other
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
@@ -2334,7 +2287,6 @@ docsIfCmtsStatusInvalidRegReqs OBJECT-TYPE
 
 docsIfCmtsStatusFailedRegReqs OBJECT-TYPE
      SYNTAX      Counter32
-
      UNITS       "attempts"
      MAX-ACCESS  read-only
      STATUS      current
@@ -2383,7 +2335,6 @@ docsIfCmtsStatusT5Timeouts OBJECT-TYPE
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Figure 9-2."
      ::= { docsIfCmtsStatusEntry 6 }
-
 --
 -- CM status table (within CMTS).
 -- This table is implemented only at the CMTS.
@@ -2432,7 +2383,6 @@ DocsIfCmtsCmStatusEntry ::= SEQUENCE {
          docsIfCmtsCmStatusModulationType      DocsisUpstreamType,
          docsIfCmtsCmStatusInetAddressType     InetAddressType,
          docsIfCmtsCmStatusInetAddress         InetAddress,
-
          docsIfCmtsCmStatusValueLastUpdate     TimeStamp,
          docsIfCmtsCmStatusHighResolutionTimingOffset Unsigned32
      }
@@ -2481,7 +2431,6 @@ docsIfCmtsCmStatusDownChannelIfIndex OBJECT-TYPE
      SYNTAX      InterfaceIndexOrZero
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
          "IfIndex of the downstream channel that this CM is
           connected to.  If the downstream channel is unknown, this
@@ -2530,7 +2479,6 @@ docsIfCmtsCmStatusTimingOffset OBJECT-TYPE
           For channels requiring finer resolution, please refer to
           object docsIfCmtsCmStatusHighResolutionTimingOffset."
      REFERENCE
-
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Section 6.2.17."
@@ -2579,7 +2527,6 @@ docsIfCmtsCmStatusValue OBJECT-TYPE
              yet complete.
           rangingAborted(3)
              The CMTS has sent a Ranging Abort message to the CM.
-
           rangingComplete(4)
              The CMTS has sent a Ranging Complete message to the CM.
           ipComplete(5)
@@ -2628,7 +2575,6 @@ docsIfCmtsCmStatusUnerroreds OBJECT-TYPE
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Section 6.2.4."
      ::= { docsIfCmtsCmStatusEntry 10 }
-
 docsIfCmtsCmStatusCorrecteds OBJECT-TYPE
      SYNTAX      Counter32
      UNITS       "codewords"
@@ -2677,7 +2623,6 @@ docsIfCmtsCmStatusSignalNoise OBJECT-TYPE
           a value of zero."
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
-
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Tables 4-1 and 4-2."
      ::= { docsIfCmtsCmStatusEntry 13 }
@@ -2726,7 +2671,6 @@ docsIfCmtsCmStatusExtUnerroreds OBJECT-TYPE
 docsIfCmtsCmStatusExtCorrecteds OBJECT-TYPE
      SYNTAX      Counter64
      UNITS       "codewords"
-
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
@@ -2775,7 +2719,6 @@ docsIfCmtsCmStatusDocsisRegMode OBJECT-TYPE
 
 docsIfCmtsCmStatusModulationType OBJECT-TYPE
       SYNTAX      DocsisUpstreamType
-
       MAX-ACCESS  read-only
       STATUS      current
       DESCRIPTION
@@ -2824,7 +2767,6 @@ docsIfCmtsCmStatusValueLastUpdate OBJECT-TYPE
         ::= { docsIfCmtsCmStatusEntry 22 }
 
 docsIfCmtsCmStatusHighResolutionTimingOffset OBJECT-TYPE
-
      SYNTAX      Unsigned32 (0..4294967295)
      MAX-ACCESS  read-only
      STATUS      current
@@ -2873,7 +2815,6 @@ docsIfCmtsServiceEntry OBJECT-TYPE
      ::= { docsIfCmtsServiceTable 1 }
 
 DocsIfCmtsServiceEntry ::= SEQUENCE {
-
          docsIfCmtsServiceId               Integer32,
          docsIfCmtsServiceCmStatusIndex    Integer32,  -- deprecated
          docsIfCmtsServiceAdminStatus      INTEGER,
@@ -2922,7 +2863,6 @@ docsIfCmtsServiceAdminStatus OBJECT-TYPE
      DESCRIPTION
          "Allows a service class for a particular modem to be
           suppressed, (re-)enabled, or deleted altogether."
-
      ::= { docsIfCmtsServiceEntry 3 }
 
 docsIfCmtsServiceQosProfile OBJECT-TYPE
@@ -2971,7 +2911,6 @@ docsIfCmtsServiceInPackets OBJECT-TYPE
           at reinitialization of the managed system, and at other
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
-
      ::= { docsIfCmtsServiceEntry 7 }
 
 docsIfCmtsServiceNewCmStatusIndex OBJECT-TYPE
@@ -3020,7 +2959,6 @@ docsIfCmtsModulationEntry OBJECT-TYPE
           Initialization time.
           No individual objects have to be specified in order
           to create an entry in this table.
-
           Note that some objects do not have DEFVAL clauses
           but do have calculated defaults and need not be specified
           during row creation."
@@ -3069,7 +3007,6 @@ docsIfCmtsModIntervalUsageCode OBJECT-TYPE
          initialRanging(3),
          periodicRanging(4),
          shortData(5),
-
          longData(6),
          advPhyShortData(9),
          advPhyLongData(10),
@@ -3118,7 +3055,6 @@ docsIfCmtsModType OBJECT-TYPE
          qam32(5),
          qam64(6),
          qam128(7)
-
      }
      MAX-ACCESS  read-create
      STATUS      current
@@ -3167,7 +3103,6 @@ docsIfCmtsModDifferentialEncoding OBJECT-TYPE
 
 docsIfCmtsModFECErrorCorrection OBJECT-TYPE
      SYNTAX      Integer32 (0..16)
-
      UNITS       "Bytes"
      MAX-ACCESS  read-create
      STATUS      current
@@ -3216,7 +3151,6 @@ docsIfCmtsModScramblerSeed OBJECT-TYPE
 docsIfCmtsModMaxBurstSize OBJECT-TYPE
      SYNTAX      Integer32 (0..255)
      UNITS       "mini-slots"
-
      MAX-ACCESS  read-create
      STATUS      current
      DESCRIPTION
@@ -3265,7 +3199,6 @@ docsIfCmtsModScrambler OBJECT-TYPE
      STATUS      current
      DESCRIPTION
          "Indicates whether the scrambler is employed."
-
      REFERENCE
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
@@ -3314,7 +3247,6 @@ docsIfCmtsModPreambleType OBJECT-TYPE
           'unknown(0)' represents a row entry consisting only of
           DOCSIS 1.x bursts"
      REFERENCE
-
          "Data-Over-Cable Service Interface Specifications: Radio
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Tables 6-7, and 8-19."
@@ -3362,7 +3294,6 @@ docsIfCmtsModScdmaSpreaderEnable OBJECT-TYPE
           Frequency Interface Specification SP-RFIv2.0-I10-051209,
           Tables 6-7, and 8-19."
      ::= { docsIfCmtsModulationEntry 19 }
-
 docsIfCmtsModScdmaSubframeCodes OBJECT-TYPE
      SYNTAX      Unsigned32 (0 | 1..128)
      MAX-ACCESS  read-create
@@ -3411,7 +3342,6 @@ docsIfCmtsQosProfilePermissions OBJECT-TYPE
          createByManagement(0),
          updateByManagement(1),
          createByModems(2)
-
      }
      MAX-ACCESS  read-write
      STATUS      current
@@ -3460,7 +3390,6 @@ docsIfCmtsMacToCmEntry OBJECT-TYPE
      ::= {docsIfCmtsMacToCmTable 1 }
 
 DocsIfCmtsMacToCmEntry ::= SEQUENCE {
-
              docsIfCmtsCmMac     MacAddress,
              docsIfCmtsCmPtr     Integer32
      }
@@ -3509,7 +3438,6 @@ docsIfCmtsChannelUtilizationInterval OBJECT-TYPE
           utilization index is calculated.  All upstream/downstream
           channels use the same
           docsIfCmtsChannelUtilizationInterval.
-
           Setting a value of zero disables utilization reporting.
           A channel utilization index is calculated over a fixed
           window applying to the most recent
@@ -3558,7 +3486,6 @@ docsIfCmtsChannelUtIfType OBJECT-TYPE
          "The secondary index into this table.  Indicates the IANA
           interface type associated with this physical channel.
           Only docsCableDownstream (128) and
-
           docsCableUpstream (129) are valid."
      ::= { docsIfCmtsChannelUtilizationEntry 1 }
 
@@ -3607,7 +3534,6 @@ docsIfCmtsChannelUtUtilization OBJECT-TYPE
           If 75% of bandwidth is allocated to the first logical
           channel and 25% to the second, and the utilization
           indices for each are 60 and 40, respectively, the
-
           utilization index for the upstream physical channel is
           (60 * 0.75) + (40 * 0.25) = 55.  This figure
           applies to the most recent utilization interval.
@@ -3656,7 +3582,6 @@ docsIfCmtsDownChannelCounterTable OBJECT-TYPE
      DESCRIPTION
          "This table is implemented at the CMTS to collect
           downstream channel statistics for utilization
-
           calculations."
      ::= { docsIfCmtsObjects 10 }
 
@@ -3705,7 +3630,6 @@ docsIfCmtsDownChnlCtrTotalBytes OBJECT-TYPE
           docsIfCmtsDownChnlCtrExtTotalBytes, included to provide
           back compatibility with SNMPv1 managers.
           Discontinuities in the value of this counter can occur
-
           at reinitialization of the managed system, and at other
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
@@ -3754,7 +3678,6 @@ docsIfCmtsDownChnlCtrExtUsedBytes OBJECT-TYPE
      SYNTAX      Counter64
      UNITS       "Bytes"
      MAX-ACCESS  read-only
-
      STATUS      current
      DESCRIPTION
          "At the CMTS, the total number of DOCSIS data bytes
@@ -3803,7 +3726,6 @@ docsIfCmtsUpChannelCounterEntry OBJECT-TYPE
           For DOCSIS 2.0 CMTSs, an entry in this table
           exists for each ifEntry with an ifType of
           docsCableUpstreamChannel (205).
-
           For DOCSIS 1.x CMTSs, an entry in this table
           exists for each ifEntry with an ifType of
           docsCableUpstream (129)."
@@ -3852,7 +3774,6 @@ docsIfCmtsUpChnlCtrId OBJECT-TYPE
 
 docsIfCmtsUpChnlCtrTotalMslots OBJECT-TYPE
      SYNTAX      Counter32
-
      UNITS       "mini-slots"
      MAX-ACCESS  read-only
      STATUS      current
@@ -3901,7 +3822,6 @@ docsIfCmtsUpChnlCtrTotalCntnMslots OBJECT-TYPE
          "Current count, from CMTS initialization, of contention
           mini-slots defined for this upstream logical channel.  This
           count includes all mini-slots assigned to a broadcast or
-
           multicast SID on the logical channel.  This is the 32-bit
           version of docsIfCmtsUpChnlCtrExtTotalCntnMslots, and is
           included for back compatibility with SNMPv1 managers.
@@ -3950,7 +3870,6 @@ docsIfCmtsUpChnlCtrExtTotalMslots OBJECT-TYPE
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
      ::= { docsIfCmtsUpChannelCounterEntry 6 }
-
 docsIfCmtsUpChnlCtrExtUcastGrantedMslots OBJECT-TYPE
      SYNTAX      Counter64
      UNITS       "mini-slots"
@@ -3999,7 +3918,6 @@ docsIfCmtsUpChnlCtrExtUsedCntnMslots OBJECT-TYPE
      STATUS      current
      DESCRIPTION
          "Current count, from CMTS initialization, of contention
-
           mini-slots utilized on the upstream logical channel.  For
           contention regions, utilized mini-slots are those in which
           the CMTS correctly received an upstream burst from any CM
@@ -4048,7 +3966,6 @@ docsIfCmtsUpChnlCtrTotalCntnReqMslots OBJECT-TYPE
           Discontinuities in the value of this counter can occur
           at reinitialization of the managed system, and at other
           times as indicated by the value of
-
           ifCounterDiscontinuityTime for the associated ifIndex."
      ::= { docsIfCmtsUpChannelCounterEntry 11 }
 
@@ -4097,7 +4014,6 @@ docsIfCmtsUpChnlCtrTotalCntnReqDataMslots OBJECT-TYPE
      STATUS      current
      DESCRIPTION
          "Current count, from CMTS initialization, of contention
-
           request data mini-slots defined for this upstream logical
           channel.  This count includes all mini-slots for IUC2
           assigned to a broadcast or multicast SID on the logical
@@ -4146,7 +4062,6 @@ docsIfCmtsUpChnlCtrCollCntnReqDataMslots OBJECT-TYPE
           Discontinuities in the value of this counter can occur
           at reinitialization of the managed system, and at other
           times as indicated by the value of
-
           ifCounterDiscontinuityTime for the associated ifIndex."
      ::= { docsIfCmtsUpChannelCounterEntry 16 }
 
@@ -4195,7 +4110,6 @@ docsIfCmtsUpChnlCtrCollCntnInitMaintMslots OBJECT-TYPE
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
-
          "Current count, from CMTS initialization, of contention
           initial maintenance mini-slots subjected to collisions on
           this upstream logical channel.  This includes all
@@ -4244,7 +4158,6 @@ docsIfCmtsUpChnlCtrExtTotalCntnReqMslots OBJECT-TYPE
           docsIfCmtsUpChnlCtrTotalCntnReqMslots and will not be
           accessible to SNMPv1 managers.
           Discontinuities in the value of this counter can occur
-
           at reinitialization of the managed system, and at other
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
@@ -4293,7 +4206,6 @@ docsIfCmtsUpChnlCtrExtTotalCntnReqDataMslots OBJECT-TYPE
      UNITS       "mini-slots"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
          "Current count, from CMTS initialization, of contention
           request data mini-slots defined for this upstream logical
@@ -4342,7 +4254,6 @@ docsIfCmtsUpChnlCtrExtCollCntnReqDataMslots OBJECT-TYPE
           docsIfCmtsUpChnlCtrCollCntnReqDataMslots
           and will not be accessible to SNMPv1 managers.
           Discontinuities in the value of this counter can occur
-
           at reinitialization of the managed system, and at other
           times as indicated by the value of
           ifCounterDiscontinuityTime for the associated ifIndex."
@@ -4391,7 +4302,6 @@ docsIfCmtsUpChnlCtrExtCollCntnInitMaintMslots OBJECT-TYPE
      UNITS       "mini-slots"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
          "Current count, from CMTS initialization, of contention
           initial maintenance mini-slots subjected to collisions on
@@ -4440,7 +4350,6 @@ MANDATORY-GROUPS {
 
 -- conditionally mandatory group
 GROUP docsIfCmGroup
-
      DESCRIPTION
          "This group is implemented only in cable modems, not in
           cable modem termination systems."
@@ -4489,7 +4398,6 @@ OBJECT  docsIfDownChannelInterleave
                  taps8Increment16(3),
                  taps16Increment8(4),
                  taps32Increment4(5),
-
                  taps64Increment2(6),
                  taps128Increment1(7)
                   }
@@ -4538,7 +4446,6 @@ OBJECT  docsIfUpChannelSlotSize
          "This object is always read-only in cable modems.
           It is compliant to implement this object as read-only
           in cable modem termination systems."
-
 OBJECT  docsIfUpChannelRangingBackoffStart
      MIN-ACCESS  read-only
      DESCRIPTION
@@ -4587,7 +4494,6 @@ OBJECT  docsIfQosProfGuarUpBandwidth
 OBJECT  docsIfQosProfMaxDownBandwidth
      MIN-ACCESS  read-only
      DESCRIPTION
-
          "This object is always read-only in cable modems.
           It is compliant to implement this object as read-only
           in cable modem termination systems."
@@ -4636,7 +4542,6 @@ OBJECT  docsIfCmtsInsertInterval
 OBJECT  docsIfCmtsInvitedRangingAttempts
      MIN-ACCESS  read-only
      DESCRIPTION
-
          "It is compliant to implement this object as read-only."
 
 OBJECT  docsIfCmtsQosProfilePermissions
@@ -4684,7 +4589,6 @@ MODULE  -- docsIfMib
 MANDATORY-GROUPS {
      docsIfBasicGroupV2
      }
-
 -- conditionally mandatory group
 GROUP docsIfCmGroupV2
      DESCRIPTION
@@ -4733,7 +4637,6 @@ OBJECT  docsIfDownChannelModulation
                           }
      MIN-ACCESS  read-only
      DESCRIPTION
-
          "Read-write in cable modem termination systems;
           read-only in cable modems."
 
@@ -4781,7 +4684,6 @@ OBJECT  docsIfUpChannelWidth
           Standards Committee) standards.  If DOCSIS is extended to
           work with other standards (e.g., European standards), this
           object will be modified accordingly."
-
 OBJECT  docsIfUpChannelModulationProfile
      MIN-ACCESS  read-only
      DESCRIPTION
@@ -4830,7 +4732,6 @@ OBJECT  docsIfUpChannelScdmaActiveCodes
           and capabilities:
              1) Power management in S-CDMA spreader-on frames
                 (with a 3 dB spread).
-
              2) Avoidance of code 0.
              3) Flexible mini-slot sizes with and without the use of
                 code 0."
@@ -4879,7 +4780,6 @@ OBJECT  docsIfUpChannelPreEqEnable
      DESCRIPTION
          "Read-create in cable modem termination systems;
           read-only in cable modems."
-
 OBJECT  docsIfQosProfPriority
      MIN-ACCESS  read-only
      DESCRIPTION
@@ -4928,7 +4828,6 @@ OBJECT  docsIfQosProfMaxTransmitBurst
          "This object is always read-only in cable modems.
           It is compliant to implement this object as read-only
           in cable modem termination systems."
-
 OBJECT  docsIfCmRangingTimeout
      MIN-ACCESS  read-only
      DESCRIPTION
@@ -4977,7 +4876,6 @@ OBJECT  docsIfCmtsQosProfilePermissions
          updateByManagement(1)
         }
      MIN-ACCESS  read-only
-
      DESCRIPTION
          "It is compliant to implement this object as read-only."
 
@@ -5026,7 +4924,6 @@ docsIfBasicGroup OBJECT-GROUP
          docsIfUpChannelTxBackoffStart,
          docsIfUpChannelTxBackoffEnd,
          docsIfQosProfPriority,
-
          docsIfQosProfMaxUpBandwidth,
          docsIfQosProfGuarUpBandwidth,
          docsIfQosProfMaxDownBandwidth,
@@ -5075,7 +4972,6 @@ docsIfCmGroup OBJECT-GROUP
          docsIfCmServiceRqExceededs
      }
      STATUS      deprecated
-
      DESCRIPTION
          "Group of objects implemented in cable modems."
      ::= { docsIfGroups 2 }
@@ -5124,7 +5020,6 @@ docsIfCmtsGroup OBJECT-GROUP
          docsIfCmtsModGuardTimeSize,
          docsIfCmtsModLastCodewordShortened,
          docsIfCmtsModScrambler,
-
          docsIfCmtsQosProfilePermissions,
          docsIfCmtsCmPtr
      }
@@ -5173,7 +5068,6 @@ docsIfBasicGroupV2 OBJECT-GROUP
          docsIfUpChannelScdmaHoppingSeed,
          docsIfUpChannelType,
          docsIfUpChannelCloneFrom,
-
          docsIfUpChannelUpdate,
          docsIfUpChannelStatus,
          docsIfUpChannelPreEqEnable,
@@ -5222,7 +5116,6 @@ docsIfCmGroupV2 OBJECT-GROUP
          docsIfCmStatusRangingAborteds,
          docsIfCmStatusDocsisOperMode,
          docsIfCmStatusModulationType,
-
          docsIfCmStatusEqualizationData,
          docsIfCmStatusUCCs,
          docsIfCmStatusUCCFails,
@@ -5271,7 +5164,6 @@ docsIfCmtsGroupV2 OBJECT-GROUP
          docsIfCmtsCmStatusMicroreflections,
          docsIfCmtsCmStatusExtUnerroreds,
          docsIfCmtsCmStatusExtCorrecteds,
-
          docsIfCmtsCmStatusExtUncorrectables,
          docsIfCmtsCmStatusDocsisRegMode,
          docsIfCmtsCmStatusModulationType,
@@ -5320,7 +5212,6 @@ docsIfCmtsGroupV2 OBJECT-GROUP
          docsIfCmtsUpChnlCtrTotalCntnMslots,
          docsIfCmtsUpChnlCtrUsedCntnMslots,
          docsIfCmtsUpChnlCtrExtTotalMslots,
-
          docsIfCmtsUpChnlCtrExtUcastGrantedMslots,
          docsIfCmtsUpChnlCtrExtTotalCntnMslots,
          docsIfCmtsUpChnlCtrExtUsedCntnMslots,

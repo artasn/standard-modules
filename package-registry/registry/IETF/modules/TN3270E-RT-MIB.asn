@@ -23,7 +23,6 @@ IMPORTS
         "Kenneth White (kennethw@vnet.ibm.com)
          IBM Corp. - Dept. BRQA/Bldg. 501/G114
          P.O. Box 12195
-
          3039 Cornwallis
          RTP, NC 27709-2195
 
@@ -72,7 +71,6 @@ tn3270eRtCollCtlTable  OBJECT-TYPE
       clients for which response time data is being collected.
       The particular IP clients making up the set are identified
       in the tn3270eClientGroupTable in the TN3270E-MIB."
-
     ::= { tn3270eRtObjects 1}
 
 tn3270eRtCollCtlEntry    OBJECT-TYPE
@@ -121,7 +119,6 @@ tn3270eRtCollCtlType  OBJECT-TYPE
        of a client group or keep it individually, whether to
        introduce dynamic definite responses, and whether to
        generate traps.
-
        aggregate(0)          - Aggregate response time data for the
                                client group as a whole.  If this bit
                                is set to 0, then maintain response
@@ -169,7 +166,6 @@ tn3270eRtCollCtlSPMult OBJECT-TYPE
       "The sample period multiplier; this value is multiplied by
       the sample period, tn3270eRtCollCtlSPeriod, to determine
       the collection interval.
-
       Sliding-window average calculation can, if necessary, be
       disabled, by setting the sample period multiplier,
       tn3270eRtCollCtlSPMult, to 1, and setting the sample
@@ -218,7 +214,6 @@ tn3270eRtCollCtlThreshLow   OBJECT-TYPE
 
       A tn3270eRtOkay notification is not generated again for a
       tn3270eRtDataEntry until an average response time
-
       exceeding the high threshold tn3270eRtCollCtlThreshHigh
       specified for the client group has occurred for the entry."
     DEFVAL   { 0 }   -- suppress notifications
@@ -267,7 +262,6 @@ tn3270eRtCollCtlBucketBndry2   OBJECT-TYPE
       of transaction response times counted in the
       Tn3270eRtDataBucket2Rts object: those greater than the
       value of the tn3270eRtCollCtlBucketBndry1 object, and
-
       less than or equal to the value of this object."
     DEFVAL { 20 }
     ::= { tn3270eRtCollCtlEntry 9 }
@@ -316,7 +310,6 @@ tn3270eRtCollCtlRowStatus  OBJECT-TYPE
        in the tn3270eRtCollCtlTable.  An entry in this table
        is deleted by setting this object to destroy(6).
        Deleting an entry in this table has the side-effect
-
        of removing all entries from the tn3270eRtDataTable
        that are associated with the entry being deleted."
     ::= { tn3270eRtCollCtlEntry 12 }
@@ -365,7 +358,6 @@ tn3270eRtDataEntry  OBJECT-TYPE
        tn3270eClientGroupName,    -- Collection target
        tn3270eRtDataClientAddrType,
        tn3270eRtDataClientAddress,
-
        tn3270eRtDataClientPort }
     ::= { tn3270eRtDataTable 1 }
 
@@ -414,7 +406,6 @@ tn3270eRtDataClientAddress   OBJECT-TYPE
     ::= { tn3270eRtDataEntry 2 }
 
 tn3270eRtDataClientPort   OBJECT-TYPE
-
     SYNTAX       Unsigned32(0..65535)
     MAX-ACCESS   not-accessible
     STATUS       current
@@ -462,7 +453,6 @@ tn3270eRtDataAvgCountTrans   OBJECT-TYPE
       The initial value of this object, before any averages have
       been calculated, is 0."
     ::= { tn3270eRtDataEntry 6 }
-
 tn3270eRtDataIntTimeStamp   OBJECT-TYPE
     SYNTAX       DateAndTime
     MAX-ACCESS   read-only
@@ -511,7 +501,6 @@ tn3270eRtDataCountTrans   OBJECT-TYPE
     UNITS        "transactions"
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION
       "The count of the total number of transactions detected.
 
@@ -560,7 +549,6 @@ tn3270eRtDataElapsIpRtSq   OBJECT-TYPE
 
 tn3270eRtDataBucket1Rts   OBJECT-TYPE
     SYNTAX       Counter32
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
@@ -609,7 +597,6 @@ tn3270eRtDataBucket4Rts  OBJECT-TYPE
 
 tn3270eRtDataBucket5Rts  OBJECT-TYPE
     SYNTAX       Counter32
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
@@ -658,7 +645,6 @@ tn3270eRtSpinLock OBJECT-TYPE
       "An advisory lock used to allow cooperating TN3270E-RT-MIB
       applications to coordinate their use of the
       tn3270eRtCollCtlTable.
-
       When creating a new entry or altering an existing entry
       in the tn3270eRtCollCtlTable, an application should make
       use of tn3270eRtSpinLock to serialize application changes
@@ -707,7 +693,6 @@ tn3270eRtOkay   NOTIFICATION-TYPE
       time, tn3270eRtDataAvgRt, falls below
       tn3270eRtCollCtlThresholdLow at the end of a collection
       interval specified by tn3270eCollCtlSPeriod times
-
       tn3270eCollCtlSPMult, after a tn3270eRtExceeded
       notification was generated.  Note that the corresponding
       tn3270eCollCtlType must have traps(5) and average(3)
@@ -756,7 +741,6 @@ tn3270eRtCollEnd   NOTIFICATION-TYPE
       "This notification is generated when an tn3270eRtDataEntry
       is deleted after being active (actual data collected), in
       order to enable a management application monitoring an
-
       tn3270eRtDataEntry to get the entry's final values.  Note
       that the corresponding tn3270eCollCtlType must have traps(5)
       set for this notification to be generated."
@@ -805,7 +789,6 @@ tn3270eRtCompliance     MODULE-COMPLIANCE
     OBJECT tn3270eRtCollCtlThreshLow
        MIN-ACCESS  read-only
        DESCRIPTION
-
           "The agent is not required to support a SET operation
           to this object in the absence of adequate security."
 
@@ -854,7 +837,6 @@ tn3270eRtCompliance     MODULE-COMPLIANCE
 -- Group definitions
 
 tn3270eRtGroup         OBJECT-GROUP
-
     OBJECTS {
         tn3270eRtCollCtlType,
         tn3270eRtCollCtlSPeriod,
@@ -898,7 +880,6 @@ tn3270eRtNotGroup         NOTIFICATION-GROUP
         tn3270eRtCollStart,
         tn3270eRtCollEnd
      }
-
     STATUS  current
     DESCRIPTION
       "The notifications that must be supported when the

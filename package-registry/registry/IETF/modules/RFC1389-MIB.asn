@@ -11,7 +11,6 @@ IMPORTS
 --  RIP-2 Management Information Base
 
   rip2 OBJECT IDENTIFIER ::= { mib-2 23 }
-
 -- the RouteTag type represents the contents of the
 -- Route Tag field in the packet header or route entry.
 
@@ -60,7 +59,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
 -- Since RIP versions 1 and 2 do not deal with addressless links,
 -- it is assumed that RIP "interfaces" are subnets within a
 -- routing domain.
-
 -- The RIP Interface Status Table.
 
     rip2IfStatTable OBJECT-TYPE
@@ -109,7 +107,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
     rip2IfStatRcvBadPackets OBJECT-TYPE
         SYNTAX   Counter
         ACCESS   read-only
-
         STATUS   mandatory
         DESCRIPTION
            "The number of RIP response packets received by
@@ -158,7 +155,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
     rip2IfConfTable OBJECT-TYPE
         SYNTAX   SEQUENCE OF Rip2IfConfEntry
         ACCESS   not-accessible
-
         STATUS   mandatory
         DESCRIPTION
            "A list of subnets which require separate  con-
@@ -207,7 +203,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
 
     rip2IfConfDomain OBJECT-TYPE
         SYNTAX   RouteTag
-
         ACCESS   read-write
         STATUS   mandatory
         DESCRIPTION
@@ -256,7 +251,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
 
     rip2IfConfSend OBJECT-TYPE
         SYNTAX   INTEGER {
-
                     doNotSend (1),
                     ripVersion1 (2),
                     rip1Compatible (3),
@@ -304,7 +298,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
            ginated; in this  case,  a  default  route  via
            another router may be propagated."
        ::= { rip2IfConfEntry 7 }
-
     rip2IfConfStatus OBJECT-TYPE
         SYNTAX   Validation
         ACCESS   read-write
@@ -353,7 +346,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
             rip2PeerVersion
                 INTEGER,
             rip2PeerRcvBadPackets
-
                 Counter,
             rip2PeerRcvBadRoutes
                 Counter
@@ -402,7 +394,6 @@ rip2GlobalGroup OBJECT IDENTIFIER ::= { rip2 1 }
     rip2PeerRcvBadPackets OBJECT-TYPE
         SYNTAX   Counter
         ACCESS   read-only
-
         STATUS   mandatory
         DESCRIPTION
            "The number of RIP response packets  from  this

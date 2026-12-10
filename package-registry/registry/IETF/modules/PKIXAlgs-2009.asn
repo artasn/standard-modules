@@ -16,7 +16,6 @@ mda-sha224, mda-sha256, mda-sha384, mda-sha512
 FROM PKIX1-PSS-OAEP-Algorithms-2009
     {iso(1) identified-organization(3) dod(6) internet(1)
     security(5) mechanisms(5) pkix(7) id-mod(0)
-
     id-mod-pkix1-rsa-pkalgs-02(54)} ;
 
 --
@@ -65,7 +64,6 @@ SignatureAlgs SIGNATURE-ALGORITHM ::= {
 
 SMimeCaps SMIME-CAPS ::= {
  sa-rsaWithMD2.&smimeCaps      |
-
  sa-rsaWithMD5.&smimeCaps      |
  sa-rsaWithSHA1.&smimeCaps     |
  sa-dsaWithSHA1.&smimeCaps     |
@@ -114,7 +112,6 @@ id-dsa OBJECT IDENTIFIER ::= {
 
 DSA-Params ::= SEQUENCE {
  p  INTEGER,
-
  q  INTEGER,
  g  INTEGER
 }
@@ -162,7 +159,6 @@ pk-kea PUBLIC-KEY ::= {
 id-keyExchangeAlgorithm OBJECT IDENTIFIER ::= {
     joint-iso-itu-t(2) country(16) us(840) organization(1)
     gov(101) dod(2) infosec(1) algorithms(1) 22 }
-
 KEA-Params-Id ::= OCTET STRING
 
 -- Elliptic Curve (EC) Signatures: Unrestricted Algorithms
@@ -210,7 +206,6 @@ pk-ecMQV PUBLIC-KEY ::= {
  -- Private key format not in this module --
  CERT-KEY-USAGE { keyAgreement, encipherOnly, decipherOnly }
 }
-
 id-ecMQV OBJECT IDENTIFIER ::= {
  iso(1) identified-organization(3) certicom(132) schemes(1)
  ecmqv(13) }
@@ -259,7 +254,6 @@ NamedCurve CURVE ::= {
 -- and secp521r1 as P-521.
 
 secp192r1 OBJECT IDENTIFIER ::= {
-
  iso(1) member-body(2) us(840) ansi-X9-62(10045) curves(3)
  prime(1) 1 }
 
@@ -307,7 +301,6 @@ sect571r1 OBJECT IDENTIFIER ::= {
  iso(1) identified-organization(3) certicom(132) curve(0) 39 }
 
 -- RSA with MD-2
-
 sa-rsaWithMD2 SIGNATURE-ALGORITHM ::= {
  IDENTIFIER md2WithRSAEncryption
  PARAMS TYPE NULL ARE required
@@ -356,7 +349,6 @@ sa-dsaWithSHA1 SIGNATURE-ALGORITHM ::= {
  PARAMS TYPE NULL ARE absent
  HASHES { mda-sha1 }
  PUBLIC-KEYS { pk-dsa }
-
  SMIME-CAPS { IDENTIFIED BY dsa-with-sha1 }
 }
 
@@ -405,7 +397,6 @@ sa-ecdsaWithSHA1 SIGNATURE-ALGORITHM ::= {
 }
 
 ecdsa-with-SHA1 OBJECT IDENTIFIER ::= {
-
  iso(1) member-body(2) us(840) ansi-X9-62(10045)
  signatures(4) 1 }
 
@@ -454,7 +445,6 @@ ecdsa-with-SHA384 OBJECT IDENTIFIER ::= {
  ecdsa-with-SHA2(3) 3 }
 
 -- ECDSA with SHA-512
-
 sa-ecdsaWithSHA512 SIGNATURE-ALGORITHM ::= {
  IDENTIFIER ecdsa-with-SHA512
  VALUE ECDSA-Sig-Value
@@ -502,7 +492,6 @@ mda-md2 DIGEST-ALGORITHM ::= {
  IDENTIFIER id-md2
  PARAMS TYPE NULL ARE preferredAbsent
 }
-
 id-md2  OBJECT IDENTIFIER ::= {
  iso(1) member-body(2) us(840) rsadsi(113549)
  digestAlgorithm(2) 2 }

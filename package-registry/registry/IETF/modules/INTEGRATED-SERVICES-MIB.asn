@@ -30,7 +30,6 @@ intSrv MODULE-IDENTITY
        E-Mail: jjk@tiac.net"
     DESCRIPTION
        "The MIB module to describe the Integrated Services
-
        Protocol"
     ::= { mib-2 52 }
 
@@ -79,7 +78,6 @@ intSrvConformance      OBJECT IDENTIFIER ::= { intSrv 4 }
            strings  and use of certain objects such as the
            'port' variables. If the C-Type  calls  for  an
            IP6  address, one would expect all source, des-
-
            tination, and next/previous hop addresses to be
            16  bytes long, and for the ports to be UDP/TCP
            port numbers, for example."
@@ -128,7 +126,6 @@ intSrvConformance      OBJECT IDENTIFIER ::= { intSrv 4 }
          DISPLAY-HINT "d"
          STATUS   current
          DESCRIPTION
-
            "The number of octets of IP Data, including  IP
            Headers, that a stream may send without concern
            for policing."
@@ -177,7 +174,6 @@ IntSrvIfAttribEntry ::=
         intSrvIfAttribAllocatedBuffer   BurstSize,
         intSrvIfAttribFlows             Gauge32,
         intSrvIfAttribPropagationDelay  Integer32,
-
         intSrvIfAttribStatus            RowStatus
     }
 
@@ -225,7 +221,6 @@ IntSrvIfAttribEntry ::=
            ther from a reservation protocol (such as  RSVP
            or ST-II) or via configuration information."
        ::= { intSrvIfAttribEntry 4 }
-
     intSrvIfAttribPropagationDelay OBJECT-TYPE
         SYNTAX      Integer32
         UNITS       "microseconds"
@@ -274,7 +269,6 @@ IntSrvIfAttribEntry ::=
            terface   by   a   given   flow.   The  counter
            intSrvFlowPoliced starts counting  at  the  in-
            stallation of the flow."
-
        INDEX { intSrvFlowNumber }
        ::= { intSrvFlowTable 1 }
 
@@ -323,7 +317,6 @@ IntSrvIfAttribEntry ::=
     intSrvFlowType OBJECT-TYPE
         SYNTAX      SessionType
         MAX-ACCESS  read-create
-
         STATUS      current
         DESCRIPTION
            "The type of session (IP4, IP6, IP6  with  flow
@@ -372,7 +365,6 @@ IntSrvIfAttribEntry ::=
 
     intSrvFlowDestAddrLength OBJECT-TYPE
         SYNTAX      INTEGER(0..128)
-
         MAX-ACCESS  read-create
         STATUS      current
         DESCRIPTION
@@ -421,7 +413,6 @@ IntSrvIfAttribEntry ::=
            number.   A value of zero indicates that the IP
            protocol in use does not have ports.  This  ob-
            ject  may  not be changed when the value of the
-
            RowStatus object is 'active'."
        ::= { intSrvFlowEntry 9 }
 
@@ -470,7 +461,6 @@ IntSrvIfAttribEntry ::=
         DESCRIPTION
            "The IP Address on the ifEntry  on  which  this
            reservation  exists.  This is present primarily
-
            to support those interfaces which layer  multi-
            ple IP Addresses on the interface."
        ::= { intSrvFlowEntry 13 }
@@ -518,7 +508,6 @@ IntSrvIfAttribEntry ::=
            implementation-specific,   as   implementations
            vary in their use of weighting procedures."
        ::= { intSrvFlowEntry 16 }
-
     intSrvFlowQueue OBJECT-TYPE
         SYNTAX      Integer32
         MAX-ACCESS  read-create
@@ -567,7 +556,6 @@ IntSrvIfAttribEntry ::=
         SYNTAX      Counter32
         MAX-ACCESS  read-only
         STATUS      current
-
         DESCRIPTION
            "The number of packets policed since the incep-
            tion of the flow's service."
@@ -616,7 +604,6 @@ IntSrvIfAttribEntry ::=
         STATUS      current
         DESCRIPTION
            "'active' for all active  flows.   This  object
-
            may be used to install static classifier infor-
            mation, delete classifier information,  or  au-
            thorize such."
@@ -665,7 +652,6 @@ intSrvCompliances OBJECT IDENTIFIER ::= { intSrvConformance 2 }
 
       OBJECT       intSrvFlowOwner
         MIN-ACCESS read-only
-
         DESCRIPTION
          "read-create access is not required. This may  be
          read-only."
@@ -714,7 +700,6 @@ intSrvCompliances OBJECT IDENTIFIER ::= { intSrvConformance 2 }
 
     OBJECT       intSrvFlowFlowId
       MIN-ACCESS not-accessible
-
       DESCRIPTION
        "This object is needed only in a system that imple-
        ments IPv6."
@@ -763,7 +748,6 @@ intSrvCompliances OBJECT IDENTIFIER ::= { intSrvConformance 2 }
 
     OBJECT       intSrvFlowStatus
       MIN-ACCESS read-only
-
       DESCRIPTION
        "read-create access is not required.  This  may  be
        read-only."

@@ -28,7 +28,6 @@ energyObjectMib MODULE-IDENTITY
 
              Mailing Lists:
              General Discussion: eman@ietf.org
-
              To Subscribe:
              https://www.ietf.org/mailman/listinfo/eman
 
@@ -77,7 +76,6 @@ energyObjectMib MODULE-IDENTITY
              Belgium
              Phone:  +32 2 704 5622
              Email: bclaise@cisco.com"
-
     DESCRIPTION
        "Copyright (c) 2015 IETF Trust and the persons identified as
         authors of the code.  All rights reserved.
@@ -124,7 +122,6 @@ UnitMultiplier ::= TEXTUAL-CONVENTION
        "The Unit Multiplier is an integer value that represents
        the IEEE 61850 Annex A units multiplier associated with
        the integer units used to measure the power or energy.
-
        For example, when used with eoPowerUnitMultiplier, -3
        represents 10^-3 or milliwatts."
     REFERENCE
@@ -173,7 +170,6 @@ eoMeterCapabilitiesEntry OBJECT-TYPE
        "An entry describes the metering capability of an Energy
        Object."
     INDEX { entPhysicalIndex }
-
     ::= { eoMeterCapabilitiesTable  1 }
 
 EoMeterCapabilitiesEntry ::= SEQUENCE {
@@ -222,7 +218,6 @@ EoPowerEntry ::= SEQUENCE {
     eoPowerMeasurementCaliber       INTEGER,
     eoPowerCurrentType             INTEGER,
     eoPowerMeasurementLocal         TruthValue,
-
     eoPowerAdminState               PowerStateSet,
     eoPowerOperState                PowerStateSet,
     eoPowerStateEnterReason         OwnerString
@@ -271,7 +266,6 @@ eoPowerNameplate OBJECT-TYPE
        widely used for power provisioning.  This value is
        specified in either units of watts or voltage and
        current.  The units are therefore SI watts or equivalent
-
        Volt-Amperes with the magnitude (milliwatts, kilowatts,
        etc.) indicated separately in eoPowerUnitMultiplier."
     ::= { eoPowerEntry 2 }
@@ -320,7 +314,6 @@ eoPowerMeasurementCaliber   OBJECT-TYPE
        - unavailable(1): Indicates that the usage is not
        available.  In such a case, the eoPower value must be 0
        for devices that cannot measure or report power this
-
        option can be used.
 
        - unknown(2): Indicates that the way the usage was
@@ -369,7 +362,6 @@ eoPowerMeasurementLocal  OBJECT-TYPE
     DESCRIPTION
        "This object indicates the source of power measurement
        and can be useful when modeling the power usage of
-
        attached devices.  The power measurement can be performed
        by the entity itself or the power measurement of the
        entity can be reported by another trusted entity using a
@@ -418,7 +410,6 @@ eoPowerStateEnterReason OBJECT-TYPE
      STATUS         current
      DESCRIPTION
        "This string object describes the reason for the
-
        eoPowerAdminState transition.  Alternatively, this string
        may contain with the entity that configured this Energy
        Object to this Power State."
@@ -467,7 +458,6 @@ eoPowerStateEntry OBJECT-TYPE
             emanmediumMinus  11       W
             emanmedium       11       W
             emanhighMinus    11       W
-
             emnanhigh        11       W
 
        Furthermore, this table also includes the total time in
@@ -514,7 +504,6 @@ eoPowerStateMaxPower OBJECT-TYPE
        eoPowerStateMaxPower might be interpolated by using the
        next highest supported Power State."
     ::= { eoPowerStateEntry 2  }
-
 eoPowerStatePowerUnitMultiplier OBJECT-TYPE
     SYNTAX          UnitMultiplier
     MAX-ACCESS      read-only
@@ -562,7 +551,6 @@ eoEnergyParametersEntry OBJECT-TYPE
     SYNTAX          EoEnergyParametersEntry
     MAX-ACCESS      not-accessible
     STATUS          current
-
     DESCRIPTION
        "An entry controls an energy measurement in
        eoEnergyTable."
@@ -610,7 +598,6 @@ eoEnergyParametersIntervalLength OBJECT-TYPE
        industry."
     DEFVAL { 90000 }
     ::= { eoEnergyParametersEntry 3 }
-
 eoEnergyParametersIntervalNumber OBJECT-TYPE
     SYNTAX          Unsigned32
     MAX-ACCESS      read-create
@@ -657,7 +644,6 @@ eoEnergyParametersIntervalMode OBJECT-TYPE
        eoEnergyParametersIntervalNumber should be (1) one and
        eoEnergyParametersIntervalLength is ignored."
    ::= { eoEnergyParametersEntry 5 }
-
 eoEnergyParametersIntervalWindow OBJECT-TYPE
     SYNTAX          TimeInterval
     MAX-ACCESS      read-create
@@ -704,7 +690,6 @@ eoEnergyParametersStorageType OBJECT-TYPE
         "This variable indicates the storage type for this row."
     DEFVAL { nonVolatile }
     ::= {eoEnergyParametersEntry 8 }
-
 eoEnergyParametersStatus OBJECT-TYPE
     SYNTAX          RowStatus
     MAX-ACCESS      read-create
@@ -752,7 +737,6 @@ EoEnergyEntry ::= SEQUENCE {
      eoEnergyMaxProduced               Unsigned32,
      eoEnergyDiscontinuityTime         TimeStamp
      }
-
 eoEnergyCollectionStartTime OBJECT-TYPE
     SYNTAX          TimeTicks
     UNITS          "hundredths of a second"
@@ -798,7 +782,6 @@ eoEnergyProvided OBJECT-TYPE
        etc.) indicated separately in
        eoEnergyUnitMultiplier."
     ::= { eoEnergyEntry 3 }
-
 eoEnergyStored OBJECT-TYPE
     SYNTAX          Unsigned32
     UNITS           "Watt-hours"
@@ -847,7 +830,6 @@ eoEnergyMaxConsumed OBJECT-TYPE
     UNITS          "Watt-hours"
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
        "This object is the maximum energy observed in
        eoEnergyConsumed since the monitoring started or was
@@ -894,7 +876,6 @@ OBJECT-TYPE
     SYNTAX          TruthValue
     MAX-ACCESS      read-write
     STATUS          current
-
     DESCRIPTION
        "This object controls whether the system produces
        notifications for eoPowerStateChange.  A false value will
@@ -942,7 +923,6 @@ energyObjectMibFullCompliance MODULE-COMPLIANCE
                 eoPowerEnableStatusNotificationGroup,
                 energyObjectMibNotifGroup
                     }
-
     GROUP     energyObjectMibEnergyTableGroup
        DESCRIPTION
           "A compliant implementation does not
@@ -991,7 +971,6 @@ energyObjectMibTableGroup OBJECT-GROUP
                         eoPowerNameplate,
                         eoPowerUnitMultiplier,
                         eoPowerAccuracy,
-
                         eoPowerMeasurementCaliber,
                         eoPowerCurrentType,
                         eoPowerMeasurementLocal,
@@ -1039,7 +1018,6 @@ energyObjectMibEnergyTableGroup OBJECT-GROUP
                      -- Note that object
                    -- eoEnergyCollectionStartTime is not
                         -- included since it is not-accessible
-
                         eoEnergyConsumed,
                         eoEnergyProvided,
                         eoEnergyStored,

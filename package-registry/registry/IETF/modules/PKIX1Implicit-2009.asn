@@ -30,7 +30,6 @@ CertExtensions EXTENSION ::= {
         ext-SubjectInfoAccessSyntax, ... }
 
 CrlExtensions EXTENSION ::= {
-
         ext-AuthorityKeyIdentifier | ext-IssuerAltName |
         ext-CRLNumber | ext-DeltaCRLIndicator |
         ext-IssuingDistributionPoint |  ext-FreshestCRL, ... }
@@ -79,7 +78,6 @@ ext-KeyUsage EXTENSION ::= { SYNTAX
 id-ce-keyUsage OBJECT IDENTIFIER ::=  { id-ce 15 }
 
 KeyUsage ::= BIT STRING {
-
      digitalSignature        (0),
      nonRepudiation          (1), --  recent editions of X.509 have
                                   --  renamed this bit to
@@ -127,7 +125,6 @@ PolicyQualifierInfo ::= SEQUENCE {
             &id({PolicyQualifierId}),
        qualifier          CERT-POLICY-QUALIFIER.
             &Type({PolicyQualifierId}{@policyQualifierId})}
-
 -- Implementations that recognize additional policy qualifiers MUST
 -- augment the following definition for PolicyQualifierId
 
@@ -176,7 +173,6 @@ PolicyMappings ::= SEQUENCE SIZE (1..MAX) OF SEQUENCE {
 }
 
 -- subject alternative name extension OID and syntax
-
 ext-SubjectAltName EXTENSION ::= { SYNTAX
     GeneralNames IDENTIFIED BY id-ce-subjectAltName }
 id-ce-subjectAltName OBJECT IDENTIFIER ::=  { id-ce 17 }
@@ -224,7 +220,6 @@ SubjectDirectoryAttributes ::= SEQUENCE SIZE (1..MAX) OF
 ext-BasicConstraints EXTENSION ::= { SYNTAX
     BasicConstraints IDENTIFIED BY id-ce-basicConstraints }
 id-ce-basicConstraints OBJECT IDENTIFIER ::=  { id-ce 19 }
-
 BasicConstraints ::= SEQUENCE {
      cA                      BOOLEAN DEFAULT FALSE,
      pathLenConstraint       INTEGER (0..MAX) OPTIONAL
@@ -273,7 +268,6 @@ PolicyConstraints ::= SEQUENCE {
 --  WITH COMPONENTS { ..., inhibitPolicyMapping PRESENT})
 
 SkipCerts ::= INTEGER (0..MAX)
-
 -- CRL distribution points extension OID and syntax
 
 ext-CRLDistributionPoints EXTENSION ::= { SYNTAX
@@ -321,7 +315,6 @@ ExtKeyUsageSyntax ::= SEQUENCE SIZE (1..MAX) OF KeyPurposeId
 KeyPurposeId ::= OBJECT IDENTIFIER
 
 -- permit unspecified key uses
-
 anyExtendedKeyUsage OBJECT IDENTIFIER ::= { id-ce-extKeyUsage 0 }
 
 -- extended key purpose OIDs
@@ -369,7 +362,6 @@ SubjectInfoAccessSyntax  ::=
         SEQUENCE SIZE (1..MAX) OF AccessDescription
 
 -- CRL number extension OID and syntax
-
 ext-CRLNumber EXTENSION ::= {SYNTAX
     INTEGER (0..MAX) IDENTIFIED BY id-ce-cRLNumber }
 id-ce-cRLNumber OBJECT IDENTIFIER ::= { id-ce 20 }
@@ -417,7 +409,6 @@ CRLReason ::= ENUMERATED {
 }
 
 -- certificate issuer CRL entry extension OID and syntax
-
 ext-CertificateIssuer EXTENSION ::= { SYNTAX
     GeneralNames IDENTIFIED BY id-ce-certificateIssuer }
 id-ce-certificateIssuer OBJECT IDENTIFIER ::= { id-ce 29 }

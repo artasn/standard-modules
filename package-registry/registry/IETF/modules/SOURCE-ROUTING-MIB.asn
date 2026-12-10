@@ -41,7 +41,6 @@ dot1dSrPortEntry OBJECT-TYPE
             "A list of information for each port of a source
             route bridge."
     INDEX   { dot1dSrPort }
-
     ::= { dot1dSrPortTable 1 }
 
 Dot1dSrPortEntry ::=
@@ -90,7 +89,6 @@ dot1dSrPort OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The port number of the port for which this entry
-
             contains Source Route management information."
     ::= { dot1dSrPortEntry 1 }
 
@@ -139,7 +137,6 @@ dot1dSrPortTargetSegment OBJECT-TYPE
             segment this port is considered to be connected to
             by the bridge.  Current source routing protocols
             limit this value to the range: 0 through 4095.
-
             (The value 0 is used by some management
             applications for special test cases.) A value of
             65535 signifies that no target segment is assigned
@@ -188,7 +185,6 @@ dot1dSrPortSTESpanMode OBJECT-TYPE
                 forced(3)
             }
     ACCESS  read-write
-
     STATUS  mandatory
     DESCRIPTION
             "Determines how this port behaves when presented
@@ -237,7 +233,6 @@ dot1dSrPortApeInFrames OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The number of All Paths Explorer frames, also
             referred to as All Routes Explorer frames, that
@@ -286,7 +281,6 @@ dot1dSrPortSegmentMismatchDiscards OBJECT-TYPE
     ::= { dot1dSrPortEntry 14 }
 
 dot1dSrPortDuplicateSegmentDiscards OBJECT-TYPE
-
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
@@ -335,7 +329,6 @@ dot1dSrPortLanIdMismatches OBJECT-TYPE
 -- scalar object in dot1dSr
 
 dot1dSrBridgeLfMode OBJECT-TYPE
-
     SYNTAX  INTEGER {
                 mode3(1),
                 mode6(2)
@@ -384,7 +377,6 @@ dot1dPortPairTable OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "A table that contains information about every
-
             port pair database entity associated with this
             source routing bridge."
     ::= { dot1dPortPair 2 }
@@ -433,7 +425,6 @@ dot1dPortPairHighPort OBJECT-TYPE
 
 dot1dPortPairBridgeNum OBJECT-TYPE
     SYNTAX  INTEGER
-
     ACCESS  read-write
     STATUS  mandatory
     DESCRIPTION

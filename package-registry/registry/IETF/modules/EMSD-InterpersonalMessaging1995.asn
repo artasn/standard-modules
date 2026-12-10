@@ -40,7 +40,6 @@ Heading ::= SEQUENCE
 
   -- Flags applying to this entire message
   per-message-flags           [1]     IMPLICIT BIT STRING
-
   {
      -- Priority values
      -- At most one of "non-urgent" and "urgent" may be specified
@@ -89,7 +88,6 @@ Heading ::= SEQUENCE
   mime-version            [5]     IMPLICIT AsciiPrintableString
                                   (SIZE
                                   (0..ub-mime-version-length))
-
                                           OPTIONAL,
 
   -- Top-level MIME Content Type
@@ -138,7 +136,6 @@ PerRecipientFields ::= SEQUENCE
       notification-request-rn                         (2),
       notification-request-nrn                        (3),
       notification-request-ipm-return                 (4),
-
       -- Report Request Types
       -- At most one of these should be set for a
       -- particular recipient. "delivery" implies "non-delivery"

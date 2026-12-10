@@ -37,7 +37,6 @@ PreferredOrLegacyPackageIdentifier ::= CHOICE {
 PreferredPackageIdentifier ::= SEQUENCE {
   fwPkgID OBJECT IDENTIFIER,
   verNum INTEGER (0..MAX) }
-
 PreferredOrLegacyStalePackageIdentifier ::= CHOICE {
   preferredStaleVerNum INTEGER (0..MAX),
   legacyStaleVersion OCTET STRING }
@@ -83,7 +82,6 @@ CommunityIdentifier ::= CHOICE {
 HardwareModules ::= SEQUENCE {
   hwType OBJECT IDENTIFIER,
   hwSerialEntries SEQUENCE OF HardwareSerialEntry }
-
 HardwareSerialEntry ::= CHOICE {
   all NULL,
   single OCTET STRING,
@@ -126,7 +124,6 @@ FirmwarePackageLoadReceipt ::= SEQUENCE {
   decryptKeyID [1] OCTET STRING OPTIONAL }
 
 FWReceiptVersion ::= INTEGER { v1(1) }
-
 -- Firmware Package Load Error Report Content Type
 -- and Object Identifier
 
@@ -175,7 +172,6 @@ FirmwarePackageLoadErrorCode ::= ENUMERATED {
   decryptFailure              (23),
   badCompressAlgorithm        (24),
   missingCompressedContent    (25),
-
   decompressFailure           (26),
   wrongHardware               (27),
   stalePackage                (28),

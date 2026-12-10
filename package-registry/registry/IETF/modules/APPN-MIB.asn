@@ -9,8 +9,8 @@ IMPORTS
         TruthValue, TimeStamp, TEXTUAL-CONVENTION
                 FROM SNMPv2-TC
 
-        experimental, Counter32, Gauge32, Integer32, Unsigned32,
-        TimeTicks, OBJECT-TYPE, MODULE-IDENTITY, NOTIFICATION-TYPE
+        Counter32, Gauge32, Unsigned32, TimeTicks,
+        OBJECT-TYPE, MODULE-IDENTITY, NOTIFICATION-TYPE
                 FROM SNMPv2-SMI
 
         MODULE-COMPLIANCE, OBJECT-GROUP, NOTIFICATION-GROUP
@@ -20,7 +20,7 @@ IMPORTS
                 FROM SNA-NAU-MIB;
 
 appnMIB MODULE-IDENTITY
-        LAST-UPDATED  "9703201200Z"
+        LAST-UPDATED  "9807151800Z"  -- July 15, 1998
         ORGANIZATION  "IETF SNA NAU MIB WG / AIW APPN MIBs SIG"
         CONTACT-INFO
 
@@ -36,17 +36,39 @@ appnMIB MODULE-IDENTITY
 
                         Bob Moore
                         IBM Corporation
-                        800 Park Offices Drive
-                        RHJA/664
+                        4205 S. Miami Boulevard
+                        BRQA/501
                         P.O. Box 12195
                         Research Triangle Park, NC 27709, USA
                         Tel:    1 919 254 4436
-                        E-mail: remoore@ralvm6.vnet.ibm.com
+                        E-mail: remoore@us.ibm.com
+
                 "
       DESCRIPTION
-
                 "This is the MIB module for objects used to
                  manage network devices with APPN capabilities."
+
+      -- Revision tracking starts with Proposed Standard (RFC 2155)
+      REVISION  "9807151800Z"
+      DESCRIPTION
+                "Minor editorial fixes; new value 'none(5)' added
+                to the enumeration for the appnLocalTgBranchLinkType
+                object."
+      REVISION  "9805261800Z"
+      DESCRIPTION
+                "Post-RFC 2155 conformance definitions added,
+                appnNodeLsCounterType and appnNodeBrNn objects
+                added, appnNodeMibVersion object deprecated."
+
+      REVISION  "9707311800Z"
+      DESCRIPTION
+                "Branch network node (Branch Extender) objects added."
+      REVISION  "9703311800Z"
+      DESCRIPTION
+                "MLTG objects added."
+      REVISION  "9703201200Z"
+      DESCRIPTION
+                "RFC 2155 (Proposed Standard)"
 
 ::= { snanauMIB 4 }
 -- snanauMIB ::= { mib-2 34 }
@@ -93,7 +115,6 @@ SnaControlPointName ::= TEXTUAL-CONVENTION
 
           Earlier versions of SNA permitted three additional characters
           in NetIds and CpNames:  '#', '@', and '$'.  While this use of
-
           these characters has been retired, a Management Station should
           still accept them for backward compatibility."
 
@@ -224,7 +245,6 @@ AppnTgDlcData ::= TEXTUAL-CONVENTION
                 X.25 Switched   - dial digits
                 X.21 Switched   - dial digits
                 Circuit Switch  - dial digits
-
           This MIB does not specify formats for these or any other types
           of DLC-specific data.  Formats may, however, be specified in
           documents related to a particular DLC.
@@ -240,7 +260,6 @@ AppnTgEffectiveCapacity ::= TEXTUAL-CONVENTION
       DESCRIPTION
           "A value representing the effective capacity of a transmission
           group.  This is an administratively assigned value derived from
-
           the link bandwidth and maximum load factor.  It is encoded in
           the same way as byte 7 of cv47, and represents a floating-point
           number in units of 300 bits per second."
@@ -289,7 +308,6 @@ AppnTgSecurity ::= TEXTUAL-CONVENTION
                      guardedConduit(128),        -- X'80'
                      encrypted(160),             -- X'A0'
                      guardedRadiation(192)       -- X'C0'
-
                      }
 
 AppnTgDelay ::= TEXTUAL-CONVENTION
@@ -327,19 +345,11 @@ appnNode              OBJECT IDENTIFIER ::= { appnObjects 1 }
   appnVrnInfo                 OBJECT IDENTIFIER ::= { appnNode 6 }
 
 -- This group provides global information about an APPN network node,
--- an APPN end node, or an LEN node.
-
--- The first section applies to all three node types.
--- The second section applies only to APPN network nodes.
--- The third section applies only to APPN end nodes and to LEN nodes.
--- The fourth section applies to all three node types.
--- The fifth section applies to all three node types.
--- The sixth section applies only to APPN network nodes.
+-- an APPN end node, an APPN branch network node, or an LEN node.
 
 -- APPN General Information
--- This section applies to both APPN network and end nodes, and to
-
--- LEN end nodes.
+-- This section applies to APPN network nodes, end nodes, and branch
+-- network nodes, as well as to LEN end nodes.
 
 appnNodeCpName OBJECT-TYPE
       SYNTAX SnaControlPointName
@@ -350,16 +360,7 @@ appnNodeCpName OBJECT-TYPE
 
       ::= { appnGeneralInfoAndCaps 1 }
 
-appnNodeMibVersion OBJECT-TYPE
-      SYNTAX DisplayString  (SIZE (11))
-      MAX-ACCESS read-only
-      STATUS current
-      DESCRIPTION
-          "The value of LAST-UPDATED from this module's MODULE-IDENTITY
-          macro.  This object gives a Management Station an easy way of
-          determining the level of the MIB supported by an agent."
-
-      ::= { appnGeneralInfoAndCaps 2 }
+-- appnNodeMibVersion OBJECT-TYPE (deprecated:  moved to end of module)
 
 appnNodeId OBJECT-TYPE
       SYNTAX SnaNodeIdentification
@@ -384,7 +385,12 @@ appnNodeType OBJECT-TYPE
 
                 networkNode(1) - APPN network node
                 endNode(2)     - APPN end node
-                t21len(4)      - LEN end node"
+                t21len(4)      - LEN end node
+
+          Note:  A branch network node SHALL return endNode(2)
+          as the value of this object.  A management application
+          can distinguish between a branch network node and an
+          actual end node by retrieving the appnNodeBrNn object."
 
       ::= { appnGeneralInfoAndCaps 4 }
 
@@ -395,7 +401,7 @@ appnNodeUpTime OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Amount of time (in hundredths of a second) since the APPN node
-          was last re-initialized."
+          was last reinitialized."
 
       ::= { appnGeneralInfoAndCaps 5 }
 
@@ -430,13 +436,11 @@ appnNodeHprSupport OBJECT-TYPE
       DESCRIPTION
           "Indicates this node's level of support for high-performance
           routing (HPR):
-
              noHprSupport(1)             - no HPR support
              hprBaseOnly(2)              - HPR base (option set 1400)
                                            supported
              rtpTower(3)                 - HPR base and RTP tower
                                            (option set 1401) supported
-
              controlFlowsOverRtpTower(4) - HPR base, RTP tower, and
                                            control flows over RTP
                                            (option set 1402) supported
@@ -463,7 +467,7 @@ appnNodeHprIntRteSetups OBJECT-TYPE
       DESCRIPTION
           "The total number of HPR route setups received for routes
           passing through this node since the node was last
-          re-initialized."
+          reinitialized."
 
       ::= { appnGeneralInfoAndCaps 10 }
 
@@ -474,7 +478,7 @@ appnNodeHprIntRteRejects OBJECT-TYPE
       DESCRIPTION
           "The number of HPR route setups rejected by this node for
           routes passing through it since the node was last
-          re-initialized."
+          reinitialized."
 
       ::= { appnGeneralInfoAndCaps 11 }
 
@@ -485,8 +489,7 @@ appnNodeHprOrgRteSetups OBJECT-TYPE
       DESCRIPTION
           "The total number of HPR route setups sent for routes
           originating in this node since the node was last
-
-          re-initialized."
+          reinitialized."
 
       ::= { appnGeneralInfoAndCaps 12 }
 
@@ -497,7 +500,7 @@ appnNodeHprOrgRteRejects OBJECT-TYPE
       DESCRIPTION
           "The number of HPR route setups rejected by other nodes for
           routes originating in this node since the node was last
-          re-initialized."
+          reinitialized."
 
       ::= { appnGeneralInfoAndCaps 13 }
 
@@ -507,7 +510,7 @@ appnNodeHprEndRteSetups OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The total number of HPR route setups received for routes
-          ending in this node since the node was last re-initialized."
+          ending in this node since the node was last reinitialized."
 
       ::= { appnGeneralInfoAndCaps 14 }
 
@@ -517,7 +520,7 @@ appnNodeHprEndRteRejects OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The number of HPR route setups rejected by this node for
-          routes ending in it since the node was last re-initialized."
+          routes ending in it since the node was last reinitialized."
 
       ::= { appnGeneralInfoAndCaps 15 }
 
@@ -527,15 +530,63 @@ appnNodeCounterDisconTime OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The value of the sysUpTime object the last time the APPN node
-          was re-initialized."
-
+          was reinitialized."
       ::= { appnGeneralInfoAndCaps 16 }
 
+appnNodeLsCounterType OBJECT-TYPE
+      SYNTAX INTEGER {
+                 other(1),
+                 noAnr(2),
+                 anrForLocalNces(3),
+                 allAnr(4)
+                     }
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Indicates which ANR traffic, if any, the node includes in the
+          counts returned by the APPN link station counters
+          appnLsInXidBytes, appnLsInMsgBytes, appnLsInXidFrames,
+          appnLsInMsgFrames, appnLsOutXidBytes, appnLsOutMsgBytes,
+          appnLsOutXidFrames, and appnLsOutMsgFrames.  These counters
+          are always incremented for ISR traffic.
+
+          The following values are defined:
+
+             other(1)             - the node does something different
+                                    from all the options listed below
+             noAnr(2)             - the node does not include any ANR
+                                    traffic in these counts
+             anrForLocalNces(3)   - the node includes in these counts
+                                    ANR traffic for RTP connections
+                                    that terminate in this node, but
+                                    not ANR traffic for RTP connections
+                                    that pass through this node without
+                                    terminating in it
+             allAnr(4)            - the node includes all ANR traffic
+                                    in these counts."
+
+      ::= { appnGeneralInfoAndCaps 17 }
+
+appnNodeBrNn OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Indicates whether this node is currently configured as a
+          branch network node.
+
+          Note:  throughout the remainder of this MIB module, branch
+          network node is treated as a third node type, parallel to
+          network node and end node.  This is not how branch network
+          nodes are treated in the base APPN architecture, but it
+          increases clarity to do it here."
+
+      ::= { appnGeneralInfoAndCaps 18 }
 
 -- *********************************************************************
 -- APPN Network Node Information
-
 -- This section provides global information about an APPN network node.
+-- *********************************************************************
 
 appnNodeNnCentralDirectory OBJECT-TYPE
       SYNTAX TruthValue
@@ -672,7 +723,6 @@ appnNodeNnRsn OBJECT-TYPE
           2-5."
 
       ::= { appnNnUniqueInfoAndCaps 10 }
-
 appnNodeNnCongested OBJECT-TYPE
       SYNTAX TruthValue
       MAX-ACCESS read-only
@@ -682,7 +732,6 @@ appnNodeNnCongested OBJECT-TYPE
           stop routing traffic to this node while this flag is on.
 
           This object corresponds to cv4580, byte 7, bit 0."
-
       ::= { appnNnUniqueInfoAndCaps 11 }
 
 appnNodeNnIsrDepleted OBJECT-TYPE
@@ -723,13 +772,15 @@ appnNodeNnGateway OBJECT-TYPE
 
 -- *********************************************************************
 -- APPN End Node Information
+-- This section provides global information about an APPN end node.  Two
+-- of the objects are also implemented by a branch network node.
+-- *********************************************************************
 
 appnNodeEnModeCosMap OBJECT-TYPE
       SYNTAX TruthValue
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Indicates whether this end node supports mode name to COS name
           mapping."
 
@@ -743,7 +794,10 @@ appnNodeEnNnServer OBJECT-TYPE
           "The fully qualified name of the current NN server for this end
           node.  An NN server is identified using the format specified in
           the SnaControlPointName textual convention.  The value is a
-          zero-length string when there is no active NN server."
+          zero-length string when there is no active NN server.
+
+          A branch network node shall also implement this object."
+
       ::= { appnEnUniqueCaps 2 }
 
 appnNodeEnLuSearch OBJECT-TYPE
@@ -752,15 +806,17 @@ appnNodeEnLuSearch OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Indicates whether the node is to be searched for LUs as part
-          of a network broadcast search."
+          of a network broadcast search.
+
+          A branch network node shall also implement this object."
 
       ::= { appnEnUniqueCaps 3 }
 
 
 -- *********************************************************************
 -- APPN Port information
---
-
+-- This section provides information about an APPN node's ports.
+-- *********************************************************************
 appnPortTable OBJECT-TYPE
       SYNTAX SEQUENCE OF AppnPortEntry
       MAX-ACCESS not-accessible
@@ -778,7 +834,6 @@ appnPortTable OBJECT-TYPE
 appnPortEntry OBJECT-TYPE
       SYNTAX AppnPortEntry
       MAX-ACCESS not-accessible
-
       STATUS current
       DESCRIPTION
           "The port name is used as the index to this table."
@@ -813,6 +868,7 @@ appnPortName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..10))
       MAX-ACCESS not-accessible
       STATUS current
+
       DESCRIPTION
           "Administratively assigned name for this APPN port."
 
@@ -827,7 +883,6 @@ appnPortCommand OBJECT-TYPE
                      }
       MAX-ACCESS read-write
       STATUS current
-
       DESCRIPTION
           "Object by which a Management Station can activate, deactivate,
           or recycle (i.e., cause to be deactivated and then immediately
@@ -858,7 +913,6 @@ appnPortOperState OBJECT-TYPE
 
 
       ::= { appnPortEntry 3 }
-
 appnPortDlcType OBJECT-TYPE
       SYNTAX IANAifType
       MAX-ACCESS read-only
@@ -876,7 +930,6 @@ appnPortPortType OBJECT-TYPE
                      sharedAccessFacilities(3)
                      }
       MAX-ACCESS read-only
-
       STATUS current
       DESCRIPTION
           "Identifies the type of line used by this port:
@@ -925,7 +978,6 @@ appnPortLsRole OBJECT-TYPE
       ::= { appnPortEntry 7 }
 
 appnPortNegotLs OBJECT-TYPE
-
       SYNTAX TruthValue
       MAX-ACCESS read-only
       STATUS current
@@ -957,7 +1009,6 @@ appnPortMaxRcvBtuSize OBJECT-TYPE
           This object corresponds to bytes 21-22 of XID3."
 
       ::= { appnPortEntry 10 }
-
 appnPortMaxIframeWindow OBJECT-TYPE
       SYNTAX Gauge32
       UNITS "I-frames"
@@ -974,7 +1025,6 @@ appnPortDefLsGoodXids OBJECT-TYPE
       UNITS "XID exchanges"
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "The total number of successful XID exchanges that have
           occurred on all defined link stations on this port since the
@@ -1023,9 +1073,9 @@ appnPortSpecific OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Identifies the object, e.g., one in a DLC-specific MIB, that
           can provide additional information related to this port.
+
           If the agent is unable to identify such an object, the value
           0.0 is returned."
 
@@ -1052,8 +1102,8 @@ appnPortCounterDisconTime OBJECT-TYPE
 
 -- *********************************************************************
 -- APPN Link Station Information
---
-
+-- This section provides information about an APPN node's link stations.
+-- *********************************************************************
 appnLsTable OBJECT-TYPE
       SYNTAX SEQUENCE OF AppnLsEntry
       MAX-ACCESS not-accessible
@@ -1072,7 +1122,6 @@ appnLsEntry OBJECT-TYPE
           "This table is indexed by the link station name."
 
       INDEX
-
              { appnLsName }
 
       ::= { appnLsTable 1 }
@@ -1121,7 +1170,6 @@ AppnLsEntry ::= SEQUENCE {
 -- HPR-specific
       appnLsHprSup                INTEGER,
       appnLsErrRecoSup            TruthValue,
-
       appnLsForAnrLabel           OCTET STRING,
       appnLsRevAnrLabel           OCTET STRING,
       appnLsCpCpNceId             OCTET STRING,
@@ -1131,7 +1179,8 @@ AppnLsEntry ::= SEQUENCE {
       appnLsLocalAddr             DisplayableDlcAddress,
       appnLsRemoteAddr            DisplayableDlcAddress,
       appnLsRemoteLsName          DisplayString,
-      appnLsCounterDisconTime     TimeStamp
+      appnLsCounterDisconTime     TimeStamp,
+      appnLsMltgMember            TruthValue
                      }
 
 appnLsName OBJECT-TYPE
@@ -1170,7 +1219,6 @@ appnLsOperState OBJECT-TYPE
           sentConnectOut(2),    -- pending active
           pendXidExch(3),       -- pending active
           sendActAs(4),         -- pending active
-
           sendSetMode(5),       -- pending active
           otherPendingActive(6),-- pending active
           active(7),
@@ -1219,7 +1267,6 @@ appnLsDynamic OBJECT-TYPE
       SYNTAX TruthValue
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "Identifies whether this is a dynamic link station.  Dynamic
           link stations are created when links that have not been locally
@@ -1249,7 +1296,6 @@ appnLsAdjCpName OBJECT-TYPE
                 that no name is known for the adjacent node."
 
       ::= { appnLsEntry 7 }
-
 appnLsAdjNodeType OBJECT-TYPE
       SYNTAX INTEGER {
                      networkNode(1),
@@ -1317,7 +1363,6 @@ appnLsMigration OBJECT-TYPE
 
           In general, migration nodes do not append their CP names on
           XID3.  Such nodes:  (1) will not support parallel TGs, (2)
-
           should be sent an ACTIVATE PHYSICAL UNIT (ACTPU), provided that
           the partner supports ACTPUs, and (3) should not be sent
           segmented BINDs.  However, if this node receives an XID3 with
@@ -1347,7 +1392,6 @@ appnLsCpCpSessionSupport OBJECT-TYPE
           "Indicates whether CP-CP sessions are supported by this
           link station.  For a dynamic link, this object represents
           the default ('Admin') value."
-
       ::= { appnLsEntry 14 }
 
 appnLsMaxSendBtuSize OBJECT-TYPE
@@ -1415,7 +1459,6 @@ appnLsInMsgFrames OBJECT-TYPE
 
 appnLsOutXidBytes OBJECT-TYPE
       SYNTAX AppnLinkStationCounter
-
       UNITS "bytes"
       MAX-ACCESS read-only
       STATUS current
@@ -1445,7 +1488,6 @@ appnLsOutXidFrames OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of XID frames sent."
-
       ::= { appnLsEntry 22 }
 
 appnLsOutMsgFrames OBJECT-TYPE
@@ -1464,7 +1506,6 @@ appnLsEchoRsps OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Number of echo responses returned from adjacent link station.
           A response should be returned for each test frame sent by this
           node.  Test frames are sent to adjacent nodes periodically to
@@ -1513,7 +1554,6 @@ appnLsMinDelay OBJECT-TYPE
           This time is represented in milliseconds.
 
           The value 0 is returned if no test signal has been sent and
-
           returned."
 
       ::= { appnLsEntry 27 }
@@ -1543,7 +1583,6 @@ appnLsGoodXids OBJECT-TYPE
       DESCRIPTION
           "The total number of successful XID exchanges that have
           occurred on this link station since the time it was started."
-
       ::= { appnLsEntry 29 }
 
 appnLsBadXids OBJECT-TYPE
@@ -1562,7 +1601,6 @@ appnLsSpecific OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Identifies the object, e.g., one in a DLC-specific MIB, that
           can provide additional information related to this link
           station.
@@ -1578,11 +1616,11 @@ appnLsActiveTime OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-          "The cumulative amount of time since the node was last re-
-          initialzed, measured in hundredths of a second, that this link
-          station has been in the active state.  A zero value indicates
-          that the link station has never been active since the node was
-          last re-initialized."
+          "The cumulative amount of time since the node was last
+          reinitialized, measured in hundredths of a second, that this
+          link station has been in the active state.  A zero value
+          indicates that the link station has never been active since
+          the node was last reinitialized."
 
       ::= { appnLsEntry 32 }
 
@@ -1611,7 +1649,6 @@ appnLsHprSup OBJECT-TYPE
           over this link:
 
              noHprSupport(1)             - no HPR support
-
              hprBaseOnly(2)              - HPR base (option set 1400)
                                            supported
              rtpTower(3)                 - HPR base and RTP tower
@@ -1642,7 +1679,6 @@ appnLsForAnrLabel OBJECT-TYPE
           "The forward Automatic Network Routing (ANR) label for this
           link station.  If the link does not support HPR or the value is
           unknown, a zero-length string is returned."
-
       ::= { appnLsEntry 36 }
 
 appnLsRevAnrLabel OBJECT-TYPE
@@ -1660,7 +1696,6 @@ appnLsCpCpNceId OBJECT-TYPE
       SYNTAX OCTET STRING (SIZE (0..8))
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "The network connection endpoint identifier (NCE ID) for CP-CP
           sessions if this node supports the HPR transport tower, a
@@ -1692,7 +1727,6 @@ appnLsBfNceId OBJECT-TYPE
           or not meaningful for this node."
 
       ::= { appnLsEntry 40 }
-
 appnLsLocalAddr OBJECT-TYPE
       SYNTAX DisplayableDlcAddress
       MAX-ACCESS read-only
@@ -1733,15 +1767,26 @@ appnLsCounterDisconTime OBJECT-TYPE
 
       ::= { appnLsEntry 44 }
 
+appnLsMltgMember OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Indicates whether the link is a member of a multi-link TG.  If
+          the link's TG has been brought up as a multi-link TG, then the
+          link is reported as a member of a multi-link TG, even if it is
+          currently the only active link in the TG."
+
+      ::= { appnLsEntry 45 }
+
 
 
 --********************************************************************
 -- This table provides information about errors this node encountered
 -- with connections to adjacent nodes.  Entries are added for exceptional
--- conditions encountered establishing connections and exceptional
+-- conditions encountered establishing connections, and for exceptional
 -- conditions that resulted in termination of a connection.  It is an
--- implementation option how many entries to keep in this table, and
--- how long to retain any individual entry.
+-- implementation option when entries are removed from this table.
 --********************************************************************
 
 appnLsStatusTable OBJECT-TYPE
@@ -1752,13 +1797,15 @@ appnLsStatusTable OBJECT-TYPE
           "This table contains information related to exceptional and
           potentially exceptional conditions that occurred during the
           activation, XID exchange, and termination of a connection.  No
-          entries are created when these activities proceed normally."
+          entries are created when these activities proceed normally.
+
+          It is an implementation option when entries are removed from
+          this table."
 
       ::= { appnLinkStationInformation 2 }
 
 appnLsStatusEntry OBJECT-TYPE
       SYNTAX AppnLsStatusEntry
-
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
@@ -1807,7 +1854,6 @@ appnLsStatusTime OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Time when the exception condition occurred.  This time can be
           used to identify when this event occurred in relation to other
           events in the APPN node, for example, the time at which an APPC
@@ -1824,7 +1870,6 @@ appnLsStatusLsName OBJECT-TYPE
       DESCRIPTION
           "Administratively assigned name for the link station
           experiencing the condition."
-
       ::= { appnLsStatusEntry 3 }
 
 appnLsStatusCpName OBJECT-TYPE
@@ -1856,7 +1901,6 @@ appnLsStatusPartnerId OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The partner's Node Identification, from bytes 2-5 of the XID
-
           received from the partner.  If this value is not available,
           then the characters '00000000' are returned."
 
@@ -1954,7 +1998,6 @@ appnLsStatusXidBitInError OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "This object identifies the actual bit in error (0 through 7)
           within the errored byte of the XID.  The value 8 indicates that
           this object has no meaning.
@@ -1971,7 +2014,6 @@ appnLsStatusDlcType OBJECT-TYPE
       DESCRIPTION
           "The type of DLC interface, distinguished according to the
           protocol immediately 'below' this layer."
-
       ::= { appnLsStatusEntry 14 }
 
 appnLsStatusLocalAddr OBJECT-TYPE
@@ -1994,7 +2036,10 @@ appnLsStatusRemoteAddr OBJECT-TYPE
 
 -- *********************************************************************
 -- APPN Virtual Routing Node Information
---
+-- This section provides information relating a virtual routing node to
+-- an APPN port.
+-- *********************************************************************
+
 
 appnVrnTable OBJECT-TYPE
       SYNTAX SEQUENCE OF AppnVrnEntry
@@ -2017,7 +2062,6 @@ appnVrnEntry OBJECT-TYPE
 
       INDEX
              { appnVrnName, appnVrnTgNum, appnVrnPortName }
-
       ::= { appnVrnTable 1 }
 
 AppnVrnEntry ::= SEQUENCE {
@@ -2051,7 +2095,6 @@ appnVrnPortName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..10))
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "The name of the port this virtual routing node definition is
           defined to."
@@ -2066,7 +2109,7 @@ appnNnTopology     OBJECT IDENTIFIER ::= { appnNn 2 }
 
 -- This group is used to represent the entire APPN network-node topology
 -- including network nodes, virtual routing nodes and all TGs associated
--- with these nodes.
+-- with these nodes, including intersubnetwork TGs (ISTGs) and branch TGs.
 --
 -- Network nodes
 -- The APPN topology database consists of information about every APPN
@@ -2087,7 +2130,7 @@ appnNnTopology     OBJECT IDENTIFIER ::= { appnNn 2 }
 -- is a TG record for each node that uses this virtual routing node.
 --
 -- The APPN node table represents node information from the APPN topology
--- database, with the FRSN and APPN CP fully qualified name serving as
+-- database, with the FRSN and APPN fully qualified CP name serving as
 -- the index.  The FRSN is the agent's relative time stamp of an update
 -- to the network topology database.  After collecting the entire database
 -- once, a management application can issue GET NEXT commands starting
@@ -2096,11 +2139,9 @@ appnNnTopology     OBJECT IDENTIFIER ::= { appnNn 2 }
 -- GET NEXT commands returns another row of its respective table, this
 -- indicates a change to the agent's topology database.  The management
 -- application can then retrieve only the updates to the table, using
--- GET NEXT commands starting from the last retrieved node or TG
--- entry.
+-- GET NEXT commands starting from the last retrieved node or TG entry.
 --
 -- The format of the actual APPN topology database is as follows:
-
 --
 -- Node table (entry for each node in network)
 --   TG table (entry for each TG owned by node)
@@ -2149,8 +2190,7 @@ appnNnTopoNodePurges OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Total number of topology node records purged from this node's
-
-          topology database since the node was last re-initialized."
+          topology database since the node was last reinitialized."
 
       ::= { appnNnTopo 3 }
 
@@ -2161,7 +2201,7 @@ appnNnTopoTgPurges OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Total number of topology TG records purged from this node's
-          topology database since the node was last re-initialized."
+          topology database since the node was last reinitialized."
 
       ::= { appnNnTopo 4 }
 
@@ -2198,7 +2238,6 @@ appnNnTopologyFREntry OBJECT-TYPE
       SYNTAX AppnNnTopologyFREntry
       MAX-ACCESS not-accessible
       STATUS current
-
       DESCRIPTION
           "The FRSN and the fully qualified node name are used to index
           this table."
@@ -2214,7 +2253,6 @@ AppnNnTopologyFREntry ::= SEQUENCE {
       appnNnNodeFRName                     SnaControlPointName,
       appnNnNodeFREntryTimeLeft            AppnTopologyEntryTimeLeft,
       appnNnNodeFRType                     INTEGER,
-
       appnNnNodeFRRsn                      Unsigned32,
       appnNnNodeFRRouteAddResist           INTEGER,
       appnNnNodeFRCongested                TruthValue,
@@ -2228,7 +2266,8 @@ AppnNnTopologyFREntry ::= SEQUENCE {
       appnNnNodeFRHprSupport               INTEGER,
       appnNnNodeFRPeriBorderSup            TruthValue,
       appnNnNodeFRInterchangeSup           TruthValue,
-      appnNnNodeFRExteBorderSup            TruthValue
+      appnNnNodeFRExteBorderSup            TruthValue,
+      appnNnNodeFRBranchAwareness          TruthValue
 }
 
 appnNnNodeFRFrsn OBJECT-TYPE
@@ -2247,7 +2286,6 @@ appnNnNodeFRFrsn OBJECT-TYPE
 appnNnNodeFRName OBJECT-TYPE
       SYNTAX SnaControlPointName
       MAX-ACCESS not-accessible
-
       STATUS current
       DESCRIPTION
           "Administratively assigned network name that is locally defined
@@ -2262,7 +2300,6 @@ appnNnNodeFREntryTimeLeft OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of days before deletion of this network node entry."
-
       ::= { appnNnTopologyFREntry 3 }
 
 appnNnNodeFRType OBJECT-TYPE
@@ -2296,7 +2333,6 @@ appnNnNodeFRRouteAddResist OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Route addition resistance.
 
           This administratively assigned value indicates the relative
@@ -2359,7 +2395,6 @@ appnNnNodeFRGateway OBJECT-TYPE
 
 
       ::= { appnNnTopologyFREntry 10 }
-
 appnNnNodeFRCentralDirectory OBJECT-TYPE
       SYNTAX TruthValue
       MAX-ACCESS read-only
@@ -2456,8 +2491,18 @@ appnNnNodeFRExteBorderSup OBJECT-TYPE
            support.
 
           This object corresponds to cv4580, byte 9, bit 2."
-
       ::= { appnNnTopologyFREntry 17 }
+
+appnNnNodeFRBranchAwareness OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Indicates whether this node supports branch awareness.
+
+          This object corresponds to cv4580, byte 8, bit 4."
+
+      ::= { appnNnTopologyFREntry 18 }
 
 
 --APPN transmission group (TG) table
@@ -2466,7 +2511,6 @@ appnNnNodeFRExteBorderSup OBJECT-TYPE
 -- nodes known to this node.   The originating (owning) node for each
 -- TG is repeated here to provide a means of correlating the TGs with
 -- the nodes.
-
 
 appnNnTgTopologyFRTable OBJECT-TYPE
       SYNTAX SEQUENCE OF AppnNnTgTopologyFREntry
@@ -2491,11 +2535,9 @@ appnNnTgTopologyFREntry OBJECT-TYPE
              {appnNnTgFRFrsn,
               appnNnTgFROwner,
               appnNnTgFRDest,
-
               appnNnTgFRNum}
 
       ::= { appnNnTgTopologyFRTable 1 }
-
 AppnNnTgTopologyFREntry ::= SEQUENCE {
 
       appnNnTgFRFrsn           Unsigned32,
@@ -2525,7 +2567,9 @@ AppnNnTgTopologyFREntry ::= SEQUENCE {
       appnNnTgFRHprSup         TruthValue,
       appnNnTgFRDestHprTrans   TruthValue,
       appnNnTgFRTypeIndicator  INTEGER,
-      appnNnTgFRIntersubnet    TruthValue
+      appnNnTgFRIntersubnet    TruthValue,
+      appnNnTgFRMltgLinkType   TruthValue,
+      appnNnTgFRBranchTg       TruthValue
 }
 
 
@@ -2541,7 +2585,6 @@ appnNnTgFRFrsn OBJECT-TYPE
           resource was updated at this node."
 
       ::= { appnNnTgTopologyFREntry 1 }
-
 appnNnTgFROwner OBJECT-TYPE
       SYNTAX SnaControlPointName
       MAX-ACCESS not-accessible
@@ -2588,10 +2631,8 @@ appnNnTgFRDestVirtual OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Indicates whether the destination node is a virtual routing
           node."
-
       ::= { appnNnTgTopologyFREntry 6 }
 
 appnNnTgFRDlcData OBJECT-TYPE
@@ -2634,6 +2675,16 @@ appnNnTgFRQuiescing OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Indicates whether the transmission group is quiescing.
+
+          If the TG owner is either an extended border node or a
+          branch-aware network node (indicated, respectively, by
+          the appnNnNodeFRExteBorderSup and appnNnNodeFRBranchAwareness
+          objects in the corresponding appnNnTopologyFREntry), then
+          this indicator is artificially set to TRUE in the APPN
+          topology database, to remove the TG from other nodes'
+          route calculations.  A management application can
+          determine whether the TG is actually quiescing by
+          examining its appnLocalTgQuiescing object at the TG owner.
 
           This object corresponds to cv47, byte 6, bit 2."
 
@@ -2685,7 +2736,6 @@ appnNnTgFRConnCost OBJECT-TYPE
       ::= { appnNnTgTopologyFREntry 13 }
 
 appnNnTgFRByteCost OBJECT-TYPE
-
       SYNTAX INTEGER (0..255)
       MAX-ACCESS read-only
       STATUS current
@@ -2822,7 +2872,6 @@ appnNnTgFRTypeIndicator OBJECT-TYPE
           This object corresponds to cv4680, byte m+1, bits 3-4."
 
       ::= { appnNnTgTopologyFREntry 24 }
-
 appnNnTgFRIntersubnet OBJECT-TYPE
       SYNTAX TruthValue
       MAX-ACCESS read-only
@@ -2835,16 +2884,42 @@ appnNnTgFRIntersubnet OBJECT-TYPE
 
       ::= { appnNnTgTopologyFREntry 25 }
 
+appnNnTgFRMltgLinkType OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "This object indicates whether the transmission group is a
+          multi-link TG.  A TG that has been brought up as a multi-link
+          TG is reported as one, even if it currently has only one link
+          active.
+
+          This object corresponds to cv47, byte 6, bit 5."
+
+      ::= { appnNnTgTopologyFREntry 26 }
+
+appnNnTgFRBranchTg OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Indicates whether the transmission group is a branch TG
+          (equivalently, whether the destination of the transmission
+          group is a branch network node).
+
+          This object corresponds to cv4680, byte m+1, bit 1."
+      ::= { appnNnTgTopologyFREntry 27 }
+
+
 -- ************** The APPN Local Topology Group ************************
 -- This MIB Group represents the local topology maintained in
--- both APPN end nodes and network nodes.  It consists of two
--- tables:
+-- APPN network nodes, end nodes, and branch network nodes.  It consists
+-- of two tables:
 --    - a table containing information about all of the TGs owned
 --      by this node, which is implemented by all node types.
 --    - a table containing all of the information known to this node
 --      about the TGs owned by its end nodes, which is implemented only
 --      by network nodes.
-
 appnLocalTopology     OBJECT IDENTIFIER ::= { appnObjects 3 }
 
 -- APPN Local Transmission Group (TG) table
@@ -2866,7 +2941,7 @@ appnLocalTgEntry OBJECT-TYPE
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-          "This table is indexed by the destination CPname and the TG
+          "This table is indexed by the destination CpName and the TG
           number."
 
       INDEX
@@ -2877,27 +2952,27 @@ appnLocalTgEntry OBJECT-TYPE
 
 AppnLocalTgEntry ::= SEQUENCE {
 
-      appnLocalTgDest         SnaControlPointName,
-      appnLocalTgNum          INTEGER,
+      appnLocalTgDest             SnaControlPointName,
+      appnLocalTgNum              INTEGER,
+      appnLocalTgDestVirtual      TruthValue,
+      appnLocalTgDlcData          AppnTgDlcData,
+      appnLocalTgPortName         DisplayString,
 
-      appnLocalTgDestVirtual  TruthValue,
-      appnLocalTgDlcData      AppnTgDlcData,
-      appnLocalTgPortName     DisplayString,
-
-      appnLocalTgQuiescing    TruthValue,
-      appnLocalTgOperational  TruthValue,
-      appnLocalTgCpCpSession  INTEGER,
-      appnLocalTgEffCap       AppnTgEffectiveCapacity,
-      appnLocalTgConnCost     INTEGER,
-      appnLocalTgByteCost     INTEGER,
-      appnLocalTgSecurity     AppnTgSecurity,
-      appnLocalTgDelay        AppnTgDelay,
-      appnLocalTgUsr1         INTEGER,
-      appnLocalTgUsr2         INTEGER,
-      appnLocalTgUsr3         INTEGER,
-
-      appnLocalTgHprSup       INTEGER,
-      appnLocalTgIntersubnet  TruthValue
+      appnLocalTgQuiescing        TruthValue,
+      appnLocalTgOperational      TruthValue,
+      appnLocalTgCpCpSession      INTEGER,
+      appnLocalTgEffCap           AppnTgEffectiveCapacity,
+      appnLocalTgConnCost         INTEGER,
+      appnLocalTgByteCost         INTEGER,
+      appnLocalTgSecurity         AppnTgSecurity,
+      appnLocalTgDelay            AppnTgDelay,
+      appnLocalTgUsr1             INTEGER,
+      appnLocalTgUsr2             INTEGER,
+      appnLocalTgUsr3             INTEGER,
+      appnLocalTgHprSup           INTEGER,
+      appnLocalTgIntersubnet      TruthValue,
+      appnLocalTgMltgLinkType     TruthValue,
+      appnLocalTgBranchLinkType   INTEGER
                      }
 
 appnLocalTgDest OBJECT-TYPE
@@ -2976,7 +3051,6 @@ appnLocalTgCpCpSession OBJECT-TYPE
                      supportedNotActive(4)
                      }
       MAX-ACCESS read-only
-
       STATUS current
       DESCRIPTION
           "Indicates whether CP-CP sessions are supported on this TG, and
@@ -3032,7 +3106,6 @@ appnLocalTgDelay OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Administratively assigned delay associated with this TG."
-
       ::= { appnLocalTgEntry 13 }
 
 appnLocalTgUsr1 OBJECT-TYPE
@@ -3074,7 +3147,6 @@ appnLocalTgHprSup OBJECT-TYPE
                      }
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "Indicates the level of high performance routing (HPR) support
           over this TG :
@@ -3087,7 +3159,6 @@ appnLocalTgHprSup OBJECT-TYPE
              controlFlowsOverRtpTower(4) - HPR base, RTP tower, and
                                            control flows over RTP
                                            (option set 1402) supported"
-
       ::= { appnLocalTgEntry 17 }
 
 appnLocalTgIntersubnet OBJECT-TYPE
@@ -3099,6 +3170,49 @@ appnLocalTgIntersubnet OBJECT-TYPE
           which defines a border between subnetworks."
 
       ::= { appnLocalTgEntry 18 }
+
+appnLocalTgMltgLinkType OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "This object indicates whether the transmission group is a
+          multi-link TG.  A TG that has been brought up as a multi-link
+          TG is reported as one, even if it currently has only one link
+          active."
+
+      ::= { appnLocalTgEntry 19 }
+
+appnLocalTgBranchLinkType OBJECT-TYPE
+      SYNTAX INTEGER {
+                     other(1),
+                     uplink(2),
+                     downlink(3),
+                     downlinkToBranchNetworkNode(4),
+                     none(5),
+                     unknown(255)
+                     }
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Branch link type of this TG:
+             other(1)             = the agent has determined the TG's
+                                    branch link type to be a value other
+                                    than branch uplink or branch
+                                    downlink.  This is the value used
+                                    for a connection network TG owned by
+                                    a branch network node.
+             uplink(2)            = the TG is a branch uplink.
+             downlink(3)          = the TG is a branch downlink to an
+                                    end node.
+             downlinkToBranchNetworkNode(4) = the TG is a branch
+                                    downlink to a cascaded branch
+                                    network node.
+             none(5)              = the TG is not a branch TG.
+             unknown(255)         = the agent cannot determine the
+                                    branch link type of the TG."
+
+      ::= { appnLocalTgEntry 20 }
 
 
 -- APPN Local End Node Transmission Group (TG) table
@@ -3123,7 +3237,6 @@ appnLocalEnTgEntry OBJECT-TYPE
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-
           "This table requires multiple indexes to uniquely identify each
           TG.  They are originating CPname, destination CPname, and the
           TG number."
@@ -3153,7 +3266,8 @@ AppnLocalEnTgEntry ::= SEQUENCE {
       appnLocalEnTgDelay         AppnTgDelay,
       appnLocalEnTgUsr1          INTEGER,
       appnLocalEnTgUsr2          INTEGER,
-      appnLocalEnTgUsr3          INTEGER
+      appnLocalEnTgUsr3          INTEGER,
+      appnLocalEnTgMltgLinkType  TruthValue
                      }
 
 appnLocalEnTgOrigin OBJECT-TYPE
@@ -3172,7 +3286,6 @@ appnLocalEnTgDest OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Administratively assigned name of the destination node for
-
           this TG.  This is the fully qualified name of a network node,
           end node, LEN node, or virtual routing node."
 
@@ -3221,7 +3334,6 @@ appnLocalEnTgOperational OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Indicates whether the transmission group is operational."
 
       ::= { appnLocalEnTgEntry 7 }
@@ -3270,7 +3382,6 @@ appnLocalEnTgByteCost OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Relative cost of transmitting a byte over this link.
-
           Range is from 0, which means no cost, to 255."
 
       ::= { appnLocalEnTgEntry 11 }
@@ -3319,10 +3430,21 @@ appnLocalEnTgUsr3 OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Third user-defined TG characteristic for this TG.  This is
-
           an administratively assigned value associated with the TG."
 
       ::= { appnLocalEnTgEntry 16 }
+
+appnLocalEnTgMltgLinkType OBJECT-TYPE
+      SYNTAX TruthValue
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "This object indicates whether the transmission group is a
+          multi-link TG.  A TG that has been brought up as a multi-link
+          TG is reported as one, even if it currently has only one link
+          active."
+
+      ::= { appnLocalEnTgEntry 17 }
 
 -- ************** The APPN Directory Group *****************************
 appnDir               OBJECT IDENTIFIER ::= { appnObjects 4 }
@@ -3332,10 +3454,11 @@ appnDirPerf  OBJECT IDENTIFIER ::= { appnDir 1 }
 
 -- The APPN Directory Database
 
--- Each APPN network node maintains directories containing information on
--- which LUs (applications) are available and where they are located.
--- LUs can be located in an APPN network node or in any of its attached
--- end nodes.
+-- Each APPN network node and branch network node maintains directories
+-- containing information on which LUs (applications) are available and
+-- where they are located.  LUs can be located in an APPN network node,
+-- in any of its attached end nodes or branch network nodes, or in any
+-- of the nodes below one of its attached branch network nodes.
 
 appnDirMaxCaches OBJECT-TYPE
       SYNTAX Unsigned32
@@ -3385,7 +3508,7 @@ appnDirInLocates OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of directed Locates received since the node was last
-          re-initialized."
+          reinitialized."
 
       ::= { appnDirPerf 5 }
 
@@ -3396,7 +3519,7 @@ appnDirInBcastLocates OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of broadcast Locates received since the node was last
-          re-initialized."
+          reinitialized."
 
       ::= { appnDirPerf 6 }
 
@@ -3407,7 +3530,7 @@ appnDirOutLocates OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of directed Locates sent since the node was last
-          re-initialized."
+          reinitialized."
 
       ::= { appnDirPerf 7 }
 
@@ -3416,11 +3539,9 @@ appnDirOutBcastLocates OBJECT-TYPE
       UNITS "Locate messages"
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "Number of broadcast Locates sent since the node was last
-          re-initialized."
-
+          reinitialized."
       ::= { appnDirPerf 8 }
 
 appnDirNotFoundLocates OBJECT-TYPE
@@ -3430,7 +3551,7 @@ appnDirNotFoundLocates OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of directed Locates returned with a 'not found' since
-          the node was last re-initialized."
+          the node was last reinitialized."
 
       ::= { appnDirPerf 9 }
 
@@ -3441,7 +3562,7 @@ appnDirNotFoundBcastLocates OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Number of broadcast Locates returned with a 'not found' since
-          the node was last re-initialized."
+          the node was last reinitialized."
 
       ::= { appnDirPerf 10 }
 
@@ -3459,16 +3580,15 @@ appnDirLocateOutstands OBJECT-TYPE
 
 
 --APPN Directory table
+
 -- This table contains information about all known LUs.
 
 appnDirTable OBJECT-TYPE
       SYNTAX SEQUENCE OF AppnDirEntry
       MAX-ACCESS not-accessible
       STATUS current
-
       DESCRIPTION
           "Table containing information about all known LUs."
-
       ::= { appnDir 2 }
 
 appnDirEntry OBJECT-TYPE
@@ -3488,9 +3608,9 @@ AppnDirEntry ::= SEQUENCE {
       appnDirNnServerName             SnaControlPointName,
       appnDirLuOwnerName              SnaControlPointName,
       appnDirLuLocation               INTEGER,
-      appnDirType                     INTEGER
+      appnDirType                     INTEGER,
+      appnDirApparentLuOwnerName      DisplayString
                      }
-
 appnDirLuName OBJECT-TYPE
       SYNTAX DisplayString  (SIZE (1..17))
       MAX-ACCESS not-accessible
@@ -3514,10 +3634,8 @@ appnDirNnServerName OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Fully qualified control point (CP) name of the network node
-
           server.  For unassociated end node entries, a zero-length
           string is returned."
-
       ::= { appnDirEntry 2 }
 
 appnDirLuOwnerName OBJECT-TYPE
@@ -3538,6 +3656,7 @@ appnDirLuLocation OBJECT-TYPE
                      local(1),     --Local
                      domain(2),    --Domain
                      xdomain(3)    --Cross Domain
+
                      }
       MAX-ACCESS read-only
       STATUS current
@@ -3563,9 +3682,7 @@ appnDirType OBJECT-TYPE
 
             2 - Cache
                   The LU has previously been located by a broadcast
-
                   search, and the location information has been saved.
-
             3 - Registered
                   The LU is at an end node that is in the domain
                   of the local network node.  Registered entries
@@ -3573,11 +3690,47 @@ appnDirType OBJECT-TYPE
 
       ::= { appnDirEntry 5 }
 
+appnDirApparentLuOwnerName OBJECT-TYPE
+      SYNTAX DisplayString (SIZE (0 | 3..17))
+      MAX-ACCESS read-only
+      STATUS current
+      DESCRIPTION
+          "Fully qualified CP name of the node at which the LU appears to
+          be located.  This object and the appnDirLuOwnerName object are
+          related as follows:
+
+          Implementations that support this object save in their
+          directory database information about an LU's owning control
+          point that was communicated in two control vectors:
+
+               -  an Associated Resource Entry (X'3C') CV with resource
+                  type X'00F4' (ENCP)
+
+               -  a Real Owning Control Point (X'4A') CV.
+
+          The X'4A' CV is created by a branch network node to preserve
+          the name of the real owning control point for an LU below the
+          branch network node, before it overwrites this name with its
+          own name in the X'3C' CV.  The X'4A' CV is not present for LUs
+          that are not below branch network nodes.
+
+          If the information a node has about an LU's owning CP came only
+          in a X'3C' CV, then the name from the X'3C' is returned in the
+          appnDirLuOwnerName object, and a null string is returned in
+          this object.
+
+          If the information a node has about an LU's owning CP came in
+          both X'3C' and X'4A' CVs, then the name from the X'4A' is
+          returned in the appnDirLuOwnerName object, and the name from
+          the X'3C' (which will be the branch network node's name) is
+          returned in this object."
+
+      ::= { appnDirEntry 6 }
+
 
 -- ************** The APPN Class of Service Group **********************
 
 appnCos               OBJECT IDENTIFIER ::= { appnObjects 5 }
-
 -- The APPN Class of Service (COS)
 
 -- Class of Service is a means of expressing the quality of routes and
@@ -3612,7 +3765,6 @@ appnCosModeEntry OBJECT-TYPE
       ::= { appnCosModeTable 1 }
 
 AppnCosModeEntry ::= SEQUENCE {
-
       appnCosModeName     SnaModeName,
       appnCosModeCosName  SnaClassOfServiceName
                      }
@@ -3661,7 +3813,6 @@ appnCosNameEntry OBJECT-TYPE
 
 AppnCosNameEntry ::= SEQUENCE {
       appnCosName            SnaClassOfServiceName,
-
       appnCosTransPriority   INTEGER
                      }
 
@@ -3694,6 +3845,7 @@ appnCosTransPriority OBJECT-TYPE
 
       ::= { appnCosNameEntry 2 }
 
+
 -- *********************************************************************
 appnCosNodeRowTable OBJECT-TYPE
       SYNTAX SEQUENCE OF AppnCosNodeRowEntry
@@ -3710,7 +3862,6 @@ appnCosNodeRowEntry OBJECT-TYPE
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-
           "A node entry for a given class of service."
 
       INDEX
@@ -3759,7 +3910,6 @@ appnCosNodeRowWgt OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Weight to be associated with the nodes that fit the criteria
-
           specified by this node row.
 
           This value can either be a character representation of an
@@ -3808,6 +3958,7 @@ appnCosNodeRowMinCongestAllow OBJECT-TYPE
           would identify a range whose lower bound was high congestion
           and whose upper bound was low congestion."
 
+
       ::= { appnCosNodeRowEntry 6 }
 
 appnCosNodeRowMaxCongestAllow OBJECT-TYPE
@@ -3820,7 +3971,6 @@ appnCosNodeRowMaxCongestAllow OBJECT-TYPE
           range of acceptable congestion states for a node.  For the
           ordered pair (minimum congestion allowed, maximum congestion
           allowed), the values are interpreted as follows:
-
            - (0,0):  only low congestion is acceptable
            - (0,1):  either low or high congestion is acceptable
            - (1,1):  only high congestion is acceptable.
@@ -3904,7 +4054,6 @@ appnCosTgRowIndex OBJECT-TYPE
 
 appnCosTgRowWgt OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..64))
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -3953,7 +4102,6 @@ appnCosTgRowConnCostMax OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Maximum acceptable cost per connect time for this class of
           service.
 
@@ -4002,7 +4150,6 @@ appnCosTgRowSecurityMin OBJECT-TYPE
 
 appnCosTgRowSecurityMax OBJECT-TYPE
       SYNTAX AppnTgSecurity
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -4051,7 +4198,6 @@ appnCosTgRowUsr1Max OBJECT-TYPE
       ::= { appnCosTgRowEntry 15 }
 
 appnCosTgRowUsr2Min OBJECT-TYPE
-
       SYNTAX INTEGER (0..255)
       MAX-ACCESS read-only
       STATUS current
@@ -4100,7 +4246,6 @@ appnSessIntermediate  OBJECT IDENTIFIER ::= { appnObjects 6 }
 -- Intermediate Session Information Global Objects
 -- *********************************************************************
 -- The following simple objects allow the collection of intermediate
-
 -- session Information to be started and stopped.
 -- *********************************************************************
 appnIsInGlobal OBJECT IDENTIFIER ::= { appnSessIntermediate 1 }
@@ -4149,7 +4294,6 @@ appnIsInGlobeCtrOperStatus OBJECT-TYPE
           "Indicates whether or not the intermediate session counts
           are active.  The counts referred to here are the eight
           objects in the AppnIsInTable, from appnIsInP2SFmdPius through
-
           appnIsInS2PNonFmdBytes.  These eight counts are of type
           Unsigned32 rather than Counter32 because when this object
           enters the notActive state, either because a Management
@@ -4162,7 +4306,6 @@ appnIsInGlobeCtrOperStatus OBJECT-TYPE
               notActive(1):  collection of counts is not active; if it
                              is queried, a count returns the value 0.
               active(2):     collection of counts is active."
-
       ::= { appnIsInGlobal 2 }
 
 appnIsInGlobeCtrStatusTime OBJECT-TYPE
@@ -4175,7 +4318,7 @@ appnIsInGlobeCtrStatusTime OBJECT-TYPE
           changed, measured in hundredths of a second.  This time can be
           used to identify when this change occurred in relation to other
           events in the agent, such as the last time the APPN node was
-          re-initialized."
+          reinitialized."
 
       ::= { appnIsInGlobal 3 }
 
@@ -4210,8 +4353,7 @@ appnIsInGlobeRscvTime OBJECT-TYPE
           measured in hundredths of a second.  This time can be used to
           identify when this change occurred in relation to other events
           in the agent, such as the last time the APPN node was
-          re-initialized."
-
+          reinitialized."
       ::= { appnIsInGlobal 5 }
 
 
@@ -4246,7 +4388,6 @@ appnIsInTable OBJECT-TYPE
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-
           "Intermediate Session Information Table"
 
       ::= { appnSessIntermediate 2 }
@@ -4261,7 +4402,6 @@ appnIsInEntry OBJECT-TYPE
       INDEX
              { appnIsInFqCpName,
                appnIsInPcid }
-
       ::= { appnIsInTable 1 }
 
 AppnIsInEntry ::= SEQUENCE {
@@ -4295,10 +4435,8 @@ AppnIsInEntry ::= SEQUENCE {
       appnIsInPsSendRpc           Gauge32,
       appnIsInPsSendNxWndwSize    Gauge32,
       appnIsInPsRecvPacingType    INTEGER,
-
       appnIsInPsRecvRpc           Gauge32,
       appnIsInPsRecvNxWndwSize    Gauge32,
-
       appnIsInSsAdjCpName         SnaControlPointName,
       appnIsInSsAdjTgNum          INTEGER,
       appnIsInSsSendMaxBtuSize    INTEGER,
@@ -4344,7 +4482,6 @@ appnIsInSessState OBJECT-TYPE
       SYNTAX INTEGER    {
                          inactive(1),
                          pendactive(2),
-
                          active(3),
                          pendinact(4)
                      }
@@ -4360,7 +4497,6 @@ appnIsInSessState OBJECT-TYPE
 
           Active sessions can be deactivated by setting this object
           to inactive(1)."
-
       ::= { appnIsInEntry 3 }
 
 appnIsInPriLuName OBJECT-TYPE
@@ -4393,7 +4529,6 @@ appnIsInModeName OBJECT-TYPE
       ::= { appnIsInEntry 6 }
 
 appnIsInCosName OBJECT-TYPE
-
       SYNTAX SnaClassOfServiceName
       MAX-ACCESS read-only
       STATUS current
@@ -4458,6 +4593,7 @@ appnIsInSessType OBJECT-TYPE
 
 appnIsInSessUpTime OBJECT-TYPE
       SYNTAX TimeTicks
+      UNITS "hundredths of a second"
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -4468,6 +4604,7 @@ appnIsInSessUpTime OBJECT-TYPE
 
 appnIsInCtrUpTime OBJECT-TYPE
       SYNTAX TimeTicks
+      UNITS "hundredths of a second"
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -4490,7 +4627,6 @@ appnIsInP2SFmdPius OBJECT-TYPE
 
 appnIsInS2PFmdPius OBJECT-TYPE
       SYNTAX Unsigned32
-
       UNITS "path information units (PIUs)"
       MAX-ACCESS read-only
       STATUS current
@@ -4539,7 +4675,6 @@ appnIsInS2PFmdBytes OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Number of FMD bytes sent from the Secondary LU to the Primary
           LU since the counts were last activated."
 
@@ -4553,7 +4688,6 @@ appnIsInP2SNonFmdBytes OBJECT-TYPE
       DESCRIPTION
           "Number of non-FMD bytes sent from the Primary LU to the
           Secondary LU since the counts were last activated."
-
       ::= { appnIsInEntry 18 }
 
 appnIsInS2PNonFmdBytes OBJECT-TYPE
@@ -4588,7 +4722,6 @@ appnIsInPsAdjTgNum OBJECT-TYPE
           an RTP connection, the value 256 is returned.
 
           Values between 257 and 300 are available for other possible
-
           TG 'stand-ins' that may be added to APPN in the future."
 
       ::= { appnIsInEntry 21 }
@@ -4603,7 +4736,6 @@ appnIsInPsSendMaxBtuSize OBJECT-TYPE
           for sending data."
 
       ::= { appnIsInEntry 22 }
-
 appnIsInPsSendPacingType OBJECT-TYPE
       SYNTAX INTEGER {
                      fixed(1),
@@ -4651,7 +4783,6 @@ appnIsInPsRecvPacingType OBJECT-TYPE
           data."
 
       ::= { appnIsInEntry 26 }
-
 appnIsInPsRecvRpc OBJECT-TYPE
       SYNTAX Gauge32
       UNITS "message units (MUs)"
@@ -4699,7 +4830,6 @@ appnIsInSsAdjTgNum OBJECT-TYPE
           TG 'stand-ins' that may be added to APPN in the future."
 
       ::= { appnIsInEntry 30 }
-
 appnIsInSsSendMaxBtuSize OBJECT-TYPE
       SYNTAX INTEGER (99..32767)
       UNITS "bytes"
@@ -4795,7 +4925,6 @@ appnIsInRouteInfo OBJECT-TYPE
           returned."
 
       ::= { appnIsInEntry 38 }
-
 appnIsInRtpNceId OBJECT-TYPE
       SYNTAX OCTET STRING (SIZE (1..8))
       MAX-ACCESS read-only
@@ -4843,7 +4972,6 @@ appnIsRtpEntry OBJECT-TYPE
                appnIsRtpTcid }
 
       ::= { appnIsRtpTable 1 }
-
 AppnIsRtpEntry ::= SEQUENCE {
       appnIsRtpNceId              OCTET STRING,
       appnIsRtpTcid               OCTET STRING,
@@ -4851,7 +4979,7 @@ AppnIsRtpEntry ::= SEQUENCE {
                      }
 
 appnIsRtpNceId OBJECT-TYPE
-      SYNTAX OCTET STRING (SIZE (8))
+      SYNTAX OCTET STRING (SIZE (1..8))
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
@@ -4879,6 +5007,7 @@ appnIsRtpSessions OBJECT-TYPE
 
       ::= { appnIsRtpEntry  3 }
 
+
 -- *********************************************************************
   appnTraps               OBJECT IDENTIFIER ::= { appnMIB 2 }
 -- *********************************************************************
@@ -4891,7 +5020,6 @@ alertTrap NOTIFICATION-TYPE
           Alert ID Number, as specified in SNA/MS Formats."
 
       ::= { appnTraps 1 }
-
 alertIdNumber OBJECT-TYPE
       SYNTAX OCTET STRING (SIZE (4))
       MAX-ACCESS accessible-for-notify
@@ -4917,19 +5045,619 @@ affectedObject OBJECT-TYPE
 -- Conformance information
 -- *********************************************************************
 
-appnConformance       OBJECT IDENTIFIER ::= {appnMIB 3 }
+appnConformance       OBJECT IDENTIFIER ::= { appnMIB 3 }
 
-appnCompliances       OBJECT IDENTIFIER ::= {appnConformance 1 }
-appnGroups            OBJECT IDENTIFIER ::= {appnConformance 2 }
+appnCompliances       OBJECT IDENTIFIER ::= { appnConformance 1 }
+appnGroups            OBJECT IDENTIFIER ::= { appnConformance 2 }
 
 -- Compliance statements
-appnCompliance  MODULE-COMPLIANCE
+
+-- appnCompliance  MODULE-COMPLIANCE (deprecated:  moved to end of module)
+
+appnCompliance2  MODULE-COMPLIANCE
         STATUS  current
         DESCRIPTION
             "The compliance statement for the SNMPv2 entities that
+            implement the APPN MIB.
 
-            implement the APPN MIB."
+            In the descriptions for the conditionally mandatory groups that
+            follow, the branch network node is treated as a third node type,
+            parallel to network node and end node.  This is not how branch
+            network nodes are treated in the base APPN architecture, but it
+            increases clarity here to do it."
+        MODULE  -- this module
 
+--      Unconditionally mandatory groups
+                MANDATORY-GROUPS  {
+                        appnGeneralConfGroup2,
+                        appnPortConfGroup,
+                        appnLinkConfGroup2,
+                        appnLocalTgConfGroup2,
+                        appnDirTableConfGroup2
+                 }
+
+--      Conditionally mandatory groups
+                GROUP  appnNnUniqueConfGroup
+                DESCRIPTION
+                    "The appnNnUniqueConfGroup is mandatory for
+                    network nodes."
+
+                GROUP  appnEnUniqueConfGroup
+                DESCRIPTION
+                    "The appnEnUniqueConfGroup is mandatory for end
+                    nodes."
+
+                GROUP  appnVrnConfGroup
+                DESCRIPTION
+                    "The appnVrnConfGroup is mandatory for network
+                    nodes, end nodes, and branch network nodes that
+                    implement virtual routing node support."
+
+                GROUP  appnNnTopoConfGroup2
+                DESCRIPTION
+                    "The appnNnTopoConfGroup2 is mandatory for
+                    network nodes."
+
+                GROUP  appnLocalEnTopoConfGroup2
+                DESCRIPTION
+                    "The appnLocalEnTopoConfGroup2 is mandatory for
+                    network nodes."
+
+                GROUP  appnLocalDirPerfConfGroup
+                DESCRIPTION
+                    "The appnLocalDirPerfConfGroup is mandatory for
+                    APPN network nodes, end nodes, and branch network
+                    nodes."
+
+                GROUP  appnCosConfGroup
+                DESCRIPTION
+                    "The appnCosConfGroup is mandatory for APPN
+                    network nodes, end nodes, and branch network
+                    nodes."
+
+                GROUP  appnIntSessConfGroup
+                DESCRIPTION
+                    "The appnIntSessConfGroup is mandatory for
+                    network nodes and branch network nodes."
+
+                GROUP  appnHprBaseConfGroup
+                DESCRIPTION
+                    "The appnHprBaseConfGroup is mandatory for nodes
+                    that implement the HPR base (APPN option set 1400)."
+                GROUP  appnHprRtpConfGroup
+                DESCRIPTION
+                    "The appnHprRtpConfGroup is mandatory for nodes
+                    that implement the HPR RTP tower (APPN option set
+                    1401)."
+
+                GROUP  appnHprCtrlFlowsRtpConfGroup
+                DESCRIPTION
+                    "The appnHprCtrlFlowsRtpConfGroup is mandatory for
+                    nodes that implement the HPR Control Flows over
+                    RTP tower (APPN option set 1402)."
+
+                GROUP  appnHprBfConfGroup
+                DESCRIPTION
+                    "The appnHprBfConfGroup is mandatory for nodes
+                    that implement the APPN/HPR boundary function."
+
+                GROUP  appnTrapConfGroup
+                DESCRIPTION
+                    "Traps are optional for all nodes."
+
+                GROUP  appnTrapNotifGroup
+                DESCRIPTION
+                    "Traps are optional for all nodes."
+
+                GROUP  appnBrNnConfGroup
+                DESCRIPTION
+                    "The appnBrNnConfGroup is mandatory for branch
+                    network nodes."
+
+        ::= { appnCompliances 3 }
+         -- { appnCompliances 2 } is used by the APPN-TRAP-MIB
+
+-- Units of conformance
+appnGeneralConfGroup2  OBJECT-GROUP
+        OBJECTS  {
+                 appnNodeCpName,
+                 appnNodeId,
+                 appnNodeType,
+                 appnNodeUpTime,
+                 appnNodeParallelTg,
+                 appnNodeAdaptiveBindPacing,
+                 appnNodeHprSupport,
+                 appnNodeCounterDisconTime,
+                 appnNodeLsCounterType,
+                 appnNodeBrNn
+
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing the instrumentation of
+            APPN general information and capabilities."
+        ::= { appnGroups 26 }
+         -- { appnGroups 21 - 25 } are used by the APPN-TRAP-MIB
+
+appnPortConfGroup  OBJECT-GROUP
+        OBJECTS  {
+                 appnPortCommand,
+                 appnPortOperState,
+                 appnPortDlcType,
+                 appnPortPortType,
+                 appnPortSIMRIM,
+                 appnPortLsRole,
+                 appnPortNegotLs,
+                 appnPortDynamicLinkSupport,
+                 appnPortMaxRcvBtuSize,
+                 appnPortMaxIframeWindow,
+                 appnPortDefLsGoodXids,
+                 appnPortDefLsBadXids,
+                 appnPortDynLsGoodXids,
+                 appnPortDynLsBadXids,
+                 appnPortSpecific,
+                 appnPortDlcLocalAddr,
+                 appnPortCounterDisconTime
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing the instrumentation of
+            APPN port information."
+        ::= { appnGroups 2 }
+
+appnLinkConfGroup2  OBJECT-GROUP
+        OBJECTS  {
+                 appnLsCommand,
+                 appnLsOperState,
+                 appnLsPortName,
+                 appnLsDlcType,
+                 appnLsDynamic,
+                 appnLsAdjCpName,
+                 appnLsAdjNodeType,
+                 appnLsTgNum,
+                 appnLsLimResource,
+                 appnLsActOnDemand,
+                 appnLsMigration,
+                 appnLsPartnerNodeId,
+                 appnLsCpCpSessionSupport,
+                 appnLsMaxSendBtuSize,
+                 appnLsInXidBytes,
+                 appnLsInMsgBytes,
+                 appnLsInXidFrames,
+                 appnLsInMsgFrames,
+                 appnLsOutXidBytes,
+                 appnLsOutMsgBytes,
+                 appnLsOutXidFrames,
+                 appnLsOutMsgFrames,
+                 appnLsEchoRsps,
+                 appnLsCurrentDelay,
+                 appnLsMaxDelay,
+                 appnLsMinDelay,
+                 appnLsMaxDelayTime,
+                 appnLsGoodXids,
+                 appnLsBadXids,
+                 appnLsSpecific,
+                 appnLsActiveTime,
+                 appnLsCurrentStateTime,
+                 appnLsHprSup,
+                 appnLsLocalAddr,
+                 appnLsRemoteAddr,
+                 appnLsRemoteLsName,
+                 appnLsStatusTime,
+                 appnLsStatusLsName,
+                 appnLsStatusCpName,
+                 appnLsStatusPartnerId,
+                 appnLsStatusTgNum,
+                 appnLsStatusGeneralSense,
+                 appnLsStatusRetry,
+                 appnLsStatusEndSense,
+                 appnLsStatusXidLocalSense,
+                 appnLsStatusXidRemoteSense,
+                 appnLsStatusXidByteInError,
+                 appnLsStatusXidBitInError,
+                 appnLsStatusDlcType,
+                 appnLsStatusLocalAddr,
+                 appnLsStatusRemoteAddr,
+                 appnLsCounterDisconTime,
+                 appnLsMltgMember
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing the instrumentation of
+            APPN link information."
+        ::= { appnGroups 27 }
+
+appnLocalTgConfGroup2  OBJECT-GROUP
+        OBJECTS  {
+                 appnLocalTgDestVirtual,
+                 appnLocalTgDlcData,
+                 appnLocalTgPortName,
+                 appnLocalTgQuiescing,
+                 appnLocalTgOperational,
+                 appnLocalTgCpCpSession,
+                 appnLocalTgEffCap,
+                 appnLocalTgConnCost,
+                 appnLocalTgByteCost,
+                 appnLocalTgSecurity,
+                 appnLocalTgDelay,
+                 appnLocalTgUsr1,
+                 appnLocalTgUsr2,
+                 appnLocalTgUsr3,
+                 appnLocalTgHprSup,
+                 appnLocalTgIntersubnet,
+                 appnLocalTgMltgLinkType
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing the instrumentation of
+            APPN local TG information."
+        ::= { appnGroups 28 }
+
+appnDirTableConfGroup2  OBJECT-GROUP
+        OBJECTS  {
+                 appnDirNnServerName,
+                 appnDirLuOwnerName,
+                 appnDirLuLocation,
+                 appnDirType,
+                 appnDirApparentLuOwnerName
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing the instrumentation of the
+            APPN directory database."
+        ::= { appnGroups 29 }
+
+appnNnUniqueConfGroup  OBJECT-GROUP
+        OBJECTS  {
+                 appnNodeNnCentralDirectory,
+                 appnNodeNnTreeCache,
+                 appnNodeNnRouteAddResist,
+                 appnNodeNnIsr,
+                 appnNodeNnFrsn,
+                 appnNodeNnPeriBorderSup,
+                 appnNodeNnInterchangeSup,
+                 appnNodeNnExteBorderSup,
+                 appnNodeNnSafeStoreFreq,
+                 appnNodeNnRsn,
+                 appnNodeNnCongested,
+                 appnNodeNnIsrDepleted,
+                 appnNodeNnQuiescing,
+                 appnNodeNnGateway
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing instrumentation unique
+            to APPN network nodes."
+        ::= { appnGroups 6 }
+
+appnEnUniqueConfGroup  OBJECT-GROUP
+        OBJECTS  {
+                 appnNodeEnModeCosMap,
+                 appnNodeEnNnServer,
+                 appnNodeEnLuSearch
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing instrumentation for
+            APPN end nodes.  Some of these objects also appear in the
+            instrumentation for a branch network node."
+        ::= { appnGroups 7 }
+
+appnVrnConfGroup       OBJECT-GROUP
+        OBJECTS  {
+                 appnVrnPortName
+                 }
+        STATUS  current
+        DESCRIPTION
+            "An object providing the instrumentation for virtual
+            routing node support in an APPN node."
+        ::= { appnGroups 8 }
+
+appnNnTopoConfGroup2    OBJECT-GROUP
+        OBJECTS  {
+                 appnNnTopoMaxNodes,
+                 appnNnTopoCurNumNodes,
+                 appnNnTopoNodePurges,
+                 appnNnTopoTgPurges,
+                 appnNnTopoTotalTduWars,
+                 appnNnNodeFREntryTimeLeft,
+                 appnNnNodeFRType,
+                 appnNnNodeFRRsn,
+                 appnNnNodeFRRouteAddResist,
+                 appnNnNodeFRCongested,
+                 appnNnNodeFRIsrDepleted,
+                 appnNnNodeFRQuiescing,
+                 appnNnNodeFRGateway,
+                 appnNnNodeFRCentralDirectory,
+                 appnNnNodeFRIsr,
+                 appnNnNodeFRGarbageCollect,
+                 appnNnNodeFRHprSupport,
+                 appnNnNodeFRPeriBorderSup,
+                 appnNnNodeFRInterchangeSup,
+                 appnNnNodeFRExteBorderSup,
+                 appnNnNodeFRBranchAwareness,
+                 appnNnTgFREntryTimeLeft,
+                 appnNnTgFRDestVirtual,
+                 appnNnTgFRDlcData,
+                 appnNnTgFRRsn,
+                 appnNnTgFROperational,
+                 appnNnTgFRQuiescing,
+                 appnNnTgFRCpCpSession,
+                 appnNnTgFREffCap,
+                 appnNnTgFRConnCost,
+                 appnNnTgFRByteCost,
+                 appnNnTgFRSecurity,
+                 appnNnTgFRDelay,
+                 appnNnTgFRUsr1,
+                 appnNnTgFRUsr2,
+                 appnNnTgFRUsr3,
+                 appnNnTgFRGarbageCollect,
+                 appnNnTgFRSubareaNum,
+                 appnNnTgFRHprSup,
+                 appnNnTgFRDestHprTrans,
+                 appnNnTgFRTypeIndicator,
+                 appnNnTgFRIntersubnet,
+                 appnNnTgFRMltgLinkType,
+                 appnNnTgFRBranchTg
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnNnTopoConfGroup is mandatory only for network
+            nodes."
+        ::= { appnGroups 30 }
+
+appnLocalEnTopoConfGroup2   OBJECT-GROUP
+        OBJECTS  {
+                 appnLocalEnTgEntryTimeLeft,
+                 appnLocalEnTgDestVirtual,
+                 appnLocalEnTgDlcData,
+                 appnLocalEnTgOperational,
+                 appnLocalEnTgCpCpSession,
+                 appnLocalEnTgEffCap,
+                 appnLocalEnTgConnCost,
+                 appnLocalEnTgByteCost,
+                 appnLocalEnTgSecurity,
+                 appnLocalEnTgDelay,
+                 appnLocalEnTgUsr1,
+                 appnLocalEnTgUsr2,
+                 appnLocalEnTgUsr3,
+                 appnLocalEnTgMltgLinkType
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing the instrumentation
+            of the information that a network node possesses about
+            the end nodes directly attached to it."
+        ::= { appnGroups 31 }
+
+appnLocalDirPerfConfGroup  OBJECT-GROUP
+        OBJECTS  {
+                 appnDirMaxCaches,
+                 appnDirCurCaches,
+                 appnDirCurHomeEntries,
+                 appnDirRegEntries,
+                 appnDirInLocates,
+                 appnDirInBcastLocates,
+                 appnDirOutLocates,
+                 appnDirOutBcastLocates,
+                 appnDirNotFoundLocates,
+                 appnDirNotFoundBcastLocates,
+                 appnDirLocateOutstands
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnLocalDirPerfConfGroup is mandatory only for APPN
+            network nodes and end nodes."
+        ::= { appnGroups 11 }
+
+appnCosConfGroup          OBJECT-GROUP
+        OBJECTS  {
+                 appnCosModeCosName,
+                 appnCosTransPriority,
+                 appnCosNodeRowWgt,
+                 appnCosNodeRowResistMin,
+                 appnCosNodeRowResistMax,
+                 appnCosNodeRowMinCongestAllow,
+                 appnCosNodeRowMaxCongestAllow,
+                 appnCosTgRowWgt,
+                 appnCosTgRowEffCapMin,
+                 appnCosTgRowEffCapMax,
+                 appnCosTgRowConnCostMin,
+                 appnCosTgRowConnCostMax,
+                 appnCosTgRowByteCostMin,
+                 appnCosTgRowByteCostMax,
+                 appnCosTgRowSecurityMin,
+                 appnCosTgRowSecurityMax,
+                 appnCosTgRowDelayMin,
+                 appnCosTgRowDelayMax,
+                 appnCosTgRowUsr1Min,
+                 appnCosTgRowUsr1Max,
+                 appnCosTgRowUsr2Min,
+                 appnCosTgRowUsr2Max,
+                 appnCosTgRowUsr3Min,
+                 appnCosTgRowUsr3Max
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnCosConfGroup is mandatory only for APPN network
+            nodes and end nodes."
+        ::= { appnGroups 12 }
+
+appnIntSessConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 appnIsInGlobeCtrAdminStatus,
+                 appnIsInGlobeCtrOperStatus,
+                 appnIsInGlobeCtrStatusTime,
+                 appnIsInGlobeRscv,
+                 appnIsInGlobeRscvTime,
+                 appnIsInGlobeActSess,
+                 appnIsInSessState,
+                 appnIsInPriLuName,
+                 appnIsInSecLuName,
+                 appnIsInModeName,
+                 appnIsInCosName,
+                 appnIsInTransPriority,
+                 appnIsInSessType,
+                 appnIsInSessUpTime,
+                 appnIsInCtrUpTime,
+                 appnIsInP2SFmdPius,
+                 appnIsInS2PFmdPius,
+                 appnIsInP2SNonFmdPius,
+                 appnIsInS2PNonFmdPius,
+                 appnIsInP2SFmdBytes,
+                 appnIsInS2PFmdBytes,
+                 appnIsInP2SNonFmdBytes,
+                 appnIsInS2PNonFmdBytes,
+                 appnIsInPsAdjCpName,
+                 appnIsInPsAdjTgNum,
+                 appnIsInPsSendMaxBtuSize,
+                 appnIsInPsSendPacingType,
+                 appnIsInPsSendRpc,
+                 appnIsInPsSendNxWndwSize,
+                 appnIsInPsRecvPacingType,
+                 appnIsInPsRecvRpc,
+                 appnIsInPsRecvNxWndwSize,
+                 appnIsInSsAdjCpName,
+                 appnIsInSsAdjTgNum,
+                 appnIsInSsSendMaxBtuSize,
+                 appnIsInSsSendPacingType,
+                 appnIsInSsSendRpc,
+                 appnIsInSsSendNxWndwSize,
+                 appnIsInSsRecvPacingType,
+                 appnIsInSsRecvRpc,
+                 appnIsInSsRecvNxWndwSize,
+                 appnIsInRouteInfo
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnIntSessConfGroup is mandatory only for network
+            nodes."
+        ::= { appnGroups 13 }
+
+appnHprBaseConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 appnNodeHprIntRteSetups,
+                 appnNodeHprIntRteRejects,
+                 appnLsErrRecoSup,
+                 appnLsForAnrLabel,
+                 appnLsRevAnrLabel
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnHprBaseConfGroup is mandatory only for nodes that
+            implement the HPR base (APPN option set 1400)."
+        ::= { appnGroups 14 }
+appnHprRtpConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 appnNodeMaxSessPerRtpConn,
+                 appnNodeHprOrgRteSetups,
+                 appnNodeHprOrgRteRejects,
+                 appnNodeHprEndRteSetups,
+                 appnNodeHprEndRteRejects,
+                 appnLsBfNceId
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnHprRtpConfGroup is mandatory only for nodes that
+            implement the HPR RTP tower (APPN option set 1401)."
+        ::= { appnGroups 15 }
+
+appnHprCtrlFlowsRtpConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 appnLsCpCpNceId,
+                 appnLsRouteNceId
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnHprCtrlFlowsRtpConfGroup is mandatory only for nodes
+            that implement the HPR Control Flows over RTP tower (APPN
+            option set 1402)."
+        ::= { appnGroups 16 }
+
+appnHprBfConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 appnIsInGlobeHprBfActSess,
+                 appnIsInRtpNceId,
+                 appnIsInRtpTcid,
+                 appnIsRtpSessions
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnHprBfConfGroup is mandatory only for nodes that
+            implement the APPN/HPR boundary function."
+        ::= { appnGroups 17 }
+
+appnTrapConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 alertIdNumber,
+                 affectedObject
+                 }
+        STATUS  current
+        DESCRIPTION
+            "The appnTrapConfGroup is optional for all APPN nodes.  Nodes
+            implementing this group shall also implement the
+            appnTrapNotifGroup."
+        ::= { appnGroups 18 }
+
+appnTrapNotifGroup    NOTIFICATION-GROUP
+        NOTIFICATIONS {
+                      alertTrap
+                      }
+        STATUS  current
+        DESCRIPTION
+            "The appnTrapNotifGroup is optional for all APPN nodes.
+            Nodes implementing this group shall also implement the
+            appnTrapConfGroup."
+        ::= { appnGroups 19 }
+
+appnBrNnConfGroup    OBJECT-GROUP
+        OBJECTS  {
+                 appnNodeEnNnServer,
+                 appnNodeEnLuSearch,
+                 appnLocalTgBranchLinkType
+                 }
+        STATUS  current
+        DESCRIPTION
+            "A collection of objects providing instrumentation for
+            branch network nodes.  Some of these objects also appear
+            in the instrumentation for an end node.
+
+            Note:  A branch network node always returns endNode(2)
+            as the value of the appnNodeType object from the
+            appnGeneralConfGroup2 conformance group."
+        ::= { appnGroups 20 }
+
+
+-- *********************************************************************
+-- Deprecated definitions
+-- *********************************************************************
+
+appnNodeMibVersion OBJECT-TYPE
+      SYNTAX DisplayString  (SIZE (11))
+      MAX-ACCESS read-only
+      STATUS deprecated
+      DESCRIPTION
+          "The value of LAST-UPDATED from this module's MODULE-IDENTITY
+          macro.  This object gives a Management Station an easy way of
+          determining the level of the MIB supported by an agent.
+
+          Since this object incorporates the Year 2000-unfriendly
+          2-digit year specified in SMI for the LAST-UPDATED field, and
+          since it was not found to be particularly useful, it has been
+          deprecated.  No replacement object has been defined."
+
+      ::= { appnGeneralInfoAndCaps 2 }
+
+appnCompliance  MODULE-COMPLIANCE
+        STATUS  deprecated
+        DESCRIPTION
+            "The compliance statement for the SNMPv2 entities that
+            implement the APPN MIB.
+
+            This is the compliance statement for the RFC 2155-level version
+            of the APPN MIB.  It was deprecated as new objects were added
+            to the MIB for MLTG, branch network node, and other extensions
+            to the APPN architecture."
         MODULE  -- this module
 
 --      Unconditionally mandatory groups
@@ -4951,6 +5679,7 @@ appnCompliance  MODULE-COMPLIANCE
                 DESCRIPTION
                     "The appnEnUniqueConfGroup is mandatory only for end
                     nodes."
+
                 GROUP  appnVrnConfGroup
                 DESCRIPTION
                     "The appnVrnConfGroup is mandatory only for network
@@ -4961,7 +5690,6 @@ appnCompliance  MODULE-COMPLIANCE
                 DESCRIPTION
                     "The appnNnTopoConfGroup is mandatory only for
                     network nodes."
-
                 GROUP  appnLocalEnTopoConfGroup
                 DESCRIPTION
                     "The appnLocalEnTopoConfGroup is mandatory only for
@@ -4992,7 +5720,6 @@ appnCompliance  MODULE-COMPLIANCE
                     "The appnHprRtpConfGroup is mandatory only for nodes
                     that implement the HPR RTP tower (APPN option set
                     1401)."
-
                 GROUP  appnHprCtrlFlowsRtpConfGroup
                 DESCRIPTION
                     "The appnHprCtrlFlowsRtpConfGroup is mandatory only
@@ -5011,10 +5738,8 @@ appnCompliance  MODULE-COMPLIANCE
                 GROUP  appnTrapNotifGroup
                 DESCRIPTION
                     "Traps are optional for all nodes."
+        ::= { appnCompliances 1 }
 
-        ::= {appnCompliances 1 }
-
--- Units of conformance
 appnGeneralConfGroup  OBJECT-GROUP
         OBJECTS  {
                  appnNodeCpName,
@@ -5025,42 +5750,17 @@ appnGeneralConfGroup  OBJECT-GROUP
                  appnNodeParallelTg,
                  appnNodeAdaptiveBindPacing,
                  appnNodeHprSupport,
-
                  appnNodeCounterDisconTime
                  }
-        STATUS  current
+        STATUS  deprecated
         DESCRIPTION
             "A collection of objects providing the instrumentation of
-            APPN general information and capabilities."
+            APPN general information and capabilities.
 
+            This RFC 2155-level group was deprecated when the
+            appnNodeMibVersion object was removed and the
+            appnNodeLsCounterType and appnNodeBrNn objects were added."
         ::= { appnGroups 1 }
-
-appnPortConfGroup  OBJECT-GROUP
-        OBJECTS  {
-                 appnPortCommand,
-                 appnPortOperState,
-                 appnPortDlcType,
-                 appnPortPortType,
-                 appnPortSIMRIM,
-                 appnPortLsRole,
-                 appnPortNegotLs,
-                 appnPortDynamicLinkSupport,
-                 appnPortMaxRcvBtuSize,
-                 appnPortMaxIframeWindow,
-                 appnPortDefLsGoodXids,
-                 appnPortDefLsBadXids,
-                 appnPortDynLsGoodXids,
-                 appnPortDynLsBadXids,
-                 appnPortSpecific,
-                 appnPortDlcLocalAddr,
-                 appnPortCounterDisconTime
-                 }
-        STATUS  current
-        DESCRIPTION
-            "A collection of objects providing the instrumentation of
-            APPN port information."
-
-        ::= { appnGroups 2 }
 
 appnLinkConfGroup  OBJECT-GROUP
         OBJECTS  {
@@ -5074,7 +5774,6 @@ appnLinkConfGroup  OBJECT-GROUP
                  appnLsTgNum,
                  appnLsLimResource,
                  appnLsActOnDemand,
-
                  appnLsMigration,
                  appnLsPartnerNodeId,
                  appnLsCpCpSessionSupport,
@@ -5118,10 +5817,13 @@ appnLinkConfGroup  OBJECT-GROUP
                  appnLsStatusRemoteAddr,
                  appnLsCounterDisconTime
                  }
-        STATUS  current
+        STATUS  deprecated
         DESCRIPTION
             "A collection of objects providing the instrumentation of
-            APPN link information."
+            APPN link information.
+
+            This RFC 2155-level group was deprecated when the
+            appnLsMltgMember object was added."
 
         ::= { appnGroups 3 }
 
@@ -5144,10 +5846,13 @@ appnLocalTgConfGroup  OBJECT-GROUP
                  appnLocalTgHprSup,
                  appnLocalTgIntersubnet
                  }
-        STATUS  current
+        STATUS  deprecated
         DESCRIPTION
             "A collection of objects providing the instrumentation of
-            APPN local TG information."
+            APPN local TG information.
+
+            This RFC 2155-level group was deprecated when the
+            appnLocalTgMltgLinkType object was added."
 
         ::= { appnGroups 4 }
 
@@ -5158,60 +5863,15 @@ appnDirTableConfGroup  OBJECT-GROUP
                  appnDirLuLocation,
                  appnDirType
                  }
-        STATUS  current
+        STATUS  deprecated
         DESCRIPTION
             "A collection of objects providing the instrumentation of the
-            APPN directory database."
+            APPN directory database.
+
+            This RFC 2155-level group was deprecated when the
+            appnDirApparentLuOwnerName object was added."
 
         ::= { appnGroups 5 }
-
-appnNnUniqueConfGroup  OBJECT-GROUP
-        OBJECTS  {
-                 appnNodeNnCentralDirectory,
-                 appnNodeNnTreeCache,
-                 appnNodeNnRouteAddResist,
-                 appnNodeNnIsr,
-
-                 appnNodeNnFrsn,
-                 appnNodeNnPeriBorderSup,
-                 appnNodeNnInterchangeSup,
-                 appnNodeNnExteBorderSup,
-                 appnNodeNnSafeStoreFreq,
-                 appnNodeNnRsn,
-                 appnNodeNnCongested,
-                 appnNodeNnIsrDepleted,
-                 appnNodeNnQuiescing,
-                 appnNodeNnGateway
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnNnUniqueConfGroup is mandatory only for network
-            nodes."
-
-        ::= { appnGroups 6 }
-
-appnEnUniqueConfGroup  OBJECT-GROUP
-        OBJECTS  {
-                 appnNodeEnModeCosMap,
-                 appnNodeEnNnServer,
-                 appnNodeEnLuSearch
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnEnUniqueConfGroup is mandatory only for end nodes."
-
-        ::= { appnGroups 7 }
-
-appnVrnConfGroup       OBJECT-GROUP
-        OBJECTS  {
-                 appnVrnPortName
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnVrnConfGroup is mandatory only for APPN network
-            nodes and end nodes."
-
-        ::= { appnGroups 8 }
 
 appnNnTopoConfGroup    OBJECT-GROUP
         OBJECTS  {
@@ -5220,7 +5880,6 @@ appnNnTopoConfGroup    OBJECT-GROUP
                  appnNnTopoNodePurges,
                  appnNnTopoTgPurges,
                  appnNnTopoTotalTduWars,
-
                  appnNnNodeFREntryTimeLeft,
                  appnNnNodeFRType,
                  appnNnNodeFRRsn,
@@ -5258,10 +5917,14 @@ appnNnTopoConfGroup    OBJECT-GROUP
                  appnNnTgFRTypeIndicator,
                  appnNnTgFRIntersubnet
                  }
-        STATUS  current
+        STATUS  deprecated
         DESCRIPTION
             "The appnNnTopoConfGroup is mandatory only for network
-            nodes."
+            nodes.
+
+            This RFC 2155-level group was deprecated when the
+            appnNnNodeFRBranchAwareness, appnNnTgFRMltgLinkType, and
+            appnNnFRBranchTg objects were added."
 
         ::= { appnGroups 9 }
 
@@ -5269,7 +5932,6 @@ appnLocalEnTopoConfGroup   OBJECT-GROUP
         OBJECTS  {
                  appnLocalEnTgEntryTimeLeft,
                  appnLocalEnTgDestVirtual,
-
                  appnLocalEnTgDlcData,
                  appnLocalEnTgOperational,
                  appnLocalEnTgCpCpSession,
@@ -5282,205 +5944,16 @@ appnLocalEnTopoConfGroup   OBJECT-GROUP
                  appnLocalEnTgUsr2,
                  appnLocalEnTgUsr3
                  }
-        STATUS  current
+        STATUS  deprecated
         DESCRIPTION
             "The appnLocalEnTopoConfGroup is mandatory only for network
-            nodes."
+            nodes.
+
+            This RFC 2155-level group was deprecated when the
+            appnLocalEnTgMltgLinkType object was added."
+
 
         ::= { appnGroups 10 }
 
-appnLocalDirPerfConfGroup  OBJECT-GROUP
-        OBJECTS  {
-                 appnDirMaxCaches,
-                 appnDirCurCaches,
-                 appnDirCurHomeEntries,
-                 appnDirRegEntries,
-                 appnDirInLocates,
-                 appnDirInBcastLocates,
-                 appnDirOutLocates,
-                 appnDirOutBcastLocates,
-                 appnDirNotFoundLocates,
-                 appnDirNotFoundBcastLocates,
-                 appnDirLocateOutstands
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnLocalDirPerfConfGroup is mandatory only for APPN
-            network nodes and end nodes."
-
-        ::= { appnGroups 11 }
-
-appnCosConfGroup          OBJECT-GROUP
-        OBJECTS  {
-                 appnCosModeCosName,
-                 appnCosTransPriority,
-                 appnCosNodeRowWgt,
-                 appnCosNodeRowResistMin,
-                 appnCosNodeRowResistMax,
-                 appnCosNodeRowMinCongestAllow,
-
-                 appnCosNodeRowMaxCongestAllow,
-                 appnCosTgRowWgt,
-                 appnCosTgRowEffCapMin,
-                 appnCosTgRowEffCapMax,
-                 appnCosTgRowConnCostMin,
-                 appnCosTgRowConnCostMax,
-                 appnCosTgRowByteCostMin,
-                 appnCosTgRowByteCostMax,
-                 appnCosTgRowSecurityMin,
-                 appnCosTgRowSecurityMax,
-                 appnCosTgRowDelayMin,
-                 appnCosTgRowDelayMax,
-                 appnCosTgRowUsr1Min,
-                 appnCosTgRowUsr1Max,
-                 appnCosTgRowUsr2Min,
-                 appnCosTgRowUsr2Max,
-                 appnCosTgRowUsr3Min,
-                 appnCosTgRowUsr3Max
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnCosConfGroup is mandatory only for APPN network
-            nodes and end nodes."
-
-        ::= { appnGroups 12 }
-
-appnIntSessConfGroup    OBJECT-GROUP
-        OBJECTS  {
-                 appnIsInGlobeCtrAdminStatus,
-                 appnIsInGlobeCtrOperStatus,
-                 appnIsInGlobeCtrStatusTime,
-                 appnIsInGlobeRscv,
-                 appnIsInGlobeRscvTime,
-                 appnIsInGlobeActSess,
-                 appnIsInSessState,
-                 appnIsInPriLuName,
-                 appnIsInSecLuName,
-                 appnIsInModeName,
-                 appnIsInCosName,
-                 appnIsInTransPriority,
-                 appnIsInSessType,
-                 appnIsInSessUpTime,
-                 appnIsInCtrUpTime,
-                 appnIsInP2SFmdPius,
-                 appnIsInS2PFmdPius,
-                 appnIsInP2SNonFmdPius,
-                 appnIsInS2PNonFmdPius,
-                 appnIsInP2SFmdBytes,
-
-                 appnIsInS2PFmdBytes,
-                 appnIsInP2SNonFmdBytes,
-                 appnIsInS2PNonFmdBytes,
-                 appnIsInPsAdjCpName,
-                 appnIsInPsAdjTgNum,
-                 appnIsInPsSendMaxBtuSize,
-                 appnIsInPsSendPacingType,
-                 appnIsInPsSendRpc,
-                 appnIsInPsSendNxWndwSize,
-                 appnIsInPsRecvPacingType,
-                 appnIsInPsRecvRpc,
-                 appnIsInPsRecvNxWndwSize,
-                 appnIsInSsAdjCpName,
-                 appnIsInSsAdjTgNum,
-                 appnIsInSsSendMaxBtuSize,
-                 appnIsInSsSendPacingType,
-                 appnIsInSsSendRpc,
-                 appnIsInSsSendNxWndwSize,
-                 appnIsInSsRecvPacingType,
-                 appnIsInSsRecvRpc,
-                 appnIsInSsRecvNxWndwSize,
-                 appnIsInRouteInfo
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnIntSessConfGroup is mandatory only for network
-            nodes."
-
-        ::= { appnGroups 13 }
-
-appnHprBaseConfGroup    OBJECT-GROUP
-        OBJECTS  {
-                 appnNodeHprIntRteSetups,
-                 appnNodeHprIntRteRejects,
-                 appnLsErrRecoSup,
-                 appnLsForAnrLabel,
-                 appnLsRevAnrLabel
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnHprBaseConfGroup is mandatory only for nodes that
-            implement the HPR base (APPN option set 1400)."
-
-        ::= { appnGroups 14 }
-
-appnHprRtpConfGroup    OBJECT-GROUP
-        OBJECTS  {
-                 appnNodeMaxSessPerRtpConn,
-
-                 appnNodeHprOrgRteSetups,
-                 appnNodeHprOrgRteRejects,
-                 appnNodeHprEndRteSetups,
-                 appnNodeHprEndRteRejects,
-                 appnLsBfNceId
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnHprRtpConfGroup is mandatory only for nodes that
-            implement the HPR RTP tower (APPN option set 1401)."
-
-        ::= { appnGroups 15 }
-
-appnHprCtrlFlowsRtpConfGroup    OBJECT-GROUP
-        OBJECTS  {
-                 appnLsCpCpNceId,
-                 appnLsRouteNceId
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnHprCtrlFlowsRtpConfGroup is mandatory only for nodes
-            that implement the HPR Control Flows over RTP tower (APPN
-            option set 1402)."
-
-        ::= { appnGroups 16 }
-
-appnHprBfConfGroup    OBJECT-GROUP
-        OBJECTS  {
-                 appnIsInGlobeHprBfActSess,
-                 appnIsInRtpNceId,
-                 appnIsInRtpTcid,
-                 appnIsRtpSessions
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnHprBfConfGroup is mandatory only for nodes that
-            implement the APPN/HPR boundary function."
-
-        ::= { appnGroups 17 }
-
-appnTrapConfGroup    OBJECT-GROUP
-        OBJECTS  {
-                 alertIdNumber,
-                 affectedObject
-                 }
-        STATUS  current
-        DESCRIPTION
-            "The appnTrapConfGroup is optional for all APPN nodes.  Nodes
-
-            implementing this group shall also implement the
-            appnTrapNotifGroup."
-
-        ::= { appnGroups 18 }
-
-appnTrapNotifGroup    NOTIFICATION-GROUP
-        NOTIFICATIONS {
-                      alertTrap
-                      }
-        STATUS  current
-        DESCRIPTION
-            "The appnTrapNotifGroup is optional for all APPN nodes.
-            Nodes implementing this group shall also implement the
-            appnTrapConfGroup."
-
-        ::= { appnGroups 19 }
 
 END

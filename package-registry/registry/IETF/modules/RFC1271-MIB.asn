@@ -28,7 +28,6 @@ RFC1271-MIB DEFINITIONS ::= BEGIN
     -- In some cases the agent itself will be the owner of
     -- an entry.  In these cases, this string shall be set
     -- to a string starting with 'monitor'.
-
     --
     -- SNMP access control is articulated entirely in terms of
     -- the contents of MIB views; access to a particular SNMP
@@ -77,7 +76,6 @@ RFC1271-MIB DEFINITIONS ::= BEGIN
     -- underCreation(3).
     --
     -- Entries shall exist in the underCreation(3) state until
-
     -- the management station is finished configuring the
     -- entry and sets this object to valid(1) or aborts,
     -- setting this object to invalid(4).  If the agent
@@ -125,7 +123,6 @@ etherStatsTable OBJECT-TYPE
     DESCRIPTION
         "A list of Ethernet statistics entries."
     ::= { statistics 1 }
-
 etherStatsEntry OBJECT-TYPE
     SYNTAX EtherStatsEntry
     ACCESS not-accessible
@@ -174,7 +171,6 @@ etherStatsDataSource OBJECT-TYPE
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
-
         "This object identifies the source of the data that
         this etherStats entry is configured to analyze.  This
         source can be any ethernet interface on this device.
@@ -223,7 +219,6 @@ etherStatsPkts OBJECT-TYPE
         "The total number of packets (including error packets)
         received."
     ::= { etherStatsEntry 5 }
-
 etherStatsBroadcastPkts OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -272,7 +267,6 @@ etherStatsOversizePkts OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
     STATUS mandatory
-
     DESCRIPTION
         "The total number of packets received that were
         longer than 1518 octets (excluding framing bits,
@@ -321,7 +315,6 @@ etherStatsPkts64Octets OBJECT-TYPE
         "The total number of packets (including error
         packets) received that were 64 octets in length
         (excluding framing bits but including FCS octets)."
-
     ::= { etherStatsEntry 14 }
 
 etherStatsPkts65to127Octets OBJECT-TYPE
@@ -367,7 +360,6 @@ etherStatsPkts512to1023Octets OBJECT-TYPE
         512 and 1023 octets in length inclusive
         (excluding framing bits but including FCS octets)."
     ::= { etherStatsEntry 18 }
-
 etherStatsPkts1024to1518Octets OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -416,7 +408,6 @@ etherStatsStatus OBJECT-TYPE
 -- start the first sample of the history at a time such that
 -- when the next hour of the day begins, a sample is
 -- started at that instant.  This tends to make more
-
 -- user-friendly reports, and enables comparison of reports
 -- from different probes that have relatively accurate time
 -- of day.
@@ -465,7 +456,6 @@ historyControlIndex OBJECT-TYPE
         set of samples at a particular interval for an
         interface on the device."
     ::= { historyControlEntry 1 }
-
 historyControlDataSource OBJECT-TYPE
     SYNTAX OBJECT IDENTIFIER
     ACCESS read-write
@@ -514,7 +504,6 @@ historyControlBucketsGranted OBJECT-TYPE
     DESCRIPTION
         "The number of discrete sampling intervals
         over which data shall be saved in the part of
-
         the media-specific table associated with this
         historyControl entry.
 
@@ -563,7 +552,6 @@ historyControlInterval OBJECT-TYPE
         media-specific table associated with this
         historyControl entry.  This interval can
         be set to any number of seconds between 1 and
-
         3600 (1 hour).
 
         Because the counters in a bucket may overflow at their
@@ -612,7 +600,6 @@ historyControlStatus OBJECT-TYPE
 
 etherHistoryTable OBJECT-TYPE
     SYNTAX SEQUENCE OF EtherHistoryEntry
-
     ACCESS not-accessible
     STATUS mandatory
     DESCRIPTION
@@ -660,7 +647,6 @@ etherHistoryIndex OBJECT-TYPE
         index is the same history as identified
         by the same value of historyControlIndex."
     ::= { etherHistoryEntry 1 }
-
 etherHistorySampleIndex OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
@@ -709,7 +695,6 @@ etherHistoryOctets OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The total number of octets of data (including
-
         those in bad packets) received on the
         network (excluding framing bits but including
         FCS octets)."
@@ -757,7 +742,6 @@ etherHistoryCRCAlignErrors OBJECT-TYPE
         integral number of octets in length or had a
         bad Frame Check Sequence (FCS)."
     ::= { etherHistoryEntry 9 }
-
 etherHistoryUndersizePkts OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -804,7 +788,6 @@ etherHistoryJabbers OBJECT-TYPE
         and were not an integral number of octets in
         length or had a bad Frame Check Sequence (FCS)."
     ::= { etherHistoryEntry 13 }
-
 etherHistoryCollisions OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -853,7 +836,6 @@ etherHistoryUtilization OBJECT-TYPE
 -- a delta sample twice per period, each time comparing the
 -- sum of the latest two samples to the threshold.  This
 -- allows the detection of threshold crossings
-
 -- that span the sampling boundary.  Note that this does not
 -- require any special configuration of the threshold value.
 -- It is suggested that probes implement this more precise
@@ -902,7 +884,6 @@ alarmIndex OBJECT-TYPE
         diagnostic sample at a particular interval
         for an object on the device."
     ::= { alarmEntry 1 }
-
 alarmInterval OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-write
@@ -951,7 +932,6 @@ alarmVariable OBJECT-TYPE
         This object may not be modified if the associated
         alarmStatus object is equal to valid(1)."
     ::= { alarmEntry 3 }
-
 alarmSampleType OBJECT-TYPE
     SYNTAX INTEGER {
         absoluteValue(1),
@@ -1000,7 +980,6 @@ alarmStartupAlarm OBJECT-TYPE
         risingThreshold and alarmStartupAlarm is equal to
         risingAlarm(1) or risingOrFallingAlarm(3), then a
         single rising alarm will be generated.  If the first
-
         sample after this entry becomes valid is less than
         or equal to the fallingThreshold and
         alarmStartupAlarm is equal to fallingAlarm(2) or
@@ -1049,7 +1028,6 @@ alarmFallingThreshold OBJECT-TYPE
         A single event will also be generated if the first
         sample after this entry becomes valid is less than or
         equal to this threshold and the associated
-
         alarmStartupAlarm is equal to fallingAlarm(2) or
         risingOrFallingAlarm(3).
 
@@ -1098,7 +1076,6 @@ alarmFallingEventIndex OBJECT-TYPE
 
         This object may not be modified if the associated
         alarmStatus object is equal to valid(1)."
-
     ::= { alarmEntry 10 }
 
 alarmOwner OBJECT-TYPE
@@ -1147,7 +1124,6 @@ alarmStatus OBJECT-TYPE
 -- indexed using hostTimeCreationOrder rather than hostAddress.
 -- The hostTimeCreationOrder is an integer which reflects
 -- the relative order in which a particular entry was
-
 -- discovered and thus inserted into the table.  As this
 -- order, and thus index, is among those entries currently
 -- in the table, the index for a particular entry may change
@@ -1195,7 +1171,6 @@ hostControlTable OBJECT-TYPE
     DESCRIPTION
         "A list of host table control entries."
     ::= { hosts 1 }
-
 hostControlEntry OBJECT-TYPE
     SYNTAX HostControlEntry
     ACCESS not-accessible
@@ -1244,7 +1219,6 @@ hostControlDataSource OBJECT-TYPE
         this object would be set to ifIndex.1.
 
         The statistics in this group reflect all packets
-
         on the local network segment attached to the
         identified interface.
 
@@ -1293,7 +1267,6 @@ hostControlStatus OBJECT-TYPE
         hostTimeTable, and the hostTopNTable shall be
         deleted by the agent."
     ::= { hostControlEntry 6 }
-
 hostTable OBJECT-TYPE
     SYNTAX SEQUENCE OF HostEntry
     ACCESS not-accessible
@@ -1342,7 +1315,6 @@ hostCreationOrder OBJECT-TYPE
         "An index that defines the relative ordering of
         the creation time of hosts captured for a
         particular hostControlEntry.  This index shall
-
         be between 1 and N, where N is the value of
         the associated hostControlTableSize.  The ordering
         of the indexes is based on the order of each entry's
@@ -1391,7 +1363,6 @@ hostOutPkts OBJECT-TYPE
     DESCRIPTION
         "The number of packets including errors transmitted
         by this address since it was added to the hostTable."
-
     ::= { hostEntry 5 }
 
 hostInOctets OBJECT-TYPE
@@ -1440,7 +1411,6 @@ hostOutMulticastPkts OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "The number of good packets transmitted by this
         address that were directed to a multicast address
         since this host was added to the hostTable.
@@ -1489,7 +1459,6 @@ hostTimeAddress OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "The physical address of this host."
     ::= { hostTimeEntry 1 }
 
@@ -1535,7 +1504,6 @@ hostTimeIndex OBJECT-TYPE
         index is associated with the hostControlEntry
         as identified by the same value of hostControlIndex."
     ::= { hostTimeEntry 3 }
-
 hostTimeInPkts OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
@@ -1584,7 +1552,6 @@ hostTimeOutErrors OBJECT-TYPE
     DESCRIPTION
         "The number of error packets transmitted by this
         address since this host was added to the
-
         hostTimeTable."
     ::= { hostTimeEntry 8 }
 
@@ -1633,7 +1600,6 @@ hostTimeOutMulticastPkts OBJECT-TYPE
 -- times of the sampling.  When the report is prepared,
 -- entries are created in the hostTopNTable associated with
 -- the relevant hostTopNControlEntry.  These entries are
-
 -- static for each report after it has been prepared.
 
 hostTopNControlTable OBJECT-TYPE
@@ -1682,7 +1648,6 @@ hostTopNControlIndex OBJECT-TYPE
 hostTopNHostIndex OBJECT-TYPE
     SYNTAX INTEGER (1..65535)
     ACCESS read-write
-
     STATUS mandatory
     DESCRIPTION
         "The host table for which a top N report will be
@@ -1731,7 +1696,6 @@ hostTopNTimeRemaining OBJECT-TYPE
         When this object is set to a non-zero value, any
         associated hostTopNEntries shall be made
         inaccessible by the monitor.  While the value of this
-
         object is non-zero, it decrements by one per second
         until it reaches zero.  During this time, all
         associated hostTopNEntries shall remain
@@ -1778,7 +1742,6 @@ hostTopNRequestedSize OBJECT-TYPE
         implementation and available resources."
     DEFVAL { 10 }
     ::= { hostTopNControlEntry 6 }
-
 hostTopNGrantedSize OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
@@ -1826,7 +1789,6 @@ hostTopNStatus OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The status of this hostTopNControl entry.
-
         If this object is not equal to valid(1), all
         associated hostTopNEntries shall be deleted by
         the agent."
@@ -1875,7 +1837,6 @@ hostTopNIndex OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "An index that uniquely identifies an entry in
-
         the hostTopN table among those in the same report.
         This index is between 1 and N, where N is the
         number of entries in this table.  Increasing values
@@ -1924,7 +1885,6 @@ hostTopNRate OBJECT-TYPE
 matrixControlTable OBJECT-TYPE
     SYNTAX SEQUENCE OF MatrixControlEntry
     ACCESS not-accessible
-
     STATUS mandatory
     DESCRIPTION
         "A list of information entries for the
@@ -1973,7 +1933,6 @@ matrixControlDataSource OBJECT-TYPE
         This source can be any interface on this device.  In
         order to identify a particular interface, this object
         shall identify the instance of the ifIndex object,
-
         defined in [4,6], for the desired interface.  For
         example, if an entry were to receive data from
         interface #1, this object would be set to ifIndex.1.
@@ -2022,7 +1981,6 @@ matrixControlOwner OBJECT-TYPE
 matrixControlStatus OBJECT-TYPE
     SYNTAX EntryStatus
     ACCESS read-write
-
     STATUS mandatory
     DESCRIPTION
         "The status of this matrixControl entry.
@@ -2068,7 +2026,6 @@ matrixSDSourceAddress OBJECT-TYPE
     DESCRIPTION
         "The source physical address."
     ::= { matrixSDEntry 1 }
-
 matrixSDDestAddress OBJECT-TYPE
     SYNTAX OCTET STRING
     ACCESS read-only
@@ -2117,7 +2074,6 @@ matrixSDErrors OBJECT-TYPE
     DESCRIPTION
         "The number of error packets transmitted from
         the source address to the destination address."
-
     ::= { matrixSDEntry 6 }
 
 
@@ -2166,7 +2122,6 @@ matrixDSDestAddress OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The destination physical address."
-
     ::= { matrixDSEntry 2 }
 
 matrixDSIndex OBJECT-TYPE
@@ -2215,7 +2170,6 @@ matrixDSErrors OBJECT-TYPE
 -- The Filter Group
 
 -- Implementation of the Filter group is optional.
-
 --
 -- The Filter group allows packets to be captured with an
 -- arbitrary filter expression.  A logical data and
@@ -2264,7 +2218,6 @@ FilterEntry ::= SEQUENCE {
     filterPktStatusNotMask      INTEGER,
     filterOwner                 OwnerString,
     filterStatus                INTEGER
-
 }
 
 filterIndex OBJECT-TYPE
@@ -2313,7 +2266,6 @@ filterPktData OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The data that is to be matched with the input packet.
-
         For each packet received, this filter and the
         accompanying filterPktDataMask and
         filterPktDataNotMask will be adjusted for the
@@ -2361,7 +2313,6 @@ filterPktDataMask OBJECT-TYPE
         is longer than this mask, this mask is conceptually
         extended with '1' bits until it reaches the
         length of the filterPktData object.
-
         This object may not be modified if the associated
         filterStatus object is equal to valid(1)."
     ::= { filterEntry 5 }
@@ -2410,7 +2361,6 @@ filterPktStatus OBJECT-TYPE
             bit set to zero, if the bit from the packet
             status is not equal to the corresponding bit
             from the filterPktStatus, then the packet will
-
             fail this status match.
 
         (2) If for every relevant bit from the packet status
@@ -2459,7 +2409,6 @@ filterPktStatus OBJECT-TYPE
 filterPktStatusMask OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-write
-
     STATUS mandatory
     DESCRIPTION
         "The mask that is applied to the status match process.
@@ -2508,7 +2457,6 @@ filterPktStatusNotMask OBJECT-TYPE
 
 filterOwner OBJECT-TYPE
     SYNTAX OwnerString
-
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
@@ -2556,7 +2504,6 @@ ChannelEntry ::= SEQUENCE {
     channelOwner                 OwnerString,
     channelStatus                INTEGER
 }
-
 channelIndex OBJECT-TYPE
     SYNTAX INTEGER (1..65535)
     ACCESS read-only
@@ -2605,7 +2552,6 @@ channelAcceptType OBJECT-TYPE
         be accepted to this channel only if they fail either
         the packet data match or the packet status match of
         each of the associated filters.
-
         This object may not be modified if the associated
         channelStatus object is equal to valid(1)."
     ::= { channelEntry 3 }
@@ -2654,7 +2600,6 @@ channelTurnOffEventIndex OBJECT-TYPE
         "The value of this object identifies the event
         that is configured to turn the associated
         channelDataControl from on to off when the event is
-
         generated.  The event identified by a particular value
         of this object is the same event as identified by the
         same value of the eventIndex object.  If there is no
@@ -2703,7 +2648,6 @@ channelEventStatus OBJECT-TYPE
         the flow of those events is often needed.  When
         this object is equal to eventReady(1), a single
         event may be generated, after which this object
-
         will be set by the probe to eventFired(2).  While
         in the eventFired(2) state, no events will be
         generated until the object is modified to
@@ -2752,7 +2696,6 @@ channelStatus OBJECT-TYPE
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
-
         "The status of this channel entry."
     ::= { channelEntry 12 }
 
@@ -2801,7 +2744,6 @@ BufferControlEntry ::= SEQUENCE {
     bufferControlMaxOctetsRequested   INTEGER,
     bufferControlMaxOctetsGranted     INTEGER,
     bufferControlCapturedPackets      INTEGER,
-
     bufferControlTurnOnTime           TimeTicks,
     bufferControlOwner                OwnerString,
     bufferControlStatus               INTEGER
@@ -2850,7 +2792,6 @@ bufferControlFullStatus OBJECT-TYPE
         full(2) and the associated bufferControlFullAction
         object is wrapWhenFull, the buffer is accepting new
         packets by deleting enough of the oldest packets
-
         to make room for new ones as they arrive.  Otherwise,
         if the status is full(2) and the
         bufferControlFullAction object is lockWhenFull,
@@ -2899,7 +2840,6 @@ bufferControlCaptureSliceSize OBJECT-TYPE
         bufferControlStatus object is equal to valid(1)."
     DEFVAL { 100 }
     ::= { bufferControlEntry 5 }
-
 bufferControlDownloadSliceSize OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-write
@@ -2948,7 +2888,6 @@ bufferControlMaxOctetsRequested OBJECT-TYPE
     DESCRIPTION
         "The requested maximum number of octets to be
         saved in this captureBuffer, including any
-
         implementation-specific overhead. If this variable
         is set to -1, the capture buffer will save as many
         octets as is possible.
@@ -2997,7 +2936,6 @@ bufferControlMaxOctetsGranted OBJECT-TYPE
         When the value of this object changes to a value less
         than the current value, entries are deleted from
         the captureBufferTable associated with this
-
         bufferControlEntry.  Enough of the
         oldest of these captureBufferEntries shall be
         deleted by the agent so that the number of octets
@@ -3046,7 +2984,6 @@ bufferControlStatus OBJECT-TYPE
 captureBufferTable OBJECT-TYPE
     SYNTAX SEQUENCE OF CaptureBufferEntry
     ACCESS not-accessible
-
     STATUS mandatory
     DESCRIPTION
         "A list of packets captured off of a channel."
@@ -3095,7 +3032,6 @@ captureBufferIndex OBJECT-TYPE
 captureBufferPacketID OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "An index that describes the order of packets
@@ -3144,7 +3080,6 @@ captureBufferPacketTime OBJECT-TYPE
         this capture buffer was first turned on when this
         packet was captured."
     ::= { captureBufferEntry 6 }
-
 captureBufferPacketStatus OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
@@ -3193,7 +3128,6 @@ captureBufferPacketStatus OBJECT-TYPE
 -- be turned on or off by the firing of an event.
 --
 -- Each eventEntry may optionally specify that a log entry
-
 -- be created on its behalf whenever the event occurs.
 -- Each entry may also specify that notification should
 -- occur by way of SNMP trap messages.  In this case, the
@@ -3242,7 +3176,6 @@ eventIndex OBJECT-TYPE
         "An index that uniquely identifies an entry in the
         event table.  Each such entry defines one event that
         is to be generated when the appropriate conditions
-
         occur."
     ::= { eventEntry 1 }
 
@@ -3291,7 +3224,6 @@ eventLastTimeSent OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The value of sysUpTime at the time this event
-
         entry last generated an event.  If this entry has
         not generated any events, this value will be
         zero."
@@ -3340,7 +3272,6 @@ logEntry OBJECT-TYPE
         "A set of data describing an event that has been
         logged."
     INDEX { logEventIndex, logIndex }
-
     ::= { logTable 1 }
 
 LogEntry ::= SEQUENCE {
@@ -3388,7 +3319,6 @@ logTime OBJECT-TYPE
         "The value of sysUpTime when this log entry was
         created."
     ::= { logEntry 3 }
-
 logDescription OBJECT-TYPE
     SYNTAX DisplayString (SIZE (0..255))
     ACCESS read-only

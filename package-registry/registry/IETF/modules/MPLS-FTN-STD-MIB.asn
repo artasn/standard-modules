@@ -19,7 +19,6 @@ IMPORTS
        FROM INET-ADDRESS-MIB                             -- [RFC3291]
    mplsStdMIB
        FROM MPLS-TC-STD-MIB                              -- [RFC3811]
-
    ;
 
 mplsFTNStdMIB MODULE-IDENTITY
@@ -68,7 +67,6 @@ mplsFTNStdMIB MODULE-IDENTITY
 
    DESCRIPTION
        "Initial version issued as part of RFC 3814."
-
     ::= { mplsStdMIB 8 }
 
 -- TEXTUAL-CONVENTIONs used in this MIB.
@@ -117,7 +115,6 @@ mplsFTNIndexNext OBJECT-TYPE
         a value of 0.
 
         If a non-zero value is returned the Network Management
-
         Application must determine whether the value is indeed
         still unused since two Network Management Applications
         may attempt to create a row simultaneously and use the
@@ -166,7 +163,6 @@ mplsFTNTable  OBJECT-TYPE
         This table supports 6-tuple matching rules based on one
         or more of source address range, destination address
         range, source port range, destination port range, IPv4
-
         Protocol field or IPv6 next-header field and the
         DiffServ Code Point (DSCP) to be specified.
 
@@ -215,7 +211,6 @@ MplsFTNEntry  ::=  SEQUENCE {
       mplsFTNAddrType            InetAddressType,
       mplsFTNSourceAddrMin       InetAddress,
       mplsFTNSourceAddrMax       InetAddress,
-
       mplsFTNDestAddrMin         InetAddress,
       mplsFTNDestAddrMax         InetAddress,
       mplsFTNSourcePortMin       InetPortNumber,
@@ -264,7 +259,6 @@ mplsFTNDescr   OBJECT-TYPE
    SYNTAX              SnmpAdminString
    MAX-ACCESS          read-create
    STATUS              current
-
    DESCRIPTION
        "The description of this FTN entry. Since the index for
         this table has no particular significance or meaning,
@@ -313,7 +307,6 @@ mplsFTNAddrType OBJECT-TYPE
         When both these bit positions of mplsFTNMask are set to
         zero the value of mplsFTNAddrType SHOULD be set to
         unknown(0) and the corresponding source and destination
-
         address objects SHOULD be set to zero-length strings."
    ::= { mplsFTNEntry 5 }
 
@@ -362,7 +355,6 @@ mplsFTNSourcePortMin OBJECT-TYPE
    MAX-ACCESS         read-create
    STATUS             current
    DESCRIPTION
-
        "The lower end of the source port range."
    DEFVAL { 0 }
    ::= { mplsFTNEntry 10 }
@@ -411,7 +403,6 @@ mplsFTNDscp OBJECT-TYPE
    SYNTAX             Dscp
    MAX-ACCESS         read-create
    STATUS             current
-
    DESCRIPTION
        "The contents of the DSCP field."
    REFERENCE
@@ -459,7 +450,6 @@ mplsFTNActionPointer OBJECT-TYPE
         is populated with a valid pointer consistent with the
         value of mplsFTNActionType as explained above."
    ::= { mplsFTNEntry 17 }
-
 mplsFTNStorageType OBJECT-TYPE
    SYNTAX             StorageType
    MAX-ACCESS         read-create
@@ -508,7 +498,6 @@ mplsFTNMapTable OBJECT-TYPE
         - mplsFTNMapIndex indicates the interface to which the
           rule is being applied.  A value of 0 represents the
           application of the rule to all interfaces.
-
         - mplsFTNMapPrevIndex specifies the rule on the
           interface prior to the one being applied.  A value of
           0 specifies that the rule is being inserted at the
@@ -556,7 +545,6 @@ mplsFTNMapTable OBJECT-TYPE
 
           1.mplsFTNMapRowStatus.ifIndexNext.0.k, where
             ifIndexNext is the index of the next interface in
-
             ifTable to which an FTN entry has been applied, in
             which case k is the index of the first FTN entry
             applied to the interface with index ifIndexNext;
@@ -605,7 +593,6 @@ mplsFTNMapEntry OBJECT-TYPE
    ::=  { mplsFTNMapTable 1 }
 
 MplsFTNMapEntry  ::=  SEQUENCE {
-
       mplsFTNMapIndex       InterfaceIndexOrZero,
       mplsFTNMapPrevIndex    MplsFTNEntryIndexOrZero,
       mplsFTNMapCurrIndex    MplsFTNEntryIndex,
@@ -654,7 +641,6 @@ mplsFTNMapRowStatus OBJECT-TYPE
                           }
    MAX-ACCESS          read-create
    STATUS              current
-
    DESCRIPTION
        "Used for controlling the creation and deletion of this
         row.
@@ -702,7 +688,6 @@ mplsFTNPerfEntry OBJECT-TYPE
         interface."
    INDEX  { mplsFTNPerfIndex, mplsFTNPerfCurrIndex }
    ::=  { mplsFTNPerfTable 1 }
-
 MplsFTNPerfEntry  ::=  SEQUENCE {
       mplsFTNPerfIndex                     InterfaceIndexOrZero,
       mplsFTNPerfCurrIndex                 MplsFTNEntryIndex,
@@ -751,7 +736,6 @@ mplsFTNPerfMatchedOctets OBJECT-TYPE
    DESCRIPTION
        "Number of octets that matched the specified FTN entry
         if it is applied/mapped to the specified interface.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, and at
         other times as indicated by the value of
@@ -800,7 +784,6 @@ mplsFTNModuleFullCompliance MODULE-COMPLIANCE
       mplsFTNRuleGroup,
       mplsFTNMapGroup,
       mplsFTNPerfGroup
-
    }
 
    OBJECT mplsFTNAddrType
@@ -849,7 +832,6 @@ mplsFTNModuleReadOnlyCompliance MODULE-COMPLIANCE
    STATUS current
    DESCRIPTION
        "Compliance requirement for implementations that only
-
         provide read-only support for MPLS-FTN-STD-MIB. Such
         devices can then be monitored but cannot be configured
         using this MIB module."
@@ -898,7 +880,6 @@ mplsFTNModuleReadOnlyCompliance MODULE-COMPLIANCE
         required to support IPv4 and IPv6 addresses."
 
    OBJECT mplsFTNSourceAddrMin
-
    SYNTAX       InetAddress (SIZE (4 | 20))
    MIN-ACCESS   read-only
    DESCRIPTION
@@ -947,7 +928,6 @@ mplsFTNModuleReadOnlyCompliance MODULE-COMPLIANCE
        "Write access is not required."
 
    OBJECT mplsFTNProtocol
-
    MIN-ACCESS   read-only
    DESCRIPTION
        "Write access is not required."
@@ -996,7 +976,6 @@ mplsFTNRuleGroup OBJECT-GROUP
          mplsFTNAddrType,
          mplsFTNSourceAddrMin,
          mplsFTNSourceAddrMax,
-
          mplsFTNDestAddrMin,
          mplsFTNDestAddrMax,
          mplsFTNSourcePortMin,

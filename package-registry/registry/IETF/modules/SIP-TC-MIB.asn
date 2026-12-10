@@ -42,7 +42,6 @@ sipTC MODULE-IDENTITY
 
         Copyright (C) The IETF Trust (2007).  This version of
         this MIB module is part of RFC 4780; see the RFC itself for
-
         full legal notices."
     REVISION     "200704200000Z"
     DESCRIPTION
@@ -90,7 +89,6 @@ SipTCEntityRole ::= TEXTUAL-CONVENTION
 
         User Agent (UA): A logical entity that can act as both a user
         agent client and user agent server.
-
         User Agent Client (UAC): A logical entity that creates a new
         request, and then uses the client transaction state machinery
         to send it.  The role of UAC lasts only for the duration of
@@ -139,7 +137,6 @@ SipTCOptionTagHeaders ::= TEXTUAL-CONVENTION
     STATUS      current
     DESCRIPTION
        "This convention defines the header fields that use the option
-
         tags per Section 19.2 of RFC 3261.  These tags are used in
         Require (Section 20.32), Proxy-Require (Section 20.29),
         Supported (Section 20.37), and Unsupported (Section 20.40)

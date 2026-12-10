@@ -18,7 +18,6 @@ radiusAuthServMIB MODULE-IDENTITY
                 Redmond, WA  98052
                 US
                 Phone: +1 425 936 6605
-
                 EMail: bernarda@microsoft.com"
        DESCRIPTION
              "The MIB module for entities implementing the server
@@ -67,7 +66,6 @@ radiusAuthServUpTime OBJECT-TYPE
        SYNTAX      TimeTicks
        MAX-ACCESS  read-only
        STATUS      current
-
        DESCRIPTION
              "If the server has a persistent state (e.g., a
               process), this value will be the time elapsed (in
@@ -116,7 +114,6 @@ radiusAuthServTotalAccessRequests OBJECT-TYPE
         STATUS current
         DESCRIPTION
                "The number of packets received on the
-
                 authentication port."
         REFERENCE "RFC 2865 section 4.1"
         ::= { radiusAuthServ 5}
@@ -165,7 +162,6 @@ radiusAuthServTotalAccessRejects OBJECT-TYPE
 
 radiusAuthServTotalAccessChallenges OBJECT-TYPE
       SYNTAX Counter32
-
       UNITS "packets"
       MAX-ACCESS read-only
       STATUS current
@@ -214,7 +210,6 @@ radiusAuthServTotalPacketsDropped OBJECT-TYPE
 
 radiusAuthServTotalUnknownTypes OBJECT-TYPE
       SYNTAX Counter32
-
       UNITS "packets"
       MAX-ACCESS read-only
       STATUS current
@@ -263,7 +258,6 @@ RadiusAuthClientEntry ::= SEQUENCE {
 }
 
 radiusAuthClientIndex OBJECT-TYPE
-
        SYNTAX     Integer32 (1..2147483647)
        MAX-ACCESS not-accessible
        STATUS     deprecated
@@ -312,7 +306,6 @@ radiusAuthServAccessRequests OBJECT-TYPE
        STATUS deprecated
        DESCRIPTION
              "The number of packets received on the authentication
-
               port from this client."
        REFERENCE "RFC 2865 section 4.1"
        ::= { radiusAuthClientEntry  4 }
@@ -360,7 +353,6 @@ radiusAuthServAccessChallenges OBJECT-TYPE
               sent to this client."
        REFERENCE "RFC 2865 section 4.4"
        ::= { radiusAuthClientEntry  8 }
-
 radiusAuthServMalformedAccessRequests OBJECT-TYPE
        SYNTAX Counter32
        UNITS "packets"
@@ -409,7 +401,6 @@ radiusAuthServUnknownTypes OBJECT-TYPE
               were received from this client."
        REFERENCE "RFC 2865 section 4"
        ::= { radiusAuthClientEntry  12 }
-
 -- New MIB objects added in this revision
 
 radiusAuthClientExtTable OBJECT-TYPE
@@ -458,7 +449,6 @@ radiusAuthClientExtIndex OBJECT-TYPE
              "A number uniquely identifying each RADIUS
               authentication client with which this server
               communicates."
-
        ::= { radiusAuthClientExtEntry 1 }
 
 radiusAuthClientInetAddressType OBJECT-TYPE
@@ -507,7 +497,6 @@ radiusAuthServExtAccessRequests OBJECT-TYPE
        SYNTAX Counter32
        UNITS "packets"
        MAX-ACCESS read-only
-
        STATUS current
        DESCRIPTION
              "The number of packets received on the authentication
@@ -556,7 +545,6 @@ radiusAuthServExtAccessRejects OBJECT-TYPE
              "The number of RADIUS Access-Reject packets
               sent to this client.  This counter may experience a
               discontinuity when the RADIUS Server module within the
-
               managed entity is reinitialized, as indicated by the
               current value of radiusAuthServCounterDiscontinuity."
        REFERENCE "RFC 2865 section 4.3"
@@ -605,7 +593,6 @@ radiusAuthServExtBadAuthenticators OBJECT-TYPE
               module within the managed entity is reinitialized, as
               indicated by the current value of
               radiusAuthServCounterDiscontinuity."
-
        REFERENCE "RFC 2865 section 3"
        ::= { radiusAuthClientExtEntry  11 }
 
@@ -652,7 +639,6 @@ radiusAuthServCounterDiscontinuity OBJECT-TYPE
                 reinitialization of the RADIUS Server module
                 within the managed entity."
          ::= { radiusAuthClientExtEntry 14 }
-
 -- conformance information
 
 radiusAuthServMIBConformance  OBJECT IDENTIFIER
@@ -701,7 +687,6 @@ radiusAuthServMIBExtCompliance MODULE-COMPLIANCE
             DESCRIPTION  "The only SETable value is 'reset' (2)."
 
             OBJECT radiusAuthClientInetAddressType
-
             SYNTAX InetAddressType { ipv4(1), ipv6(2) }
             DESCRIPTION
               "An implementation is only required to support
@@ -750,7 +735,6 @@ radiusAuthServMIBGroup OBJECT-GROUP
             "The collection of objects providing management of
              a RADIUS Authentication Server."
       ::= { radiusAuthServMIBGroups 1 }
-
 radiusAuthServExtMIBGroup OBJECT-GROUP
       OBJECTS {radiusAuthServIdent,
                radiusAuthServUpTime,

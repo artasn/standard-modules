@@ -44,7 +44,6 @@ ipoaMIB MODULE-IDENTITY
          Bay Networks"
     DESCRIPTION
         "This module defines a portion of the management
-
         information base (MIB) for managing Classical IP and
         ARP over ATM entities."
     ::= { transmission 46 }
@@ -92,7 +91,6 @@ IpoaAtmAddr ::= TEXTUAL-CONVENTION
         - E.164, E.164 (16 octets)
         - E.164, NSAP (28 octets)
         - NSAP, NSAP (40 octets)
-
         Address lengths other than defined in this definition
         imply address types defined elsewhere.
         Note: The E.164 address is encoded in BCD format."
@@ -141,7 +139,6 @@ IpoaAtmConnKind ::= TEXTUAL-CONVENTION
 ipoaObjects        OBJECT IDENTIFIER ::= { ipoaMIB 1 }
 ipoaNotifications  OBJECT IDENTIFIER ::= { ipoaMIB 2 }
 ipoaConformance    OBJECT IDENTIFIER ::= { ipoaMIB 3 }
-
 -- MIB Objects
 
 ipoaLisTrapEnable  OBJECT-TYPE
@@ -189,7 +186,6 @@ ipoaLisEntry OBJECT-TYPE
         IP address to ATM interface.  The ipoaLisIfMappingTable
         provides the mappings between Logical IP Subnets and
         interfaces.
-
         The ipoaLisTable is indexed by ipoaLisSubnetAddr (IP
         subnet address).  An entry in the ipoaLisTable should
         exist for each ipAddrEntry that is associated with an
@@ -238,7 +234,6 @@ ipoaLisDefaultMtu OBJECT-TYPE
         object indicates the actual MTU in use for a
         particular VC."
     DEFVAL { 9180 }
-
     ::= { ipoaLisEntry 2 }
 
 ipoaLisDefaultEncapsType OBJECT-TYPE
@@ -287,7 +282,6 @@ ipoaLisMinHoldingTime OBJECT-TYPE
 ipoaLisQDepth OBJECT-TYPE
     SYNTAX      Integer32 (1..65535)
     UNITS       "packets"
-
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
@@ -336,7 +330,6 @@ ipoaLisTimeout OBJECT-TYPE
     SYNTAX      Integer32 (1..60)
     UNITS       "seconds"
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
         "The time to wait, in seconds, before retransmission
@@ -385,7 +378,6 @@ ipoaLisRowStatus OBJECT-TYPE
         flushes the entity's ATMARP cache).  It also removes
         the ipoaVcTable entries that were associated with those
         ipNetToMediaTable entries.  Destroying the row also
-
         removes the corresponding entries in the
         ipoaArpSrvrTable, ipoaArpClientTable,
         ipoaLisIfMappingTable, and ipoaArpRemoteSrvrTable.
@@ -434,7 +426,6 @@ ipoaLisIfMappingIfIndex OBJECT-TYPE
          is used as an index to this table when its
          ipAdEntAddr is in the subnet implied by
          ipoaLisSubnetAddr."
-
     ::= { ipoaLisIfMappingEntry 1 }
 
 ipoaLisIfMappingRowStatus OBJECT-TYPE
@@ -483,7 +474,6 @@ ipoaArpClientEntry OBJECT-TYPE
         ipAddrEntry.  Specification of ipAdEntBcastAddr and
         ipAdEntReasmMaxSize to complete an ipAddrEntry is
         implementation dependent.
-
         Whether a corresponding ipAddrEntry is deleted during
         the deletion of an ipoaArpClientEntry is considered
         implementation dependent."
@@ -532,7 +522,6 @@ ipoaArpClientSrvrInUse OBJECT-TYPE
 
 ipoaArpClientInArpInReqs OBJECT-TYPE
     SYNTAX      Counter32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -581,7 +570,6 @@ ipoaArpClientInArpInvalidOutReqs OBJECT-TYPE
     DESCRIPTION
         "The number of times that this client did not
         receive an InATMARP reply."
-
     ::= { ipoaArpClientEntry 8 }
 
 ipoaArpClientArpInReqs OBJECT-TYPE
@@ -630,7 +618,6 @@ ipoaArpClientArpInNaks OBJECT-TYPE
 ipoaArpClientArpOutNaks OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "Total number of negative ATMARP replies sent by
@@ -679,7 +666,6 @@ ipoaArpClientArpNoSrvrResps OBJECT-TYPE
 
 ipoaArpClientRowStatus OBJECT-TYPE
     SYNTAX      RowStatus
-
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
@@ -728,7 +714,6 @@ IpoaArpSrvrEntry ::= SEQUENCE {
     ipoaArpSrvrLis                  IpAddress,
     ipoaArpSrvrInArpInReqs          Counter32,
     ipoaArpSrvrInArpOutReqs         Counter32,
-
     ipoaArpSrvrInArpInReplies       Counter32,
     ipoaArpSrvrInArpOutReplies      Counter32,
     ipoaArpSrvrInArpInvalidInReqs   Counter32,
@@ -777,7 +762,6 @@ ipoaArpSrvrInArpOutReqs OBJECT-TYPE
     ::= { ipoaArpSrvrEntry 4 }
 
 ipoaArpSrvrInArpInReplies OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -826,7 +810,6 @@ ipoaArpSrvrArpOutReplies OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "Total number of ATMARP replies sent by this ATMARP
         Server."
@@ -875,7 +858,6 @@ ipoaArpSrvrRowStatus OBJECT-TYPE
 -- The Remote ATMARP Server Table
 
 ipoaArpRemoteSrvrTable OBJECT-TYPE
-
     SYNTAX      SEQUENCE OF IpoaArpRemoteSrvrEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -924,7 +906,6 @@ ipoaArpRemoteSrvrRowStatus OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "This object allows entries to be created and deleted
         from the ipoaArpRemoteSrvrTable.
 
@@ -973,7 +954,6 @@ ipoaArpRemoteSrvrIpAddr OBJECT-TYPE
 
 ipoaArpRemoteSrvrAdminStatus OBJECT-TYPE
     SYNTAX  INTEGER {
-
               up(1),  -- use this ATMARP Server
               down(2) -- stop using this ATMARP Server
             }
@@ -1022,7 +1002,6 @@ ipoaArpRemoteSrvrOperStatus OBJECT-TYPE
                   with its ipoaArpClientSrvrInUse
                   object having the same value as
                   ipoaArpRemoteSrvrAtmAddr.
-
         down(2) - Entry exists without an active VC to
                   the Remote ATMARP Server.
 
@@ -1071,7 +1050,6 @@ ipoaVcTable OBJECT-TYPE
         content as defined by the IpoaAtmAddr textual
         convention when used to hold an IPOA-MIB ATM Address."
     ::= { ipoaObjects 7 }
-
 ipoaVcEntry OBJECT-TYPE
     SYNTAX      IpoaVcEntry
     MAX-ACCESS  not-accessible
@@ -1120,7 +1098,6 @@ ipoaVcVci OBJECT-TYPE
     SYNTAX      IpoaVciInteger
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "The VCI value for the Virtual Circuit."
     ::= { ipoaVcEntry 2 }
@@ -1169,7 +1146,6 @@ ipoaConfigPvcEntry OBJECT-TYPE
     DESCRIPTION
         "Defines a single PVC that exists at this host for
         use by IP."
-
     INDEX       { ipoaConfigPvcIfIndex,
                   ipoaConfigPvcVpi,
                   ipoaConfigPvcVci
@@ -1218,7 +1194,6 @@ ipoaConfigPvcDefaultMtu OBJECT-TYPE
        value other than 9180 could be selected to be out
        of scope.  ipoaConfigPvcDefaultMtu can be used to
        configure the MTU to be used for the PVC.
-
        Both ends MUST have the same value configured."
     DEFVAL { 9180 }
     ::= { ipoaConfigPvcEntry 4 }
@@ -1267,7 +1242,6 @@ ipoaDuplicateIpAddress NOTIFICATION-TYPE
         ipNetToMediaNetAddress,
         ipNetToMediaPhysAddress,
         ipNetToMediaPhysAddress
-
     }
     STATUS  current
     DESCRIPTION
@@ -1316,7 +1290,6 @@ ipoaCompliance MODULE-COMPLIANCE
                            ipoaBasicNotificationsGroup
               }
         GROUP ipoaClientGroup
-
         DESCRIPTION
             "This group is mandatory for all hosts where IP
             over ATM client support is present."
@@ -1365,7 +1338,6 @@ ipoaCompliance MODULE-COMPLIANCE
         OBJECT ipoaLisInactivityTimer
         MIN-ACCESS  read-only
         DESCRIPTION
-
             "The agent is not required to support a SET
             operation to this object in the absence of
             adequate security."
@@ -1414,7 +1386,6 @@ ipoaCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "The agent is not required to allow the user
-
             to change the default retransmission time from
             the default of 10 seconds.
 
@@ -1463,7 +1434,6 @@ ipoaCompliance MODULE-COMPLIANCE
 
         OBJECT ipoaArpRemoteSrvrAdminStatus
         MIN-ACCESS  read-only
-
         DESCRIPTION
             "The agent is not required to support a SET
             operation to this object in the absence of
@@ -1512,7 +1482,6 @@ ipoaCompliance MODULE-COMPLIANCE
             of the six enumerated values for the
             RowStatus textual convention need be
             supported, specifically: active(1)."
-
         OBJECT ipoaArpSrvrRowStatus
         SYNTAX   INTEGER {
                            active(1) -- subset of RowStatus
@@ -1561,7 +1530,6 @@ ipoaGeneralGroup OBJECT-GROUP
     DESCRIPTION
         "This group is mandatory for all IP over ATM entities."
     ::= { ipoaGroups 1 }
-
 ipoaClientGroup OBJECT-GROUP
     OBJECTS {
         ipoaArpClientAtmAddr,
@@ -1609,7 +1577,6 @@ ipoaSrvrGroup OBJECT-GROUP
         "This group is mandatory for all hosts where ATMARP
         Servers are present."
     ::= { ipoaGroups 3 }
-
 ipoaBasicNotificationsGroup NOTIFICATION-GROUP
     NOTIFICATIONS {
           ipoaMtuExceeded
@@ -1658,7 +1625,6 @@ ipoaLisTableGroup OBJECT-GROUP
         ipoaLisTimeout,
         ipoaLisDefaultPeakCellRate,
         ipoaLisActiveVcs,
-
         ipoaLisRowStatus,
         ipoaLisIfMappingRowStatus,
         ipoaArpRemoteSrvrRowStatus,

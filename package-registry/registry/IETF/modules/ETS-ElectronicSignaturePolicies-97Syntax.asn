@@ -30,7 +30,6 @@ IMPORTS
 -- S/MIME Arcs
 -- id-mod  OBJECT IDENTIFIER ::= { id-smime 0 }
 -- modules
-
 -- id-ct   OBJECT IDENTIFIER ::= { id-smime 1 }
 -- content types
 -- id-aa   OBJECT IDENTIFIER ::= { id-smime 2 }
@@ -79,7 +78,6 @@ SigningPeriod ::= SEQUENCE {
 CommonRules  ::= SEQUENCE {
         signerAndVeriferRules          [0]  SignerAndVerifierRules
                                                          OPTIONAL,
-
         signingCertTrustCondition      [1]  SigningCertTrustCondition
                                                          OPTIONAL,
         timeStampTrustCondition        [2]  TimestampTrustCondition
@@ -128,7 +126,6 @@ SignerRules ::= SEQUENCE {
                      -- True if signed data is external to CMS structure
                         -- False if signed data part of CMS structure
                         -- not present if either allowed
-
         mandatedSignedAttr         CMSAttrs,
                   -- Mandated CMS signed attributes
         mandatedUnsignedAttr       CMSAttrs,
@@ -177,7 +174,6 @@ CertificateTrustPoint ::= SEQUENCE {
                           -- If not present "any policy"
         nameConstraints         [2] NameConstraints     OPTIONAL,
         policyConstraints               [3] PolicyConstraints OPTIONAL }
-
 PathLenConstraint    ::=   INTEGER (0..MAX)
 
 AcceptablePolicySet ::= SEQUENCE OF CertPolicyId
@@ -226,7 +222,6 @@ EnuRevReq  ::= ENUMERATED {
                    -- carried out
         noCheck         (4),
                    -- no check is mandated
-
         other           (5)
                    -- Other mechanism as defined by signature policy
                    -- extension
@@ -274,7 +269,6 @@ AttributeConstraints ::= SEQUENCE {
                                                        OPTIONAL,
         attributeValueConstarints       [1] AttributeValueConstraints
                                                        OPTIONAL }
-
 AttributeTypeConstraints ::= SEQUENCE OF AttributeType
 
 AttributeValueConstraints ::= SEQUENCE OF AttributeTypeAndValue

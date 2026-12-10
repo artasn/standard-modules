@@ -41,7 +41,6 @@ IMPORTS
            +1-919-254-4436"
       DESCRIPTION
           "This module defines a portion of the management
-
           information base (MIB) for managing TN3270E servers."
       REVISION  "9807270000Z" -- July 27, 1998
       DESCRIPTION
@@ -90,7 +89,6 @@ Tn3270eTraceData ::= TEXTUAL-CONVENTION
                 +---+---+----+----------------------+
                 !length !type!data                  !
                 +---+---+----+----------------------+
-
           where:
 
           length = two-octet length of the data portion of the
@@ -139,7 +137,6 @@ tn3270eSrvrConfTable OBJECT-TYPE
         have a single entry.  Modeling of the configuration
         elements as a table allows multiple TN3270E
         servers to be serviced by the same SNMP agent.
-
         An implementation SHOULD NOT retain an SNMP-created
         entry in this table across re-IPLs (Initial Program
         Loads) of the corresponding TN3270E server."
@@ -188,7 +185,6 @@ tn3270eSrvrConfInactivityTimeout OBJECT-TYPE
     SYNTAX      Unsigned32 (0..99999999)
     UNITS "seconds"
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
        "The inactivity time-out specified in seconds.  When a
@@ -237,7 +233,6 @@ tn3270eSrvrConfTmNopInterval OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
        "The scan interval to be used by a TN3270E server when
        it examines its Telnet connections for recent activity.
        The server scans its Telnet connections on the interval
@@ -286,7 +281,6 @@ tn3270eSrvrConfAdminStatus OBJECT-TYPE
 
          The exact behavior of a server in response to a down(2)
          or stopImmediate(3) command is left implementation-
-
          dependent.  A TN3270E server that is capable of it
          SHOULD close all of its TN3270 and TN3270E sessions
          during a graceful termination.
@@ -335,7 +329,6 @@ tn3270eSrvrConfSessionTermState OBJECT-TYPE
     SYNTAX  INTEGER {
                       terminate(1),
                       luSessionPend(2),
-
                       queueSession(3)
                     }
     MAX-ACCESS  read-create
@@ -384,7 +377,6 @@ tn3270eSrvrConfSrvrType OBJECT-TYPE
         (SSCP) for the dependent Secondary Logical Units (SLUs)
         that the server makes available to its clients for
         connecting into an SNA network.
-
         A gateway TN3270E server resides on an SNA node other
         than an SSCP, either an SNA type 2.0 node or an APPN node
         acting in the role of a Dependent LU Requester (DLUR).
@@ -432,7 +424,6 @@ tn3270eSrvrConfRowStatus OBJECT-TYPE
         and the tn3270eResMapTable.  All entries in the
         tn3270eTcpConnTable that belong to a TN3270E server
         that has been deleted MUST also be removed.
-
         In other words, a tn3270eSrvrConfEntry must exist for
         a TN3270E server in order for it to have entries in
         any of the other tables defined by this MIB."
@@ -480,7 +471,6 @@ tn3270eSrvrPortTable OBJECT-TYPE
         entries in this table across re-IPLs (Initial Program
         Loads) of the corresponding TN3270E server."
     ::= { tn3270eObjects 2 }
-
 tn3270eSrvrPortEntry OBJECT-TYPE
     SYNTAX      Tn3270eSrvrPortEntry
     MAX-ACCESS  not-accessible
@@ -529,7 +519,6 @@ tn3270eSrvrPortAddrType OBJECT-TYPE
         SHALL be used for this object when the port is not
         to be restricted to a local address."
     ::= { tn3270eSrvrPortEntry 2 }
-
 tn3270eSrvrPortAddress OBJECT-TYPE
     SYNTAX      IANATn3270eAddress
     MAX-ACCESS  not-accessible
@@ -578,7 +567,6 @@ tn3270eSrvrStatsTable OBJECT-TYPE
 
         No entry in this table shall exist without
         a corresponding (same tn3270eSrvrConfIndex) entry in
-
         the tn3270eSrvrConfTable existing."
     ::= { tn3270eObjects 3 }
 
@@ -627,7 +615,6 @@ tn3270eSrvrStatsEntry OBJECT-TYPE
                   tn3270eSrvrPort,
                   tn3270eSrvrPortAddrType,
                   tn3270eSrvrPortAddress
-
                 }
     ::= { tn3270eSrvrStatsTable 1 }
 
@@ -675,7 +662,6 @@ tn3270eSrvrStatsMaxTerms OBJECT-TYPE
        conceptual row (server-wide, port, or
        port-and-local-address)."
     ::= { tn3270eSrvrStatsEntry 3 }
-
 tn3270eSrvrStatsInUseTerms OBJECT-TYPE
     SYNTAX      Gauge32
     UNITS       "LUs"
@@ -723,7 +709,6 @@ tn3270eSrvrStatsMaxPtrs OBJECT-TYPE
        granularity of this conceptual row (server-wide,
        port, or port-and-local-address)."
     ::= { tn3270eSrvrStatsEntry 6 }
-
 tn3270eSrvrStatsInUsePtrs OBJECT-TYPE
     SYNTAX      Gauge32
     UNITS       "Printer Resources"
@@ -772,7 +757,6 @@ tn3270eSrvrStatsInConnects OBJECT-TYPE
        port, or port-and-local-address).
 
        The tn3270eSrvrStatsConnResrceRejs and
-
        tn3270eSrvrStatsConnErrorRejs objects provide a count
        of failed connection attempts.
 
@@ -821,7 +805,6 @@ tn3270eSrvrStatsHCInOctets OBJECT-TYPE
     SYNTAX      Counter64
     UNITS       "octets"
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
        "Indicates the number of octets received from TN3270
@@ -870,7 +853,6 @@ tn3270eSrvrStatsOutOctets OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
        "Low-order 32 bits of tn3270eSrvrStatsHCOutOctets for
        this conceptual row.
 
@@ -919,7 +901,6 @@ tn3270eClientGroupTable OBJECT-TYPE
 tn3270eClientGroupEntry OBJECT-TYPE
     SYNTAX      Tn3270eClientGroupEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "Definition of a single client address entry.  All
@@ -968,7 +949,6 @@ tn3270eClientGroupAddress OBJECT-TYPE
         "The client address of a member of a client group.
         The value of tn3270eClientGroupAddrType indicates
         the address type (IPv4 or IPv6, for example)."
-
     ::= { tn3270eClientGroupEntry 3 }
 
 tn3270eClientGroupSubnetMask OBJECT-TYPE
@@ -1017,7 +997,6 @@ tn3270eClientGroupRowStatus OBJECT-TYPE
     REFERENCE
         "RFC 1903, 'Textual Conventions for version 2 of the
         Simple Network Management Protocol (SNMPv2).'"
-
     ::= { tn3270eClientGroupEntry 6 }
 
 tn3270eResPoolTable OBJECT-TYPE
@@ -1066,7 +1045,6 @@ tn3270eResPoolName OBJECT-TYPE
     ::= { tn3270eResPoolEntry 1 }
 
 tn3270eResPoolElementName OBJECT-TYPE
-
     SYNTAX      SnaResourceName
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -1114,7 +1092,6 @@ tn3270eSnaMapTable OBJECT-TYPE
         name by which it is known locally at the TN3270e
         server.  This latter name serves as an index into
         the tn3270eResPoolTable and the tn3270eResMapTable.
-
         No entry in this table shall exist without
         a corresponding (same tn3270eSrvrConfIndex) entry in
         the tn3270eSrvrConfTable existing."
@@ -1163,7 +1140,6 @@ tn3270eSnaMapLocalName OBJECT-TYPE
     ::= { tn3270eSnaMapEntry 2 }
 
 tn3270eSnaMapPrimaryLuName  OBJECT-TYPE
-
     SYNTAX   SnaResourceName
     MAX-ACCESS  read-only
     STATUS      current
@@ -1212,7 +1188,6 @@ tn3270eClientResMapEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "Definition of a single resource pool to client group
-
         mapping."
     INDEX  { tn3270eSrvrConfIndex,
              tn3270eClientResMapPoolName,
@@ -1261,7 +1236,6 @@ tn3270eClientResMapRowStatus OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This object allows entries to be created and deleted
-
         in the tn3270eClientResMapTable.  Entries may also be
         created and deleted as a result of implementation-
         dependent operations.
@@ -1310,7 +1284,6 @@ Tn3270eResMapEntry ::= SEQUENCE {
 tn3270eResMapElementName OBJECT-TYPE
     SYNTAX      SnaResourceName
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "The name of a resource element.  This is the name by
@@ -1359,7 +1332,6 @@ tn3270eResMapSscpSuppliedName OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "The name of the secondary LU (SLU) as it is known
         in a SNA network.  This name is sent by the SSCP on
         the Activate Logical Unit (ACTLU) request.  If this
@@ -1408,7 +1380,6 @@ tn3270eTcpConnEntry OBJECT-TYPE
             tn3270eTcpConnLocalAddrType,
             tn3270eTcpConnLocalAddress,
             tn3270eTcpConnLocalPort
-
           }
     ::= { tn3270eTcpConnTable 1 }
 
@@ -1457,7 +1428,6 @@ tn3270eTcpConnRemAddress OBJECT-TYPE
     DESCRIPTION
         "The remote address associated with a TN3270E client.
          tn3270eTcpConnRemAddrType indicates the address type
-
          (IPv4 or IPv6, for example).
 
          If a TN3270(E) client is connected to its
@@ -1506,7 +1476,6 @@ tn3270eTcpConnLocalPort OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The remote port associated with a TN3270E client."
-
     ::= { tn3270eTcpConnEntry 6 }
 
 tn3270eTcpConnLastActivity OBJECT-TYPE
@@ -1554,7 +1523,6 @@ tn3270eTcpConnResourceElement OBJECT-TYPE
         "LU/Print secondary name for connecting an client
          into an SNA network."
     ::= { tn3270eTcpConnEntry 10 }
-
 tn3270eTcpConnResourceType OBJECT-TYPE
     SYNTAX   IANATn3270ResourceType
     MAX-ACCESS  read-only
@@ -1602,7 +1570,6 @@ tn3270eTcpConnId OBJECT-TYPE
          The value 0 indicates that a connection does not have
          a valid connection identifier."
     ::= { tn3270eTcpConnEntry 14 }
-
 tn3270eTcpConnClientIdFormat OBJECT-TYPE
     SYNTAX      IANATn3270eClientType
     MAX-ACCESS  read-only
@@ -1651,7 +1618,6 @@ tn3270eTcpConnLuLuBindImage  OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "When there is a currently active LU-LU session for
         this connection, this object returns the BIND Image
         (defined to be bytes 1-p of the complete BIND Request
@@ -1700,7 +1666,6 @@ tn3270eTcpConnStateLastDiscReason OBJECT-TYPE
     SYNTAX   INTEGER {
                   unknown(1),
                   hostSendsUnbind(2),
-
                   hostDontAcceptConnection(3),
                   outOfResource(4),
                   clientProtocolError(5),
@@ -1749,7 +1714,6 @@ tn3270eConfSpinLock OBJECT-TYPE
     DESCRIPTION
       "An advisory lock used to allow cooperating
       TN3270E-MIB applications to coordinate their use
-
       of the tn3270eSrvrConfTable, the tn3270eSrvrPortTable,
       the tn3270eClientGroupTable, the tn3270eResPoolTable,
       and the tn3270eClientResMapTable.
@@ -1798,7 +1762,6 @@ tn3270eCompliance MODULE-COMPLIANCE
                object if the associated TN3270E server doesn't
                support either TIMING-MARK or NOP processing.  In
                this case an agent should return noCheck on
-
                retrieval."
 
         OBJECT tn3270eSrvrConfTmNopInactTime
@@ -1847,7 +1810,6 @@ tn3270eCompliance MODULE-COMPLIANCE
 
         OBJECT tn3270eResPoolRowStatus
            MIN-ACCESS read-only
-
            DESCRIPTION
                "Write access is not required."
 
@@ -1896,7 +1858,6 @@ tn3270eBasicGroup OBJECT-GROUP
         tn3270eSnaMapPrimaryLuName,
         tn3270eConfSpinLock
     }
-
     STATUS  current
     DESCRIPTION
         "This group is mandatory for all hosts supporting the
@@ -1945,7 +1906,6 @@ tn3270eResMapGroup OBJECT-GROUP
         "This group is optional for all hosts supporting the
          TN3270E-MIB."
     ::= { tn3270eGroups 3 }
-
 tn3270eHiCapacityGroup OBJECT-GROUP
     OBJECTS {
         tn3270eSrvrStatsHCInOctets,

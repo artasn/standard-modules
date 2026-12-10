@@ -44,7 +44,6 @@ BEGIN
          userPassword     UTF8String,
                           -- user-supplied password
          authorityRandom  OCTET STRING,
-
                           -- RA-chosen random number
          identifierType   OBJECT IDENTIFIER,  -- SIItype
          identifier       UTF8String          -- SII

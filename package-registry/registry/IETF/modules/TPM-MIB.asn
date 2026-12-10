@@ -42,7 +42,6 @@ tpmMIB MODULE-IDENTITY
                   Hifn, Inc.
           Postal: 750 University Ave
                   Los Gatos, CA 95032-7695
-
                   USA
              Tel: +1 408 399-3623
              Fax: +1 408 399-3501
@@ -91,7 +90,6 @@ tpmConformance          OBJECT IDENTIFIER ::= { tpmMIB 3 }
 -- tpmAggrReportTable      OBJECT IDENTIFIER ::= { tpmReports 2 }
 -- tpmCurReportTable       OBJECT IDENTIFIER ::= { tpmReports 3 }
 -- tpmCurReportSize        OBJECT IDENTIFIER ::= { tpmReports 4 }
-
 -- tpmExcpReportTable      OBJECT IDENTIFIER ::= { tpmReports 5 }
 
 --
@@ -140,7 +138,6 @@ tpmClockMaxSkew OBJECT-TYPE
     -- UNITS       Seconds
     DESCRIPTION
         "A read-only variable indicating the maximum
-
          offset error due to skew of the local clock
          over the time interval 86400 seconds, in seconds."
     ::= { tpmCapabilities 2 }
@@ -189,7 +186,6 @@ tpmTransMetricDirTable OBJECT-TYPE
         The agent should boot up with this table pre-configured
         with those combinations of applications, protocol
         transactions, and metrics that it knows about and wishes to
-
         monitor.  Implementations must populate the table with all
         possible application, protocol transaction, and metric
         combinations and have the default configuration objects
@@ -238,7 +234,6 @@ tpmTransMetricAppLocalIndex OBJECT-TYPE
     SYNTAX      AppLocalIndex
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "An index used to uniquely identify the application
         with which the entries in the tpmTransMetricDir
@@ -287,7 +282,6 @@ tpmTransMetricDirConfig OBJECT-TYPE
         "This object describes and configures the probe's support
         for this performance metric in relationship to the
         specified transaction and application.  The agent
-
         creates entries in this table for all metric
         and transaction combinations that it can generate.  Because
         the probe will only populate this table with supported
@@ -335,7 +329,6 @@ tpmMetricDefTable OBJECT-TYPE
         can define metrics by referencing existing IETF,
         ITU, and other standards organizations' documents,
         including enterprise-specific documents.
-
         Examples of appropriate references include the
         ITU-T Recommendation Y.1540 [Y.1540] on IP
         packet transfer performance metrics and the
@@ -384,7 +377,6 @@ tpmMetricDefType   OBJECT-TYPE
     SYNTAX      INTEGER  {
                           other(1),
                           connectMetric(2),
-
                           delayMetric(3),
                           lossMetric(4)
                 }
@@ -433,7 +425,6 @@ tpmMetricDefName OBJECT-TYPE
     SYNTAX      SnmpAdminString
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The textual name of this metric.  For example, if
         this tpmMetricDefEntry identified the IPPM metric for
@@ -482,7 +473,6 @@ tpmAggrReportCntrlTable OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "The tpmAggrReportCntrlTable is the controlling entry
         that manages the population of studies in the Transport
         Aggregate Report for selected interfaces, metrics, and
@@ -531,7 +521,6 @@ TpmAggrReportCntrlEntry ::= SEQUENCE {
 }
 
 tpmAggrReportCntrlIndex OBJECT-TYPE
-
     SYNTAX      Unsigned32 (1..65535)
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -580,7 +569,6 @@ tpmAggrReportCntrlDataSource OBJECT-TYPE
         be set to the interface or port where data was received for
         analysis.  If the measurement isn't being performed by a
         probe this should be set to the primary interface over which
-
         the measurement is being performed.  If the measurement isn't
         being performed by a probe and there is no primary interface,
         or if this information isn't known, this object should be
@@ -629,7 +617,6 @@ tpmAggrReportCntrlInterval OBJECT-TYPE
 
         If the tpmAggrReportCntrlApmCntrlIndex is non-zero,
         then this object should be set by the agent to the value
-
         of the apmReportControlControlInterval object.
 
         This object may not be modified if the associated
@@ -678,7 +665,6 @@ tpmAggrReportCntrlGrantedSize OBJECT-TYPE
         object as closely to the requested value as is
         possible for the particular implementation and
         available resources.  The probe must not lower this
-
         value except as a result of a set to the associated
         tpmAggrReportCntrlReqSize object.
 
@@ -727,7 +713,6 @@ tpmAggrReportCntrlGrantedReports OBJECT-TYPE
         fluctuate due to changing conditions, the agent must continue
         to have storage available to satisfy the full report size for
         all reports, when necessary.  Further, the agent must not
-
         lower this value except as a result of a set to the
         associated tpmAggrReportCntrlReqSize object."
     ::= { tpmAggrReportCntrlEntry 9 }
@@ -776,7 +761,6 @@ tpmAggrReportCntrlInsertsDenied OBJECT-TYPE
         of entries would have exceeded tpmAggrReportCntrlGrantedSize.
 
         This number is valuable in determining if enough entries have
-
         been allocated for reports in light of fluctuating network
         usage.  Note that an entry that is denied will often be
         attempted again, so this number will not predict the exact
@@ -824,7 +808,6 @@ tpmAggrReportCntrlOwner OBJECT-TYPE
         If the tpmAggrReportCntrlApmCntrlIndex is non-zero,
         then this object should be set by the agent to the value
         of the apmReportControlReportNumber object.
-
         This object may not be modified if the associated
         tpmReportAggregateCntrlStatus object is equal to active(1)."
     ::= { tpmAggrReportCntrlEntry 14 }
@@ -873,7 +856,6 @@ tpmAggrReportTable OBJECT-TYPE
         "This table contains transport performance metric
         studies for each of the control table entries in
         tpmAggrReportCntrlTable.  These studies are
-
         provided based on the selections and parameters
         found for the entry in the
         tpmAggregateReportCntrlTable.
@@ -922,7 +904,6 @@ tpmAggrReportEntry OBJECT-TYPE
 
         An example of the indexing of this entry is
         tpmAggrReportStatN.3.15.34.262.18.4.128.2.6.7.3256521"
-
     INDEX { tpmAggrReportCntrlIndex,
             tpmAggrReportIndex,
             tpmAggrReportAppLocalIndex,       -- Application Layer
@@ -971,7 +952,6 @@ tpmAggrReportAppLocalIndex  OBJECT-TYPE
     SYNTAX      AppLocalIndex
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "The common application of the transactions aggregated
         in this entry."
@@ -1019,7 +999,6 @@ tpmAggrReportApmNameClientID OBJECT-TYPE
         mapping.  This ID is assigned by the agent using an
         implementation-specific algorithm."
     ::= { tpmAggrReportEntry 5 }
-
 tpmAggrReportStatN OBJECT-TYPE
     SYNTAX      ZeroBasedCounter32
     MAX-ACCESS  read-only
@@ -1067,7 +1046,6 @@ tpmAggrReportStatSumX OBJECT-TYPE
         metric.  This number always represents the total values
         of the statistical datum analyzed.  Each metric
         specifies the exact meaning of this object.
-
         This value represents the results of one metric and is
         related directly to the specific parameters of the metric
         and the Server and Client addresses involved."
@@ -1116,7 +1094,6 @@ tpmAggrReportStatMinimum OBJECT-TYPE
     SYNTAX      ZeroBasedCounter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The single minimum data point value observed during the
         study period for the specified metric.  This number always
@@ -1165,7 +1142,6 @@ tpmAggrReportHCStatSumSq OBJECT-TYPE
         "The high-capacity version of tpmAggrReportStatSumSq.
         Note that this object will only be instantiated if the
         agent supports High Capacity monitoring for a particular
-
         dataSource."
     ::= { tpmAggrReportEntry 16 }
 
@@ -1214,7 +1190,6 @@ tpmAggrReportStatSumIXSq OBJECT-TYPE
         "For each interval, each data point is associated with a
         value I, I = 1..N where N is the number of data points;
         tpmAggrReportStatSumIXSq is the multiplication
-
         of the data point value with the current I.
         This value along with the other statistics
         values allow the calculation of the slope of
@@ -1263,7 +1238,6 @@ tpmCurReportTable OBJECT-TYPE
         completed).  It may not always be obvious from the context
         whether a transaction is currently in-progress or has
         been completed.  Therefore, the completion status of a
-
         transaction is indicated by the value of
         the tpmCurReportCompletion object."
     ::= { tpmReports 3 }
@@ -1312,7 +1286,6 @@ tpmCurReportEntry OBJECT-TYPE
             tpmCurReportTransMetricIndex,      -- Metric and Protocol
             protocolDirLocalIndex,             -- Network Layer
             tpmCurReportServerAddress,
-
             tpmCurReportApmNameClientID,
             tpmCurReportApmTransactionID
           }
@@ -1361,7 +1334,6 @@ tpmCurReportServerAddress OBJECT-TYPE
         encapsulation of IPv4, this object is encoded as a length
         octet of 4, followed by the 4 octets of the IPv4 address,
         in network byte order."
-
     ::= { tpmCurReportEntry 3 }
 
 tpmCurReportApmNameClientID OBJECT-TYPE
@@ -1410,7 +1382,6 @@ tpmCurReportCompletion OBJECT-TYPE
                     completed(2)
                 }
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The status of this transaction.  It is not always obvious
@@ -1459,7 +1430,6 @@ tpmExcpReportTable OBJECT-TYPE
     ::= { tpmReports 5 }
 
 tpmExcpReportEntry OBJECT-TYPE
-
     SYNTAX      TpmExcpReportEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -1508,7 +1478,6 @@ tpmExcpReportTransMetricIndex OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
          "A unique index that identifies the transaction and
          metric associated with the data reported here."
     ::= { tpmExcpReportEntry 1 }
@@ -1557,7 +1526,6 @@ tpmExcpReportStatSumX OBJECT-TYPE
     DESCRIPTION
         "The sum of all the data point values for the specified
         metric.  This number always represents the total values
-
         of the statistical datum analyzed.  Each metric
         specifies the exact meaning of this object.
 
@@ -1606,7 +1574,6 @@ tpmExcpReportStatMaximum OBJECT-TYPE
     ::= { tpmExcpReportEntry 8 }
 
 tpmExcpReportStatMinimum OBJECT-TYPE
-
     SYNTAX      ZeroBasedCounter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -1655,7 +1622,6 @@ tpmExcpReportHCStatSumSq OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "The high-capacity version of tpmExcpReportStatSumSq.
         Note that this object will only be instantiated if the
         agent supports High Capacity monitoring for a particular
@@ -1704,7 +1670,6 @@ tpmExcpReportStatSumIXSq OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "For each interval, each data point is associated with a
-
         value I, I = 1..N where N is the number of data points;
         tpmExcpReportStatSumIXSq is the multiplication of the data
         point value with the current I.  This value along with the
@@ -1753,7 +1718,6 @@ tpmMIBCompliance MODULE-COMPLIANCE
         the TPM-MIB.
 
         This compliance statement defines the following
-
         TPM-MIB implementation:
 
          - tpmCapabilitiesGroup (minimum)
@@ -1802,7 +1766,6 @@ tpmCurrentReportsCompliance MODULE-COMPLIANCE
 
         MANDATORY-GROUPS
             { tpmCapabilitiesGroup,
-
               tpmAggregateReportsGroup,
               tpmCurrentReportsGroup }
 
@@ -1851,7 +1814,6 @@ tpmCapabilitiesGroup    OBJECT-GROUP
               tpmMetricDefName,
               tpmMetricDefReference,
               tpmMetricDefGlobalID }
-
     STATUS  current
     DESCRIPTION
         "The tpmCapabilitiesGroup specifies various capabilities
@@ -1900,7 +1862,6 @@ tpmAggregateReportsGroup    OBJECT-GROUP
 
 tpmCurrentReportsGroup  OBJECT-GROUP
     OBJECTS { tpmCurReportMetricValue,
-
               tpmCurReportCompletion,
               tpmCurReportSize }
     STATUS  current

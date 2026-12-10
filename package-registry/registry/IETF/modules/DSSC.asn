@@ -13,10 +13,6 @@ IMPORTS
 -- Delete following import statement
 -- if "new" types are supported
 
-UTF8String FROM PKIX1Explicit88
-            { iso(1) identified-organization(3) dod(6)
-            internet(1) security(5) mechanisms(5) pkix(7)
-            mod(0) pkix1-explicit(18) }
 
 -- Import from RFC 5652 [RFC5652]
 
@@ -24,7 +20,6 @@ ContentInfo FROM CryptographicMessageSyntax2004
             { iso(1) member-body(2) us(840)
             rsadsi(113549) pkcs(1) pkcs-9(9)
             smime(16) modules(0) cms-2004(24)}
-
 ;
 
 SecuritySuitabilityPolicy ::= ContentInfo
@@ -73,7 +68,6 @@ Extension ::= SEQUENCE {
      extensionType  EXTENSION-TYPE.&id ({SupportedExtensions}),
      extension      EXTENSION-TYPE.&Type
                          ({SupportedExtensions}{@extensionType})
-
 }
 
 EXTENSION-TYPE ::= TYPE-IDENTIFIER

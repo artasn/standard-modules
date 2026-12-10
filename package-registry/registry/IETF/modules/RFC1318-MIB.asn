@@ -40,7 +40,6 @@ paraPortTable OBJECT-TYPE
         "A list of port entries.  The number of entries is
         given by the value of paraNumber."
     ::= { para 2 }
-
 paraPortEntry OBJECT-TYPE
     SYNTAX ParaPortEntry
     ACCESS not-accessible
@@ -89,7 +88,6 @@ paraPortType OBJECT-TYPE
     ::= { paraPortEntry 2 }
 
 paraPortInSigNumber OBJECT-TYPE
-
     SYNTAX INTEGER
     ACCESS read-only
     STATUS mandatory
@@ -138,7 +136,6 @@ ParaInSigEntry ::=
         paraInSigName
             INTEGER,
         paraInSigState
-
             INTEGER,
         paraInSigChanges
             Counter
@@ -187,7 +184,6 @@ paraOutSigTable OBJECT-TYPE
     ACCESS not-accessible
     STATUS mandatory
     DESCRIPTION
-
         "A list of port output control signal entries."
     ::= { para 4 }
 
@@ -236,7 +232,6 @@ paraOutSigState OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The current signal state."
-
     ::= { paraOutSigEntry 3 }
 
 paraOutSigChanges OBJECT-TYPE

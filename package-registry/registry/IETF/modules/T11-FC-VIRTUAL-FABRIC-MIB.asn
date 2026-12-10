@@ -44,7 +44,6 @@ t11FcVirtualFabricMIB  MODULE-IDENTITY
     DESCRIPTION
         "This module defines management information specific to
          Fibre Channel Virtual Fabrics.  A Virtual Fabric is a
-
          Fabric composed of partitions of switches, links and
          N_Ports with a single Fabric management domain, Fabric
          Services and independence from other Virtual Fabrics.
@@ -93,7 +92,6 @@ t11vfCoreSwitchSwitchName OBJECT-TYPE
     SYNTAX      FcNameIdOrZero (SIZE(8 | 16))
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "The Core Switch_Name (WWN) of this Core Switch."
     ::= { t11vfCoreSwitchEntry 1 }
@@ -142,7 +140,6 @@ t11vfVirtualSwitchTable  OBJECT-TYPE
 
 t11vfVirtualSwitchEntry OBJECT-TYPE
     SYNTAX      T11vfVirtualSwitchEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -191,7 +188,6 @@ t11vfVirtualSwitchVfId OBJECT-TYPE
     REFERENCE
         "FC-SW-4, REV 7.5, section 12.2"
     ::= { t11vfVirtualSwitchEntry 1 }
-
 t11vfVirtualSwitchCoreSwitchName OBJECT-TYPE
     SYNTAX      FcNameIdOrZero (SIZE(8 | 16))
     MAX-ACCESS  read-only
@@ -239,7 +235,6 @@ t11vfPortEntry OBJECT-TYPE
     DESCRIPTION
         "Each entry represents a physical Port on a switch.
          Switches that support Virtual Fabrics would add
-
          these four additional columns to the fcmPortEntry
          row."
     REFERENCE
@@ -288,7 +283,6 @@ t11vfPortTaggingAdminStatus OBJECT-TYPE
                          Port.
 
          on(2)           To enable Virtual Fabric tagging on this
-
                          Port if the attached Port doesn't
                          prohibit it.
 
@@ -337,7 +331,6 @@ t11vfPortStorageType OBJECT-TYPE
 -- Locally Enabled Table
 
 t11vfLocallyEnabledTable OBJECT-TYPE
-
     SYNTAX      SEQUENCE OF T11vfLocallyEnabledEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -386,7 +379,6 @@ t11vfLocallyEnabledVfId OBJECT-TYPE
     DESCRIPTION
         "A locally-enabled VF_ID on this Port."
     ::= { t11vfLocallyEnabledEntry 2 }
-
 t11vfLocallyEnabledOperStatus OBJECT-TYPE
     SYNTAX INTEGER {
         off(1),
@@ -434,7 +426,6 @@ t11vfLocallyEnabledStorageType OBJECT-TYPE
         ::= { t11vfLocallyEnabledEntry 5 }
 
 --********************************
-
 -- Conformance Section
 --
 
@@ -483,7 +474,6 @@ t11vfMIBCompliance MODULE-COMPLIANCE
         OBJECT t11vfPortTaggingAdminStatus
         MIN-ACCESS read-only
         DESCRIPTION
-
             "Write access is not required."
 
         OBJECT t11vfPortStorageType

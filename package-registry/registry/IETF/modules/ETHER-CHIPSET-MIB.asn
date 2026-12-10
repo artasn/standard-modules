@@ -26,7 +26,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
                        8000 Foothills Blvd. M/S 5556
                        Roseville, CA 95747-5556
                        USA
-
                   Tel: +1 916 785 4018
                   Fax: +1 916 785 3583
                E-mail: johnf@rose.hp.com"
@@ -75,7 +74,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION "The authoritative identifier for the Advanced
                     Micro Devices Am79900 chip."
         ::= { dot3ChipSetAMD 2 }
-
     dot3ChipSetAMD79C940 OBJECT-IDENTITY
         STATUS      current
         DESCRIPTION "The authoritative identifier for the Advanced
@@ -124,7 +122,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         STATUS      current
         DESCRIPTION "The authoritative identifier for the Advanced
                     Micro Devices Am79C970 PCnet PCI Single Chip
-
                     Ethernet Controller for PCI Local Bus."
         ::= { dot3ChipSetAMD 9 }
 
@@ -172,7 +169,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION "The authoritative identifier for the Intel
                     82595 High Integration Ethernet Controller."
         ::= { dot3ChipSetIntel 3 }
-
     dot3ChipSetIntel82557 OBJECT-IDENTITY
         STATUS      current
         DESCRIPTION "The authoritative identifier for the Intel
@@ -221,7 +217,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
                     80C300 Full-Duplex CMOS Ethernet 10/100
                     Mbit/Sec Data Link Controller (MAC)."
         ::= { dot3ChipSetSeeq 5 }
-
     dot3ChipSetSeeq84C300 OBJECT-IDENTITY
         STATUS      current
         DESCRIPTION "The authoritative identifier for the SEEQ
@@ -270,7 +265,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         ::= { dot3ChipSetNational 3 }
 
     dot3ChipSetNational83902 OBJECT-IDENTITY
-
         STATUS      current
         DESCRIPTION "The authoritative identifier for the National
                     Semiconductor DP83902 Serial Network Interface
@@ -319,7 +313,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
 
     dot3ChipSetFujitsu86950 OBJECT-IDENTITY
         STATUS      current
-
         DESCRIPTION "The authoritative identifier for the Fujitsu
                     86950 chip."
         ::= { dot3ChipSetFujitsu 1 }
@@ -368,7 +361,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         ::= { dot3ChipSetDigital 2 }
 
     dot3ChipSetDigital21140 OBJECT-IDENTITY
-
         STATUS      current
         DESCRIPTION "The authoritative identifier for the Digital
                     Semiconductor 21140 PCI Fast Ethernet LAN
@@ -417,7 +409,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION "The authoritative identifier for the Texas
                     Instruments TNETE110 ThunderLAN PCI 10BASE-T
                     Ethernet Adapter."
-
         ::= { dot3ChipSetTI 2 }
 
     dot3ChipSetTIX3100 OBJECT-IDENTITY
@@ -465,7 +456,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         ::= { dot3ChipSetLucent 2 }
 
     dot3ChipSetGalileo    OBJECT IDENTIFIER ::= { dot3ChipSets 10 }
-
     dot3ChipSetGalileoGT48001 OBJECT-IDENTITY
         STATUS      current
         DESCRIPTION "The authoritative identifier for the Galileo
@@ -514,7 +504,6 @@ ETHER-CHIPSET-MIB DEFINITIONS ::= BEGIN
         STATUS      current
         DESCRIPTION "The authoritative identifier for the Jato
                     Technologies JT1001 GigEMAC Server
-
                     10/100/1000Mbps Ethernet Controller with PCI
                     interface."
         ::= { dot3ChipSetJato 1 }

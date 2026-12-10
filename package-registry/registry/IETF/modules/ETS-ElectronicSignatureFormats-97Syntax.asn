@@ -18,7 +18,6 @@ IMPORTS
 
    FROM CryptographicMessageSyntax
     { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
-
     smime(16) modules(0) cms(1) }
 
 
@@ -67,7 +66,6 @@ IMPORTS
   FROM PKIXTSP
   {iso(1) identified-organization(3) dod(6) internet(1)
    security(5) mechanisms(5) pkix(7) id-mod(0) id-mod-tsp(13)}
-
 -- S/MIME Object Identifier arcs used in this document
 -- ===================================================
 
@@ -116,7 +114,6 @@ OtherSigningCertificate ::=  SEQUENCE {
     policies     SEQUENCE OF PolicyInformation OPTIONAL
                  -- NOT USED IN THIS DOCUMENT
 }
-
 OtherCertID ::= SEQUENCE {
      otherCertHash            OtherHash,
      issuerSerial             IssuerSerial OPTIONAL
@@ -164,7 +161,6 @@ SigPolicyQualifierInfo ::= SEQUENCE {
         qualifier               SIG-POLICY-QUALIFIER.&Qualifier
                                 ({SupportedSigPolicyQualifiers}
                                  {@sigPolicyQualifierId})OPTIONAL }
-
 SupportedSigPolicyQualifiers SIG-POLICY-QUALIFIER ::=
                            { noticeToUser | pointerToSigPolSpec }
 
@@ -213,7 +209,6 @@ pointerToSigPolSpec SIG-POLICY-QUALIFIER ::= {
 -- Optional Electronic Signature Attributes
 
 -- Commitment Type
-
 id-aa-ets-commitmentType OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 16}
 
@@ -262,7 +257,6 @@ WITH SYNTAX {
       smime(16) cti(6) 6}
 
 -- Signer Location
-
 id-aa-ets-signerLocation OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 17}
 
@@ -311,7 +305,6 @@ SignatureTimeStampToken ::= TimeStampToken
 -- Complete Certificate Refs.
 
 id-aa-ets-certificateRefs OBJECT IDENTIFIER ::= { iso(1) member-body(2)
-
     us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 21}
 
 CompleteCertificateRefs ::=  SEQUENCE OF OTHERCertID
@@ -360,7 +353,6 @@ OcspIdentifier ::= SEQUENCE {
 OtherRevRefs ::= SEQUENCE {
    otherRevRefType  OTHER-REVOCATION-REF.&id,
   otherRevRefs  OTHER-REVOCATION-REF.&Type
-
                                               }
 
 OTHER-REVOCATION-REF ::= CLASS {
@@ -409,7 +401,6 @@ ESCTimeStampToken ::= TimeStampToken
 -- Time-Stamped Certificates and CRLs
 
 id-aa-ets-certCRLTimestamp OBJECT IDENTIFIER ::= { iso(1)
-
     member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
     smime(16) id-aa(2) 26}
 

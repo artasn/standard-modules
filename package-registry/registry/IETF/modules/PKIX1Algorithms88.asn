@@ -41,7 +41,6 @@ Dss-Parms  ::=  SEQUENCE  {
    p             INTEGER,
    q             INTEGER,
    g             INTEGER  }
-
 -- OID for DSA signature generated with SHA-1 hash
 
 id-dsa-with-sha1 OBJECT IDENTIFIER ::=  {
@@ -83,7 +82,6 @@ sha1WithRSAEncryption OBJECT IDENTIFIER  ::=  { pkcs-1 5 }
 RSAPublicKey ::= SEQUENCE {
    modulus            INTEGER,    -- n
    publicExponent     INTEGER  }  -- e
-
 --
 --   Diffie-Hellman Keys
 --
@@ -130,7 +128,6 @@ FieldID ::= SEQUENCE {                    -- Finite field
 -- Arc for ECDSA signature OIDS
 
 id-ecSigType OBJECT IDENTIFIER ::= { ansi-X9-62 signatures(4) }
-
 -- OID for ECDSA signatures with SHA-1
 
 ecdsa-with-SHA1 OBJECT IDENTIFIER ::= { id-ecSigType 1 }
@@ -178,7 +175,6 @@ gnBasis OBJECT IDENTIFIER ::= { id-characteristic-two-basis 1 }
 -- parameters of type Pentanomial
 
 tpBasis OBJECT IDENTIFIER ::= { id-characteristic-two-basis 2 }
-
 -- Trinomial basis representation of F2^m
 -- Integer k for reduction polynomial xm + xk + 1
 
@@ -223,7 +219,6 @@ ECParameters  ::= SEQUENCE {         -- Elliptic curve parameters
    cofactor  INTEGER  OPTIONAL }     -- The integer h = #E(Fq)/n
 
 ECPVer ::= INTEGER {ecpVer1(1)}
-
 Curve  ::= SEQUENCE {
    a     FieldElement,            -- Elliptic curve coefficient a
    b     FieldElement,            -- Elliptic curve coefficient b

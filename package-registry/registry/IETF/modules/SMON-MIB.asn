@@ -44,7 +44,6 @@ switchRMON MODULE-IDENTITY
      DESCRIPTION
              "The MIB module for managing remote monitoring device
               implementations for Switched Networks"
-
       -- revision history
 
      REVISION    "9812160000Z"     -- 16 Dec 1998 midemight
@@ -93,7 +92,6 @@ SmonDataSource ::= TEXTUAL-CONVENTION
 smonCapabilities OBJECT-TYPE
  SYNTAX BITS {
    smonVlanStats(0),
-
    smonPrioStats(1),
    dataSource(2),
    smonUnusedBit(3),
@@ -142,7 +140,6 @@ dataSourceCapsTable OBJECT-TYPE
 
      It is understood that dataSources representing VLANs may not
      always be instantiated immediately upon restart, but rather as
-
      VLAN usage is detected by the agent. The agent SHOULD attempt
      to create dataSource and interface entries for all dataSources
      as soon as possible."
@@ -190,7 +187,6 @@ dataSourceRmonCaps OBJECT-TYPE
  MAX-ACCESS read-only
  STATUS current
  DESCRIPTION
-
      " General attributes of the specified dataSource. Note that
      these are static attributes, which SHOULD NOT be adjusted
      because of current resources or configuration.
@@ -239,7 +235,6 @@ dataSourceRmonCaps OBJECT-TYPE
  ::= { dataSourceCapsEntry 2  }
 
 dataSourceCopyCaps OBJECT-TYPE
-
  SYNTAX BITS {
      copySourcePort(0),
      copyDestPort(1),
@@ -288,7 +283,6 @@ dataSourceCopyCaps OBJECT-TYPE
    - countDestDropEvents(4)
        If the copyDestPort bit is set:
            The agent sets this bit if it is capable of incrementing
-
            portCopyDestDropEvents, when this dataSource is the
            target of a portCopy operation and a frame destined to
            this dataSource is dropped (for RMON counting purposes).
@@ -337,7 +331,6 @@ DESCRIPTION
       VLAN or entPhysicalEntry."
 
  ::= { dataSourceCapsEntry 4  }
-
 -- The SMON Statistics MIB Group
 
 -- aggregated statistics for IEEE 802.1Q VLAN environments.
@@ -385,7 +378,6 @@ SmonVlanStatsControlEntry ::= SEQUENCE {
  smonVlanStatsControlOwner               OwnerString,
  smonVlanStatsControlStatus                RowStatus
 }
-
 smonVlanStatsControlIndex OBJECT-TYPE
  SYNTAX      Integer32 (1..65535)
  MAX-ACCESS  not-accessible
@@ -434,7 +426,6 @@ smonVlanStatsControlStatus OBJECT-TYPE
  STATUS      current
  DESCRIPTION
      "The status of this row.
-
      An entry MAY NOT exist in the active state unless all
      objects in the entry have an appropriate value.
 
@@ -483,7 +474,6 @@ SmonVlanIdStatsEntry ::= SEQUENCE {
  smonVlanIdStatsTotalOverflowOctets            Counter32,
  smonVlanIdStatsTotalHCOctets                  Counter64,
  smonVlanIdStatsNUcastPkts                     Counter32,
-
  smonVlanIdStatsNUcastOverflowPkts             Counter32,
  smonVlanIdStatsNUcastHCPkts                   Counter64,
  smonVlanIdStatsNUcastOctets                   Counter32,
@@ -532,7 +522,6 @@ smonVlanIdStatsTotalOverflowPkts OBJECT-TYPE
 
 smonVlanIdStatsTotalHCPkts OBJECT-TYPE
  SYNTAX     Counter64
-
  UNITS "packets"
  MAX-ACCESS read-only
  STATUS     current
@@ -581,7 +570,6 @@ smonVlanIdStatsNUcastPkts OBJECT-TYPE
 smonVlanIdStatsNUcastOverflowPkts OBJECT-TYPE
  SYNTAX     Counter32
  UNITS "packets"
-
  MAX-ACCESS read-only
  STATUS     current
  DESCRIPTION
@@ -630,7 +618,6 @@ smonVlanIdStatsNUcastHCOctets OBJECT-TYPE
  ::= { smonVlanIdStatsEntry 13 }
 
 smonVlanIdStatsCreateTime OBJECT-TYPE
-
  SYNTAX     LastCreateTime
  MAX-ACCESS read-only
  STATUS     current
@@ -679,7 +666,6 @@ SmonPrioStatsControlEntry ::= SEQUENCE {
 }
 
 smonPrioStatsControlIndex OBJECT-TYPE
-
  SYNTAX      Integer32 (1..65535)
  MAX-ACCESS  not-accessible
  STATUS      current
@@ -727,7 +713,6 @@ smonPrioStatsControlStatus OBJECT-TYPE
  STATUS      current
  DESCRIPTION
      "The status of this row.
-
      An entry MAY NOT exist in the active state unless all
      objects in the entry have an appropriate value.
 
@@ -776,7 +761,6 @@ SmonPrioStatsEntry ::= SEQUENCE {
 
 smonPrioStatsId OBJECT-TYPE
  SYNTAX     Integer32 (0..7)
-
  MAX-ACCESS not-accessible
  STATUS     current
  DESCRIPTION
@@ -825,7 +809,6 @@ smonPrioStatsOctets OBJECT-TYPE
  DESCRIPTION
      "The total number of octets counted on
       this priority level."
-
  ::= { smonPrioStatsEntry 5 }
 
 smonPrioStatsOverflowOctets OBJECT-TYPE
@@ -873,7 +856,6 @@ portCopyTable  OBJECT-TYPE
 
       One to one, many to one and one to many source to destination
       relationships may be configured.
-
       Each row that exists in this table defines such a
       relationship. By disabling a row in this table the port copy
       relationship no longer exists.
@@ -922,7 +904,6 @@ PortCopyEntry ::= SEQUENCE {
      portCopyStatus
              RowStatus
      }
-
 portCopySource OBJECT-TYPE
  SYNTAX       InterfaceIndex
  MAX-ACCESS   not-accessible
@@ -971,7 +952,6 @@ portCopyDirection OBJECT-TYPE
  DESCRIPTION
      "This object affects the way traffic is copied from a switch
        source port, for the indicated port copy operation.
-
       If this object has the value 'copyRxOnly(1)', then only
       traffic received on the indicated source port will be copied
       to the indicated destination port.
@@ -1020,7 +1000,6 @@ portCopyStatus OBJECT-TYPE
 -- supported by the SMON MIB.
 
 smonVlanDataSource
-
       OBJECT IDENTIFIER ::= { smonRegistrationPoints 1}
 
 -- Defined for use as an SmonDataSource. A single integer parameter
@@ -1069,7 +1048,6 @@ smonMIBVlanStatsCompliance        MODULE-COMPLIANCE
       with support for VLAN Statistics. Mandatory for a SMON probe
       in environment where IEEE 802.1Q bridging is implemented."
      MODULE -- this module
-
      MANDATORY-GROUPS                 {dataSourceCapsGroup,
                                        smonVlanStatsGroup,
                                        smonInformationGroup}
@@ -1118,7 +1096,6 @@ smonMIBPrioStatsCompliance         MODULE-COMPLIANCE
 ::= { smonMIBCompliances 3 }
 
 portCopyCompliance                 MODULE-COMPLIANCE
-
      STATUS      current
      DESCRIPTION
      "Describes the requirements for conformance with the port copy
@@ -1166,7 +1143,6 @@ smonPrioStatsGroup      OBJECT-GROUP
      DESCRIPTION
      "Defines the switch monitoring specific statistics - per VLAN
       Id on interface."
-
 ::= { smonMIBGroups 3 }
 
 smonHcTo100mbGroup        OBJECT-GROUP
@@ -1215,7 +1191,6 @@ hcVlan100mbPlusGroup      OBJECT-GROUP
                       smonVlanIdStatsTotalHCPkts,
                       smonVlanIdStatsTotalOverflowOctets,
                       smonVlanIdStatsTotalHCOctets,
-
                       smonVlanIdStatsNUcastOverflowPkts,
                       smonVlanIdStatsNUcastHCPkts}
      STATUS      current
@@ -1264,7 +1239,6 @@ smonVlanStatsExtGroup   OBJECT-GROUP
 
 smonInformationGroup    OBJECT-GROUP
      OBJECTS         { smonCapabilities }
-
      STATUS      current
      DESCRIPTION
      "An indication of the SMON capabilities supported by this

@@ -17,7 +17,6 @@ atmAccountingInformationMIB MODULE-IDENTITY
                   San Jose CA 95134-1706.
                   Phone: +1 408 526 5260
                   Email: kzm@cisco.com"
-
     DESCRIPTION
             "The MIB module for identifying items of accounting
             information which are applicable to ATM connections."
@@ -66,7 +65,6 @@ atmAcctngConnectionType OBJECT-TYPE
 atmAcctngCastType OBJECT-TYPE
     SYNTAX      INTEGER { p2p(1), p2mp(2) }
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "An indication of whether the connection is point-to-point
@@ -115,7 +113,6 @@ atmAcctngVci OBJECT-TYPE
     ::= { atmAcctngDataObjects 6 }
 
 atmAcctngCallingParty OBJECT-TYPE
-
     SYNTAX      AtmAddr
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -164,7 +161,6 @@ atmAcctngCollectionTime OBJECT-TYPE
 atmAcctngCollectMode OBJECT-TYPE
     SYNTAX      INTEGER { onRelease(1),
                           periodically(2),
-
                           onCommand(3) }
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -213,7 +209,6 @@ atmAcctngTransmittedClp0Cells OBJECT-TYPE
 atmAcctngReceivedCells OBJECT-TYPE
     SYNTAX      Counter64
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "The number of cells, including OAM cells, received by this
@@ -262,7 +257,6 @@ atmAcctngTransmitTrafficDescriptorParam2 OBJECT-TYPE
             which this switch transmits cells on this connection.
             Interpretation of this parameter is dependent on the value
             of atmAcctngTransmitTrafficDescriptorType."
-
     ::= { atmAcctngDataObjects 21 }
 
 atmAcctngTransmitTrafficDescriptorParam3 OBJECT-TYPE
@@ -310,7 +304,6 @@ atmAcctngReceiveTrafficDescriptorType OBJECT-TYPE
             "See atmTrafficDescriptorTypes in ATM-MIB.my in RFC 1695 and
             its successors."
     ::= { atmAcctngDataObjects 25 }
-
 atmAcctngReceiveTrafficDescriptorParam1 OBJECT-TYPE
     SYNTAX      INTEGER (0..2147483647)
     MAX-ACCESS  not-accessible
@@ -359,7 +352,6 @@ atmAcctngReceiveTrafficDescriptorParam5 OBJECT-TYPE
     SYNTAX      INTEGER (0..2147483647)
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
             "The fifth traffic descriptor parameter in the direction in
             which this switch receives cells on this connection.
@@ -408,5 +400,4 @@ atmAcctngRecordCrc16 OBJECT-TYPE
             then the all-zeros value is overwritten (at the saved
             location) by the calculated value of the checksum."
     ::= { atmAcctngDataObjects 33 }
-
 END

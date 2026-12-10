@@ -4,29 +4,38 @@ Wrapper {joint-iso-itu-t ds(5) module(1) wrapper(43) 10}
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
 
--- EXPORTS All 
+-- EXPORTS All
 
 IMPORTS
 
-  AlgoInvoke{}, ALGORITHM, AlgorithmIdentifier{}, AttributeCertificate
-  AlgorithmWithInvoke{}, PkiPath
-    FROM PKI-Stub
-      {joint-iso-itu-t ds(5) module(1) pki-stub(999) 10} WITH SUCCESSORS
+  AlgoInvoke{}, AlgorithmIdentifier{},
+  PkiPath
+    FROM AuthenticationFramework
+      {joint-iso-itu-t ds(5) module(1) authenticationFramework(7) 10}
+                                                WITH SUCCESSORS
 
+ -- from Rec. ITU-T X.509 | ISO/IEC 9594-8
+
+  AttributeCertificate
+    FROM AttributeCertificateDefinitions
+      {joint-iso-itu-t ds(5) module(1)
+       attributeCertificateDefinitions(32) 10} WITH SUCCESSORS
 
   AUTHEN-ENCRYPT{}, choiceDataPhaseProtection,
   choiceKeyEstablishmentAlgoInvoke, choiceSignatureAlgo,
-  ENCIPHERED{}, ICV-Invoke{},
-  multipleDataPhaseProtection, multipleKeyEstablishmentAlgoInvoke,
-  multipleSignaturesAlgo, Signed{},
+  ENCIPHERED{}, ICV-Invoke{}, multipleDataPhaseProtection,
+  multipleKeyEstablishmentAlgoInvoke, multipleSignaturesAlgo, Signed{},
   SupportedAuthenEncryptAlgorithms, SupportedKeyEstablishmentAlgos,
   SupportedSignatureAlgorithms, SupportedSymmetricKeyAlgorithms
-    FROM CryptoTools
-      {joint-iso-itu-t ds(5) module(1) cryptoTools(42) 10} WITH SUCCESSORS
+    FROM CryptoTools {joint-iso-itu-t ds(5) module(1) cryptoTools(42) 10}
+                                                WITH SUCCESSORS
+
+ -- from Rec. ITU-T X.510 | ISO/IEC 9594-11
 
   SupportedProtSet
     FROM ProtProtocols
-      {joint-iso-itu-t ds(5) module(1) protProtocols(47) 10} WITH SUCCESSORS;
+      {joint-iso-itu-t ds(5) module(1) protProtocols(47) 10}
+                                                WITH SUCCESSORS ;
 
 WRAPPED-PROT ::= TYPE-IDENTIFIER
 

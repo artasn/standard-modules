@@ -41,7 +41,6 @@ l2L3VpnMcastMIB MODULE-IDENTITY
        This MIB module will be used by other MIB modules designed for
        monitoring and/or configuring Border Gateway
        Protocol/Multiprotocol Label Switching
-
        Layer 2 and Layer 3 Virtual Private
        Network that support multicast (L2L3VpnMCast network).
 
@@ -88,7 +87,6 @@ l2L3VpnMcastPmsiTunnelAttributeTable OBJECT-TYPE
         The entries will be referred to by other MIB modules
         for monitoring and/or configuring L2L3VpnMCast networks.
        "
-
    REFERENCE
        "RFC 6514, Section 5"
    ::= { l2L3VpnMcastStates 1 }
@@ -137,7 +135,6 @@ l2L3VpnMcastPmsiTunnelAttributeType OBJECT-TYPE
         this object corresponds to the Tunnel Type field
         in the PMSI Tunnel attribute advertised/received
         in a PMSI auto-discovery (A-D) route.
-
        "
    REFERENCE
        "RFC 6514, Section 5"
@@ -183,7 +180,6 @@ l2L3VpnMCastPmsiTunnelLeafInfoRequired OBJECT-TYPE
         When the P-tunnel does not have a corresponding PMSI
         Tunnel attribute, the value of this object will be
         2 (notAvailable).
-
         In the case of multicast in MPLS/BGP IP VPNs,
         this object represents the 'Leaf Information Required flag'
         (RFC 6514) in the Flags field in the PMSI Tunnel attribute
@@ -232,7 +228,6 @@ l2L3VpnMcastPmsiTunnelPointer OBJECT-TYPE
    REFERENCE
        "RFC 3812, Sections 6.1 and 11"
    DEFVAL        { zeroDotZero }
-
    ::= { l2L3VpnMcastPmsiTunnelAttributeEntry 5 }
 
 l2L3VpnMcastPmsiTunnelIf OBJECT-TYPE
@@ -280,7 +275,6 @@ l2L3VpnMcastFullCompliance MODULE-COMPLIANCE
         that implement the L2L3-VPN-MULTICAST-MIB module.
        "
     MODULE  -- this module
-
     MANDATORY-GROUPS {
          l2L3VpnMcastCoreGroup,
          l2L3VpnMcastOptionalGroup

@@ -30,7 +30,6 @@ IMPORTS
               internet(1) private(4) enterprise(1)
               xmled(21472) asnx(1) module(0) basic(0) }
     ;
-
 TargetList ::= SEQUENCE SIZE (1..MAX) OF target Targets
 
 Targets ::= [NO-INSERTIONS] CHOICE {
@@ -79,7 +78,6 @@ IdentifiersInContext ::= SEQUENCE {
 
 IdentifierList ::= [NO-INSERTIONS] CHOICE {
     list                 [GROUP] IdentifiedComponents,
-
     allTextuallyPresent  NULL,
     allFirstLevel        NULL
 }

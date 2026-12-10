@@ -13,7 +13,6 @@ mib-2      OBJECT IDENTIFIER ::= { mgmt 1 }    -- MIB-II
 system     OBJECT IDENTIFIER ::= { mib-2 1 }
 interfaces OBJECT IDENTIFIER ::= { mib-2 2 }
 at         OBJECT IDENTIFIER ::= { mib-2 3 }
-
 ip         OBJECT IDENTIFIER ::= { mib-2 4 }
 icmp       OBJECT IDENTIFIER ::= { mib-2 5 }
 tcp        OBJECT IDENTIFIER ::= { mib-2 6 }
@@ -62,7 +61,6 @@ sysLocation OBJECT-TYPE
         SYNTAX  DisplayString (SIZE (0..255))
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { system 6 }
 
 sysServices OBJECT-TYPE
@@ -111,7 +109,6 @@ IfEntry ::= SEQUENCE {
         INTEGER,
     ifOperStatus
         INTEGER,
-
     ifLastChange
         TimeTicks,
     ifInOctets
@@ -160,7 +157,6 @@ ifType OBJECT-TYPE
                                           -- following
                     regular1822(2),
                     hdh1822(3),
-
                     ddn-x25(4),
                     rfc877-x25(5),
                     ethernet-csmacd(6),
@@ -209,7 +205,6 @@ ifSpeed OBJECT-TYPE
 ifPhysAddress OBJECT-TYPE
         SYNTAX  OCTET STRING
         ACCESS  read-only
-
         STATUS  mandatory
         ::= { ifEntry 6 }
 
@@ -258,7 +253,6 @@ ifInNUcastPkts OBJECT-TYPE
         ::= { ifEntry 12 }
 
 ifInDiscards OBJECT-TYPE
-
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
@@ -307,7 +301,6 @@ ifOutErrors OBJECT-TYPE
         ::= { ifEntry 20 }
 
 ifOutQLen OBJECT-TYPE
-
         SYNTAX  Gauge
         ACCESS  read-only
         STATUS  mandatory
@@ -355,7 +348,6 @@ atPhysAddress OBJECT-TYPE
         ACCESS  read-write
         STATUS  deprecated
         ::= { atEntry 2 }
-
 atNetAddress OBJECT-TYPE
         SYNTAX  NetworkAddress
         ACCESS  read-write
@@ -404,7 +396,6 @@ ipForwDatagrams OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { ip 6 }
 
 ipInUnknownProtos OBJECT-TYPE
@@ -453,7 +444,6 @@ ipReasmReqds OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { ip 14 }
 
 ipReasmOKs OBJECT-TYPE
@@ -502,7 +492,6 @@ ipAddrEntry OBJECT-TYPE
 
 IpAddrEntry ::= SEQUENCE {
     ipAdEntAddr
-
         IpAddress,
     ipAdEntIfIndex
         INTEGER,
@@ -551,7 +540,6 @@ ipRoutingTable OBJECT-TYPE
         ACCESS  read-write
         STATUS  mandatory
         ::= { ip 21 }
-
 ipRouteEntry OBJECT-TYPE
         SYNTAX  IpRouteEntry
         ACCESS  read-write
@@ -600,7 +588,6 @@ ipRouteMetric1 OBJECT-TYPE
         ACCESS  read-write
         STATUS  mandatory
         ::= { ipRouteEntry 3 }
-
 ipRouteMetric2 OBJECT-TYPE
         SYNTAX  INTEGER
         ACCESS  read-write
@@ -649,7 +636,6 @@ ipRouteProto OBJECT-TYPE
 
                                  -- non-protocol
                                  -- information
-
                                  --   e.g., manually
                     local(2),    --   configured entries
 
@@ -698,7 +684,6 @@ ipNetToMediaTable OBJECT-TYPE
         ::= { ip 22 }
 
 ipNetToMediaEntry OBJECT-TYPE
-
         SYNTAX  IpNetToMediaEntry
         ACCESS  read-write
         STATUS  mandatory
@@ -745,7 +730,6 @@ ipNetToMediaType OBJECT-TYPE
         ACCESS  read-write
         STATUS  mandatory
         ::= { ipNetToMediaEntry 4 }
-
 -- the ICMP group
 
 icmpInMsgs OBJECT-TYPE
@@ -794,7 +778,6 @@ icmpInEchos OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { icmp 8 }
 
 icmpInEchoReps OBJECT-TYPE
@@ -843,7 +826,6 @@ icmpOutDestUnreachs OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { icmp 16 }
 
 icmpOutTimeExcds OBJECT-TYPE
@@ -892,7 +874,6 @@ icmpOutTimestampReps OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { icmp 24 }
 
 icmpOutAddrMasks OBJECT-TYPE
@@ -940,7 +921,6 @@ tcpMaxConn OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::= { tcp 4 }
-
 tcpActiveOpens OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
@@ -988,7 +968,6 @@ tcpRetransSegs OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::= { tcp 12 }
-
 -- the TCP connections table
 
 tcpConnTable OBJECT-TYPE
@@ -1037,7 +1016,6 @@ tcpConnState OBJECT-TYPE
 tcpConnLocalAddress OBJECT-TYPE
         SYNTAX  IpAddress
         ACCESS  read-only
-
         STATUS  mandatory
         ::= { tcpConnEntry 2 }
 
@@ -1086,7 +1064,6 @@ udpNoPorts OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
         STATUS  mandatory
-
         ::= { udp 2 }
 
 udpInErrors OBJECT-TYPE
@@ -1133,7 +1110,6 @@ udpLocalPort OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::= { udpEntry 2 }
-
 -- the EGP group
 
 egpInMsgs OBJECT-TYPE
@@ -1182,7 +1158,6 @@ EgpNeighEntry ::= SEQUENCE {
     egpNeighAs
         INTEGER,
     egpNeighInMsgs
-
         Counter,
     egpNeighInErrs
         Counter,
@@ -1231,7 +1206,6 @@ egpNeighAs OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::= { egpNeighEntry 3 }
-
 egpNeighInMsgs OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
@@ -1279,7 +1253,6 @@ egpNeighStateDowns OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::= { egpNeighEntry 11 }
-
 egpNeighIntervalHello OBJECT-TYPE
         SYNTAX  INTEGER
         ACCESS  read-only
@@ -1328,7 +1301,6 @@ snmpInPkts OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::=  { snmp 1 }
-
 snmpOutPkts OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
@@ -1376,7 +1348,6 @@ snmpInNoSuchNames OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::=  { snmp 9 }
-
 snmpInBadValues OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
@@ -1424,7 +1395,6 @@ snmpInSetRequests OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::=  { snmp 17 }
-
 snmpInGetResponses OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only
@@ -1472,7 +1442,6 @@ snmpOutGetRequests OBJECT-TYPE
         ACCESS  read-only
         STATUS  mandatory
         ::=  { snmp 25 }
-
 snmpOutGetNexts OBJECT-TYPE
         SYNTAX  Counter
         ACCESS  read-only

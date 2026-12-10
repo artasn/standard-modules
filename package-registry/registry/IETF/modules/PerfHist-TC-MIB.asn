@@ -44,7 +44,6 @@ perfHistTCMIB MODULE-IDENTITY
      DESCRIPTION
       "The RFC 2493 version of this MIB module."
      ::= { mib-2 58 }
-
 -- The Textual Conventions defined below are organized
 -- alphabetically
 
@@ -93,7 +92,6 @@ perfHistTCMIB MODULE-IDENTITY
 --       case the value will be the number of complete 15
 --       minute intervals for which the agent has at least
 --       some data.  In certain cases (e.g., in the case
-
 --       where the agent is a proxy) it is possible that some
 --       intervals are unavailable.  In this case, this
 --       interval is the maximum interval number for
@@ -136,7 +134,6 @@ PerfCurrentCount ::= TEXTUAL-CONVENTION
           error for SNMPv1 and a noSuchInstance for
           SNMPv2 GET operation)."
        SYNTAX  Gauge32
-
 PerfIntervalCount ::= TEXTUAL-CONVENTION
       STATUS  current
       DESCRIPTION

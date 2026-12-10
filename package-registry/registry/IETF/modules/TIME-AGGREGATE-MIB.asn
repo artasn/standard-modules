@@ -27,7 +27,6 @@
           Support Group E-mail: mibsupport@cysols.com"
 
           DESCRIPTION
-
                   "The MIB for servicing Time-Based aggregate
                     objects.
 
@@ -76,7 +75,6 @@
      STATUS       current
      DESCRIPTION
        "This data type is used to model the time-aggregated MOs.  It
-
         will be a sequence of values.  The syntax in ASN.1 Notation
         will be
         MOSampleValue :: = SEQUENCE {
@@ -125,7 +123,6 @@
            aggregate MO (TAgMO)."
         INDEX {tAggrCtlEntryID }
         ::= {tAggrCtlTable 1 }
-
     TAggrCtlEntry ::= SEQUENCE {
        tAggrCtlEntryID
                      SnmpAdminString,
@@ -174,7 +171,6 @@
         DESCRIPTION
            "A textual description of the aggregate object."
         ::= {tAggrCtlEntry 3}
-
    tAggrCtlInterval OBJECT-TYPE
         SYNTAX Integer32
         UNITS  "micro seconds"
@@ -223,7 +219,6 @@
         SYNTAX OwnerString
         MAX-ACCESS read-create
         STATUS current
-
         DESCRIPTION
            "A textual description of the entity that created
             this entry.
@@ -272,7 +267,6 @@
    --
    tAggrDataTable OBJECT-TYPE
         SYNTAX  SEQUENCE OF TAggrDataEntry
-
         MAX-ACCESS  not-accessible
         STATUS  current
         DESCRIPTION
@@ -321,7 +315,6 @@
            tAggrCtlCompressionAlgorithm given in the corresponding
            tAggrCtlEntry.  If the value of the corresponding
            tAggrCtlCompressionAlgorithm is (1) 'none', then the
-
            value of all instances of this object will be a string
            of zero length.
            Note that the access privileges to this object will be
@@ -370,7 +363,6 @@
                    tAggrCtlEntryOwner,
                    tAggrCtlEntryStorageType,
                    tAggrCtlEntryStatus,
-
                    tAggrDataRecord,
                    tAggrDataRecordCompressed,
                    tAggrDataErrorRecord

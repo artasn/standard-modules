@@ -28,7 +28,6 @@ FROM PKIX1Implicit-2009 -- from [RFC5912]
    security(5) mechanisms(5) pkix(7) id-mod(0)
    id-mod-pkix1-implicit-02(59)}
 EXTENSION, Extensions {}, ATTRIBUTE, SingleAttribute{}
-
 FROM PKIX-CommonTypes-2009 -- from [RFC5912]
    { iso(1) identified-organization(3) dod(6) internet(1)
    security(5) mechanisms(5) pkix(7) id-mod(0)
@@ -74,7 +73,6 @@ tamp-status-query CONTENT-TYPE  ::=
   { TAMPStatusQuery IDENTIFIED BY id-ct-TAMP-statusQuery }
 
 id-ct-TAMP-statusQuery OBJECT IDENTIFIER ::= { id-tamp 1 }
-
 TAMPStatusQuery ::= SEQUENCE {
   version         [0] TAMPVersion DEFAULT v2,
   terse           [1] TerseOrVerbose DEFAULT verbose,
@@ -121,7 +119,6 @@ tamp-status-response CONTENT-TYPE  ::=
   { TAMPStatusResponse IDENTIFIED BY id-ct-TAMP-statusResponse }
 
 id-ct-TAMP-statusResponse OBJECT IDENTIFIER ::= { id-tamp 2 }
-
 TAMPStatusResponse ::= SEQUENCE {
   version   [0] TAMPVersion DEFAULT v2,
   query     TAMPMsgRef,
@@ -167,7 +164,6 @@ TAMPUpdate ::= SEQUENCE {
   msgRef   TAMPMsgRef,
   updates  SEQUENCE SIZE (1..MAX) OF TrustAnchorUpdate,
   tampSeqNumbers [2]TAMPSequenceNumbers OPTIONAL }
-
 TrustAnchorUpdate ::= CHOICE {
   add             [1] TrustAnchorChoice,
   remove          [2] SubjectPublicKeyInfo,
@@ -213,7 +209,6 @@ UpdateConfirm ::= CHOICE {
 TerseUpdateConfirm ::= StatusCodeList
 
 StatusCodeList ::= SEQUENCE SIZE (1..MAX) OF StatusCode
-
 VerboseUpdateConfirm ::= SEQUENCE {
   status          StatusCodeList,
   taInfo          TrustAnchorChoiceList,
@@ -260,7 +255,6 @@ VerboseApexUpdateConfirm ::= SEQUENCE {
   taInfo                  TrustAnchorChoiceList,
   communities            [0] CommunityIdentifierList OPTIONAL,
   tampSeqNumbers         [1] TAMPSequenceNumbers OPTIONAL }
-
 -- Community Update Message
 
 tamp-community-update CONTENT-TYPE  ::=
@@ -309,7 +303,6 @@ tamp-sequence-number-adjust CONTENT-TYPE  ::=
   { SequenceNumberAdjust IDENTIFIED BY id-ct-TAMP-seqNumAdjust }
 
 id-ct-TAMP-seqNumAdjust OBJECT IDENTIFIER ::= { id-tamp 10 }
-
 SequenceNumberAdjust ::= SEQUENCE {
   version         [0] TAMPVersion DEFAULT v2,
 
@@ -358,7 +351,6 @@ StatusCode ::= ENUMERATED {
   notAuthorized                     (11),
   badDigestAlgorithm                (12),
   badSignatureAlgorithm             (13),
-
   unsupportedKeySize                (14),
   unsupportedParameters             (15),
   signatureFailure                  (16),
@@ -405,7 +397,6 @@ TAMPUnsignedAttributes ATTRIBUTE ::= {
 contingency-public-key-decrypt-key ATTRIBUTE ::= {
   TYPE PlaintextSymmetricKey IDENTIFIED BY
   id-aa-TAMP-contingencyPublicKeyDecryptKey }
-
 id-aa-TAMP-contingencyPublicKeyDecryptKey OBJECT IDENTIFIER ::= {
   id-attributes 63 }
 

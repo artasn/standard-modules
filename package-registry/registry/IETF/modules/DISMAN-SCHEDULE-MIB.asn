@@ -38,7 +38,6 @@ schedMIB MODULE-IDENTITY
                     USA
          EMail:     dlevi@nortelnetworks.com
          Phone:     +1 865 686 0432
-
          Editor:    Juergen Schoenwaelder
                     TU Braunschweig
          Postal:    Bueltenweg 74/75
@@ -87,7 +86,6 @@ SnmpPduErrorStatus ::= TEXTUAL-CONVENTION
     SYNTAX      INTEGER {
                     noResponse(-1),
                     noError(0),
-
                     tooBig(1),
                     noSuchName(2),
                     badValue(3),
@@ -136,7 +134,6 @@ schedTable OBJECT-TYPE
         "This table defines scheduled actions triggered by
          SNMP set operations."
     ::= { schedObjects 2 }
-
 schedEntry OBJECT-TYPE
     SYNTAX      SchedEntry
     MAX-ACCESS  not-accessible
@@ -185,7 +182,6 @@ schedOwner OBJECT-TYPE
     DESCRIPTION
         "The owner of this scheduling entry.  The exact semantics of
          this string are subject to the security policy defined by
-
          the security administrator."
     ::= { schedEntry 1 }
 
@@ -234,7 +230,6 @@ schedInterval OBJECT-TYPE
          activations must re-calculate them when this object is
          changed."
     DEFVAL      { 0 }
-
     ::= { schedEntry 4 }
 
 schedWeekDay OBJECT-TYPE
@@ -283,7 +278,6 @@ schedMonth OBJECT-TYPE
         "The set of months during which the scheduled action should
          take place.  Setting multiple bits will include several
          months in the set of possible months for this schedule.
-
          Setting all bits will cause the scheduler to ignore the
          month.
 
@@ -332,7 +326,6 @@ schedDay OBJECT-TYPE
          Setting multiple bits will include several days in the set
          of possible days for this schedule.  Setting all bits will
          cause the scheduler to ignore the day within a month.
-
          Setting all bits starting with the letter 'd' or the
          letter 'r' will also cause the scheduler to ignore the
          day within a month.
@@ -381,7 +374,6 @@ schedMinute OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "The set of minutes within an hour when the scheduled action
          should take place.
 
@@ -430,7 +422,6 @@ schedValue OBJECT-TYPE
     ::= { schedEntry 12 }
 
 schedType OBJECT-TYPE
-
     SYNTAX      INTEGER {
                     periodic(1),
                     calendar(2),
@@ -479,7 +470,6 @@ schedAdminStatus OBJECT-TYPE
 
 schedOperStatus OBJECT-TYPE
     SYNTAX      INTEGER {
-
                     enabled(1),
                     disabled(2),
                     finished(3)
@@ -528,7 +518,6 @@ schedLastFailed OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The date and time when the most recent failure occurred.
-
          The value '0000000000000000'H is returned if no failure
          occurred since the last re-initialization of the scheduler."
     DEFVAL      { '0000000000000000'H }
@@ -577,7 +566,6 @@ schedTriggers OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "This variable counts the number of attempts (either
          successful or failed) to invoke the scheduled action."
@@ -626,7 +614,6 @@ schedCompliance2 MODULE-COMPLIANCE
          schedCalendarGroup.  Such an implementation must return
          inconsistentValue error responses for attempts to set
          schedAdminStatus to calendar(2) or oneshot(3)."
-
     ::= { schedCompliances 2 }
 
 schedGroup2 OBJECT-GROUP
@@ -675,7 +662,6 @@ schedCompliance MODULE-COMPLIANCE
     MANDATORY-GROUPS {
            schedGroup, schedNotificationsGroup
     }
-
     GROUP  schedCalendarGroup
     DESCRIPTION
         "The schedCalendarGroup is mandatory only for those

@@ -29,7 +29,6 @@ IMPORTS
 
 mplsLdpAtmStdMIB MODULE-IDENTITY
     LAST-UPDATED "200406030000Z"  -- June 3, 2004
-
     ORGANIZATION "Multiprotocol Label Switching (mpls)
                   Working Group"
     CONTACT-INFO
@@ -78,7 +77,6 @@ mplsLdpAtmConformance   OBJECT IDENTIFIER
 --****************************************************************
 --
 -- Ldp Entity Objects for ATM
-
 --
 
 mplsLdpEntityAtmObjects  OBJECT IDENTIFIER ::=
@@ -127,7 +125,6 @@ MplsLdpEntityAtmEntry ::= SEQUENCE {
 
 mplsLdpEntityAtmIfIndexOrZero  OBJECT-TYPE
     SYNTAX      InterfaceIndexOrZero
-
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
@@ -175,7 +172,6 @@ mplsLdpEntityAtmMergeCap OBJECT-TYPE
                     1            VP Merge supported
                     2            VC Merge supported
                     3            VP & VC Merge supported
-
            If the merge capabilities of the LSRs differ, then:
            -  Non-merge and VC-merge LSRs may freely interoperate.
 
@@ -224,7 +220,6 @@ mplsLdpEntityAtmLRComponents OBJECT-TYPE
 mplsLdpEntityAtmVcDirectionality OBJECT-TYPE
     SYNTAX      INTEGER {
                            bidirectional(0),
-
                            unidirectional(1)
                         }
     MAX-ACCESS  read-create
@@ -273,7 +268,6 @@ mplsLdpEntityAtmVcDirectionality OBJECT-TYPE
 mplsLdpEntityAtmLsrConnectivity OBJECT-TYPE
     SYNTAX      INTEGER {
                    direct(1),
-
                    indirect(2)
                 }
     MAX-ACCESS  read-create
@@ -322,7 +316,6 @@ mplsLdpEntityAtmUnlabTrafVpi OBJECT-TYPE
         another value may be configured."
     DEFVAL  { 0 }
     ::= { mplsLdpEntityAtmEntry 8 }
-
 mplsLdpEntityAtmUnlabTrafVci OBJECT-TYPE
     SYNTAX      MplsAtmVcIdentifier
     MAX-ACCESS  read-create
@@ -371,7 +364,6 @@ mplsLdpEntityAtmRowStatus OBJECT-TYPE
     ::= { mplsLdpEntityAtmEntry 11 }
 
 --
-
 -- The MPLS LDP Entity ATM Label Range Table
 --
 
@@ -419,7 +411,6 @@ mplsLdpEntityAtmLREntry OBJECT-TYPE
         UpperBound vpi/vci == 0/300 because this label
         range overlaps with the second entry (i.e., both
         entries now have 0/200).
-
         A row will not become active unless a unique and
         non-overlapping range is specified.
 
@@ -468,7 +459,6 @@ mplsLdpEntityAtmLRMinVci OBJECT-TYPE
 mplsLdpEntityAtmLRMaxVpi OBJECT-TYPE
     SYNTAX AtmVpIdentifier
     MAX-ACCESS read-create
-
     STATUS current
     DESCRIPTION
         "The maximum VPI number configured for this range."
@@ -517,7 +507,6 @@ mplsLdpEntityAtmLRRowStatus OBJECT-TYPE
          to enable which enables a new session
          to be initiated."
     ::= { mplsLdpEntityAtmLREntry 6 }
-
 --
 -- MPLS LDP ATM Session Information
 --
@@ -566,7 +555,6 @@ MplsLdpAtmSessionEntry ::= SEQUENCE {
     mplsLdpSessionAtmLRLowerBoundVpi     AtmVpIdentifier,
     mplsLdpSessionAtmLRLowerBoundVci     MplsAtmVcIdentifier,
     mplsLdpSessionAtmLRUpperBoundVpi     AtmVpIdentifier,
-
     mplsLdpSessionAtmLRUpperBoundVci     MplsAtmVcIdentifier
 }
 
@@ -615,7 +603,6 @@ mplsLdpAtmCompliances
 --
 -- Full Compliance
 --
-
 mplsLdpAtmModuleFullCompliance MODULE-COMPLIANCE
     STATUS current
     DESCRIPTION
@@ -664,7 +651,6 @@ mplsLdpAtmModuleReadOnlyCompliance MODULE-COMPLIANCE
        "Write access is not required."
 
     OBJECT       mplsLdpEntityAtmMergeCap
-
     MIN-ACCESS   read-only
     DESCRIPTION
        "Write access is not required."
@@ -713,7 +699,6 @@ mplsLdpAtmModuleReadOnlyCompliance MODULE-COMPLIANCE
 
     OBJECT       mplsLdpEntityAtmLRMaxVpi
     MIN-ACCESS   read-only
-
     DESCRIPTION
        "Write access is not required."
 
@@ -762,7 +747,6 @@ mplsLdpAtmGroup OBJECT-GROUP
 
     }
     STATUS    current
-
     DESCRIPTION
         "Objects that apply to all MPLS LDP implementations
         using ATM as the Layer 2."

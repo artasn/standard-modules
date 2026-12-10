@@ -40,7 +40,6 @@ BEGIN
 
 
    RsaSsa-Pss-sig-caps ::= SEQUENCE {
-
       hashAlg  AlgorithmIdentifier,
       maskAlg  AlgorithmIdentifier OPTIONAL,
       trailerField INTEGER DEFAULT 1

@@ -18,7 +18,6 @@ FROM AlgorithmInformation-2009
     id-mod-algorithmInformation-02(58)}
 
 Certificate, CertificateList, CertificateSerialNumber,
-
     SignatureAlgorithms, SubjectPublicKeyInfo
 FROM PKIX1Explicit-2009
     { iso(1) identified-organization(3) dod(6) internet(1) security(5)
@@ -67,7 +66,6 @@ id-ct-scvp-certValRequest OBJECT IDENTIFIER ::= { id-ct 10 }
 
 CVRequest ::= SEQUENCE {
     cvRequestVersion           INTEGER DEFAULT 1,
-
     query                      Query,
     requestorRef           [0] GeneralNames OPTIONAL,
     requestNonce           [1] OCTET STRING OPTIONAL,
@@ -116,7 +114,6 @@ CertReferences ::= CHOICE {
 }
 
 CertReference::= CHOICE {
-
     pkc               PKCReference,
     ac                ACReference
 }
@@ -165,7 +162,6 @@ CertChecks ::= SEQUENCE SIZE (1..MAX) OF
 
 WantBack ::= SEQUENCE SIZE (1..MAX) OF
     WANT-BACK.&id ({AllWantBacks})
-
 POLICY ::= ATTRIBUTE
 
 ValidationPolRefSet POLICY ::= {
@@ -214,7 +210,6 @@ SupportedKeyDerivationFunctions KEY-DERIVATION ::= {...}
 ResponseFlags ::= SEQUENCE {
     fullRequestInResponse      [0] BOOLEAN DEFAULT FALSE,
     responseValidationPolByRef [1] BOOLEAN DEFAULT TRUE,
-
     protectResponse            [2] BOOLEAN DEFAULT TRUE,
     cachedResponse             [3] BOOLEAN DEFAULT TRUE
 }
@@ -263,7 +258,6 @@ CVResponse ::= SEQUENCE {
 
 --  This document defines no extensions
 CVResponseExtensions EXTENSION ::= {...}
-
 ResponseStatus ::= SEQUENCE {
    statusCode               CVStatusCode DEFAULT  okay,
    errorMessage             UTF8String OPTIONAL
@@ -312,7 +306,6 @@ HashValue ::= SEQUENCE {
     algorithm         HashAlgorithm
                           DEFAULT { algorithm mda-sha1.&id },
     value             OCTET STRING }
-
 ReplyObjects ::= SEQUENCE SIZE (1..MAX) OF CertReply
 
 CertReply ::= SEQUENCE {
@@ -360,7 +353,6 @@ WANT-BACK ::= TYPE-IDENTIFIER
 AllWantBacks WANT-BACK ::= {
     WantBackSet | ACertWantBackSet | AnyWantBackSet, ...
 }
-
 CertBundles ::= SEQUENCE SIZE (1..MAX) OF CertBundle
 
 RevInfoWantBack ::= SEQUENCE {
@@ -409,7 +401,6 @@ ValPolResponse ::= SEQUENCE {
     signatureVerification   SEQUENCE OF AlgorithmIdentifier
                                 {SIGNATURE-ALGORITHM,
                                     {SignatureAlgorithms}},
-
     hashAlgorithms          SEQUENCE SIZE (1..MAX) OF
                                OBJECT IDENTIFIER,
     serverPublicKeys        SEQUENCE OF KeyAgreePublicKey
@@ -458,7 +449,6 @@ id-stc-build-aa-path         OBJECT IDENTIFIER ::= { id-stc 4 }
 id-stc-build-valid-aa-path   OBJECT IDENTIFIER ::= { id-stc 5 }
 id-stc-build-status-checked-aa-path
                             OBJECT IDENTIFIER ::= { id-stc 6 }
-
 id-stc-status-check-ac-and-build-status-checked-aa-path
                             OBJECT IDENTIFIER ::= { id-stc 7 }
 
@@ -507,7 +497,6 @@ id-swb-ac-revocation-info       OBJECT IDENTIFIER ::= { id-swb 7 }
 
 swb-relayed-responses WANT-BACK ::=
     {SCVPResponses IDENTIFIED BY id-swb-relayed-responses }
-
 id-swb-relayed-responses        OBJECT IDENTIFIER ::= { id-swb 9 }
 
 swb-pkc-all-cert-paths WANT-BACK ::=
@@ -556,7 +545,6 @@ BasicValidationErrorSet OBJECT IDENTIFIER ::= {
     id-bvae-wrongTrustAnchor | id-bvae-noValidCertPath |
     id-bvae-revoked | id-bvae-invalidKeyPurpose |
     id-bvae-invalidKeyUsage | id-bvae-invalidCertPolicy
-
 }
 
 id-bvae-expired              OBJECT IDENTIFIER ::= { id-bvae 1 }
@@ -605,7 +593,6 @@ id-kp OBJECT IDENTIFIER ::=
     mechanisms(5) pkix(7) 3 }
 
 SvcpExtKeyUsageSet OBJECT IDENTIFIER ::= {
-
     id-kp-scvpServer | id-kp-scvpClient
 }
 

@@ -39,7 +39,6 @@ TimeStampedDataModule
    id-ct-timestampedData OBJECT IDENTIFIER ::= {
       iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)
       id-smime(16) id-ct(1) 31 }
-
    TimeStampedData ::= SEQUENCE {
       version              INTEGER { v1(1) },
       dataUri              IA5String OPTIONAL,

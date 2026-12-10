@@ -43,7 +43,6 @@ CONTACT-INFO
         the TRILL protocol."
 
 REVISION     "201301070000Z"
-
 DESCRIPTION
      "Initial version, published as RFC 6850.
 
@@ -88,7 +87,6 @@ RbridgeAddress ::= TEXTUAL-CONVENTION
         "The Media Access Control (MAC) address used by an RBridge
         port.  This may match the RBridge IS-IS SystemID."
     SYNTAX OCTET STRING (SIZE (6))
-
 RbridgeNickname ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "d"
     STATUS current
@@ -136,7 +134,6 @@ rbridgeBaseForwardDelay OBJECT-TYPE
     UNITS       "seconds"
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
         "Modified aging time for address entries after an appointed
         forwarder change.
@@ -183,7 +180,6 @@ rbridgeBaseAcceptEncapNonadj OBJECT-TYPE
         "Accept TRILL-encapsulated frames from a neighbor with which
         this RBridge does not have an IS-IS adjacency, when the value
         of this object is 'true'.
-
         The value of this object MUST be retained across
         re-initializations of the management system."
     REFERENCE
@@ -232,7 +228,6 @@ rbridgeBaseNicknameEntry OBJECT-TYPE
         "RFC 6325, Section 3.7"
     INDEX  { rbridgeBaseNicknameName }
     ::= { rbridgeBaseNicknameTable 1 }
-
 RbridgeBaseNicknameEntry ::=
     SEQUENCE {
         rbridgeBaseNicknameName
@@ -278,7 +273,6 @@ rbridgeBaseNicknamePriority OBJECT-TYPE
         "RFC 6325, Section 3.7"
     DEFVAL      { 192 }
     ::= { rbridgeBaseNicknameEntry 2 }
-
 rbridgeBaseNicknameDtrPriority OBJECT-TYPE
     SYNTAX      Unsigned32 (1..65535)
     MAX-ACCESS  read-create
@@ -320,7 +314,6 @@ rbridgeBaseNicknameRowStatus OBJECT-TYPE
     DESCRIPTION
         "This object indicates the status of the entry."
     ::= { rbridgeBaseNicknameEntry 5 }
-
 -- ---------------------------------------------------------- --
 -- The RBridge Port Table
 -- ---------------------------------------------------------- --
@@ -369,7 +362,6 @@ RbridgeBasePortEntry ::=
             TruthValue,
         rbridgeBasePortDesiredDesigVlan
             VlanId,
-
         rbridgeBasePortDesigVlan
             VlanId,
         rbridgeBasePortStpRoot
@@ -415,7 +407,6 @@ rbridgeBasePortDisable OBJECT-TYPE
 
         The value of this object MUST be retained across
         re-initializations of the management system."
-
     REFERENCE
         "RFC 6325, Section 4.9.1"
     DEFVAL      { false }
@@ -464,7 +455,6 @@ rbridgeBasePortP2pHellos OBJECT-TYPE
     DESCRIPTION
         "Use point-to-point (P2P) Hellos bit.  If this bit is set,
         Hellos sent on this port are IS-IS P2P Hellos, not the
-
         default TRILL-Hellos.  In addition, the IS-IS P2P three-way
         handshake is used on P2P RBridge links.  Default value is
         'false'.
@@ -512,7 +502,6 @@ rbridgeBasePortInhibitionTime OBJECT-TYPE
 
         The value of this object MUST be retained across
         re-initializations of the management system."
-
     REFERENCE
         "RFC 6325, Section 4.2.4.3"
     DEFVAL      { 30 }
@@ -559,7 +548,6 @@ rbridgeBasePortDesigVlan OBJECT-TYPE
     REFERENCE
         "RFC 6325, Section 4.4.3"
     ::= { rbridgeBasePortEntry 11 }
-
 rbridgeBasePortStpRoot OBJECT-TYPE
     SYNTAX      BridgeId
     MAX-ACCESS  read-only
@@ -607,7 +595,6 @@ rbridgeBasePortStpWiringCloset OBJECT-TYPE
 
         The value of this object MUST be retained across
         re-initializations of the management system."
-
     REFERENCE
         "RFC 6325, Appendix A.3.3"
     ::= { rbridgeBasePortEntry 14 }
@@ -656,7 +643,6 @@ rbridgeConfidenceStatic OBJECT-TYPE
 
         The value of this object MUST be retained across
         re-initializations of the management system."
-
     REFERENCE
         "RFC 6325, Section 4.8.2"
     DEFVAL      { 255 }
@@ -704,7 +690,6 @@ RbridgeUniFdbEntry ::=
             Unsigned32,
         rbridgeUniFdbAddr
             MacAddress,
-
         rbridgeUniFdbPort
             Unsigned32,
         rbridgeUniFdbNickname
@@ -753,7 +738,6 @@ rbridgeUniFdbPort OBJECT-TYPE
 rbridgeUniFdbNickname OBJECT-TYPE
     SYNTAX      RbridgeNickname
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The RBridge nickname that is placed in the egress
@@ -798,7 +782,6 @@ rbridgeUniFdbStatus OBJECT-TYPE
                 addresses.  The corresponding instance of
                 rbridgeFdbPort indicates which of the device's
                 ports has this address.
-
             mgmt(5) - the value of the corresponding instance of
                 rbridgeFdbAddress was configured by management.
             esadi(6) - the value of the corresponding instance of
@@ -847,7 +830,6 @@ RbridgeUniFibEntry ::=
 rbridgeUniFibNickname OBJECT-TYPE
     SYNTAX      RbridgeNickname
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "An RBridge nickname for which this RBridge has
@@ -893,7 +875,6 @@ rbridgeMultiFibTable OBJECT-TYPE
         used for multi-destination frame forwarding by this
         RBridge."
     ::= { rbridgeFdb 6 }
-
 rbridgeMultiFibEntry OBJECT-TYPE
     SYNTAX      RbridgeMultiFibEntry
     MAX-ACCESS  not-accessible
@@ -929,7 +910,6 @@ rbridgeMultiFibPorts OBJECT-TYPE
         multicast distribution tree is flooded.  This may be pruned
         further based on other forwarding information."
     ::= { rbridgeMultiFibEntry 2 }
-
 -- ---------------------------------------------------------- --
 -- The RBridge VLAN Table
 -- ---------------------------------------------------------- --
@@ -977,7 +957,6 @@ rbridgeVlanForwarderLosts OBJECT-TYPE
     UNITS       "times"
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of times this RBridge has lost appointed
         forwarder status for this VLAN on any of its ports.
@@ -1021,7 +1000,6 @@ rbridgeVlanSnooping OBJECT-TYPE
     REFERENCE
         "RFC 6325, Section 4.7"
     ::= { rbridgeVlanEntry 4 }
-
 -- ---------------------------------------------------------- --
 -- The RBridge VLAN Port Table
 -- ---------------------------------------------------------- --
@@ -1070,7 +1048,6 @@ rbridgeVlanPortInhibited OBJECT-TYPE
 
 rbridgeVlanPortForwarder OBJECT-TYPE
     SYNTAX      TruthValue
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -1119,7 +1096,6 @@ rbridgeVlanPortDetectedVlanMapping OBJECT-TYPE
 -- These total bridge frame counters include native as well as
 -- encapsulated frames.
 --
-
 -- As another example, frames discarded due to excessive frame
 -- size are reported in the port counter MTU Exceeded Discards
 -- in the Bridge MIB.
@@ -1168,7 +1144,6 @@ rbridgePortRpfCheckFails OBJECT-TYPE
 
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, and at
-
         other times as indicated by the value of the
         ifCounterDiscontinuityTime object of the associated
         interface."
@@ -1217,7 +1192,6 @@ rbridgePortTrillInFrames OBJECT-TYPE
     UNITS       "frames"
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of TRILL-encapsulated frames that have been
         received by this port from its attached link, including
@@ -1265,7 +1239,6 @@ rbridgeEsadiTable  OBJECT-TYPE
     REFERENCE
         "RFC 6325, Section 4.2.5"
     ::= { rbridgeEsadi 1 }
-
 rbridgeEsadiEntry OBJECT-TYPE
     SYNTAX      RbridgeEsadiEntry
     MAX-ACCESS  not-accessible
@@ -1314,7 +1287,6 @@ rbridgeEsadiConfidence OBJECT-TYPE
     DESCRIPTION
         "Confidence level of address entries sent by this
         ESADI instance.  The default is 16.
-
         The value of this object MUST be retained across
         re-initializations of the management system."
     REFERENCE
@@ -1363,7 +1335,6 @@ rbridgeEsadiRowStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "This object indicates the status of the entry."
     ::= { rbridgeEsadiEntry 6 }
@@ -1412,7 +1383,6 @@ rbridgeSnoopingPortAddrType OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The IP address type of an IP multicast router detected
-
         on this port and VLAN.  If only IPv4 router(s)
         are detected, the value returned is 'ipv4'.  If only
         IPv6 routers are detected, the value returned is
@@ -1461,7 +1431,6 @@ RbridgeSnoopingAddrEntry ::=
 
 rbridgeSnoopingAddrType OBJECT-TYPE
     SYNTAX      InetAddressType
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -1510,7 +1479,6 @@ rbridgeDtreePriority OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The distribution tree root priority for this RBridge.
-
         The default value of this object is 32768.
 
         The value of this object MUST be retained across
@@ -1558,7 +1526,6 @@ rbridgeDtreeTable OBJECT-TYPE
     DESCRIPTION
         "Information about distribution trees being computed
         by this RBridge."
-
     REFERENCE
         "RFC 6325, Section 4.5"
     ::= { rbridgeDtree 5 }
@@ -1607,7 +1574,6 @@ rbridgeDtreeNickname OBJECT-TYPE
 rbridgeDtreeIngress OBJECT-TYPE
     SYNTAX      TruthValue
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "Indicates whether this RBridge might choose this
@@ -1654,7 +1620,6 @@ rbridgeTrillMaxMtuProbes OBJECT-TYPE
         "The number of failed MTU-probes before the RBridge
         concludes that a particular MTU is not supported by
         a neighbor.
-
         The value of this object MUST be retained across
         re-initializations of the management system."
     REFERENCE
@@ -1703,7 +1668,6 @@ rbridgeTrillNbrMacAddr OBJECT-TYPE
 rbridgeTrillNbrMtu OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "MTU size for this neighbor for IS-IS communication
@@ -1750,7 +1714,6 @@ rbridgeBaseTopologyChange NOTIFICATION-TYPE
         sent if an rbridgeBaseNewDrb notification is sent for the
         same transition."
     ::= { rbridgeNotifications 2 }
-
 -- Compliance and Group sections
 
 rbridgeCompliances    OBJECT IDENTIFIER ::= { rbridgeConformance 1 }
@@ -1799,7 +1762,6 @@ rbridgeBasePortGroup OBJECT-GROUP
         rbridgeBasePortAccessPort,
         rbridgeBasePortP2pHellos,
         rbridgeBasePortState,
-
         rbridgeBasePortDesiredDesigVlan,
         rbridgeBasePortDesigVlan,
         rbridgeBasePortInhibitionTime,
@@ -1848,7 +1810,6 @@ rbridgeVlanGroup OBJECT-GROUP
         rbridgeVlanSnooping,
         rbridgeVlanPortInhibited,
         rbridgeVlanPortForwarder,
-
         rbridgeVlanPortAnnouncing,
         rbridgeVlanPortDetectedVlanMapping
     }
@@ -1897,7 +1858,6 @@ rbridgeSnoopingGroup OBJECT-GROUP
         "A collection of objects providing information about
         IP Multicast Snooping.  This MIB requires support for
         only global IPv4 and IPv6 address types in
-
         rbridgeSnoopingPortAddrType and rbridgeSnoopingAddrType,
         so the length of rbridgeSnoopingAddr can be either 4 or
         16 bytes."
@@ -1941,7 +1901,6 @@ rbridgeNotificationGroup NOTIFICATION-GROUP
     DESCRIPTION
         "A collection of objects describing notifications (traps)."
     ::= { rbridgeGroup 12 }
-
 -- ---------------------------------------------------------- --
 -- Compliance Statement
 -- ---------------------------------------------------------- --
@@ -1986,7 +1945,6 @@ rbridgeReadOnlyCompliance MODULE-COMPLIANCE
            the implementation can claim read-only compliance.
            In that case, RBridge objects can be monitored but
            cannot be configured with this implementation."
-
        MODULE
            MANDATORY-GROUPS {
                rbridgeBaseGroup,
@@ -2034,7 +1992,6 @@ rbridgeReadOnlyCompliance MODULE-COMPLIANCE
        MIN-ACCESS  read-only
        DESCRIPTION
            "Write access is not required."
-
        OBJECT  rbridgeBaseNicknameRowStatus
        SYNTAX  INTEGER { active(1) }
        MIN-ACCESS  read-only
@@ -2081,7 +2038,6 @@ rbridgeReadOnlyCompliance MODULE-COMPLIANCE
        MIN-ACCESS  read-only
        DESCRIPTION
            "Write access is not required."
-
        OBJECT  rbridgeConfidenceNative
        MIN-ACCESS  read-only
        DESCRIPTION
@@ -2130,7 +2086,6 @@ rbridgeReadOnlyCompliance MODULE-COMPLIANCE
        OBJECT  rbridgeEsadiRowStatus
        SYNTAX  INTEGER { active(1) }
        MIN-ACCESS  read-only
-
        DESCRIPTION
            "Write access is not required, and 'active' is the only
            status that needs to be supported."

@@ -41,7 +41,6 @@ BEGIN
   -- GostR3410-94-PKISyntax
     GostR3410-94-ParamSetParameters-t ::= INTEGER (512 | 1024)
                 -- 512 - only for testing purposes
-
     GostR3410-94-ParamSetParameters ::=
         SEQUENCE {
             t GostR3410-94-ParamSetParameters-t,
@@ -90,7 +89,6 @@ BEGIN
         }
     GostR3410-94-ValidationBisParameters-c ::=
         INTEGER (0 ..  4294967295)
-
     GostR3410-94-ValidationBisParameters ::=
         SEQUENCE {
             x0   GostR3410-94-ValidationBisParameters-c,

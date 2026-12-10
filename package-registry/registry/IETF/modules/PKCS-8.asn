@@ -40,7 +40,6 @@ Version ::= INTEGER {v1(0)} (v1,...)
 PrivateKey ::= OCTET STRING
 
 Attributes ::= SET OF Attribute
-
 -- Encrypted private-key information syntax
 
 EncryptedPrivateKeyInfo ::= SEQUENCE {

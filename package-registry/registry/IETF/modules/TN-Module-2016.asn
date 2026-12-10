@@ -17,7 +17,6 @@ FROM PKIX-CommonTypes-2009  -- From RFC 5912
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkixCommon-02(57) }
 
 ;
-
 --
 -- JWT Claim Constraints Certificate Extension
 --
@@ -49,7 +48,6 @@ JWTClaimPermittedValues ::= SEQUENCE {
 JWTClaimNames ::= SEQUENCE SIZE (1..MAX) OF JWTClaimName
 
 JWTClaimName ::= IA5String
-
 --
 -- Telephony Number Authorization List Certificate Extension
 --

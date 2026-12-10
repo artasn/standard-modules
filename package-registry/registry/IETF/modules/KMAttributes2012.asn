@@ -39,7 +39,6 @@ Name, Certificate
     { iso(1) identified-organization(3) dod(6) internet(1)
       security(5) mechanisms(5) pkix(7) id-mod(0)
       id-mod-pkix1-explicit-02(51) }
-
 -- From [RFC5912]
 
 GeneralNames, SubjectInfoAccessSyntax, id-pe-subjectInfoAccess
@@ -85,7 +84,6 @@ aa-keyPackageIdentifierAndReceiptRequest, SIREntityName
   FROM KeyPackageReceiptAndErrorModuleV2
     { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
       smime(16) modules(0) id-mod-keyPkgReceiptAndErrV2(63) }
-
 -- From [X.509]
 
 certificateExactMatch
@@ -129,7 +127,6 @@ SignedAttributesSet ATTRIBUTE ::= {
 UnsignedAttributes ATTRIBUTE ::= {
    ...
    }
-
 -- Replaces UnprotectedEnvAttributes from [RFC6268].
 
 UnprotectedEnvAttributes ATTRIBUTE ::= {
@@ -173,7 +170,6 @@ AuthAttributeSet ATTRIBUTE ::= {
   aa-pkiPath                               |
   aa-usefulCertificates,
   ... }
-
 -- Replaces UnauthAttributeSet from [RFC6268]
 
 UnauthAttributeSet ATTRIBUTE ::= {
@@ -212,7 +208,6 @@ OneAsymmetricKeyAttributes ATTRIBUTE ::= {
   aa-pkiPath                    |
   aa-usefulCertificates,
   ... }
-
 -- Replaces SKeyPkgAttributes from [RFC6031]
 
 SKeyPkgAttributes ATTRIBUTE ::= {
@@ -243,7 +238,6 @@ SKeyAttributes ATTRIBUTE ::= {
   aa-keyWrapAlgorithm            |
   aa-contentDecryptKeyIdentifier,
   ... }
-
 -- Replaces ContentAttributeSet from [RFC6268]
 
 ContentAttributeSet ATTRIBUTE ::= {
@@ -291,7 +285,6 @@ aa-manifest ATTRIBUTE ::= {
 id-aa-KP-manifest OBJECT IDENTIFIER ::=
   { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
     dod(2) infosec(1) attributes(5) 72 }
-
 Manifest ::= SEQUENCE SIZE (1..MAX) OF ShortTitle
 
 -- Key Algorithm Attribute
@@ -334,7 +327,6 @@ KeyPkgReceiversV2 ::= SEQUENCE SIZE (1..MAX) OF KeyPkgReceiver
 KeyPkgReceiver ::= CHOICE {
   sirEntity  [0] SIREntityName,
   community  [1] CommunityIdentifier }
-
 -- TSEC Nomenclature Attribute
 
 aa-tsecNomenclature ATTRIBUTE ::= {
@@ -382,7 +374,6 @@ Register ::= INTEGER (0..2147483647)
 RegisterRange ::= SEQUENCE {
   firstRegister  Register,
   lastRegister   Register }
-
 SegmentID ::= CHOICE {
   segmentNumber  [7] SegmentNumber,
   segmentRange   [8] SegmentRange }
@@ -426,7 +417,6 @@ aa-keyUse ATTRIBUTE ::= {
 id-kma-keyUse  OBJECT IDENTIFIER ::=
    { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
      dod(2) infosec(1) keying-material-attributes(13) 14 }
-
 KeyUse ::= ENUMERATED {
   n-a    (0),    -- Not Applicable
   ffk    (1),    -- FIREFLY/CROSSTALK Key (Basic Format)
@@ -473,7 +463,6 @@ TransOp ::= ENUMERATED {
 aa-keyDistributionPeriod ATTRIBUTE ::= {
   TYPE KeyDistPeriod
   IDENTIFIED BY id-kma-keyDistPeriod }
-
 id-kma-keyDistPeriod  OBJECT IDENTIFIER ::=
   { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
     dod(2) infosec(1) keying-material-attributes(13) 5 }
@@ -518,7 +507,6 @@ ub-KeyDuration-days   INTEGER ::= 732
 ub-KeyDuration-weeks  INTEGER ::= 104
 ub-KeyDuration-months INTEGER ::=  72
 ub-KeyDuration-years  INTEGER ::= 100
-
 -- Classification Attribute
 
 -- The attribute syntax is imported from [RFC6268].  The term
@@ -559,7 +547,6 @@ SplitID ::= SEQUENCE {
   half        ENUMERATED { a(0), b(1) },
   combineAlg  AlgorithmIdentifier
                 {COMBINE-ALGORITHM, {CombineAlgorithms}}  OPTIONAL }
-
 COMBINE-ALGORITHM ::= CLASS {
   &id                OBJECT IDENTIFIER UNIQUE,
   &Params            OPTIONAL,
@@ -605,7 +592,6 @@ SignatureUsage ::= CMSContentConstraints
 aa-otherCertificateFormats ATTRIBUTE ::= {
   TYPE CertificateChoices
   IDENTIFIED BY id-kma-otherCertFormats }
-
 id-kma-otherCertFormats OBJECT IDENTIFIER ::=
   { joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
     dod(2) infosec(1) keying-material-attributes(13) 19 }
@@ -654,7 +640,6 @@ id-aa-KP-contentDecryptKeyID OBJECT IDENTIFIER ::=
     dod(2) infosec(1) attributes(5) 66 }
 
 ContentDecryptKeyID::= OCTET STRING
-
 -- Certificate Pointers Attribute
 
 aa-certificatePointers ATTRIBUTE ::= {

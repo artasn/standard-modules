@@ -12,7 +12,6 @@ IMPORTS
         LAST-UPDATED "200201030000Z" -- January 3, 2002
         ORGANIZATION "IETF Frame Relay Service MIB Working Group"
         CONTACT-INFO
-
           "IETF Frame Relay Service MIB (frnetmib) Working Group
 
            WG Charter:    http://www.ietf.org/html.charters/
@@ -60,7 +59,6 @@ IMPORTS
     ciObjects      OBJECT IDENTIFIER ::= { circuitIfMIB 1 }
     ciCapabilities OBJECT IDENTIFIER ::= { circuitIfMIB 2 }
     ciConformance  OBJECT IDENTIFIER ::= { circuitIfMIB 3 }
-
     -- The Circuit Interface Circuit Table
     --
     -- This table is used to define and display the circuits that
@@ -109,7 +107,6 @@ IMPORTS
         STATUS      current
         DESCRIPTION
             "This value contains the RowPointer that uniquely
-
              describes the circuit that is to be added to this table.
              Any RowPointer that will force the size of OBJECT
              IDENTIFIER of the row to grow beyond the legal limit
@@ -158,7 +155,6 @@ IMPORTS
              and a row will be added to the ifTable.  These rows
              SHOULD not be removed until the status is changed
              from active(1).  The value of ifIndex for the row that
-
              is added to the ifTable is determined by the agent
              and MUST follow the rules of the ifTable.  The value
              of ifType for that interface will be frDlciEndPt(193)
@@ -207,7 +203,6 @@ IMPORTS
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
-
             "This object returns the value of sysUpTime at the time
              the value of ciCircuitStatus last transitioned to
              active(1).  If ciCircuitStatus has never been active(1),
@@ -256,7 +251,6 @@ IMPORTS
 
     ciIfMapObject OBJECT-TYPE
         SYNTAX      RowPointer
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -305,7 +299,6 @@ IMPORTS
         STATUS  current
         DESCRIPTION
             "The compliance statement for SNMP entities
-
              which support of the Circuit Interfaces MIB module.
              This group defines the minimum level of support
              required for compliance."
@@ -354,7 +347,6 @@ IMPORTS
             ciIfMapObject,
             ciIfMapFlow
        }
-
        STATUS  current
        DESCRIPTION
            "A collection of required objects providing

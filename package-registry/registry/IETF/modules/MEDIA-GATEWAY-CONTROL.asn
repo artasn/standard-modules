@@ -28,7 +28,6 @@ Message ::= SEQUENCE
    messageBody       CHOICE
    {
       messageError      ErrorDescriptor,
-
       transactions      SEQUENCE OF Transaction
    },
    ...
@@ -77,7 +76,6 @@ PathName ::= IA5String(SIZE (1..64))
 -- See A.3
 
 Transaction ::= CHOICE
-
 {
    transactionRequest   TransactionRequest,
    transactionPending   TransactionPending,
@@ -126,7 +124,6 @@ ErrorDescriptor ::= SEQUENCE
    errorCode      ErrorCode,
    errorText      ErrorText OPTIONAL
 }
-
 ErrorCode ::= INTEGER(0..65535)
 -- See clause 13 for IANA Considerations with respect to error codes
 
@@ -174,7 +171,6 @@ ContextAttrAuditRequest ::= SEQUENCE
 CommandRequest ::= SEQUENCE
 {
    command           Command,
-
    optional          NULL OPTIONAL,
    wildcardReturn    NULL OPTIONAL,
    ...
@@ -223,7 +219,6 @@ TopologyRequest ::= SEQUENCE
 
 AmmRequest ::= SEQUENCE
 {
-
    terminationID        TerminationIDList,
    descriptors          SEQUENCE OF AmmDescriptor,
    -- At most one descriptor of each type (see AmmDescriptor)
@@ -272,7 +267,6 @@ AuditReply ::= CHOICE
    auditResult          AuditResult,
    ...
 }
-
 AuditResult ::= SEQUENCE
 {
 
@@ -319,7 +313,6 @@ NotifyRequest ::= SEQUENCE
    errorDescriptor            ErrorDescriptor OPTIONAL,
    ...
 }
-
 NotifyReply ::= SEQUENCE
 {
    terminationID           TerminationIDList,
@@ -368,7 +361,6 @@ ServiceChangeRequest ::= SEQUENCE
 ServiceChangeReply ::= SEQUENCE
 {
    terminationID           TerminationIDList,
-
    serviceChangeResult     ServiceChangeResult,
    ...
 }
@@ -417,7 +409,6 @@ StreamParms ::= SEQUENCE
 {
    localControlDescriptor     LocalControlDescriptor OPTIONAL,
    localDescriptor            LocalRemoteDescriptor OPTIONAL,
-
    remoteDescriptor           LocalRemoteDescriptor OPTIONAL,
    ...
 }
@@ -466,7 +457,6 @@ StreamMode ::= ENUMERATED
 
 PropertyParm ::= SEQUENCE
 {
-
    name        PkgdName,
    value       SEQUENCE OF OCTET STRING,
    extraInfo   CHOICE
@@ -515,7 +505,6 @@ TerminationStateDescriptor ::= SEQUENCE
    serviceState         ServiceState OPTIONAL,
    ...
 }
-
 EventBufferControl ::= ENUMERATED
 {
    off(0),
@@ -563,7 +552,6 @@ EventsDescriptor ::= SEQUENCE
 RequestedEvent ::= SEQUENCE
 {
    pkgdName       PkgdName,
-
    streamID       StreamID OPTIONAL,
    eventAction    RequestedActions OPTIONAL,
    evParList      SEQUENCE OF EventParameter,
@@ -612,7 +600,6 @@ EventBufferDescriptor ::= SEQUENCE OF EventSpec
 
 EventSpec ::= SEQUENCE
 {
-
    eventName      EventName,
    streamID       StreamID OPTIONAL,
    eventParList   SEQUENCE OF EventParameter,
@@ -661,7 +648,6 @@ NotifyCompletion ::= BIT STRING
    onTimeOut(0), onInterruptByEvent(1),
    onInterruptByNewSignalDescr(2), otherReason(3)
 }
-
 SigParameter ::= SEQUENCE
 {
    sigParameterName     Name,
@@ -708,7 +694,6 @@ DigitMapDescriptor ::= SEQUENCE
    digitMapName   DigitMapName   OPTIONAL,
    digitMapValue  DigitMapValue  OPTIONAL
 }
-
 DigitMapName ::= Name
 
 DigitMapValue ::= SEQUENCE
@@ -757,7 +742,6 @@ ServiceChangeAddress ::= CHOICE
    domainName        DomainName,
    deviceName        PathName,
    mtpAddress        OCTET STRING(SIZE(2..4)),
-
    ...
 }
 
@@ -805,7 +789,6 @@ StatisticsParameter ::= SEQUENCE
    statName       PkgdName,
    statValue      Value OPTIONAL
 }
-
 NonStandardData ::= SEQUENCE
 {
    nonStandardIdentifier   NonStandardIdentifier,

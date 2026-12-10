@@ -42,7 +42,6 @@ intSrvGuaranteedConformance      OBJECT IDENTIFIER
         SYNTAX      SEQUENCE OF IntSrvGuaranteedIfEntry
         MAX-ACCESS  not-accessible
         STATUS      current
-
         DESCRIPTION
            "The attributes of the system's interfaces  ex-
            ported by the Guaranteed Service."
@@ -91,7 +90,6 @@ IntSrvGuaranteedIfEntry ::=
        ::= { intSrvGuaranteedIfEntry 1 }
 
     intSrvGuaranteedIfDelay OBJECT-TYPE
-
         SYNTAX      INTEGER (0..'0FFFFFFF'h)
         UNITS       "microseconds"
         MAX-ACCESS  read-create
@@ -140,7 +138,6 @@ IntSrvGuaranteedIfEntry ::=
            consider the case where the required end-to-end
            delay, Dreq, is larger than the  maximum  delay
            of the fluid flow system.  In this, Ctot is the
-
            sum of the Backlog terms end to end,  and  Dtot
            is the sum of the delay terms end to end.  Dreq
            is obtained by setting R=r in the  fluid  delay
@@ -189,7 +186,6 @@ IntSrvGuaranteedIfEntry ::=
 --      No notifications are currently defined
 
 -- conformance information
-
 intSrvGuaranteedGroups      OBJECT IDENTIFIER
                             ::= { intSrvGuaranteedConformance 1 }
 intSrvGuaranteedCompliances OBJECT IDENTIFIER

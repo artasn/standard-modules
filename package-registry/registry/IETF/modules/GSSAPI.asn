@@ -38,7 +38,6 @@
 
    The innerMsgToken is a null string in the case where the message is
    encrypted and the token is included as part of a SealedMessage.
-
    Otherwise, it is an eight octet sequence computed as the CBC residue
    computed using a key and string of bytes defined as follows:
 
@@ -86,7 +85,6 @@
       confinement but may wish to put the encryption associated with
       an association in process context for reasons of performance.
       Defining an association key makes that possible.
-
     - The reason that the association specific key is not specified
       as the output of Create_token and Accept_token is that the DCE
       RPC security implementation requires that a series of
@@ -135,7 +133,6 @@ Imported ASN.1 definitions
 
    Name ::= CHOICE {-- only one possibility for now --
                    RDNSequence}
-
    RDNSequence ::= SEQUENCE OF RelativeDistinguishedName
    DistinguishedName ::= RDNSequence
 
@@ -184,7 +181,6 @@ Imported ASN.1 definitions
                                -- the signature
            ENCRYPTED OCTET STRING
            -- where the octet string is the result
-
            -- of the hashing of the value of "ToBeSigned" END -- of
    SIGNED
 

@@ -4,7 +4,6 @@ IMPORTS
     MODULE-IDENTITY, OBJECT-TYPE,
     Unsigned32, Counter32, mib-2
         FROM SNMPv2-SMI                               -- [RFC2578]
-
     TruthValue
         FROM SNMPv2-TC                                -- [RFC2579]
 
@@ -52,7 +51,6 @@ rohcRtpMIB MODULE-IDENTITY
     REVISION    "200406030000Z"  -- June 3, 2004
     DESCRIPTION "Initial version, published as RFC 3816."
     ::= { mib-2 114 }
-
 --
 -- The groups defined within this MIB module:
 --
@@ -101,7 +99,6 @@ RohcRtpContextEntry ::= SEQUENCE {
     rohcRtpContextACKs              Counter32,
     rohcRtpContextNACKs             Counter32,
     rohcRtpContextSNACKs            Counter32,
-
     rohcRtpContextNHPs              Counter32,
     rohcRtpContextCSPs              Counter32,
     rohcRtpContextCCPs              Counter32,
@@ -150,7 +147,6 @@ rohcRtpContextAlwaysPad OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "Boolean, only applicable to compressor contexts using the
-
          LLA profile.  If its value is true, the compressor must
          pad every RHP packet with a minimum of one octet ROHC
          padding.
@@ -199,7 +195,6 @@ rohcRtpContextVerifyPeriod OBJECT-TYPE
          using the LLA profile.  It specifies the minimum frequency
          with which a packet validating the context must be sent.
          This tells the compressor that a packet containing a CRC
-
          field must be sent at least once every N packets, where N
          is the value of the object.  A value of 0 indicates that
          periodical verifications are disabled.
@@ -247,7 +242,6 @@ rohcRtpContextSizesUsed  OBJECT-TYPE
     REFERENCE
         "RFC 3095, Section 6.3.1"
     ::= { rohcRtpContextEntry 9 }
-
 rohcRtpContextACKs OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -296,7 +290,6 @@ rohcRtpContextSNACKs OBJECT-TYPE
 
          Discontinuities in the value of this counter can
          occur at re-initialization of the management
-
          system, and at other times as indicated by the
          value of ifCounterDiscontinuityTime.  For checking
          ifCounterDiscontinuityTime, the interface index is
@@ -345,7 +338,6 @@ rohcRtpContextCSPs OBJECT-TYPE
 
          Discontinuities in the value of this counter can
          occur at re-initialization of the management
-
          system, and at other times as indicated by the
          value of ifCounterDiscontinuityTime.  For checking
          ifCounterDiscontinuityTime, the interface index is
@@ -394,7 +386,6 @@ rohcRtpContextPktsLostPhysical OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This object is only applicable to decompressor contexts
-
          using the LLA profile.  It contains the number of physical
          packet losses on the link between compressor and
          decompressor, that have been indicated to the decompressor.
@@ -442,7 +433,6 @@ rohcRtpContextPktsLostPreLink OBJECT-TYPE
     REFERENCE
         "RFC 3242, Section 5.1.2."
     ::= { rohcRtpContextEntry 17 }
-
 --
 -- Packet Sizes Table
 --
@@ -491,7 +481,6 @@ rohcRtpPacketSize OBJECT-TYPE
     ::= { rohcRtpPacketSizeEntry 3 }
 
 rohcRtpPacketSizePreferred OBJECT-TYPE
-
     SYNTAX      TruthValue
     MAX-ACCESS  read-only
     STATUS      current
@@ -540,7 +529,6 @@ rohcRtpPacketSizeRestrictedType OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This object is only applicable to preferred packet
-
          sizes of compressor contexts using the LLA profile.
          When retrieved, it will indicate whether the packet
          size is preferred for NHP only, for RHP only, or
@@ -589,7 +577,6 @@ rohcRtpCompliance MODULE-COMPLIANCE
        "A compliant implementation does not have to implement
         the rohcRtpStatisticsGroup."
     ::= { rohcRtpCompliances 1 }
-
 rohcRtpContextGroup OBJECT-GROUP
     OBJECTS {
         rohcRtpContextState,

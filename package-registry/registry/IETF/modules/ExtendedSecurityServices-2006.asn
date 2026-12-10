@@ -42,7 +42,6 @@ ReceiptRequest ::= SEQUENCE {
   receiptsFrom ReceiptsFrom,
   receiptsTo SEQUENCE SIZE (1..ub-receiptsTo) OF GeneralNames
 }
-
 ub-receiptsTo INTEGER ::= 16
 
 id-aa-receiptRequest OBJECT IDENTIFIER ::= { iso(1) member-body(2)
@@ -90,7 +89,6 @@ id-aa-contentHint OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
 -- Section 2.10
 
 MsgSigDigest ::= OCTET STRING
-
 id-aa-msgSigDigest OBJECT IDENTIFIER ::= { iso(1) member-body(2)
    us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 5}
 
@@ -138,7 +136,6 @@ ub-privacy-mark-length INTEGER ::= 128
 
 SecurityCategories ::= SET SIZE (1..ub-security-categories) OF
         SecurityCategory
-
 ub-security-categories INTEGER ::= 64
 
 SecurityCategory ::= SEQUENCE {
@@ -186,7 +183,6 @@ EntityIdentifier ::= CHOICE {
   issuerAndSerialNumber IssuerAndSerialNumber,
   subjectKeyIdentifier SubjectKeyIdentifier
 }
-
 MLReceiptPolicy ::= CHOICE {
   none [0] NULL,
   insteadOf [1] SEQUENCE SIZE (1..MAX) OF GeneralNames,

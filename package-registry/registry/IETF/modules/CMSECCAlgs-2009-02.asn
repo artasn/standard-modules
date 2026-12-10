@@ -44,7 +44,6 @@ OriginatorPublicKey, UserKeyingMaterial
   FROM CryptographicMessageSyntax-2009
     { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
       smime(16) modules(0) id-mod-cms-2004-02(41) }
-
 -- From [CMS-ASN]
 
 maca-hMAC-SHA1, cea-3DES-cbc, kwa-3DESWrap, CBCParameter
@@ -93,7 +92,6 @@ cea-aes192-GCM, cea-aes256-GCM
 --  sa-ecdsaWithSHA1   |
 --  sa-ecdsaWithSHA224 |
 --  sa-ecdsaWithSHA256 |
-
 --  sa-ecdsaWithSHA384 |
 --  sa-ecdsaWithSHA512,
 --  ...
@@ -139,7 +137,6 @@ KeyAgreementAlgs KEY-AGREE ::= {
   kaa-mqvSinglePass-sha512kdf-scheme,
   ...
 }
-
 x9-63-scheme OBJECT IDENTIFIER ::= {
   iso(1) identified-organization(3) tc68(133) country(16) x9(840)
   x9-63(63) schemes(0) }
@@ -182,7 +179,6 @@ kaa-dhSinglePass-stdDH-sha256kdf-scheme KEY-AGREE ::= {
 
 dhSinglePass-stdDH-sha256kdf-scheme OBJECT IDENTIFIER ::= {
   secg-scheme 11 1 }
-
 kaa-dhSinglePass-stdDH-sha384kdf-scheme KEY-AGREE ::= {
   IDENTIFIER dhSinglePass-stdDH-sha384kdf-scheme
   PARAMS TYPE KeyWrapAlgorithm ARE required
@@ -226,7 +222,6 @@ kaa-dhSinglePass-cofactorDH-sha224kdf-scheme KEY-AGREE ::= {
 
 dhSinglePass-cofactorDH-sha224kdf-scheme OBJECT IDENTIFIER ::= {
   secg-scheme 14 0 }
-
 kaa-dhSinglePass-cofactorDH-sha256kdf-scheme KEY-AGREE ::= {
   IDENTIFIER dhSinglePass-cofactorDH-sha256kdf-scheme
   PARAMS TYPE KeyWrapAlgorithm ARE required
@@ -270,7 +265,6 @@ kaa-mqvSinglePass-sha1kdf-scheme KEY-AGREE ::= {
 
 mqvSinglePass-sha1kdf-scheme OBJECT IDENTIFIER ::= {
   x9-63-scheme 16 }
-
 kaa-mqvSinglePass-sha224kdf-scheme KEY-AGREE ::= {
   IDENTIFIER mqvSinglePass-sha224kdf-scheme
   PARAMS TYPE KeyWrapAlgorithm ARE required
@@ -314,7 +308,6 @@ mqvSinglePass-sha512kdf-scheme OBJECT IDENTIFIER ::= {
 --
 -- Key Wrap Algorithms: Imported from [CMS-ASN]
 --
-
 KeyWrapAlgorithm ::= AlgorithmIdentifier { KEY-WRAP, { KeyWrapAlgs } }
 
 KeyWrapAlgs KEY-WRAP ::= {
@@ -360,7 +353,6 @@ KeyWrapAlgs KEY-WRAP ::= {
 -- Constrains the AuthenticatedData
 -- MessageAuthenticationCodeAlgorithm field
 --
-
 MessageAuthAlgs MAC-ALGORITHM ::= {
 --  maca-hMAC-SHA1 |
   maca-hMAC-SHA224 |
@@ -409,7 +401,6 @@ maca-hMAC-SHA512 MAC-ALGORITHM ::= {
   IS-KEYED-MAC TRUE
   SMIME-CAPS cap-hMAC-SHA512
 }
-
 id-hmacWithSHA512 OBJECT IDENTIFIER ::= {
   iso(1) member-body(2) us(840) rsadsi(113549)
   digestAlgorithm(2) 11 }
@@ -455,7 +446,6 @@ MQVuserKeyingMaterial ::= SEQUENCE {
   ephemeralPublicKey       OriginatorPublicKey,
   addedukm             [0] EXPLICIT UserKeyingMaterial OPTIONAL
 }
-
 -- 'SharedInfo' for input to KDF when using ECDH and ECMQV with
 -- EnvelopedData, AuthenticatedData, or AuthEnvelopedData
 
@@ -468,7 +458,6 @@ ECC-CMS-SharedInfo ::= SEQUENCE {
 --
 -- S/MIME CAPS for algorithms in this document
 --
-
 SMimeCAPS SMIME-CAPS ::= {
 --  mda-sha1.&smimeCaps                                   |
 --  mda-sha224.&smimeCaps                                 |
@@ -516,7 +505,6 @@ SMimeCAPS SMIME-CAPS ::= {
   maca-hMAC-SHA512.&smimeCaps,
   ...
 }
-
 cap-kaa-dhSinglePass-stdDH-sha1kdf-scheme SMIME-CAPS ::= {
   TYPE KeyWrapAlgorithm
   IDENTIFIED BY dhSinglePass-stdDH-sha1kdf-scheme
@@ -561,7 +549,6 @@ cap-kaa-dhSinglePass-cofactorDH-sha384kdf-scheme SMIME-CAPS ::={
   TYPE KeyWrapAlgorithm
   IDENTIFIED BY dhSinglePass-cofactorDH-sha384kdf-scheme
 }
-
 cap-kaa-dhSinglePass-cofactorDH-sha512kdf-scheme SMIME-CAPS ::={
   TYPE KeyWrapAlgorithm
   IDENTIFIED BY dhSinglePass-cofactorDH-sha512kdf-scheme

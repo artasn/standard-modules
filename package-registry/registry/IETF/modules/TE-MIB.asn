@@ -24,7 +24,6 @@ teMIB MODULE-IDENTITY
                   Editor:         Kireeti Kompella
                           Postal: Juniper Networks, Inc.
                                   1194 Mathilda Ave
-
                                   Sunnyvale, CA 94089
                           Tel:    +1 408 745 2000
                           E-mail: kireeti@juniper.net
@@ -73,7 +72,6 @@ teMIBConformance    OBJECT IDENTIFIER ::= { teMIB 2 }
 teInfo OBJECT IDENTIFIER ::= { teMIBObjects 1 }
 
 teDistProtocol   OBJECT-TYPE
-
     SYNTAX       BITS {
                      other(0),
                      isis(1),
@@ -122,7 +120,6 @@ teNextTunnelIndex OBJECT-TYPE
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION "An integer that may be used as a new Index in the
-
                  teTunnelTable.
 
                  The special value of 0 indicates that no more new
@@ -171,7 +168,6 @@ teNextPathHopIndex OBJECT-TYPE
                  Applications may attempt to create a row
                  (configuration entry) simultaneously and use the
                  same value.  If it is currently unused, the SET
-
                  succeeds, and the Command Responder (agent) changes
                  the value of this object according to an
                  implementation-specific algorithm.  If the value is
@@ -220,7 +216,6 @@ teAdminGroupTable OBJECT-TYPE
                  administrative group used in constraints,
                  such as tePathIncludeAny or tePathIncludeAll.
                 "
-
     ::= { teInfo 9 }
 
 teAdminGroupEntry OBJECT-TYPE
@@ -269,7 +264,6 @@ teAdminGroupRowStatus OBJECT-TYPE
 
                  The value of this object has no effect on whether
                  other objects in this conceptual row can be
-
                  modified.
                 "
     ::= { teAdminGroupEntry 3 }
@@ -318,7 +312,6 @@ TeTunnelEntry ::=
         teTunnelPrimaryTimeUp           TimeTicks,
         teTunnelTransitions             Counter32,
         teTunnelLastTransition          TimeTicks,
-
         teTunnelPathChanges             Counter32,
         teTunnelLastPathChange          TimeTicks,
         teTunnelConfiguredPaths         Gauge32,
@@ -366,7 +359,6 @@ teTunnelNextPathIndex  OBJECT-TYPE
                  The special value of 0 indicates that no more Paths
                  can be created for this Tunnel, or that no more new
                  entries can be created in tePathTable.
-
                  When this MIB module is used for configuration, this
                  object always contains a legal value (if non-zero)
                  for an index that is not currently used in that
@@ -414,7 +406,6 @@ teTunnelStorageType OBJECT-TYPE
                  in the row.
                 "
     ::= { teTunnelEntry 5 }
-
 teTunnelSourceAddressType OBJECT-TYPE
     SYNTAX       TeHopAddressType
     MAX-ACCESS   read-create
@@ -463,7 +454,6 @@ teTunnelDestinationAddressType OBJECT-TYPE
                  The value of this object cannot be changed
                  if the value of the corresponding teTunnelRowStatus
                  object is 'active'.
-
                 "
     ::= { teTunnelEntry 8 }
 
@@ -512,7 +502,6 @@ teTunnelDiscontinuityTimer OBJECT-TYPE
                  then this object contains a zero value.
                 "
     ::= { teTunnelEntry 11 }
-
 teTunnelOctets   OBJECT-TYPE
     SYNTAX       Counter64
     MAX-ACCESS   read-only
@@ -561,7 +550,6 @@ teTunnelLPPackets OBJECT-TYPE
     STATUS       current
     DESCRIPTION "The number of packets that have been forwarded over
                  the Tunnel.
-
                  Discontinuities in the value of this counter can
                  occur at re-initialization of the management system
                  and at other times, as indicated by the value of
@@ -610,7 +598,6 @@ teTunnelPrimaryTimeUp OBJECT-TYPE
     DESCRIPTION "The total time in hundredths of a second that this
                  Tunnel's primary path has been operational.  Note
                  that because TimeTicks wrap in about 16 months, this
-
                  value is best used in interval measurements.
 
                  An example of usage of this field would be to
@@ -659,7 +646,6 @@ teTunnelLastPathChange OBJECT-TYPE
     SYNTAX       TimeTicks
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION "The time in hundredths of a second since the last
                  path change occurred on this Tunnel.
 
@@ -708,7 +694,6 @@ tePathTable      OBJECT-TYPE
     STATUS       current
     DESCRIPTION "Table of Configured Traffic Tunnels."
     ::= { teMIBObjects 3 }
-
 tePathEntry      OBJECT-TYPE
     SYNTAX       TePathEntry
     MAX-ACCESS   not-accessible
@@ -757,7 +742,6 @@ tePathIndex      OBJECT-TYPE
     STATUS       current
     DESCRIPTION "An index that uniquely identifies a path within
                  a Tunnel.
-
                  The combination of <teTunnelIndex, tePathIndex> thus
                  uniquely identifies a path among all paths on this
                  router.
@@ -806,7 +790,6 @@ tePathStorageType OBJECT-TYPE
                  not allow write-access to any columnar objects
                  in the row.
                 "
-
     ::= { tePathEntry 4 }
 
 tePathType OBJECT-TYPE
@@ -855,7 +838,6 @@ tePathIncludeAny OBJECT-TYPE
     STATUS       current
     DESCRIPTION "This is a configured set of administrative groups
                  specified as a bit vector (i.e., bit n is 1 if group
-
                  n is in the set, where n = 0 is the LSB).  For each
                  link that this path goes through, the link must have
                  at least one of the groups specified in IncludeAny
@@ -904,7 +886,6 @@ tePathSetupPriority OBJECT-TYPE
                  as the highest priority and 7 as the lowest.
                 "
     DEFVAL      { 7 }
-
     ::= { tePathEntry 11 }
 
 tePathHoldPriority OBJECT-TYPE
@@ -953,7 +934,6 @@ tePathOperStatus OBJECT-TYPE
                  ready:       Signaled but not yet carrying traffic.
                  operational: Signaled and carrying traffic.
                 "
-
     ::= { tePathEntry 14 }
 
 tePathAdminStatus OBJECT-TYPE
@@ -1002,7 +982,6 @@ tePathRecordedRoute OBJECT-TYPE
                  count in the path, so to get the route, one can get
                  the first hop with index <tePathRecordedRoute, 1>
                  in the Hop Table and do a getnext to get subsequent
-
                  hops.
 
                  A value of zero (0) means there is no recordedRoute.
@@ -1051,7 +1030,6 @@ teHopListIndex   OBJECT-TYPE
                  the primary index to access hops.
                 "
     ::= { tePathHopEntry 1 }
-
 tePathHopIndex   OBJECT-TYPE
     SYNTAX       Unsigned32 (1..4294967295)
     MAX-ACCESS   not-accessible
@@ -1100,7 +1078,6 @@ tePathHopAddrType OBJECT-TYPE
                  object is 'active'.
                 "
     ::= { tePathHopEntry 5 }
-
 tePathHopAddress OBJECT-TYPE
     SYNTAX       TeHopAddress
     MAX-ACCESS   read-create
@@ -1148,7 +1125,6 @@ teTunnelUp       NOTIFICATION-TYPE
                  A tunnel is up when at least one of its paths is up.
                  The tePathName is the name of the path whose
                  transition to up made the tunnel go up.
-
                  This notification MUST be limited to at most one
                  every minute, in case the tunnel flaps up and down.
                 "
@@ -1197,7 +1173,6 @@ teTunnelRerouted NOTIFICATION-TYPE
                  every minute, in case the tunnel reroutes quickly.
                 "
     ::= { teMIBNotifications 4 }
-
 -- End of TE-MIB objects
 
 -- ****************************************************************
@@ -1246,7 +1221,6 @@ teTrafficEngineeringGroup OBJECT-GROUP
         tePathIncludeAny,
         tePathIncludeAll,
         tePathExclude,
-
         tePathSetupPriority,
         tePathHoldPriority,
         tePathProperties,
@@ -1295,7 +1269,6 @@ teNotificationGroup NOTIFICATION-GROUP
 -- TE compliance statements
 --
 --    There are four compliance statements: read-only and full
-
 --    compliance for regular TE devices, and read-only and full
 --    compliance for path computation servers.
 --
@@ -1343,7 +1316,6 @@ teModuleReadOnlyCompliance MODULE-COMPLIANCE
         OBJECT       teTunnelStorageType
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
-
         OBJECT       teTunnelSourceAddressType
         SYNTAX       TeHopAddressType { ipv4(1), ipv6(2) }
         MIN-ACCESS   read-only
@@ -1391,7 +1363,6 @@ teModuleReadOnlyCompliance MODULE-COMPLIANCE
         OBJECT       tePathIncludeAny
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
-
         OBJECT       tePathIncludeAll
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
@@ -1440,7 +1411,6 @@ teModuleFullCompliance MODULE-COMPLIANCE
     DESCRIPTION "When this MIB module is implemented with support for
                  read-create, then the implementation can claim
                  full compliance.  Such devices can be both
-
                  monitored and configured with this MIB module.
                 "
 
@@ -1489,7 +1459,6 @@ teModuleFullCompliance MODULE-COMPLIANCE
         OBJECT       tePathHopRowStatus
         SYNTAX       RowStatus { active(1), notInService(2) }
         WRITE-SYNTAX RowStatus { active(1), notInService(2),
-
                                  createAndGo(4), destroy(6)
                                }
         DESCRIPTION "Support for createAndWait and notReady is not
@@ -1537,7 +1506,6 @@ teModuleServerReadOnlyCompliance MODULE-COMPLIANCE
         SYNTAX       RowStatus { active(1) }
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
-
         OBJECT       teTunnelStorageType
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
@@ -1585,7 +1553,6 @@ teModuleServerReadOnlyCompliance MODULE-COMPLIANCE
         OBJECT       tePathBandwidth
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
-
         OBJECT       tePathIncludeAny
         MIN-ACCESS   read-only
         DESCRIPTION "Write access is not required."
@@ -1634,7 +1601,6 @@ teModuleServerReadOnlyCompliance MODULE-COMPLIANCE
     ::= { teModuleCompliance 3 }
 
 teModuleServerFullCompliance MODULE-COMPLIANCE
-
     STATUS       current
     DESCRIPTION "When this MIB module is implemented by a path
                  computation server with support for read-create,
@@ -1683,7 +1649,6 @@ teModuleServerFullCompliance MODULE-COMPLIANCE
                     "
 
         OBJECT       tePathHopRowStatus
-
         SYNTAX       RowStatus { active(1), notInService(2) }
         WRITE-SYNTAX RowStatus { active(1), notInService(2),
                                  createAndGo(4), destroy(6)

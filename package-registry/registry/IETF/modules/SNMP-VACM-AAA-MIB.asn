@@ -34,7 +34,6 @@ vacmAaaMIB    MODULE-IDENTITY
 
     REVISION "201012090000Z"
     DESCRIPTION "Initial version, published as RFC 6065."
-
      ::= { mib-2 199 }
 
 vacmAaaMIBObjects   OBJECT IDENTIFIER ::= { vacmAaaMIB 1 }
@@ -83,7 +82,6 @@ vacmAaaSecurityToGroupEntry OBJECT-TYPE
                   vacmAaaSessionID
                 }
     ::= { vacmAaaSecurityToGroupTable 1 }
-
 VacmAaaSecurityToGroupEntry ::= SEQUENCE
     {
         vacmAaaSecurityModel            SnmpSecurityModel,
@@ -131,7 +129,6 @@ vacmAaaSessionID OBJECT-TYPE
     REFERENCE   "The Abstract Service Interface parameter tmSessionID
                  is defined in RFC 5590, Section 5.2.4."
     ::= { vacmAaaSecurityToGroupEntry 3 }
-
 vacmAaaGroupName    OBJECT-TYPE
     SYNTAX       SnmpAdminString (SIZE(1..32))
     MAX-ACCESS   read-only

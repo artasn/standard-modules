@@ -44,7 +44,6 @@ IMPORTS
            userVerifCertif [3]   Certificate OPTIONAL,
            theCACertificates [4] SEQUENCE OF CertificatePair OPTIONAL
    } -- Presence of [2] or [3] implies that [0] or [1] must also be
-
      -- present.  Presence of [4] implies that at least one of [0], [1],
      -- [2], and [3] must also be present.
 
@@ -91,7 +90,6 @@ IMPORTS
    }
 
    Random-Integer ::= BIT STRING
-
    Context-Data ::= SEQUENCE {
            channelId       ChannelId OPTIONAL,
            seq-number      INTEGER OPTIONAL,
@@ -140,7 +138,6 @@ IMPORTS
    Rep-ti-contents ::= SEQUENCE {
            tok-id           INTEGER (512),   -- shall contain 0200 (hex)
            context-id       Random-Integer,
-
            pvno [0]         BIT STRING OPTIONAL,
            timestamp        UTCTime OPTIONAL, -- mandatory for SPKM-2
            randTarg         Random-Integer,
@@ -189,7 +186,6 @@ IMPORTS
    Mic-Header ::= SEQUENCE {
            tok-id           INTEGER (257), -- shall contain 0101 (hex)
            context-id       Random-Integer,
-
            int-alg [0]      AlgorithmIdentifier OPTIONAL,
            snd-seq [1]      SeqNum OPTIONAL
    }
@@ -237,7 +233,6 @@ IMPORTS
 
 
 -- other types --
-
    -- from [RFC-1508] --
 
    MechType ::= OBJECT IDENTIFIER

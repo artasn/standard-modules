@@ -29,7 +29,6 @@ BEGIN
   FROM PKIX1Explicit-2009
       {iso(1) identified-organization(3) dod(6) internet(1) security(5)
       mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-explicit-02(51)}
-
   ContentInfo, IssuerAndSerialNumber, CONTENT-TYPE
   FROM CryptographicMessageSyntax-2010
     { iso(1) member-body(2) us(840) rsadsi(113549)
@@ -74,7 +73,6 @@ BEGIN
 
   id-cmc OBJECT IDENTIFIER ::= {id-pkix 7}   -- CMC controls
   id-cct OBJECT IDENTIFIER ::= {id-pkix 12}  -- CMC content types
-
   -- This is the content type for a request message in the protocol
 
   ct-PKIData CONTENT-TYPE ::=
@@ -117,7 +115,6 @@ BEGIN
   --     Examples might be attribute certification requests.
 
   OtherRequests OTHER-REQUEST ::= {...}
-
   TaggedRequest ::= CHOICE {
       tcr               [0] TaggedCertificationRequest,
       crm               [1] CertReqMsg,
@@ -165,7 +162,6 @@ BEGIN
   --  No other messages currently defined
 
   OtherMsgSet OTHER-MSG ::= {...}
-
   OtherMsg ::= SEQUENCE {
       bodyPartID        BodyPartID,
       otherMsgType      OTHER-MSG.&id({OtherMsgSet}),
@@ -212,7 +208,6 @@ BEGIN
   cmc-popLinkRandom CMC-CONTROL ::=
       { OCTET STRING IDENTIFIED BY id-cmc-popLinkRandom }
   id-cmc-popLinkRandom OBJECT IDENTIFIER ::= {id-cmc 22}
-
   cmc-popLinkWitness CMC-CONTROL ::=
       { OCTET STRING IDENTIFIED BY id-cmc-popLinkWitness }
   id-cmc-popLinkWitness OBJECT IDENTIFIER ::= {id-cmc 23}
@@ -260,7 +255,6 @@ BEGIN
       pendToken        OCTET STRING,
       pendTime         GeneralizedTime
   }
-
   CMCStatus ::= INTEGER {
       success         (0),
       failed          (2),
@@ -306,7 +300,6 @@ BEGIN
       { DecryptedPOP IDENTIFIED BY id-cmc-decryptedPOP }
   id-cmc-encryptedPOP OBJECT IDENTIFIER ::= {id-cmc 9}
   id-cmc-decryptedPOP OBJECT IDENTIFIER ::= {id-cmc 10}
-
   EncryptedPOP ::= SEQUENCE {
       request       TaggedRequest,
       cms             ContentInfo,
@@ -355,7 +348,6 @@ BEGIN
       cRLName       GeneralName OPTIONAL,
       time          GeneralizedTime OPTIONAL,
       reasons       ReasonFlags OPTIONAL }
-
   cmc-revokeRequest CMC-CONTROL ::=
       { RevokeRequest IDENTIFIED BY id-cmc-revokeRequest}
   id-cmc-revokeRequest OBJECT IDENTIFIER ::= {id-cmc 17}
@@ -403,7 +395,6 @@ BEGIN
 
   id-aa OBJECT IDENTIFIER ::= { iso(1) member-body(2) us(840)
       rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2)}
-
   aa-cmc-unsignedData ATTRIBUTE ::=
       { TYPE CMCUnsignedData IDENTIFIED BY id-aa-cmc-unsignedData }
   id-aa-cmc-unsignedData OBJECT IDENTIFIER ::= {id-aa 34}
@@ -450,7 +441,6 @@ BEGIN
   }
 
   BodyPartPath ::= SEQUENCE SIZE (1..MAX) OF BodyPartID
-
   --  Allow for distribution of trust anchors
   --
 
@@ -498,7 +488,6 @@ BEGIN
       certHashes     SEQUENCE OF OCTET STRING,
       pubInfo        PKIPublicationInfo
   }
-
   cmc-modCertTemplate CMC-CONTROL ::=
       { ModCertTemplate IDENTIFIED BY id-cmc-modCertTemplate }
 
@@ -547,7 +536,6 @@ BEGIN
   }
 
   KeyDevAlgs KEY-DERIVATION ::= {kda-PBKDF2, ...}
-
   cmc-raIdentityWitness CMC-CONTROL ::=
      { BodyPartPath IDENTIFIED BY id-cmc-raIdentityWitness }
 

@@ -18,7 +18,6 @@ FROM CryptographicMessageSyntax-2009
 FirmwareContentTypes CONTENT-TYPE ::= {
         ct-firmwarePackage | ct-firmwareLoadReceipt |
         ct-firmwareLoadError,... }
-
 FirmwareSignedAttrs ATTRIBUTE ::= {
         aa-firmwarePackageID | aa-targetHardwareIDs |
         aa-decryptKeyID | aa-implCryptoAlgs | aa-implCompressAlgs |
@@ -67,7 +66,6 @@ PreferredOrLegacyStalePackageIdentifier ::= CHOICE {
     legacyStaleVersion OCTET STRING }
 
 aa-targetHardwareIDs ATTRIBUTE ::=
-
     { TYPE TargetHardwareIdentifiers IDENTIFIED BY
         id-aa-targetHardwareIDs }
 
@@ -115,7 +113,6 @@ id-aa-communityIdentifiers OBJECT IDENTIFIER ::= {
     smime(16) aa(2) 40 }
 
 CommunityIdentifiers ::= SEQUENCE OF CommunityIdentifier
-
 CommunityIdentifier ::= CHOICE {
     communityOID OBJECT IDENTIFIER,
     hwModuleList HardwareModules }
@@ -163,7 +160,6 @@ ct-firmwareLoadReceipt CONTENT-TYPE ::=
 id-ct-firmwareLoadReceipt OBJECT IDENTIFIER ::= {
     iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)
     smime(16) ct(1) 17 }
-
 FirmwarePackageLoadReceipt ::= SEQUENCE {
     version FWReceiptVersion DEFAULT v1,
     hwType OBJECT IDENTIFIER,
@@ -212,7 +208,6 @@ FirmwarePackageLoadErrorCode ::= ENUMERATED {
     noTrustAnchor               (10),
     notAuthorized               (11),
     badDigestAlgorithm          (12),
-
     badSignatureAlgorithm       (13),
     unsupportedKeySize          (14),
     signatureFailure            (15),

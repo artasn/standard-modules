@@ -36,7 +36,6 @@ IMPORTS
 
   Certificate, AlgorithmIdentifier, CertificateList, Name,
   GeneralNames, GeneralName, DirectoryString,Attribute,
-
   AttributeTypeAndValue, AttributeType, AttributeValue,
   PolicyInformation, BMPString, UTF8String
 
@@ -85,7 +84,6 @@ TimeStampToken
 -- content types
 -- id-aa   OBJECT IDENTIFIER ::= { id-smime 2 }
 -- attributes
-
 -- id-spq  OBJECT IDENTIFIER ::= { id-smime 5 }
 -- signature policy qualifier
 -- id-cti  OBJECT IDENTIFIER ::= { id-smime 6 }
@@ -133,7 +131,6 @@ OtherHash ::= CHOICE {
 }
 
 OtherHashValue ::= OCTET STRING
-
 OtherHashAlgAndValue ::= SEQUENCE {
   hashAlgorithm    AlgorithmIdentifier,
   hashValue        OtherHashValue
@@ -182,7 +179,6 @@ SigPolicyQualifierId ::=
     smime(16) id-spq(5) 2 }
 
    SPUserNotice ::= SEQUENCE {
-
         noticeRef        NoticeReference   OPTIONAL,
         explicitText     DisplayText       OPTIONAL
 }
@@ -231,7 +227,6 @@ CommitmentTypeQualifier ::= SEQUENCE {
     cti(6) 3}
 
     id-cti-ets-proofOfSender OBJECT IDENTIFIER ::= { iso(1) member-
-
     body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16)
    cti(6) 4}
 
@@ -280,7 +275,6 @@ see section 10.3
     id-aa-ets-contentTimestamp OBJECT IDENTIFIER ::= { iso(1) member-
     body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16)
     id-aa(2) 20}
-
 ContentTimestamp::= TimeStampToken
 
 -- Validation Data
@@ -329,7 +323,6 @@ CrlIdentifier ::= SEQUENCE {
 }
 
 OcspListID ::=  SEQUENCE {
-
     ocspResponses        SEQUENCE OF OcspResponsesID}
 
 OcspResponsesID ::=  SEQUENCE {
@@ -378,7 +371,6 @@ OtherRevVals ::= SEQUENCE {
 OtherRevValType ::= OBJECT IDENTIFIER
 
 -- ES-C Time-Stamp
-
 id-aa-ets-escTimeStamp OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 25}
 

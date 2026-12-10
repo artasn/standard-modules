@@ -43,7 +43,6 @@ RFC1066-MIB-INTERPRETATION
       END
 
       -- the System group
-
       system OBJECT-CLASS
               NAMES  { cmotSystemID }   -- Appendix A
               CONTAINS  {
@@ -91,7 +90,6 @@ RFC1066-MIB-INTERPRETATION
                       ifOutQLen
               }
               ::= { ifTable 1 }
-
       -- the Address Translation group
 
       at OBJECT-CLASS
@@ -140,7 +138,6 @@ RFC1066-MIB-INTERPRETATION
                       ipFragFails,
                       ipFragCreates
               }
-
               ::= { mib 4 }
 
       -- the IP Interface table
@@ -189,7 +186,6 @@ RFC1066-MIB-INTERPRETATION
               SUPERIORS  { system }
               CONTAINS  {
                       icmpInMsgs,
-
                       icmpInErrors,
                       icmpInDestUnreachs,
                       icmpInTimeExcds,
@@ -237,7 +233,6 @@ RFC1066-MIB-INTERPRETATION
                       tcpRetransSegs
               }
               ::= { mib 6 }
-
       -- the TCP connections table
 
       tcpConnTable OBJECT-CLASS
@@ -285,7 +280,6 @@ RFC1066-MIB-INTERPRETATION
                       egpOutErrors
               }
               ::= { mib 8 }
-
        -- the EGP Neighbor table
 
        egpNeighTable OBJECT-CLASS

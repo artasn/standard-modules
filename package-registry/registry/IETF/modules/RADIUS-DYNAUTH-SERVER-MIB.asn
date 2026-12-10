@@ -44,7 +44,6 @@ radiusDynAuthServerMIB MODULE-IDENTITY
             side of the Dynamic Authorization Extensions to the
             Remote Authentication Dial-In User Service (RADIUS)
             protocol.  Copyright (C) The Internet Society (2006).
-
             Initial version as published in RFC 4673; for full
             legal notices see the RFC itself."
 
@@ -92,7 +91,6 @@ radiusDynAuthServerIdentifier OBJECT-TYPE
       REFERENCE
              "RFC 2865, Section 5.32, NAS-Identifier."
       ::= { radiusDynAuthServerScalars 3 }
-
 radiusDynAuthClientTable OBJECT-TYPE
       SYNTAX SEQUENCE OF RadiusDynAuthClientEntry
       MAX-ACCESS not-accessible
@@ -141,7 +139,6 @@ RadiusDynAuthClientEntry ::= SEQUENCE {
        radiusDynAuthServCoABadAuthenticators        Counter32,
        radiusDynAuthServCoAPacketsDropped           Counter32,
        radiusDynAuthServUnknownTypes                Counter32,
-
        radiusDynAuthServerCounterDiscontinuity      TimeTicks
 }
 
@@ -190,7 +187,6 @@ radiusDynAuthServDisconRequests OBJECT-TYPE
               includes the RADIUS Disconnect-Requests that have a
               Service-Type attribute with value 'Authorize Only'.
               This counter may experience a discontinuity when the
-
               DAS module (re)starts as indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
        REFERENCE
@@ -239,7 +235,6 @@ radiusDynAuthServDisconAcks  OBJECT-TYPE
               experience a discontinuity when the DAS module
               (re)starts, as indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
-
        REFERENCE
              "RFC 3576, Section 2.1, Disconnect Messages (DM)."
        ::= { radiusDynAuthClientEntry 7 }
@@ -288,7 +283,6 @@ radiusDynAuthServDisconNakSessNoContext OBJECT-TYPE
              "The number of RADIUS Disconnect-NAK packets
               sent to this Dynamic Authorization Client
               because no session context was found.  This counter may
-
               experience a discontinuity when the DAS module
               (re)starts, as indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
@@ -336,7 +330,6 @@ radiusDynAuthServMalformedDisconRequests OBJECT-TYPE
              "RFC 3576, Section 2.1, Disconnect Messages (DM), and
               Section 2.3, Packet Format."
        ::= { radiusDynAuthClientEntry 12 }
-
 radiusDynAuthServDisconBadAuthenticators OBJECT-TYPE
        SYNTAX     Counter32
        UNITS      "requests"
@@ -385,7 +378,6 @@ radiusDynAuthServCoARequests OBJECT-TYPE
               experience a discontinuity when the DAS module
               (re)starts, as indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
-
        REFERENCE
              "RFC 3576, Section 2.2, Change-of-Authorization
               Messages (CoA)."
@@ -434,7 +426,6 @@ radiusDynAuthServCoAAcks  OBJECT-TYPE
              "The number of RADIUS CoA-ACK packets sent to this
               Dynamic Authorization Client.  This counter may
               experience a discontinuity when the DAS module
-
               (re)starts, as indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
        REFERENCE
@@ -483,7 +474,6 @@ radiusDynAuthServCoANakSessNoContext OBJECT-TYPE
        UNITS      "replies"
        MAX-ACCESS read-only
        STATUS     current
-
        DESCRIPTION
              "The number of RADIUS CoA-NAK packets sent to this
               Dynamic Authorization Client because no session context
@@ -532,7 +522,6 @@ radiusDynAuthServMalformedCoARequests OBJECT-TYPE
               indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
        REFERENCE
-
              "RFC 3576, Section 2.2, Change-of-Authorization
               Messages (CoA), and Section 2.3, Packet Format."
        ::= { radiusDynAuthClientEntry  23 }
@@ -581,7 +570,6 @@ radiusDynAuthServUnknownTypes OBJECT-TYPE
              "The number of incoming packets of unknown types that
               were received on the Dynamic Authorization port.  This
               counter may experience a discontinuity when the DAS
-
               module (re)starts, as indicated by the value of
               radiusDynAuthServerCounterDiscontinuity."
        REFERENCE
@@ -630,7 +618,6 @@ radiusAuthServerMIBCompliance MODULE-COMPLIANCE
 
        OBJECT             radiusDynAuthClientAddress
        SYNTAX             InetAddress (SIZE(4|16))
-
        DESCRIPTION
            "An implementation is only required to support IPv4 and
             globally unique IPv6 addresses."
@@ -679,7 +666,6 @@ radiusDynAuthServerMIBGroup OBJECT-GROUP
                  radiusDynAuthServerCounterDiscontinuity
                }
        STATUS  current
-
        DESCRIPTION
              "The collection of objects providing management of
               a RADIUS Dynamic Authorization Server."

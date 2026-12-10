@@ -40,7 +40,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           Santa Clara, CA  95054
           USA
           Email: venkat.mahalingams@gmail.com
-
           Kannan KV Sampath
           Redeem
           India
@@ -87,7 +86,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
                 OBJECT IDENTIFIER ::= { mplsOamIdStdMIB 0 }
    -- tables, scalars
    mplsOamIdObjects  OBJECT IDENTIFIER ::= { mplsOamIdStdMIB 1 }
-
    -- conformance
    mplsOamIdConformance
                 OBJECT IDENTIFIER ::= { mplsOamIdStdMIB 2 }
@@ -136,7 +134,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           then as per RFC 6370 (MEG_ID for an LSP is LSP_ID, and
           MEG_ID for a PW is PW_Path_ID), MEP_ID can be
           automatically formed.
-
           For a co-routed bidirectional LSP, MEG_ID is
           A1-{Global_ID::Node_ID::Tunnel_Num}::Z9-{Global_ID::
           Node_ID::Tunnel_Num}::LSP_Num.
@@ -174,7 +171,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
              Following ITU-T Conventions, May 2013."
        INDEX { mplsOamIdMegIndex }
        ::= { mplsOamIdMegTable 1 }
-
        MplsOamIdMegEntry ::= SEQUENCE {
           mplsOamIdMegIndex                 Unsigned32,
           mplsOamIdMegName                  SnmpAdminString,
@@ -211,7 +207,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           facilitates easy identification of administrative
           responsibility for each MEG."
        ::= { mplsOamIdMegEntry 2 }
-
     mplsOamIdMegOperatorType OBJECT-TYPE
        SYNTAX        INTEGER {
                          ipCompatible (1),
@@ -251,7 +246,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           Following ITU-T Conventions, May 2013, Section 3."
        DEFVAL {""}
        ::= { mplsOamIdMegEntry 4 }
-
     mplsOamIdMegIdIcc OBJECT-TYPE
        SYNTAX        SnmpAdminString (SIZE(0..6))
        MAX-ACCESS    read-create
@@ -288,7 +282,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           Following ITU-T Conventions, May 2013, Section 7.1."
        DEFVAL {""}
        ::= { mplsOamIdMegEntry 6 }
-
     mplsOamIdMegServicePointerType OBJECT-TYPE
        SYNTAX        INTEGER {
                          tunnel (1),
@@ -323,7 +316,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
              Base (MIB), July 2009."
        DEFVAL { lsp }
        ::= { mplsOamIdMegEntry 7 }
-
     mplsOamIdMegMpLocation OBJECT-TYPE
        SYNTAX        INTEGER {
                          perNode (1),
@@ -369,7 +361,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           In the case of unidirectional point-to-multipoint transport
           paths, a single unidirectional ME for each leaf is defined
           to monitor the transport path from the root to that leaf."
-
        REFERENCE
          "RFC 6371: Operations, Administration, and Maintenance
           Framework for MPLS-Based Transport Networks,
@@ -418,7 +409,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           The bit 1 (meDown) indicates that the ME table is down.
           The bit 2 (oamAppDown) indicates that the OAM application
           (LSP or PW) monitored by this MEG is down.  Currently, BFD
-
           is the only supported OAM application.
           The bit 3 (pathDown) indicates that the underlying
           LSP or PW is down."
@@ -464,7 +454,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           as they do not correspond to valid values of
           mplsOamIdMeIndex."
        ::= { mplsOamIdObjects 3 }
-
     mplsOamIdMeMpIndexNext OBJECT-TYPE
        SYNTAX        IndexIntegerNextFree (0..4294967295)
        MAX-ACCESS    read-only
@@ -510,7 +499,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           is associated with two MEPs (source and sink MEPs) within
           a MEG.  Each mplsOamIdMeIndex value denotes the ME within
           a MEG.
-
           In the case of unidirectional point-to-point transport
           paths, a single unidirectional ME is defined to monitor
           it, and mplsOamIdMeServicePointer points to a
@@ -557,7 +545,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
            mplsOamIdMeRowStatus              RowStatus,
            mplsOamIdMeStorageType            StorageType
      }
-
     mplsOamIdMeIndex  OBJECT-TYPE
        SYNTAX        Unsigned32 (1..4294967295)
        MAX-ACCESS    not-accessible
@@ -604,7 +591,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           If the mplsOamIdMegMpLocation object value is
           perInterface (2), the MP interface index should point to
           the incoming interface or outgoing interface."
-
        REFERENCE
          "1. RFC 6371: Operations, Administration, and Maintenance
              Framework for MPLS-Based Transport Networks,
@@ -642,7 +628,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           identifiers (MPLS-TP LSP/PW Identifier)."
        DEFVAL { 0 }
        ::= { mplsOamIdMeEntry 6 }
-
     mplsOamIdMeMpType OBJECT-TYPE
        SYNTAX        INTEGER {
                          mep (1),
@@ -689,7 +674,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
           or at an entry in the pwEntry if
           mplsOamIdMegServicePointerType is configured
           as pseudowire (3).
-
           Note: This service pointer object is placed in the ME table
           instead of the MEG table, since it will be useful in the
           point-to-multipoint case, where each ME will point to
@@ -722,7 +706,6 @@ MPLS-OAM-ID-STD-MIB DEFINITIONS ::= BEGIN
     -- End of MPLS Transport Profile ME table
 
     -- End of MPLS-TP OAM tables
-
 -- Notification definitions of MPLS-TP identifiers
 
     mplsOamIdDefectCondition NOTIFICATION-TYPE
@@ -769,7 +752,6 @@ mplsOamIdModuleFullCompliance MODULE-COMPLIANCE
          mplsOamIdMegGroup,
          mplsOamIdMeGroup
    }
-
    GROUP        mplsOamIdNotificationObjectsGroup
    DESCRIPTION "This group is only mandatory for those
                 implementations that can efficiently implement
@@ -807,7 +789,6 @@ mplsOamIdModuleFullCompliance MODULE-COMPLIANCE
    DESCRIPTION "This group is only mandatory for those
                 implementations that can efficiently implement
                 the notifications contained in this group."
-
       -- mplsOamIdMegTable
 
       OBJECT      mplsOamIdMegName
@@ -855,7 +836,6 @@ mplsOamIdModuleFullCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
             "Write access is not required."
-
       OBJECT      mplsOamIdMegStorageType
       MIN-ACCESS  read-only
       DESCRIPTION
@@ -903,7 +883,6 @@ mplsOamIdModuleFullCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
             "Write access is not required."
-
       OBJECT      mplsOamIdMeStorageType
       MIN-ACCESS  read-only
       DESCRIPTION
@@ -934,7 +913,6 @@ mplsOamIdMegGroup OBJECT-GROUP
    DESCRIPTION
          "Collection of objects needed for MPLS MEG information."
    ::= { mplsOamIdGroups 1 }
-
 mplsOamIdMeGroup  OBJECT-GROUP
    OBJECTS {
       mplsOamIdMeIndexNext,

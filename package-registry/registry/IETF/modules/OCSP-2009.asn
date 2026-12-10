@@ -23,7 +23,6 @@ FROM PKIX1Implicit-2009
 
 Name, CertificateSerialNumber, id-kp, id-ad-ocsp, Certificate
 FROM PKIX1Explicit-2009
-
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-explicit-02(51)}
 
@@ -72,7 +71,6 @@ OCSPResponse ::= SEQUENCE {
 OCSPResponseStatus ::= ENUMERATED {
     successful            (0), --Response has valid confirmations
     malformedRequest      (1), --Illegal confirmation request
-
     internalError         (2), --Internal error in issuer
     tryLater              (3), --Try again later
                                -- (4) is not used
@@ -121,7 +119,6 @@ SingleResponse ::= SEQUENCE {
    certStatus                   CertStatus,
    thisUpdate                   GeneralizedTime,
    nextUpdate           [0]     EXPLICIT GeneralizedTime OPTIONAL,
-
    singleExtensions     [1]     EXPLICIT Extensions{{re-ocsp-crl |
                                              re-ocsp-archive-cutoff |
                                               CrlEntryExtensions, ...}
@@ -170,7 +167,6 @@ re-ocsp-crl EXTENSION ::= { SYNTAX CrlID IDENTIFIED BY
 re-ocsp-archive-cutoff EXTENSION ::= { SYNTAX ArchiveCutoff
                                        IDENTIFIED BY
                                        id-pkix-ocsp-archive-cutoff }
-
 -- Object Identifiers
 
 id-kp-OCSPSigning            OBJECT IDENTIFIER ::= { id-kp 9 }

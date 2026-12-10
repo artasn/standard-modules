@@ -25,7 +25,6 @@ Party ::= OBJECT IDENTIFIER
 -- which is incremented as specified/allowed by the party's
 -- Authentication Protocol.
 --    For noAuth, a party's authentication clock is unused and
-
 -- its value is undefined.
 --    For md5AuthProtocol, a party's authentication clock is a
 -- relative clock with 1-second granularity.
@@ -68,7 +67,6 @@ transportDomains
 
 rfc1351Domain --- RFC-1351 (SNMP over UDP, using SNMP Parties)
     OBJECT IDENTIFIER ::= { transportDomains 1 }
-
 --- definitions of Proxy Domains
 
 proxyDomains
@@ -117,7 +115,6 @@ initialPartyId
 -- partySecretsAuthPrivate  = ''h    (the empty string)
 -- partyAuthPublic          = ''h    (the empty string)
 -- partyAuthLifetime        = 0
-
 -- partyPrivProtocol        = { noPriv }
 -- partySecretsPrivPrivate  = ''h    (the empty string)
 -- partyPrivPublic          = ''h    (the empty string)
@@ -166,7 +163,6 @@ initialPartyId
 -- partyTAddress            = a.b.c.d, 161
 -- partyProxyFor            = { noProxy }
 -- partyAuthProtocol        = { md5AuthProtocol }
-
 -- partyAuthClock           = 0
 -- partySecretsAuthPrivate  = assigned by local administration
 -- partyAuthPublic          = ''h    (the empty string)
@@ -215,7 +211,6 @@ initialPartyId
 -- aclTarget     = { initialPartyId a b c d 6 }
 -- aclSubject    = { initialPartyId a b c d 5 }
 -- aclPrivileges = 20 (GetResponse & Trap)
-
 --  The initial MIB views assigned, by convention, to
 --  these parties are:
 
@@ -264,7 +259,6 @@ partyTable OBJECT-TYPE
 
             The creation/deletion of instances in this table
             via SNMP Set-Requests is not allowed.  Instead,
-
             entries in this table are created/deleted as a
             side-effect of the creation/deletion of
             corresponding entries in the partySecretsTable.
@@ -313,7 +307,6 @@ PartyEntry ::=
         partyPrivProtocol
             OBJECT IDENTIFIER,
         partyPrivPublic
-
             OCTET STRING,
         partyMaxMessageSize
             INTEGER,
@@ -362,7 +355,6 @@ partyProxyFor OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The identity of a second SNMP party or other
-
             management entity with which interaction may be
             necessary to satisfy received management requests.
             In this context, the distinguished value { noProxy
@@ -411,7 +403,6 @@ partyAuthPublic OBJECT-TYPE
             this value may be needed to support the party's
             authentication protocol.  Alternatively, it may be
             used by a manager during the procedure for
-
             altering secret information about a party.  (For
             example, by altering the value of an instance of
             this object in the same SNMP Set-Request used to
@@ -460,7 +451,6 @@ partyPrivPublic OBJECT-TYPE
     ACCESS  read-write
     STATUS  mandatory
     DESCRIPTION
-
             "A publically-readable value for the party.
 
             Depending on the party's privacy protocol, this
@@ -508,7 +498,6 @@ partyStatus OBJECT-TYPE
     DESCRIPTION
             "The status of the locally-held information on a
             particular SNMP party.
-
             The instance of this object for a particular party
             and the instance of partySecretsStatus for the
             same party always have the same value.
@@ -556,7 +545,6 @@ partySecretsEntry OBJECT-TYPE
             received, see RFC 1352."
     INDEX  { partySecretsIdentity }
     ::= { partySecretsTable 1 }
-
 PartySecretsEntry ::=
     SEQUENCE {
         partySecretsIdentity
@@ -605,7 +593,6 @@ partySecretsAuthPrivate OBJECT-TYPE
             this variable as the result of a bitwise
             exclusive-OR of the variable's value and the old
             private authentication key.  In calculating the
-
             exclusive-OR, if the old key is shorter than the
             new key, zero-valued padding is appended to the
             old key.  If no value for the old key exists, a
@@ -654,7 +641,6 @@ partySecretsStatus OBJECT-TYPE
     DESCRIPTION
             "The status of the locally-held information on a
             particular SNMP party.
-
             Setting an instance of this object to the value
             'valid(1)' has the effect of ensuring that valid
             local knowledge exists for the corresponding
@@ -701,7 +687,6 @@ aclTable OBJECT-TYPE
     DESCRIPTION
             "The access privileges database."
 ::= { partyAccess 1 }
-
 aclEntry OBJECT-TYPE
     SYNTAX  AclEntry
     ACCESS  not-accessible
@@ -750,7 +735,6 @@ aclPrivileges OBJECT-TYPE
     ACCESS  read-write
     STATUS  mandatory
     DESCRIPTION
-
             "The access privileges which govern what
             management operations a particular target party
             may perform when requested by a particular subject
@@ -795,7 +779,6 @@ aclStatus OBJECT-TYPE
             object."
     DEFVAL  { valid }
     ::= { aclEntry 4 }
-
 --   The MIB View Database Group
 
 --  This group of objects allows the SNMP itself to be used to
@@ -844,7 +827,6 @@ viewTable OBJECT-TYPE
 
             Due to this 'wild card' capability, we introduce
             the term, a 'family' of view subtrees, to refer to
-
             the set of subtrees defined by a particular
             combination of values of viewSubtree and viewMask.
             In the case where no 'wild card' is defined in
@@ -893,7 +875,6 @@ viewSubtree OBJECT-TYPE
             corresponding instance of viewMask, defines a
             family of view subtrees.  This family is included
             in, or excluded from the particular SNMP party's
-
             MIB view, according to the value of the
             corresponding instance of viewStatus."
     ::= { viewEntry 2 }
@@ -942,7 +923,6 @@ viewMask  OBJECT-TYPE
             "The bit mask which, in combination with the
             corresponding instance of viewSubtree, defines a
             family of view subtrees.
-
             Each bit of this bit mask corresponds to a sub-
             identifier of viewSubtree, with the most
             significant bit of the i-th octet of this octet

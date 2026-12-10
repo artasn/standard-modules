@@ -44,7 +44,6 @@ ipv6TcpMIB MODULE-IDENTITY
 -- objects specific to TCP for IPv6
 
 tcp      OBJECT IDENTIFIER ::= { mib-2 6 }
-
 -- the TCP over IPv6 Connection table
 
 -- This connection table contains information about this
@@ -93,7 +92,6 @@ Ipv6TcpConnEntry ::=
               ipv6TcpConnRemAddress      Ipv6Address,
               ipv6TcpConnRemPort         INTEGER,
               ipv6TcpConnIfIndex         Ipv6IfIndexOrZero,
-
               ipv6TcpConnState           INTEGER }
 
 ipv6TcpConnLocalAddress OBJECT-TYPE
@@ -142,7 +140,6 @@ ipv6TcpConnRemPort OBJECT-TYPE
    ::= { ipv6TcpConnEntry 4 }
 
 ipv6TcpConnIfIndex OBJECT-TYPE
-
    SYNTAX     Ipv6IfIndexOrZero
    MAX-ACCESS not-accessible
    STATUS     obsolete
@@ -191,7 +188,6 @@ ipv6TcpConnState OBJECT-TYPE
         timeWait(11),
         deleteTCB(12) }
    MAX-ACCESS read-write
-
    STATUS     obsolete
    DESCRIPTION
         "The state of this TCP connection.
@@ -240,7 +236,6 @@ ipv6TcpCompliance MODULE-COMPLIANCE
 
 ipv6TcpGroup OBJECT-GROUP
    OBJECTS   { -- these are defined in this module
-
                -- ipv6TcpConnLocalAddress (not-accessible)
                -- ipv6TcpConnLocalPort (not-accessible)
                -- ipv6TcpConnRemAddress (not-accessible)

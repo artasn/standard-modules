@@ -37,7 +37,6 @@ EgpNeighMode    ::= INTEGER {
                                         }
 
 EgpNeighState   ::= INTEGER {
-
                                         idle(1),
                                         acquisition(2),
                                         down(3),
@@ -86,7 +85,6 @@ IfType INTEGER {
                                             -- of T-1
                                    basicISDN(20),
                                    primaryISDN(21),
-
                                             -- proprietary serial
                                    propPointToPointSerial(22),
                                    ppp(23),
@@ -133,7 +131,6 @@ IpRouteProto    ::= INTEGER {
                                         ospf(13),
                                         bgp(14)
                                         }
-
 IpRouteType     ::= INTEGER {
                                         other(1),  -- none of the
                                                    -- following
@@ -147,7 +144,6 @@ IpRouteType     ::= INTEGER {
                                                      -- host/network/
                                                      -- subnet
                                         }
-
 ObjectId        ::= OBJECT IDENTIFIER
 
 OctetString     ::= OCTET STRING
@@ -196,7 +192,6 @@ VarBind ::=     SEQUENCE {
 TcpConnState    ::= INTEGER {
                                         closed(1),
                                         listen(2),
-
                                         synSent(3),
                                         synReceived(4),
                                         established(5),

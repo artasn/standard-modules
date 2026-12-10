@@ -44,7 +44,6 @@ id-aes128-CBC OBJECT IDENTIFIER ::= { aes 2 }
 
 cea-aes192-cbc CONTENT-ENCRYPTION ::= {
     IDENTIFIER id-aes192-CBC
-
     PARAMS TYPE AES-IV ARE required
     SMIME-CAPS { IDENTIFIED BY id-aes192-CBC }
 }

@@ -44,7 +44,6 @@ IMPORTS
 
        OTPFormat ::= INTEGER {
          decimal(0),
-
          hexadecimal(1),
          alphanumeric(2),
          binary(3),
@@ -93,7 +92,6 @@ IMPORTS
          maxLength [3] INTEGER    OPTIONAL,
          last-req  [4] LastReq    OPTIONAL,
          format    [5] OTPFormat  OPTIONAL,
-
          ...
        }
 

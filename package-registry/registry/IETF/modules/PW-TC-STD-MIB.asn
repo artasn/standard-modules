@@ -40,7 +40,6 @@ pwTcStdMIB MODULE-IDENTITY
       - Redistributions of source code must retain the above
         copyright notice, this list of conditions and the following
         disclaimer.
-
       - Redistributions in binary form must reproduce the above
         copyright notice, this list of conditions and the following
         disclaimer in the documentation and/or other materials
@@ -86,7 +85,6 @@ PwGroupID ::= TEXTUAL-CONVENTION
 PwIDType ::= TEXTUAL-CONVENTION
    DISPLAY-HINT "d"
    STATUS      current
-
    DESCRIPTION
         "Pseudowire Identifier.  Used to identify the PW
          (together with some other fields) in the signaling
@@ -133,7 +131,6 @@ PwOperStatusTC ::= TEXTUAL-CONVENTION
                           passing packets.
      - testing(3):        AdminStatus at the PW level is set to
                           test.
-
      - dormant(4):        The PW is not in a condition to pass
                           packets but is in a 'pending' state,
                           waiting for some external event.
@@ -180,7 +177,6 @@ PwCwStatusTC ::= TEXTUAL-CONVENTION
 
        waitingForNextMsg(1) indicates that the node is waiting for
        another label mapping from the peer.
-
        sentWrongBitErrorCode(2) indicates that the local node has
        notified the peer about a mismatch in the C-bit.
 
@@ -224,7 +220,6 @@ PwStatus ::= TEXTUAL-CONVENTION
        this PW.  If none of the bits are set, it indicates no faults
        are reported.
       "
-
    SYNTAX   BITS {
      pwNotForwarding(0),
      servicePwRxFault(1),
@@ -273,7 +268,6 @@ PwFragStatus ::= TEXTUAL-CONVENTION
    REFERENCE
        "Malis, A. and M. Townsley, 'Pseudowire Emulation Edge-to-
         Edge (PWE3) Fragmentation and Reassembly', [RFC4623]."
-
    SYNTAX   BITS {
       noFrag(0),
       cfgFragGreaterThanPsnMtu(1),

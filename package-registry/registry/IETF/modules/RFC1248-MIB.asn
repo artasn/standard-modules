@@ -34,7 +34,6 @@ IMPORTS
 --  Status Values
 
         Status ::= INTEGER { enabled (1), disabled (2) }
-
 --  Row Creation/Deletion Values
 
         Validation ::= INTEGER { valid (1), invalid (2) }
@@ -83,7 +82,6 @@ ospfRouterId OBJECT-TYPE
     STATUS   mandatory
     DESCRIPTION
        "A 32-bit integer uniquely identifying the router in
-
        the Autonomous System.
 
        By convention, to ensure uniqueness, this should
@@ -132,7 +130,6 @@ ospfASBdrRtrStatus OBJECT-TYPE
     DESCRIPTION
        "A flag to note whether this router is an Autonomous
        System border router."
-
     REFERENCE
        "OSPF Version 2, Section 3.3 Classification of routers"
     ::= { ospfGeneralGroup 5 }
@@ -181,7 +178,6 @@ ospfOriginateNewLSAs OBJECT-TYPE
        been originated.  This number is incremented each time
        the router originates a new LSA."
     ::= { ospfGeneralGroup 9 }
-
 ospfRxNewLSAs OBJECT-TYPE
     SYNTAX   Counter
     ACCESS   read-only
@@ -230,7 +226,6 @@ OspfAreaEntry ::=
         ospfImportASExtern
             TruthValue,
         ospfSpfRuns
-
             Counter,
         ospfAreaBdrRtrCount
             Gauge,
@@ -279,7 +274,6 @@ ospfImportASExtern OBJECT-TYPE
     REFERENCE
        "OSPF Version 2, Appendix C.2 Area parameters"
     DEFVAL { true }
-
     ::= { ospfAreaEntry 3 }
 
 ospfSpfRuns OBJECT-TYPE
@@ -326,7 +320,6 @@ ospfAreaLSACount OBJECT-TYPE
        LSA's."
     DEFVAL   { 0 }
     ::= { ospfAreaEntry 7 }
-
 ospfAreaLSACksumSum OBJECT-TYPE
     SYNTAX   INTEGER
     ACCESS   read-only
@@ -372,7 +365,6 @@ ospfStubAreaEntry OBJECT-TYPE
        "OSPF Version 2, Appendix C.2, Area Parameters"
     INDEX { ospfStubAreaID, ospfStubTOS }
     ::= { ospfStubAreaTable 1 }
-
 OspfStubAreaEntry ::=
     SEQUENCE {
         ospfStubAreaID
@@ -421,7 +413,6 @@ ospfStubStatus OBJECT-TYPE
     STATUS   mandatory
     DESCRIPTION
        "This variable displays the validity or invalidity of
-
        the entry.  Setting it to 'invalid' has the effect of
        rendering it inoperative.  The internal effect (row
        removal) is implementation dependent."
@@ -470,7 +461,6 @@ OspfLsdbEntry ::=
         ospfLsdbAge
             INTEGER,
         ospfLsdbChecksum
-
             INTEGER,
         ospfLsdbAdvertisement
             OCTET STRING
@@ -517,7 +507,6 @@ ospfLsdbLSID OBJECT-TYPE
     REFERENCE
        "OSPF Version 2, Section 12.1.4 Link State ID"
     ::= { ospfLsdbEntry 3 }
-
 ospfLsdbRouterId OBJECT-TYPE
     SYNTAX   RouterID
     ACCESS   read-only
@@ -566,7 +555,6 @@ ospfLsdbChecksum OBJECT-TYPE
     DESCRIPTION
        "This field is the checksum of the complete contents of
        the advertisement, excepting the age field.  The age
-
        field is excepted so that an advertisement's age can be
        incremented without updating the checksum.  The
        checksum used is the same that is used for ISO
@@ -615,7 +603,6 @@ ospfAreaRangeEntry OBJECT-TYPE
     STATUS   mandatory
     DESCRIPTION
        "A range if IP addresses specified by an IP address/IP
-
        network mask pair.  For example, class B address range
        of X.X.X.X with a network mask of 255.255.0.0 includes
        all IP addresses from X.X.0.0 to X.X.255.255"
@@ -664,7 +651,6 @@ ospfAreaRangeMask OBJECT-TYPE
     DESCRIPTION
        "The Subnet Mask that pertains to the Net or Subnet."
     REFERENCE
-
        "OSPF Version 2, Appendix C.2 Area parameters"
     ::= { ospfAreaRangeEntry 3 }
 
@@ -713,7 +699,6 @@ OspfHostEntry ::=
         ospfHostIpAddress
             IpAddress,
         ospfHostTOS
-
             TOSType,
         ospfHostMetric
             Metric,
@@ -762,7 +747,6 @@ ospfHostStatus OBJECT-TYPE
        removal) is implementation dependent."
     DEFVAL   { valid }
     ::= { ospfHostEntry 4 }
-
 --  OSPF Interface Table
 
 --      The OSPF Interface Table augments the ifTable with OSPF
@@ -811,7 +795,6 @@ OspfIfEntry ::=
         ospfIfHelloInterval
             HelloRange,
         ospfIfRtrDeadInterval
-
             PositiveInteger,
         ospfIfPollInterval
             PositiveInteger,
@@ -857,7 +840,6 @@ ospfIfAreaId OBJECT-TYPE
        for the OSPF backbone."
     DEFVAL   { '00000000'H }    -- 0.0.0.0
     ::= { ospfIfEntry 3 }
-
 ospfIfType OBJECT-TYPE
     SYNTAX   INTEGER {
                 broadcast (1),
@@ -906,7 +888,6 @@ ospfIfRtrPriority OBJECT-TYPE
        breaker."
     DEFVAL { 1 }
     ::= { ospfIfEntry 6 }
-
 ospfIfTransitDelay OBJECT-TYPE
     SYNTAX   UpToMaxAge
     ACCESS   read-write
@@ -953,7 +934,6 @@ ospfIfRtrDeadInterval OBJECT-TYPE
        attached to a common network."
     DEFVAL { 40 }
     ::= { ospfIfEntry 10 }
-
 ospfIfPollInterval OBJECT-TYPE
     SYNTAX   PositiveInteger
     ACCESS   read-write
@@ -999,7 +979,6 @@ ospfIfBackupDesignatedRouter OBJECT-TYPE
        "The IP Address of the Backup Designated Router."
     DEFVAL   { '00000000'H }    -- 0.0.0.0
     ::= { ospfIfEntry 14 }
-
 ospfIfEvents OBJECT-TYPE
     SYNTAX   Counter
     ACCESS   read-only
@@ -1047,7 +1026,6 @@ ospfIfAuthKey OBJECT-TYPE
 -- is the default value.  For multiple link interfaces, note
 -- that ifSpeed is the sum of the individual link speeds.
 -- This yields a number having the following typical values:
-
 --      Network Type/bit rate   Metric
 
 --      >= 100 MBPS                 1
@@ -1096,7 +1074,6 @@ OspfIfMetricEntry ::=
             INTEGER,
         ospfIfMetricTOS
             TOSType,
-
         ospfIfMetricMetric
             Metric,
         ospfIfMetricStatus
@@ -1145,7 +1122,6 @@ ospfIfMetricMetric OBJECT-TYPE
        The value FFFF is distinguished to mean 'no route via
        this TOS'."
     ::= { ospfIfMetricEntry 4 }
-
 ospfIfMetricStatus OBJECT-TYPE
     SYNTAX   Validation
     ACCESS   read-write
@@ -1194,7 +1170,6 @@ OspfVirtIfEntry ::=
             UpToMaxAge,
         ospfVirtIfRetransInterval
             UpToMaxAge,
-
         ospfVirtIfHelloInterval
             HelloRange,
         ospfVirtIfRtrDeadInterval
@@ -1243,7 +1218,6 @@ ospfVirtIfRetransInterval OBJECT-TYPE
     DESCRIPTION
        "The number of seconds between link-state advertisement
        retransmissions, for adjacencies belonging to this
-
        interface.  This value is also used when retransmitting
        database description and link-state request packets.
        This value should be well over the expected round-trip
@@ -1292,7 +1266,6 @@ ospfVirtIfEvents OBJECT-TYPE
     ACCESS   read-only
     STATUS   mandatory
     DESCRIPTION
-
        "The number of state changes or error events on this
        Virtual Link"
     DEFVAL   { 0 }
@@ -1341,7 +1314,6 @@ ospfNbrTable OBJECT-TYPE
     REFERENCE
        "OSPF Version 2, Section 10 The Neighbor Data
        Structure"
-
     ::= { ospf 10 }
 
 ospfNbrEntry OBJECT-TYPE
@@ -1390,7 +1362,6 @@ ospfNbrAddressLessIndex OBJECT-TYPE
     SYNTAX   InterfaceIndex
     ACCESS   read-write
     STATUS   mandatory
-
     DESCRIPTION
        " On an interface having an IP Address, zero.  On
        addressless interfaces, the corresponding value of
@@ -1439,7 +1410,6 @@ ospfNbrPriority OBJECT-TYPE
        election algorithm.  The value 0 signifies that the
        neighbor is not eligible to become the designated
        router on this particular network."
-
     DEFVAL { 1 }
     ::= { ospfNbrEntry 5 }
 
@@ -1488,7 +1458,6 @@ ospfNBMANbrStatus OBJECT-TYPE
     STATUS   mandatory
     DESCRIPTION
        "This variable displays the validity or invalidity of
-
        the entry.  Setting it to 'invalid' has the effect of
        rendering it inoperative.  The internal effect (row
        removal) is implementation dependent."
@@ -1537,7 +1506,6 @@ OspfVirtNbrEntry ::=
             Counter,
         ospfVirtNbrLSRetransQLen
             Gauge
-
     }
 
 ospfVirtNbrArea OBJECT-TYPE
@@ -1586,7 +1554,6 @@ ospfVirtNbrState OBJECT-TYPE
                 exchange (6),
                 loading (7),
                 full (8)
-
              }
     ACCESS   read-only
     STATUS   mandatory

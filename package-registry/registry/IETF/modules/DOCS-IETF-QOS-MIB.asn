@@ -20,7 +20,6 @@ IMPORTS
 
     OBJECT-GROUP,
     MODULE-COMPLIANCE
-
       FROM SNMPv2-CONF
 
     ifIndex,
@@ -69,7 +68,6 @@ docsIetfQosMIB   MODULE-IDENTITY
     DESCRIPTION
         "This is the management information for
          Quality Of Service (QOS) for DOCSIS 1.1 and 2.0.
-
          Copyright (C) The Internet Society (2006).  This version of
          this MIB module is part of RFC 4323; see the RFC itself for
          full legal notices."
@@ -118,7 +116,6 @@ DocsIetfQosSchedulingType ::= TEXTUAL-CONVENTION
                     QOS Parameter Sets."
     SYNTAX          INTEGER {
                       undefined (1),
-
                       bestEffort (2),
                       nonRealTimePollingService(3),
                       realTimePollingService(4),
@@ -167,7 +164,6 @@ docsIetfQosPktClassEntry OBJECT-TYPE
                     classifier rule.  The index ifIndex is an ifType
                     of docsCableMaclayer(127)."
     INDEX {
-
             ifIndex,
             docsIetfQosServiceFlowId,
             docsIetfQosPktClassId
@@ -216,7 +212,6 @@ docsIetfQosPktClassId       OBJECT-TYPE
     ::= { docsIetfQosPktClassEntry 1 }
 
 docsIetfQosPktClassDirection OBJECT-TYPE
-
     SYNTAX          DocsIetfQosRfMacIfDirection
     MAX-ACCESS      read-only
     STATUS          current
@@ -265,7 +260,6 @@ docsIetfQosPktClassIpTosLow OBJECT-TYPE
 docsIetfQosPktClassIpTosHigh OBJECT-TYPE
     SYNTAX          OCTET STRING (SIZE(1))
     MAX-ACCESS      read-only
-
     STATUS          current
     DESCRIPTION    "The 8-bit high value of a range of TOS byte
                     values.
@@ -313,7 +307,6 @@ docsIetfQosPktClassIpProtocol OBJECT-TYPE
     DESCRIPTION    "This object indicates the value of the IP
                     Protocol field required for IP packets to match
                     this rule.
-
                     The value 256 matches traffic with any IP Protocol
                     value.  The value 257 by convention matches both TCP
                     and UDP.
@@ -361,7 +354,6 @@ docsIetfQosPktClassInetSourceAddr OBJECT-TYPE
                     '00000000'H."
     REFERENCE      "SP-RFIv2.0-I06-040804, Appendix C.2.1.5.3"
     ::= { docsIetfQosPktClassEntry 9 }
-
 docsIetfQosPktClassInetSourceMask OBJECT-TYPE
     SYNTAX          InetAddress
     MAX-ACCESS      read-only
@@ -410,7 +402,6 @@ docsIetfQosPktClassInetDestMask OBJECT-TYPE
     SYNTAX          InetAddress
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION    "This object specifies which bits of a packet's
                     IP Destination Address are compared to
                     match this rule.
@@ -458,7 +449,6 @@ docsIetfQosPktClassSourcePortEnd OBJECT-TYPE
                     65535."
     REFERENCE      "SP-RFIv2.0-I06-040804, Appendix C.2.1.5.8"
     ::= { docsIetfQosPktClassEntry 14 }
-
 docsIetfQosPktClassDestPortStart OBJECT-TYPE
     SYNTAX          InetPortNumber
     MAX-ACCESS      read-only
@@ -507,7 +497,6 @@ docsIetfQosPktClassDestMacMask OBJECT-TYPE
     SYNTAX          MacAddress
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION    "An Ethernet packet matches an entry when its
                     destination MAC address bitwise ANDed with
                     docsIetfQosPktClassDestMacMask equals the value of
@@ -556,7 +545,6 @@ docsIetfQosPktClassEnetProtocolType OBJECT-TYPE
                     Protocol (SNAP) encapsulation formats.
 
                     A value of dsap(2) means that the rule applies
-
                     only to frames using the IEEE802.3
                     encapsulation format with a Destination Service
                     Access Point (DSAP) other
@@ -605,7 +593,6 @@ docsIetfQosPktClassEnetProtocol OBJECT-TYPE
                     type codes.  Certain message type codes are
                     excluded from matching, as specified in the
                     reference.
-
                     If the Ethernet frame contains an 802.1P/Q Tag
                     header (i.e., EtherType 0x8100), this object applies
                     to the embedded EtherType field within the 802.1P/Q
@@ -654,7 +641,6 @@ docsIetfQosPktClassUserPriHigh OBJECT-TYPE
                     docsIetfQosPktClassPriLow to
                     docsIetfQosPktClassPriHigh in order to match this
                     rule.
-
                     If the referenced parameter is not present in the
                     classifier, the value of this object is reported
                     as 7."
@@ -703,7 +689,6 @@ docsIetfQosPktClassPkts OBJECT-TYPE
                     This counter's last discontinuity is the
                     ifCounterDiscontinuityTime for the same ifIndex that
                     indexes this object."
-
     ::= { docsIetfQosPktClassEntry 26 }
 
 
@@ -752,7 +737,6 @@ docsIetfQosPktClassBitMap OBJECT-TYPE
 --
 -- QOS Parameter Set Table
 --
-
 docsIetfQosParamSetTable OBJECT-TYPE
     SYNTAX          SEQUENCE OF DocsIetfQosParamSetEntry
     MAX-ACCESS      not-accessible
@@ -801,7 +785,6 @@ docsIetfQosParamSetEntry OBJECT-TYPE
     DESCRIPTION    "A unique set of QOS parameters."
     INDEX {
         ifIndex, docsIetfQosServiceFlowId, docsIetfQosParamSetType
-
           }
     ::= { docsIetfQosParamSetTable 1 }
 
@@ -850,7 +833,6 @@ docsIetfQosParamSetPriority OBJECT-TYPE
     DESCRIPTION    "The relative priority of a Service Flow.
                     Higher numbers indicate higher priority.
                     This priority should only be used to differentiate
-
                     Service Flow from identical parameter sets.
 
                     If the referenced parameter is not present in the
@@ -899,7 +881,6 @@ docsIetfQosParamSetMaxTrafficBurst OBJECT-TYPE
 
                     If this parameter is not applicable, it is reported
                     as 0.
-
                    "
     REFERENCE      "SP-RFIv2.0-I06-040804, Appendix C.2.2.5.3"
     ::= { docsIetfQosParamSetEntry 4 }
@@ -948,7 +929,6 @@ docsIetfQosParamSetActiveTimeout OBJECT-TYPE
     UNITS           "seconds"
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION    "Specifies the maximum duration in seconds that
                     resources remain unused on an active service
                     flow before CMTS signals that both active and
@@ -997,7 +977,6 @@ docsIetfQosParamSetMaxConcatBurst OBJECT-TYPE
                     corresponding DOCSIS QOS Parameter Set, the default
                     value of this object for scheduling types
                     bestEffort(2), nonRealTimePollingService(3), and
-
                     realTimePollingService(4) is 1522.  If the parameter
                     is not applicable, this object's value is reported
                     as 0."
@@ -1046,7 +1025,6 @@ docsIetfQosParamSetNomPollInterval OBJECT-TYPE
                     parameter is applicable.  The CM reports the
                     signaled parameter value if it was signaled,
                     and 0 otherwise.
-
                     If the referenced parameter is not applicable to
                     the direction or scheduling type of the
                     corresponding DOCSIS QOS Parameter Set, both
@@ -1095,7 +1073,6 @@ docsIetfQosParamSetUnsolicitGrantSize OBJECT-TYPE
                     for upstream flows with a DocsIetfQosSchedulingType
                     of unsolicitedGrantServicewithAD(5) or
                     unsolicitedGrantService(6), and it is mandatory
-
                     when applicable.  Both CMTS and CM report
                     the signaled value of the parameter in this
                     case.
@@ -1144,7 +1121,6 @@ docsIetfQosParamSetTolGrantJitter OBJECT-TYPE
                     of unsolicitedGrantServicewithAD(5) or
                     unsolicitedGrantService(6), and it is mandatory
                     when applicable.  Both CMTS and CM report the
-
                     signaled value of the parameter in this case.
 
                     If the referenced parameter is not applicable to
@@ -1193,7 +1169,6 @@ docsIetfQosParamSetTosAndMask OBJECT-TYPE
 
                     This combination is reported if the referenced
                     parameter is not present in a QOS Parameter Set.
-
                     The IP TOS octet as originally defined in RFC 791
                     has been superseded by the 6-bit Differentiated
                     Services Field (DSField, RFC 3260) and the 2-bit
@@ -1242,7 +1217,6 @@ docsIetfQosParamSetTosOrMask OBJECT-TYPE
                     RFC 3168, The Addition of Explicit Congestion
                     Notification (ECN) to IP;
                     RFC 3260, New Terminology and Clarifications for
-
                     Diffserv."
     ::= { docsIetfQosParamSetEntry 18 }
 
@@ -1291,7 +1265,6 @@ docsIetfQosParamSetType     OBJECT-TYPE
 docsIetfQosParamSetRequestPolicyOct OBJECT-TYPE
     SYNTAX          OCTET STRING (SIZE(4))
                     -- A 32-bit mask represented most significant byte
-
                     -- first.  The 32-bit integer represented in this
                     -- manner equals the binary value of the referenced
                     -- integer parameter of the DOCSIS RFI
@@ -1339,7 +1312,6 @@ docsIetfQosParamSetRequestPolicyOct OBJECT-TYPE
 
                     suppresspayloadheaders(7):
                          suppress payload headers
-
                     dropPktsExceedUGSize(8):
                          A value of 1 means that the Service Flow must
                          drop packets that do not fit in the Unsolicited
@@ -1388,7 +1360,6 @@ docsIetfQosParamSetBitMap OBJECT-TYPE
                     Note that when Service Class names are expanded,
                     the registration or dynamic response message may
                     contain parameters as expanded by the CMTS based
-
                     on a stored service class.  These expanded
                     parameters are not indicated by a 1 bit in this
                     object.
@@ -1437,7 +1408,6 @@ DocsIetfQosServiceFlowEntry ::= SEQUENCE {
     docsIetfQosServiceFlowDirection        DocsIetfQosRfMacIfDirection,
     docsIetfQosServiceFlowPrimary          TruthValue
     }
-
 docsIetfQosServiceFlowId    OBJECT-TYPE
     SYNTAX          Unsigned32 (1..4294967295)
     MAX-ACCESS      not-accessible
@@ -1486,7 +1456,6 @@ docsIetfQosServiceFlowPrimary OBJECT-TYPE
 docsIetfQosServiceFlowStatsTable OBJECT-TYPE
     SYNTAX          SEQUENCE OF DocsIetfQosServiceFlowStatsEntry
     MAX-ACCESS      not-accessible
-
     STATUS          current
     DESCRIPTION     "This table describes statistics associated with the
                      Service Flows in a managed device."
@@ -1535,7 +1504,6 @@ docsIetfQosServiceFlowPkts OBJECT-TYPE
                     primary Service Flow in violation of the UGS grant
                     size should be counted only by the instance of this
                     object that is associated with the primary service
-
                     flow.
 
                     Unclassified upstream user data packets (i.e., non-
@@ -1584,7 +1552,6 @@ docsIetfQosServiceFlowTimeActive OBJECT-TYPE
     UNITS           "seconds"
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION    "The number of seconds that the service flow
                     has been active.
 
@@ -1633,7 +1600,6 @@ docsIetfQosServiceFlowPolicedDropPkts OBJECT-TYPE
                            such packets to be dropped.
 
                     Classified packets dropped due to other reasons
-
                     must be counted in ifOutDiscards for the interface
                     of this service flow.  This object reports 0 for
                     incoming service flows.
@@ -1682,7 +1648,6 @@ docsIetfQosUpstreamStatsEntry OBJECT-TYPE
                     The ifIndex is an ifType of
                     docsCableMaclayer(127)."
     INDEX {
-
             ifIndex,
             docsIetfQosSID
           }
@@ -1731,7 +1696,6 @@ docsIetfQosUpstreamFragDiscards OBJECT-TYPE
 
 docsIetfQosUpstreamConcatBursts OBJECT-TYPE
     SYNTAX          Counter32
-
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION    "The number of concatenation headers received on an
@@ -1780,7 +1744,6 @@ docsIetfQosDynamicServiceStatsEntry OBJECT-TYPE
 DocsIetfQosDynamicServiceStatsEntry ::= SEQUENCE {
     docsIetfQosIfDirection                DocsIetfQosRfMacIfDirection,
     docsIetfQosDSAReqs                    Counter32,
-
     docsIetfQosDSARsps                    Counter32,
     docsIetfQosDSAAcks                    Counter32,
     docsIetfQosDSCReqs                    Counter32,
@@ -1829,7 +1792,6 @@ docsIetfQosDSARsps OBJECT-TYPE
 
                     This counter's last discontinuity is the
                     ifCounterDiscontinuityTime for the same ifIndex that
-
                     indexes this object."
     ::= { docsIetfQosDynamicServiceStatsEntry 3 }
 
@@ -1878,7 +1840,6 @@ docsIetfQosDSCAcks OBJECT-TYPE
 
                     This counter's last discontinuity is the
                     ifCounterDiscontinuityTime for the same ifIndex that
-
                     indexes this object."
     ::= { docsIetfQosDynamicServiceStatsEntry 7 }
 
@@ -1927,7 +1888,6 @@ docsIetfQosDynamicAddFails OBJECT-TYPE
 
                     This counter's last discontinuity is the
                     ifCounterDiscontinuityTime for the same ifIndex that
-
                     indexes this object."
     ::= { docsIetfQosDynamicServiceStatsEntry 11 }
 
@@ -1976,7 +1936,6 @@ docsIetfQosDynamicDeleteFails OBJECT-TYPE
 
                     This counter's last discontinuity is the
                     ifCounterDiscontinuityTime for the same ifIndex that
-
                     indexes this object."
     ::= { docsIetfQosDynamicServiceStatsEntry 15 }
 
@@ -2025,7 +1984,6 @@ docsIetfQosDCCAcks OBJECT-TYPE
 
 docsIetfQosDCCs OBJECT-TYPE
     SYNTAX          Counter32
-
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION    "The number of successful Dynamic Channel Change
@@ -2074,7 +2032,6 @@ docsIetfQosServiceFlowLogEntry OBJECT-TYPE
     ::= { docsIetfQosServiceFlowLogTable 1 }
 
 DocsIetfQosServiceFlowLogEntry ::= SEQUENCE {
-
     docsIetfQosServiceFlowLogIndex                 Unsigned32,
     docsIetfQosServiceFlowLogIfIndex               InterfaceIndex,
     docsIetfQosServiceFlowLogSFID                  Unsigned32,
@@ -2123,7 +2080,6 @@ docsIetfQosServiceFlowLogCmMac OBJECT-TYPE
     ::= { docsIetfQosServiceFlowLogEntry 4 }
 
 docsIetfQosServiceFlowLogPkts OBJECT-TYPE
-
     SYNTAX          Counter64
     MAX-ACCESS      read-only
     STATUS          current
@@ -2172,7 +2128,6 @@ docsIetfQosServiceFlowLogDirection OBJECT-TYPE
     ::= { docsIetfQosServiceFlowLogEntry  10 }
 
 docsIetfQosServiceFlowLogPrimary OBJECT-TYPE
-
     SYNTAX          TruthValue
     MAX-ACCESS      read-only
     STATUS          current
@@ -2220,7 +2175,6 @@ docsIetfQosServiceFlowLogControl OBJECT-TYPE
 
                     Reading this object returns the value active(1)."
     ::= { docsIetfQosServiceFlowLogEntry 15 }
-
 --
 -- Service Class Table (CMTS ONLY)
 --
@@ -2269,7 +2223,6 @@ DocsIetfQosServiceClassEntry ::= SEQUENCE {
     docsIetfQosServiceClassNomPollInterval    Unsigned32,
     docsIetfQosServiceClassTolPollJitter      Unsigned32,
     docsIetfQosServiceClassUnsolicitGrantSize Integer32,
-
     docsIetfQosServiceClassNomGrantInterval   Unsigned32,
     docsIetfQosServiceClassTolGrantJitter     Unsigned32,
     docsIetfQosServiceClassGrantsPerInterval  Integer32,
@@ -2318,7 +2271,6 @@ docsIetfQosServiceClassMaxTrafficRate OBJECT-TYPE
     SYNTAX          DocsIetfQosBitRate
     MAX-ACCESS      read-create
     STATUS          current
-
     DESCRIPTION    "Template for docsIetfQosParamSetMaxTrafficRate."
     DEFVAL          { 0 }
     ::= { docsIetfQosServiceClassEntry 4 }
@@ -2367,7 +2319,6 @@ docsIetfQosServiceClassTolPollJitter OBJECT-TYPE
     SYNTAX          Unsigned32
     UNITS           "microseconds"
     MAX-ACCESS      read-create
-
     STATUS          current
     DESCRIPTION    "Template for docsIetfQosParamSetTolPollJitter."
     DEFVAL          { 0 }
@@ -2416,7 +2367,6 @@ docsIetfQosServiceClassMaxLatency OBJECT-TYPE
     REFERENCE      "SP-RFIv2.0-I06-040804, Appendix C.2.2.7.1"
     DEFVAL          { 0 }
     ::= { docsIetfQosServiceClassEntry 15 }
-
 docsIetfQosServiceClassActiveTimeout OBJECT-TYPE
     SYNTAX          Integer32 (0..65535)
     UNITS           "seconds"
@@ -2465,7 +2415,6 @@ docsIetfQosServiceClassTosAndMask OBJECT-TYPE
                     docsIetfQosServiceClassTosAndMask and
                     docsIetfQosServiceClassTosOrMask that would result
                     in the modification of the ECN bits.
-
                     In particular, operators should not use values of
                     docsIetfQosServiceClassTosAndMask that have either
                     of the least-significant two bits set to 0.
@@ -2514,7 +2463,6 @@ docsIetfQosServiceClassDirection OBJECT-TYPE
     DESCRIPTION    "Specifies whether the service class template
                     applies to upstream or downstream service flows."
     DEFVAL          { upstream }
-
     ::= { docsIetfQosServiceClassEntry 22 }
 
 docsIetfQosServiceClassStorageType OBJECT-TYPE
@@ -2563,7 +2511,6 @@ docsIetfQosServiceClassPolicyTable OBJECT-TYPE
                     Service Class Policies.
 
                     This table is an adjunct to the
-
                     docsDevFilterPolicy table.   Entries in the
                     docsDevFilterPolicy table can point to
                     specific rows in this table.
@@ -2612,7 +2559,6 @@ docsIetfQosServiceClassPolicyName OBJECT-TYPE
     ::= { docsIetfQosServiceClassPolicyEntry 2 }
 
 docsIetfQosServiceClassPolicyRulePriority OBJECT-TYPE
-
     SYNTAX          Integer32 (0..255)
     MAX-ACCESS      read-create
     STATUS          current
@@ -2661,7 +2607,6 @@ docsIetfQosPHSEntry OBJECT-TYPE
     SYNTAX          DocsIetfQosPHSEntry
     MAX-ACCESS      not-accessible
     STATUS          current
-
     DESCRIPTION    "A payload header suppression entry.
 
                     The ifIndex is an ifType of docsCableMaclayer(127).
@@ -2710,7 +2655,6 @@ docsIetfQosPHSMask          OBJECT-TYPE
 
                     Each bit of this bit mask corresponds to a byte
                     in the docsIetfQosPHSField, with the least
-
                     significant bit corresponding to the first byte
                     of the docsIetfQosPHSField.
 
@@ -2759,7 +2703,6 @@ docsIetfQosPHSIndex         OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION    "Payload header suppression index uniquely
-
                     references the PHS rule for a given service flow."
     REFERENCE       "SP-RFIv2.0-I06-040804, Appendix C.2.2.10.2"
     ::= { docsIetfQosPHSEntry 5 }
@@ -2808,7 +2751,6 @@ docsIetfQosCmtsServiceFlowId OBJECT-TYPE
     SYNTAX          Unsigned32 (1..4294967295)
     MAX-ACCESS      not-accessible
     STATUS          current
-
     DESCRIPTION    "An index assigned to a service flow by CMTS."
     ::= { docsIetfQosCmtsMacToSrvFlowEntry 2 }
 
@@ -2857,7 +2799,6 @@ docsIetfQosCompliance MODULE-COMPLIANCE
         GROUP docsIetfQosSrvClassPolicyGroup
         DESCRIPTION
             "This group is optional for Cable Modem Termination
-
              Systems (CMTS) and Cable Modems.  This group is relevant
              if policy-based service flow classification
              is implemented.  See docsDevPolicyTable in
@@ -2906,7 +2847,6 @@ docsIetfQosCompliance MODULE-COMPLIANCE
              address."
 
         OBJECT  docsIetfQosServiceClassStorageType
-
         SYNTAX StorageType { nonVolatile(3) }
         DESCRIPTION
             "An implementation is only required to support nonvolatile
@@ -2955,7 +2895,6 @@ docsIetfQosBaseGroup OBJECT-GROUP
 
     docsIetfQosServiceFlowPkts,
     docsIetfQosServiceFlowOctets,
-
     docsIetfQosServiceFlowTimeCreated,
     docsIetfQosServiceFlowTimeActive,
     docsIetfQosServiceFlowPHSUnknowns,
@@ -3004,7 +2943,6 @@ docsIetfQosParamSetGroup OBJECT-GROUP
     docsIetfQosParamSetMinReservedPkt,
     docsIetfQosParamSetActiveTimeout,
     docsIetfQosParamSetAdmittedTimeout,
-
     docsIetfQosParamSetMaxConcatBurst,
     docsIetfQosParamSetSchedulingType,
     docsIetfQosParamSetNomPollInterval,
@@ -3053,7 +2991,6 @@ docsIetfQosCmtsGroup OBJECT-GROUP
     }
     STATUS  current
     DESCRIPTION
-
         "Group of objects implemented only in the CMTS."
     ::= { docsIetfQosGroups 3 }
 
@@ -3102,7 +3039,6 @@ docsIetfQosServiceClassGroup OBJECT-GROUP
         "Group of objects implemented only in Cable Modem
          Termination Systems when supporting expansion of Service
          Class Names in a QOS Parameter Set"
-
     ::= { docsIetfQosGroups 5 }
 
 END

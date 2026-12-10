@@ -37,7 +37,6 @@ BEGIN
     FROM PKIXCRMF-2005 {iso(1) identified-organization(3) dod(6)
            internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
            id-mod-crmf2005(36)};
-
    -- Global Types
       -- UTF8String ::= [UNIVERSAL 12] IMPLICIT OCTET STRING
         -- The content of this type conforms to RFC 3629.
@@ -86,7 +85,6 @@ BEGIN
   bodyIdMax INTEGER ::= 4294967295
 
   BodyPartID ::= INTEGER(0..bodyIdMax)
-
  TaggedAttribute ::= SEQUENCE {
      bodyPartID         BodyPartID,
      attrType           OBJECT IDENTIFIER,
@@ -134,7 +132,6 @@ BEGIN
 
  --  This defines the response message in the protocol
  id-cct-PKIResponse OBJECT IDENTIFIER ::= { id-cct 3 }
-
  ResponseBody ::= PKIResponse
 
  PKIResponse ::= SEQUENCE {
@@ -171,7 +168,6 @@ BEGIN
      popRequired     (6),
      partial                (7)
  }
-
  -- Note:
  -- The spelling of unsupportedExt is corrected in this version.
  -- In RFC 2797, it was unsuportedExt.
@@ -219,7 +215,6 @@ BEGIN
      thePOPAlgID     AlgorithmIdentifier,
      thePOP          OCTET STRING
  }
-
   id-cmc-lraPOPWitness OBJECT IDENTIFIER ::= {id-cmc 11}
 
   LraPopWitness ::= SEQUENCE {
@@ -268,7 +263,6 @@ BEGIN
  -- Request Messages to be well-formed
 
  id-alg-noSignature OBJECT IDENTIFIER ::= {id-pkix id-alg(6) 2}
-
  NoSignatureValue ::= OCTET STRING
 
  --  Unauthenticated attribute to carry removable data.
@@ -317,7 +311,6 @@ BEGIN
  --
 
  id-cmc-trustedAnchors OBJECT IDENTIFIER ::= {id-cmc 26}
-
  PublishTrustAnchors ::= SEQUENCE {
      seqNumber      INTEGER,
      hashAlgorithm  AlgorithmIdentifier,
@@ -364,7 +357,6 @@ BEGIN
  --  Identity Proof control w/ algorithm agility
 
  id-cmc-identityProofV2 OBJECT IDENTIFIER ::= { id-cmc 34 }
-
  IdentifyProofV2 ::= SEQUENCE {
      proofAlgID       AlgorithmIdentifier,
      macAlgId         AlgorithmIdentifier,
@@ -410,7 +402,6 @@ BEGIN
  id-kp-cmcCA OBJECT IDENTIFIER ::= { id-kp 27 }
  id-kp-cmcRA OBJECT IDENTIFIER ::= { id-kp 28 }
  id-kp-cmcArchive OBJECT IDENTIFIER ::= { id-kp 28 }
-
  --
  --  Subject Information Access identifier
  --

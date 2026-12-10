@@ -44,7 +44,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
    isnsMIB  MODULE-IDENTITY
          LAST-UPDATED "200707110000Z"
-
          ORGANIZATION "IETF IPS Working Group"
          CONTACT-INFO "
            Attn: Kevin Gibbons
@@ -91,7 +90,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
                      "Initial version of iSNS Management Module.
                       This MIB published as RFC 4939."
               ::=  { mib-2 163 }
-
       --
       --  Textual Conventions
       --
@@ -140,7 +138,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        STATUS         current
        DESCRIPTION
    "The unique Discovery Domain Identifier (DD_ID) associated
-
     with each Discovery Domain (DD).  This is used to
     uniquely index and reference a DD."
        REFERENCE      "RFC 4171, Section 6"
@@ -189,7 +186,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
            Bit             Flag Description
         ---------   ------------------------------------
             0       Control Nodes are allowed
-
             1       Target iSCSI Nodes are allowed
             2       Initiator iSCSI Nodes are allowed
             3       Target iFCP Ports are allowed
@@ -238,7 +234,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    "The identifier for the unique integer Portal Index
     associated with an iSNS registered Portal object.  The
     index is created by the iSNS Server for mapping between
-
     registered objects.  The Portal Index used for a specific
     portal IP-address and port number pair is only persistent
     across reboots for portals that have been explicitly added
@@ -287,7 +282,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
            30       1 = IKE/IPsec Enabled; 0 = IKE/IPsec
                     Disabled
            31       1 = Bitmap VALID; 0 = INVALID
-
         All others  RESERVED
 
     The future assignment of any of the reserved values will be
@@ -336,7 +330,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     object.  The definitions of each setting are defined in
     RFC 4171.
                  Bit          Node Type
-
               ---------       ---------
                  29            Control
                  30            Initiator
@@ -385,7 +378,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
            reserved0(0), reserved1(1), reserved2(2),
            reserved3(3), reserved4(4), reserved5(5),
            reserved6(6), reserved7(7), reserved8(8),
-
            reserved9(9), reserved10(10), reserved11(11),
            reserved12(12), reserved13(13), reserved14(14),
            reserved15(15), reserved16(16), reserved17(17),
@@ -434,7 +426,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
            managementRegistrationScn(26),
            objectRemoved(27),
            objectAdded(28),
-
            objectUpdated(29),
            ddOrDdsMemberRemoved(30),
            ddOrDdsMemberAdded(31)
@@ -483,7 +474,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
                            }
 
    IsnsFcPortRoleType ::= TEXTUAL-CONVENTION
-
        STATUS         current
        DESCRIPTION
    "The FC Port Role defines the functions of the registered
@@ -532,7 +522,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
                          slp(1),
                          multicastGroupHb(2),
                          broadcastHb(3),
-
                          cfgdServerList(4),
                          other(5)
                                }
@@ -581,7 +570,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
           isnsServerName            SnmpAdminString,
           isnsServerIsnsVersion     Unsigned32,
           isnsServerVendorInfo      SnmpAdminString,
-
           isnsServerPhysicalIndex   PhysicalIndex,
           isnsServerTcpPort         InetPortNumber,
           isnsServerUdpPort         InetPortNumber,
@@ -630,7 +618,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
    isnsServerIsnsVersion       OBJECT-TYPE
        SYNTAX                  Unsigned32 ( 0 .. 65535 )
-
        MAX-ACCESS              read-only
        STATUS                  current
        DESCRIPTION
@@ -679,7 +666,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
    isnsServerTcpPort           OBJECT-TYPE
        SYNTAX                  InetPortNumber
-
        MAX-ACCESS              read-only
        STATUS                  current
        DESCRIPTION
@@ -728,7 +714,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
          server           The iSNS Server instance is
                           an operational iSNS Server.
          backupServer     The iSNS Server instance is
-
                           currently acting as a backup."
        REFERENCE               "RFC 4171, Section 2.7 - 2.8"
        ::= { isnsServerEntry 9 }
@@ -777,7 +762,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        STATUS                  current
        DESCRIPTION
    "Entity Status Inquiry (ESI) Non-Response Threshold -
-
     the number of ESI messages that will be sent without
     receiving a response before an entity is deregistered
     from the iSNS database.  A value of 0 indicates
@@ -826,7 +810,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     to modify Discovery Domains and Discovery Domain Sets."
        REFERENCE  "RFC 4171, Section 2.4"
        ::= { isnsServerEntry 16 }
-
    isnsServerUpdateDdDdsEnabled OBJECT-TYPE
        SYNTAX                  IsnsDdDdsModificationType
        MAX-ACCESS              read-only
@@ -873,7 +856,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
         isnsNumFcPorts         Gauge32,
         isnsNumFcNodes         Gauge32
                                       }
-
    isnsNumDds                  OBJECT-TYPE
        SYNTAX                  Gauge32 ( 0 .. 4294967295 )
        MAX-ACCESS              read-only
@@ -921,7 +903,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    "The current total number of Portal Groups registered in
     iSNS.  This is the number of rows in isnsRegPgTable."
        ::= { isnsNumObjectsEntry 5 }
-
    isnsNumIscsiNodes           OBJECT-TYPE
        SYNTAX                  Gauge32 ( 0 .. 4294967295 )
        MAX-ACCESS              read-only
@@ -970,7 +951,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        MAX-ACCESS              not-accessible
        STATUS                  current
        DESCRIPTION
-
    "Specified iSCSI Nodes that can register or are registered
     as control nodes.  The number of rows is dependent on the
     number of iSCSI Control Nodes."
@@ -1019,7 +999,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    isnsControlNodeIscsiIsRegistered OBJECT-TYPE
        SYNTAX                  TruthValue
        MAX-ACCESS              read-only
-
        STATUS                  current
        DESCRIPTION
     "Indicates whether the control node is currently
@@ -1068,7 +1047,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    IsnsControlNodeFcPortEntry ::= SEQUENCE  {
         isnsControlNodeFcPortWwpn          FcNameIdOrZero,
         isnsControlNodeFcPortIsRegistered  TruthValue,
-
         isnsControlNodeFcPortRcvMgtSCN     TruthValue
                                             }
 
@@ -1117,7 +1095,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    --
 
    isnsDdsTable                OBJECT-TYPE
-
        SYNTAX                  SEQUENCE OF IsnsDdsEntry
        MAX-ACCESS              not-accessible
        STATUS                  current
@@ -1166,7 +1143,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     not provided, then one will be generated by the iSNS
     server."
        REFERENCE "RFC 4171, Section 6"
-
        ::= { isnsDdsEntry 2 }
 
    isnsDdsStatus               OBJECT-TYPE
@@ -1215,7 +1191,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        SEQUENCE {
           isnsDdsMemberDdId       IsnsDiscoveryDomainId,
           isnsDdsMemberSymbolicName SnmpAdminString
-
                 }
 
    isnsDdsMemberDdId           OBJECT-TYPE
@@ -1264,7 +1239,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        MAX-ACCESS              not-accessible
        STATUS                  current
        DESCRIPTION
-
    "Information on a Discovery Domain (DD) registered in
     the iSNS Server instance."
        INDEX   { isnsServerIndex, isnsDdId}
@@ -1306,7 +1280,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    "This defines the features the Discovery Domain has."
        REFERENCE "RFC 4171, Section 6.11.2.9"
        ::= { isnsDdEntry 3 }
-
    --
    -- Discovery Domain Members --------------------
    --
@@ -1355,7 +1328,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        STATUS                  current
        DESCRIPTION
    "The index for this member iSCSI node entry."
-
        REFERENCE "RFC 4171, Section 6"
        ::= { isnsDdIscsiMemberEntry 1 }
 
@@ -1404,7 +1376,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        SYNTAX                  SEQUENCE OF
                                  IsnsDdPortalMemberEntry
        MAX-ACCESS              not-accessible
-
        STATUS                  current
        DESCRIPTION
    "A table containing currently registered and unregistered
@@ -1453,7 +1424,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
           isnsDdPortalMemberPort         InetPortNumber,
           isnsDdPortalMemberIsRegistered TruthValue
                 }
-
    isnsDdPortalMemberIndex     OBJECT-TYPE
        SYNTAX                  IsnsPortalIndexId
        MAX-ACCESS              not-accessible
@@ -1501,7 +1471,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        SYNTAX                  InetPortNumber ( 1 .. 65535 )
        MAX-ACCESS              read-only
        STATUS                  current
-
        DESCRIPTION
    "The port number for the portal.  Whether the portal
     type is TCP or UDP is indicated by
@@ -1550,7 +1519,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
                  isnsDdId,
                  isnsDdFcPortMemberPortName }
        ::= { isnsDdFcPortMemberTable 1 }
-
    IsnsDdFcPortMemberEntry ::=
        SEQUENCE {
           isnsDdFcPortMemberPortName FcNameIdOrZero,
@@ -1598,7 +1566,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        SYNTAX                  SEQUENCE OF IsnsRegEntityEntry
        MAX-ACCESS              not-accessible
        STATUS                  current
-
        DESCRIPTION
    "A table containing registered Entity objects in each iSNS
     server instance.  The number of entries in the table is
@@ -1647,7 +1614,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     be too long/unwieldy.  Zero is not a valid value for this
     object."
        REFERENCE "RFC 4171, Section 6"
-
        ::= { isnsRegEntityEntry 1 }
 
    isnsRegEntityEID            OBJECT-TYPE
@@ -1696,7 +1662,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     this object is unknown(0), and the value of
     isnsRegEntityManagementAddress is the zero-length string."
        ::= { isnsRegEntityEntry 4 }
-
    isnsRegEntityManagementAddress OBJECT-TYPE
        SYNTAX                  InetAddress
        MAX-ACCESS              read-only
@@ -1744,7 +1709,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    "The maximum version supported for the block storage protocol
     specified by isnsRegEntityProtocol.  The protocol version
     specified can be from 1 to 254.  A value of 255 is a wildcard
-
     value, indicating no maximum version value has been specified
     for this Entity.  Entity registrations with an
     isnsRegEntityProtocol of 'No Protocol' SHALL have an
@@ -1793,7 +1757,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     with a registered Entity object in an iSNS Server instance."
        INDEX   { isnsServerIndex,
                  isnsRegEntityIndex }
-
        ::= { isnsRegEntityNumObjectsTable 1 }
 
    IsnsRegEntityNumObjectsEntry ::=
@@ -1842,7 +1805,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        SYNTAX                  Gauge32 ( 0 .. 4294967295 )
        MAX-ACCESS              read-only
        STATUS                  current
-
        DESCRIPTION
    "The number of FC Nodes associated with this Entity."
        ::= { isnsRegEntityNumObjectsEntry 5 }
@@ -1891,7 +1853,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
           isnsRegPortalSymbolicName   SnmpAdminString,
           isnsRegPortalEsiInterval    Unsigned32,
           isnsRegPortalEsiPortType    IsnsPortalPortTypeId,
-
           isnsRegPortalEsiPort        InetPortNumber,
           isnsRegPortalScnPortType    IsnsPortalPortTypeId,
           isnsRegPortalScnPort        InetPortNumber,
@@ -1940,7 +1901,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     defined in the iSNS Specification, RFC 4171."
        REFERENCE "RFC 4171, Section 6"
        ::= { isnsRegPortalEntry 4 }
-
    isnsRegPortalPort           OBJECT-TYPE
        SYNTAX                  InetPortNumber ( 1 .. 65535 )
        MAX-ACCESS              read-only
@@ -1988,7 +1948,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
    isnsRegPortalEsiPort        OBJECT-TYPE
        SYNTAX                  InetPortNumber
-
        MAX-ACCESS              read-only
        STATUS                  current
        DESCRIPTION
@@ -2034,7 +1993,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     feature is enabled."
        REFERENCE "RFC 4171, Section 6.3.9"
        ::= { isnsRegPortalEntry 12 }
-
    --
    -- iSNS Registered Portal Group Information
    --
@@ -2083,7 +2041,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
           isnsRegPgPortalPort         InetPortNumber,
           isnsRegPgPGT                IsnsPortalGroupTagIdOrNull
                 }
-
    isnsRegPgIndex              OBJECT-TYPE
        SYNTAX                  IsnsPortalGroupIndexId
        MAX-ACCESS              not-accessible
@@ -2131,7 +2088,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        ::= { isnsRegPgEntry 4 }
 
    isnsRegPgPortalAddressType  OBJECT-TYPE
-
        SYNTAX                  InetAddressType
        MAX-ACCESS              read-only
        STATUS                  current
@@ -2180,7 +2136,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        SYNTAX                  IsnsPortalGroupTagIdOrNull
        MAX-ACCESS              read-only
        STATUS                  current
-
        DESCRIPTION
    "The Portal Group Tag (PGT) for the registered iSCSI Portal
     Group object in an iSNS Server instance.  This indicates
@@ -2229,7 +2184,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        ::= { isnsRegIscsiNodeTable 1 }
 
    IsnsRegIscsiNodeEntry ::= SEQUENCE {
-
        isnsRegIscsiNodeIndex          IsnsNodeIndexId,
        isnsRegIscsiNodeName           SnmpAdminString,
        isnsRegIscsiNodeType           IsnsIscsiNodeType,
@@ -2278,7 +2232,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    "The Alias name of the iSCSI node.  This is a variable-length
     text-based description of up to 255 bytes."
        REFERENCE "RFC 4171, Section 6"
-
        ::= { isnsRegIscsiNodeEntry 4 }
 
    isnsRegIscsiNodeScnTypes    OBJECT-TYPE
@@ -2327,7 +2280,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    --
 
    isnsRegFcNodeInfo     OBJECT IDENTIFIER ::= { isnsReg  5 }
-
    --
    -- iSNS Registered FC Node Table
    --
@@ -2375,7 +2327,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
    isnsRegFcNodeSymbolicName   OBJECT-TYPE
        SYNTAX                  SnmpAdminString
-
        MAX-ACCESS              read-only
        STATUS                  current
        DESCRIPTION
@@ -2424,7 +2375,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    isnsRegFcNodeProxyIscsiName OBJECT-TYPE
        SYNTAX                  SnmpAdminString (SIZE (0..223))
        MAX-ACCESS              read-only
-
        STATUS                  current
        DESCRIPTION
    "The iSCSI Name used to represent the FC Node in the IP
@@ -2473,7 +2423,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
    IsnsRegFcPortEntry ::= SEQUENCE {
        isnsRegFcPortWwpn              FcNameIdOrZero,
-
        isnsRegFcPortID                FcAddressIdOrZero,
        isnsRegFcPortType              Unsigned32,
        isnsRegFcPortSymbolicName      SnmpAdminString,
@@ -2522,7 +2471,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     Specification.  Current values are as shown below:
            unknown      (0),
            nPort        (1),
-
            nlPort       (2),
            fNlPort      (3),
            fPort        (129),     -- x'81'
@@ -2571,7 +2519,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        ::= { isnsRegFcPortEntry 6 }
 
    isnsRegFcPortAddressType    OBJECT-TYPE
-
        SYNTAX                  InetAddressType
        MAX-ACCESS              read-only
        STATUS                  current
@@ -2620,7 +2567,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        MAX-ACCESS              read-only
        STATUS                  current
        DESCRIPTION
-
    "The FC Port FC-4 Descriptor as defined in the iSNS
     Specification, RFC 4171.  The FC-4 Descriptor cannot be
     longer than 255 bytes.  The iSNS Server internal maximum
@@ -2669,7 +2615,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
     to a device registering this value with the iSNS Server."
        REFERENCE "RFC 4171, Section 6"
        ::= { isnsRegFcPortEntry 15 }
-
    isnsRegFcPortPpnWwn         OBJECT-TYPE
        SYNTAX                  FcNameIdOrZero
        MAX-ACCESS              read-only
@@ -2717,7 +2662,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
    IsnsRegFcNodePortEntry ::= SEQUENCE {
            isnsRegFcNodePortEntityIndex IsnsEntityIndexIdOrZero
                                        }
-
    isnsRegFcNodePortEntityIndex OBJECT-TYPE
        SYNTAX                  IsnsEntityIndexIdOrZero
        MAX-ACCESS              read-only
@@ -2765,7 +2709,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        STATUS                  current
        DESCRIPTION
    "Identifies the IP address of the iSNS Server.  The format of
-
     this object is specified by isnsAddressNotificationType.
     The IP address will always be specified in the notification
     unless an error causes the IP address to not be known."
@@ -2814,7 +2757,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        ::= { isnsNotifications 1 }
 
    isnsServerShutdown          NOTIFICATION-TYPE
-
        OBJECTS {
            isnsInstanceInfo,
            isnsAddressNotificationType,
@@ -2862,7 +2804,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        DESCRIPTION
    "Only support for unknown, ipv4, ipv6, ipv4z, ipv6z
     is required."
-
        OBJECT isnsServerDiscoveryMcGroupAddress
        SYNTAX InetAddress (SIZE (0 | 4 | 8 | 16 | 20 ))
        DESCRIPTION
@@ -2911,7 +2852,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
        OBJECT isnsRegPgPortalAddressType
        SYNTAX InetAddressType { unknown(0), ipv4(1), ipv6(2),
                                   ipv4z(3), ipv6z(4) }
-
        DESCRIPTION
    "Only support for unknown, ipv4, ipv6, ipv4z, ipv6z
     is required."
@@ -2960,7 +2900,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
 
        OBJECT isnsServerDiscoveryMcGroupAddress
        SYNTAX InetAddress (SIZE (0 | 4 | 8 | 16 | 20 ))
-
        DESCRIPTION
    "Only addresses for unknown, ipv4, ipv6, ipv4z, ipv6z,
     and their related SIZE need to be supported."
@@ -3009,7 +2948,6 @@ ISNS-MIB DEFINITIONS ::= BEGIN
                                   ipv4z(3), ipv6z(4) }
        DESCRIPTION
    "Only support for unknown, ipv4, ipv6, ipv4z, and ipv6z
-
     is required."
 
        OBJECT isnsRegFcNodeAddress
@@ -3058,7 +2996,6 @@ isnsGroups OBJECT IDENTIFIER ::= { isnsConformance 2 }
           isnsServerDiscontinuityTime,
           isnsServerRole,
           isnsServerDiscoveryMethodsEnabled,
-
           isnsServerDiscoveryMcGroupType,
           isnsServerDiscoveryMcGroupAddress,
           isnsServerEsiNonResponseThreshold,
@@ -3106,7 +3043,6 @@ isnsGroups OBJECT IDENTIFIER ::= { isnsConformance 2 }
        DESCRIPTION
    "iSNS Server iSCSI control node managed objects."
           ::= { isnsGroups 3 }
-
    isnsServerIfcpPortControlNodeGroup   OBJECT-GROUP
        OBJECTS {
           isnsControlNodeFcPortIsRegistered,
@@ -3154,7 +3090,6 @@ isnsGroups OBJECT IDENTIFIER ::= { isnsConformance 2 }
        DESCRIPTION
    "iSNS Server DDS and DD managed objects for iFCP."
           ::= { isnsGroups 6 }
-
    isnsServerRegIscsiObjGroup   OBJECT-GROUP
        OBJECTS {
           isnsRegEntityEID,
@@ -3203,7 +3138,6 @@ isnsGroups OBJECT IDENTIFIER ::= { isnsConformance 2 }
 
    isnsServerRegIfcpObjGroup    OBJECT-GROUP
        OBJECTS {
-
           isnsRegEntityEID,
           isnsRegEntityProtocol,
           isnsRegEntityManagementAddressType,
@@ -3252,7 +3186,6 @@ isnsGroups OBJECT IDENTIFIER ::= { isnsConformance 2 }
           isnsRegFcNodePortEntityIndex
                }
        STATUS                  current
-
        DESCRIPTION
    "iSNS Server registered iFCP managed objects."
           ::= { isnsGroups 8 }

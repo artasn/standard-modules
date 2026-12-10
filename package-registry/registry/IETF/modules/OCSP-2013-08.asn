@@ -28,7 +28,6 @@ Name, CertificateSerialNumber, id-kp, id-ad-ocsp, Certificate
 FROM PKIX1Explicit-2009 -- From [RFC5912]
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkix1-explicit-02(51)}
-
 sa-dsaWithSHA1, sa-rsaWithMD2, sa-rsaWithMD5, sa-rsaWithSHA1
 FROM PKIXAlgs-2009 -- From [RFC5912]
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
@@ -71,7 +70,6 @@ CertID ::= SEQUENCE {
 OCSPResponse ::= SEQUENCE {
    responseStatus         OCSPResponseStatus,
    responseBytes          [0] EXPLICIT ResponseBytes OPTIONAL }
-
 OCSPResponseStatus ::= ENUMERATED {
     successful            (0), -- Response has valid confirmations
     malformedRequest      (1), -- Illegal confirmation request
@@ -118,7 +116,6 @@ ResponderID ::= CHOICE {
 
 KeyHash ::= OCTET STRING -- SHA-1 hash of responder's public key
                          -- (excluding the tag and length fields)
-
 SingleResponse ::= SEQUENCE {
    certID                       CertID,
    certStatus                   CertStatus,
@@ -164,7 +161,6 @@ PreferredSignatureAlgorithm ::= SEQUENCE {
 
 ext-ocsp-nocheck EXTENSION ::= { SYNTAX NULL IDENTIFIED
                                  BY id-pkix-ocsp-nocheck }
-
 -- Request Extensions
 
 re-ocsp-nonce EXTENSION ::= { SYNTAX OCTET STRING IDENTIFIED

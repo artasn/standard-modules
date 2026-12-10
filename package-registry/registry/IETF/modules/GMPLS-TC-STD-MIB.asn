@@ -41,7 +41,6 @@ gmplsTCStdMIB MODULE-IDENTITY
 GmplsFreeformLabelTC ::= TEXTUAL-CONVENTION
   STATUS      current
   DESCRIPTION
-
     "This TEXTUAL-CONVENTION can be used as the syntax of an object
      that contains any GMPLS Label.  Objects with this syntax can be
      used to represent labels that have label types that are not
@@ -90,7 +89,6 @@ GmplsLabelTypeTC ::= TEXTUAL-CONVENTION
         Switching (MPLS) Management, RFC 3811, section 3.
      3. Generalized Multi-Protocol Label Switching (GMPLS) Extensions
         for Synchronous Optical Network (SONET) and Synchronous
-
         Digital Hierarchy (SDH) Control, RFC 4606."
    SYNTAX INTEGER {
      gmplsMplsLabel(1),

@@ -20,7 +20,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
     CONTACT-INFO
       "WG charter:
         http://www.ietf.org/html.charters/OLD/hubmib-charter.html
-
       Mailing Lists:
         General Discussion: hubmib@ietf.org
         To Subscribe: hubmib-request@ietf.org
@@ -68,7 +67,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
       'Management Data Input/Output (MDIO) Interface', Annex 62A,
       'PMD profiles for 10PASS-TS' and Annex 63A, 'PMD profiles for
       2BASE-TL'.
-
       [G.991.2] refers to:
         ITU-T Recommendation G.991.2: 'Single-pair High-speed Digital
         Subscriber Line (SHDSL) transceivers', December 2003.
@@ -116,7 +114,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
       Copyright (C) The IETF Trust (2007).  This version
       of this MIB module is part of RFC 5066;  see the RFC
       itself for full legal notices."
-
     REVISION    "200711140000Z"  -- November 14, 2007
     DESCRIPTION "Initial version, published as RFC 5066."
 
@@ -165,7 +162,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
 
    EfmProfileIndexList ::= TEXTUAL-CONVENTION
      DISPLAY-HINT "1d:"
-
      STATUS       current
      DESCRIPTION
        "This textual convention represents a list of up to 6
@@ -214,7 +210,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        (2BaseTL-O/10PassTS-O) while the port is Up, on the crossing
        event in both directions: from normal (rate is above the
        threshold) to low (rate equals the threshold or below it) and
-
        from low to normal.  This notification is not applicable to
        the -R subtypes.
 
@@ -263,7 +258,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
    EfmCuPortConfEntry ::=
      SEQUENCE {
        efmCuPAFAdminState               INTEGER,
-
        efmCuPAFDiscoveryCode            PhysAddress,
        efmCuAdminProfile                EfmProfileIndexList,
        efmCuTargetDataRate              Unsigned32,
@@ -312,7 +306,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[802.3ah] 61.2.2, 45.2.3.18.3"
      ::= { efmCuPortConfEntry 1 }
-
    efmCuPAFDiscoveryCode  OBJECT-TYPE
      SYNTAX      PhysAddress (SIZE(0|6))
      MAX-ACCESS  read-write
@@ -361,7 +354,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        efmCuPme10PProfileTable, depending on the current
        operating SubType of the EFMCu port as indicated by
        efmCuPortSide.
-
        The value of this object is a list of up to 6 indices of
        profiles.  If this list consists of a single profile index,
        then all PMEs assigned to this EFMCu port SHALL be configured
@@ -410,7 +402,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        "Desired EFMCu port 'net' (as seen across MII) Data Rate in
        Kbps, to be achieved during initialization, under spectral
        restrictions placed on each PME via efmCuAdminProfile or
-
        efmCuPmeAdminProfile, with the desired SNR margin specified by
        efmCuTargetSnrMgn.
        In case of PAF, this object represents a sum of individual PME
@@ -459,7 +450,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "Desired EFMCu port SNR margin to be achieved on all PMEs
-
        assigned to the port, during initialization. (The SNR margin
        is the difference between the desired SNR and the actual SNR).
 
@@ -508,7 +498,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        (2BaseTL-O/10PassTS-O) and not available for the -R subtypes.
 
        Changing of this object MUST be performed when the link is
-
        Down.  Attempts to change this object MUST be rejected (in
        case of SNMP with the error inconsistentValue), if the link
        is Up or Initializing.
@@ -557,7 +546,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      SYNTAX      SEQUENCE OF EfmCuPortCapabilityEntry
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
        "Table for Capabilities of EFMCu 2BASE-TL/10PASS-TS (PCS)
        Ports.  Entries in this table MUST be maintained in a
@@ -606,7 +594,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
 
    efmCuPeerPAFSupported  OBJECT-TYPE
      SYNTAX      EfmTruthValueOrUnknown
-
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
@@ -654,7 +641,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        PHY (PCS port).
        A value of 0 is returned when peer PAF capacity is unknown
        (peer cannot be reached).
-
        This object maps to the Clause 30 attribute
        aRemotePAFCapacity."
      REFERENCE
@@ -702,7 +688,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        efmCuPAFInLostEnds               Counter32,
        efmCuPAFInOverflows              Counter32
      }
-
    efmCuFltStatus  OBJECT-TYPE
      SYNTAX      BITS {
        noPeer(0),
@@ -751,7 +736,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "EFM port mode of operation (subtype).
        The value of 'subscriber' indicates that the port is
-
        designated as '-R' subtype (all PMEs assigned to this port are
        of subtype '-R').
        The value of the 'office' indicates that the port is
@@ -800,7 +784,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        Discontinuities in the value of this counter can occur at
        re-initialization of the management system, and at other times
        as indicated by the value of ifCounterDiscontinuityTime,
-
        defined in IF-MIB."
      REFERENCE
        "[802.3ah] 45.2.3.21"
@@ -849,7 +832,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        as indicated by the value of ifCounterDiscontinuityTime,
        defined in IF-MIB."
      REFERENCE
-
        "[802.3ah] 45.2.3.23"
      ::= { efmCuPortStatusEntry 6 }
 
@@ -898,7 +880,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        as indicated by the value of ifCounterDiscontinuityTime,
        defined in IF-MIB."
      REFERENCE
-
        "[802.3ah] 45.2.3.26"
      ::= { efmCuPortStatusEntry 8 }
 
@@ -947,7 +928,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[802.3ah] 45.2.3.28"
      ::= { efmCuPortStatusEntry 10 }
-
    efmCuPAFInOverflows OBJECT-TYPE
      SYNTAX      Counter32
      MAX-ACCESS  read-only
@@ -996,7 +976,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
 
        Generation of this notification is controlled by the
        efmCuPmeLineAtnCrossingEnable object."
-
      ::= { efmCuPmeNotifications 1 }
 
    efmCuPmeSnrMgnCrossing NOTIFICATION-TYPE
@@ -1045,7 +1024,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "This notification indicates that PME initialization has
        failed, due to inability of the PME link to achieve the
-
        requested configuration profile.
 
        Generation of this notification is controlled by the
@@ -1094,7 +1072,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        stacked below a single PCS port, also indexed by ifIndex,
        possibly together with other PME ports if PAF is enabled."
      INDEX  { ifIndex }
-
      ::= { efmCuPmeConfTable 1 }
 
    EfmCuPmeConfEntry ::=
@@ -1143,7 +1120,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
                                   2BaseTL mode, 10PassTS will be
                                   used).
          ieee10PassTSor2BaseTLO - PME SHALL operate as 10PassTS-O
-
                                   (preferred) or 2BaseTL-O.  The
                                   actual value will be set during
                                   initialization depending on the -R
@@ -1191,7 +1167,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        subtype (2BaseTL-R or 10PassTS-R) -- a zero value SHALL be
        returned on an attempt to read this object and any attempt
        to change this object MUST be rejected in this case.
-
        Note that the current operational profile value is available
        via efmCuPmeOperProfile object.
 
@@ -1239,7 +1214,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        Attempts to change this object MUST be rejected (in case of
        SNMP with the error inconsistentValue), if the link is Up or
        Initializing.
-
        If a Clause 45 MDIO Interface to the PMA/PMD is present, then
        this object is a function of 10P/2B aggregation discovery
        control register, Discovery operation result bits in 10P/2B
@@ -1288,7 +1262,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        When the current value of SNR margin reaches or exceeds this
        threshold, an efmCuPmeSnrMgnCrossing notification MAY be
        generated, if enabled by efmCuPmeSnrMgnCrossingEnable.
-
        This object is writable for the CO subtype PMEs
        (2BaseTL-O/10PassTS-O).  It is read-only for the CPE subtype
        (2BaseTL-R/10PassTS-R).
@@ -1337,7 +1310,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "Indicates whether efmCuPmeDeviceFault notifications
-
        should be generated for this interface.
 
        A value of true(1) indicates that efmCuPmeDeviceFault
@@ -1386,7 +1358,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        Entries in this table MUST be maintained in a persistent
        manner."
      ::= { efmCuPme 2 }
-
    efmCuPmeCapabilityEntry OBJECT-TYPE
      SYNTAX      EfmCuPmeCapabilityEntry
      MAX-ACCESS  not-accessible
@@ -1435,7 +1406,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        "[802.3ah] 61.1, 45.2.1.4.1, 45.2.1.4.2, 45.2.1.12.2,
        45.2.1.12.3"
      ::= { efmCuPmeCapabilityEntry 1 }
-
    efmCuPmeStatusTable OBJECT-TYPE
      SYNTAX      SEQUENCE OF EfmCuPmeStatusEntry
      MAX-ACCESS  not-accessible
@@ -1484,7 +1454,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        downReady(3),
        init(4)
      }
-
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
@@ -1533,7 +1502,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
          lossOfFraming       - Loss of Framing for 10P or
                                Loss of Sync word for 2B PMD or
                                Loss of 64/65-octet framing.
-
          snrMgnDefect        - SNR margin dropped below the
                                threshold.
          lineAtnDefect       - Line Attenuation exceeds the
@@ -1582,7 +1550,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      SYNTAX      INTEGER {
        ieee2BaseTLO(1),
        ieee2BaseTLR(2),
-
        ieee10PassTSO(3),
        ieee10PassTSR(4)
      }
@@ -1630,7 +1597,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[802.3ah] 30.11.2.1.7"
      ::= { efmCuPmeStatusEntry 4 }
-
    efmCuPmeSnrMgn OBJECT-TYPE
      SYNTAX      Integer32(-127..128|65535)
      UNITS       "dB"
@@ -1679,7 +1645,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "The current Line Attenuation in dB as perceived by the local
        PME.
-
        The value of 65535 is returned when the PME is Down or
        Initializing.
 
@@ -1728,7 +1693,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        For a 10BASE-TL PME, if a Clause 45 MDIO Interface to the PME
        is present, then this object maps to the 10P Electrical Length
        register."
-
      REFERENCE
        "[802.3ah] 45.2.1.21"
      ::= { efmCuPmeStatusEntry 9 }
@@ -1777,7 +1741,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        re-initialization of the management system, and at other times
        as indicated by the value of ifCounterDiscontinuityTime,
        defined in IF-MIB."
-
      REFERENCE
        "[802.3ah] 61.3.3.3, 30.11.2.1.10, 45.2.6.11"
      ::= { efmCuPmeStatusEntry 11 }
@@ -1826,7 +1789,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[802.3ah] Annex 63A, 30.11.2.1.6"
      ::= { efmCuPme2B  2 }
-
    efmCuPme2BProfileEntry OBJECT-TYPE
      SYNTAX      EfmCuPme2BProfileEntry
      MAX-ACCESS  not-accessible
@@ -1874,7 +1836,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        Entries in this table are referenced via efmCuAdminProfile or
        efmCuPmeAdminProfile objects."
      ::= { efmCuPme2BProfileEntry 1 }
-
    efmCuPme2BProfileDescr OBJECT-TYPE
      SYNTAX      SnmpAdminString
      MAX-ACCESS  read-create
@@ -1923,7 +1884,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "Desired custom Spectral Mode for a 2BASE-TL PME.  This object
-
        is a pointer to an entry in efmCuPme2BsModeTable and a block
        of entries in efmCuPme2BRateReachTable, which together define
        (country-specific) reach-dependent rate limitations in
@@ -1972,7 +1932,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[802.3ah] 45.2.1.43"
      ::= { efmCuPme2BProfileEntry 5 }
-
    efmCuPme2BMaxDataRate  OBJECT-TYPE
      SYNTAX  Unsigned32(192..5696)
      UNITS       "Kbps"
@@ -2021,7 +1980,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        register."
      REFERENCE
        "[802.3ah] 45.2.1.43"
-
      ::= { efmCuPme2BProfileEntry 7 }
 
    efmCuPme2BConstellation  OBJECT-TYPE
@@ -2069,7 +2027,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        this object to 'notInService'), modified, and set 'active'
        again."
      ::= { efmCuPme2BProfileEntry 9 }
-
    efmCuPme2BsModeTable OBJECT-TYPE
      SYNTAX      SEQUENCE OF EfmCuPme2BsModeEntry
      MAX-ACCESS  not-accessible
@@ -2118,7 +2075,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      SYNTAX      EfmProfileIndex
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
        "2BASE-TL PME Spectral Mode index.
        This object is the unique index associated with this spectral
@@ -2166,7 +2122,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        spectral modes for 2BASE-TL PMEs, providing spectral
        limitations in addition to those specified by
        efmCuPme2BRegion.
-
        The spectral regulations in some countries (e.g., UK ANFP)
        limit the length of the loops for certain data rates.
        This table allows these country-specific limitations to be
@@ -2215,7 +2170,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "Each entry specifies maximum 2BASE-TL PME data rates
        allowed for a certain equivalent loop length, when using
-
        16-TCPAM or 32-TCPAM encoding.
 
        When a 2BASE-TL PME is initialized, its data rate MUST NOT
@@ -2264,7 +2218,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        for the specified data rates.
        An equivalent loop is a hypothetical 26AWG (0.4mm) loop with a
        perfect square root attenuation characteristic, without any
-
        bridged taps."
      ::= { efmCuPme2BReachRateEntry 2 }
 
@@ -2312,7 +2265,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
 
 
   -- 10PASS-TS specific PME group
-
    efmCuPme10P      OBJECT IDENTIFIER ::= { efmCuPme 6 }
 
    efmCuPme10PProfileTable OBJECT-TYPE
@@ -2361,7 +2313,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
 
        This table MUST be maintained in a persistent manner."
      REFERENCE
-
        "[802.3ah] Annex 62B.3, 30.11.2.1.6"
      ::= { efmCuPme10P  1 }
 
@@ -2410,7 +2361,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        This object is the unique index associated with this profile.
        Entries in this table are referenced via efmCuAdminProfile or
        efmCuPmeAdminProfile."
-
      ::= { efmCuPme10PProfileEntry 1 }
 
    efmCuPme10PProfileDescr OBJECT-TYPE
@@ -2459,7 +2409,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      MAX-ACCESS  read-create
      STATUS      current
      DESCRIPTION
-
        "The 10PASS-TS PME Bandplan and PSD Mask Profile, as specified
        in 802.3ah Annex 62A, table 62A-1.  Possible values are:
        --------------+------------------------+------------+--------
@@ -2508,7 +2457,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        profile1(1),
        profile2(2),
        profile3(3),
-
        profile4(4),
        profile5(5),
        profile6(6),
@@ -2557,7 +2505,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        profile11(11)
      }
      MAX-ACCESS  read-create
-
      STATUS      current
      DESCRIPTION
        "The 10PASS-TS PME Egress Control Band Notch Profile bitmap,
@@ -2606,7 +2553,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "The 10PASS-TS PME Downstream Payload Rate Profile, as
-
        specified in 802.3 Annex 62A.  Possible values are:
          profile5(5)      - 2.5 Mbps
          profile10(10)    - 5 Mbps
@@ -2655,7 +2601,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
          profile50(50)     - 25 Mbps
          profile70(70)     - 35 Mbps
          profile100(100)   - 50 Mbps
-
        Each value represents a target for the PME's Upstream Payload
        Bitrate as seen at the MII.  If the payload rate of the
        selected profile cannot be achieved based on the loop
@@ -2704,7 +2649,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "An entry in the EFMCu 10PASS-TS PME Status table."
      INDEX  { ifIndex }
-
      ::= { efmCuPme10PStatusTable 1 }
 
    EfmCuPme10PStatusEntry ::=
@@ -2753,7 +2697,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
 
        Discontinuities in the value of this counter can occur at
        re-initialization of the management system, and at other times
-
        as indicated by the value of ifCounterDiscontinuityTime,
        defined in IF-MIB."
      REFERENCE
@@ -2801,7 +2744,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        "A collection of objects supporting OPTIONAL PME
        Aggregation Function (PAF) and PAF discovery in EFMCu ports."
      ::= { efmCuGroups 2 }
-
    efmCuPAFErrorsGroup OBJECT-GROUP
      OBJECTS {
        efmCuPAFInErrors,
@@ -2850,7 +2792,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        efmCuThreshLowRate,
        efmCuLowRateCrossingEnable,
        efmCuPmeThreshLineAtn,
-
        efmCuPmeLineAtnCrossingEnable,
        efmCuPmeThreshSnrMgn,
        efmCuPmeSnrMgnCrossingEnable,
@@ -2899,7 +2840,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A collection of objects that constitute a configuration
-
        profile for configuration of 2BASE-TL ports."
      ::= { efmCuGroups 7}
 
@@ -2948,7 +2888,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
        Compliance with the following external compliance statements
        is OPTIONAL for implementations supporting PME Aggregation
        Function (PAF) with flexible cross-connect between the PCS
-
        and PME ports:
 
        MIB Module             Compliance Statement
@@ -2997,7 +2936,6 @@ EFM-CU-MIB DEFINITIONS ::= BEGIN
          ieee10PassTSR(3)
        }
        DESCRIPTION
-
          "Support for all subtypes is not required.  However, at
          least one value SHALL be supported."
 

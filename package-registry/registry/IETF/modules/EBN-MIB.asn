@@ -43,7 +43,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
         ::= { snanauMIB 7 }
 
  -- snanauMIB ::= { mib-2 34 }
-
  -- ******************************************************************
  -- Textual Conventions
  -- ------------------------------------------------------------------
@@ -92,7 +91,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
  ebnDirEntry OBJECT-TYPE
       SYNTAX EbnDirEntry
       MAX-ACCESS not-accessible
-
       STATUS current
       DESCRIPTION
           "Entry in the EBN Directory Table."
@@ -141,7 +139,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
  ebnIsRscv               OBJECT IDENTIFIER ::= { ebnObjects 2 }
 
  ebnIsRscvTable OBJECT-TYPE
-
       SYNTAX SEQUENCE OF EbnIsRscvEntry
       MAX-ACCESS not-accessible
       STATUS current
@@ -189,7 +186,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
           the same APPN control point."
 
       ::= { ebnIsRscvEntry 1 }
-
  ebnIsRscvPcid OBJECT-TYPE
       SYNTAX OCTET STRING (SIZE (8))
       MAX-ACCESS not-accessible
@@ -238,7 +234,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
  -- ******************************************************************
 
  ebnDirConfig            OBJECT IDENTIFIER ::= { ebnObjects 3 }
-
  ebnSearchCacheTime    OBJECT-TYPE
       SYNTAX Unsigned32
       UNITS "minutes"
@@ -286,7 +281,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
  -- COS mappings that the EBN is actually performing, rather than
  -- the user-defined mappings.
  -- ******************************************************************
-
  ebnCOS                  OBJECT IDENTIFIER ::= { ebnObjects 4 }
 
  ebnCosMapTable OBJECT-TYPE
@@ -335,7 +329,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
 
  ebnCosMapNonNativeCos OBJECT-TYPE
       SYNTAX DisplayString (SIZE(1..8))
-
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
@@ -384,7 +377,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-
           "This table contains one entry for each fully qualified LU
           name for which an associated subnet routing list has been
           defined.  An entry in this table contains general
@@ -433,7 +425,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
           subnetwork routing list.  none(1) means no entries may be
           added to the subnetwork routing list.  limited(2) means
           only likely entries may be added to the subnetwork routing
-
           list.  full(3) means all native extended border nodes and
           adjacent, non-native EBNs and NNs will be added to the
           subnetwork routing list."
@@ -482,7 +473,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
           this table only if an entry exists in the
           ebnSubnetSearchTable with an ebnSubnetSearchLuName value
           matching this entry's ebnSearchLuName.
-
           For a given ebnSearchLuName value, the ordering of entries
           provides by the ebnSearchIndex values corresponds to the
           order in which the control points to be searched appear in
@@ -531,7 +521,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "This object specifies the CP(s) to which a search should be
           forwarded.  It either follows the SnaNAUWildcardName textual
           convention or takes one of the following special formats:
@@ -580,7 +569,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
       STATUS current
       DESCRIPTION
           "The HBN Intermediate Session table."
-
       ::= { hbn 1}
 
  hbnIsInEntry OBJECT-TYPE
@@ -629,7 +617,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
           If this object has the same value as the appnIsInFqCpName
           object in the APPN MIB, then the two objects are referring
           to the same APPN control point."
-
       ::= { hbnIsInEntry 1 }
 
  hbnIsInPcid OBJECT-TYPE
@@ -678,7 +665,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
 
  -- Compliance statements
  ebnCompliance     MODULE-COMPLIANCE
-
    STATUS current
    DESCRIPTION
        "The compliance statement for the SNMPv2 entities which
@@ -727,7 +713,6 @@ EBN-MIB DEFINITIONS ::= BEGIN
                 ebnMaxSearchCache,
                 ebnDefaultSubnetVisitCount }
       STATUS current
-
       DESCRIPTION
           "The EBN Directory Configuration Group."
 

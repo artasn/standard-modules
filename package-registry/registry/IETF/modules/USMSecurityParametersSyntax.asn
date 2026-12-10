@@ -6,7 +6,7 @@ USMSecurityParametersSyntax DEFINITIONS IMPLICIT TAGS ::= BEGIN
            msgAuthoritativeEngineID     OCTET STRING,
            msgAuthoritativeEngineBoots  INTEGER (0..2147483647),
            msgAuthoritativeEngineTime   INTEGER (0..2147483647),
-           msgUserName                  OCTET STRING (SIZE(1..32)),
+           msgUserName                  OCTET STRING (SIZE(0..32)),
         -- authentication protocol specific parameters
            msgAuthenticationParameters  OCTET STRING,
         -- privacy protocol specific parameters

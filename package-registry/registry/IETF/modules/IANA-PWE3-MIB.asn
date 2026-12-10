@@ -36,7 +36,6 @@ ianaPwe3MIB  MODULE-IDENTITY
 
         Redistribution and use in source and binary forms, with or
         without modification, are permitted provided that the
-
         following conditions are met:
 
         - Redistributions of source code must retain the above
@@ -85,7 +84,6 @@ IANAPwTypeTC ::= TEXTUAL-CONVENTION
     ethernet(5),
     hdlc(6),
     ppp(7),
-
     cem(8),  -- Historic type
     atmCellNto1Vcc(9),
     atmCellNto1Vpc(10),
@@ -134,5 +132,4 @@ IANAPwCapabilities ::= TEXTUAL-CONVENTION
                             -- protocol is in use.
     pwVCCV             (1)
   }
-
 END

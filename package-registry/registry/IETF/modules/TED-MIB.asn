@@ -33,7 +33,6 @@ tedMIB MODULE-IDENTITY
                  ke-kumaki@kddi.com
 
                  Comments and discussion to ccamp@ietf.org"
-
 DESCRIPTION
   "This MIB module contains managed object definitions for TED in
   support of MPLS/GMPLS TE Database.
@@ -80,7 +79,6 @@ TedLinkIndexTC ::= TEXTUAL-CONVENTION
      If a locally configured link is used, this object represents an
      arbitrary value, which is locally defined in a router."
     SYNTAX       OCTET STRING (SIZE (0..8))
-
 -- Top-level components of this MIB module.
 
 tedNotifications OBJECT IDENTIFIER ::= { tedMIB 0 }
@@ -129,7 +127,6 @@ TedEntry ::= SEQUENCE {
     tedUnreservedBandwidthPri0   Float32TC,
     tedUnreservedBandwidthPri1   Float32TC,
     tedUnreservedBandwidthPri2   Float32TC,
-
     tedUnreservedBandwidthPri3   Float32TC,
     tedUnreservedBandwidthPri4   Float32TC,
     tedUnreservedBandwidthPri5   Float32TC,
@@ -171,7 +168,6 @@ tedLocalRouterId OBJECT-TYPE
         OSPF for IPv6, RFC 5340, Appendix C.1
         ISO10589, Section 7.1"
 ::= { tedEntry 2 }
-
 tedRemoteRouterId OBJECT-TYPE
     SYNTAX       TedRouterIdTC
     MAX-ACCESS   not-accessible
@@ -220,7 +216,6 @@ tedLinkInformationData OBJECT-TYPE
 
      If tedLinkInformationSource has the value ospfv2(2) and
      ospfv3(3), an implementation can use this object to supply the
-
      identifier of the corresponding row entry in the
      ospfLocalLsdbTable (OSPFv2-MIB) and the ospfv3AreaLsdbTable
      (OSPFv3-MIB), or the value of zeroDotZero.
@@ -268,7 +263,6 @@ tedAreaId OBJECT-TYPE
         OSPF for IPv6, RFC 5340, Appendix C.2
         ISO10589, Section 9.8"
 ::= { tedEntry 7 }
-
 tedLinkType OBJECT-TYPE
     SYNTAX       INTEGER {
                  pointToPoint (1),
@@ -317,7 +311,6 @@ tedLinkIdAddrType OBJECT-TYPE
 tedLinkIdAddr OBJECT-TYPE
     SYNTAX       InetAddress
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
      "This indicates the Router ID of the neighbor in the case of
@@ -365,7 +358,6 @@ tedMaxReservableBandwidth OBJECT-TYPE
     DESCRIPTION
      "This indicates the maximum bandwidth that may be reserved on
      this link in this direction."
-
     REFERENCE
      "Traffic Engineering (TE) Extensions to OSPF Version 2,
       RFC 3630, Section 2.5.7
@@ -413,7 +405,6 @@ tedUnreservedBandwidthPri2 OBJECT-TYPE
       RFC 3630, Section 2.5.8
        IS-IS extensions for TE, RFC 5305, Section 3.6"
 ::= { tedEntry 18 }
-
 tedUnreservedBandwidthPri3 OBJECT-TYPE
     SYNTAX       Float32TC
     UNITS        "Byte per second"
@@ -461,7 +452,6 @@ tedUnreservedBandwidthPri6 OBJECT-TYPE
     UNITS        "Byte per second"
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION
      "This indicates the amount of bandwidth not yet reserved at the
      priority 6."
@@ -510,7 +500,6 @@ tedLocalId OBJECT-TYPE
       "OSPF Extensions in Support of GMPLS, RFC 4203, Section 1.1
         IS-IS Extensions in Support of GMPLS, RFC 5307, Section 1.1"
 ::= { tedEntry 25 }
-
 tedRemoteId OBJECT-TYPE
     SYNTAX       Integer32
     MAX-ACCESS   read-only
@@ -559,7 +548,6 @@ tedLocalIfAddrEntry OBJECT-TYPE
     DESCRIPTION
      "This entry contains the IP address information of the local TE
      link."
-
     INDEX { tedLinkIndex, tedLocalIfAddr }
 ::= { tedLocalIfAddrTable 1 }
 
@@ -607,7 +595,6 @@ tedRemoteIfAddrEntry OBJECT-TYPE
     SYNTAX       TedRemoteIfAddrEntry
     MAX-ACCESS   not-accessible
     STATUS       current
-
     DESCRIPTION
      "This entry contains the IP address information of the remote
      TE link."
@@ -656,7 +643,6 @@ tedSwCapEntry OBJECT-TYPE
     SYNTAX       TedSwCapEntry
     MAX-ACCESS   not-accessible
     STATUS       current
-
     DESCRIPTION
      "This entry relates each TE link with its GMPLS TE switching
      capability information.  If the MIB module deals with only OSPF-
@@ -704,7 +690,6 @@ tedSwCapType OBJECT-TYPE
       "OSPF Extensions in Support of GMPLS, RFC 4203, Section 1.4
         IS-IS Extensions in Support of GMPLS, RFC 5307, Section 1.3"
 ::= { tedSwCapEntry 2 }
-
 tedSwCapEncoding OBJECT-TYPE
     SYNTAX       IANAGmplsLSPEncodingTypeTC
     MAX-ACCESS   read-only
@@ -751,7 +736,6 @@ tedSwCapMaxLspBandwidthPri2  OBJECT-TYPE
     DESCRIPTION
      "This object indicates the maximum bandwidth of the TE link at
      the priority 2 for GMPLS LSP creation."
-
     REFERENCE
       "OSPF Extensions in Support of GMPLS, RFC 4203, Section 1.4
         IS-IS Extensions in Support of GMPLS, RFC 5307, Section 1.3"
@@ -800,7 +784,6 @@ tedSwCapMaxLspBandwidthPri6 OBJECT-TYPE
     SYNTAX       Float32TC
     UNITS        "Byte per second"
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
      "This object indicates the maximum bandwidth of the TE link at
@@ -847,7 +830,6 @@ tedSwCapIfMtu OBJECT-TYPE
       "OSPF Extensions in Support of GMPLS, RFC 4203, Section 1.4
         IS-IS Extensions in Support of GMPLS, RFC 5307, Section 1.3"
 ::= { tedSwCapEntry 13 }
-
 tedSwCapIndication OBJECT-TYPE
     SYNTAX       INTEGER {
                  standard (0),
@@ -895,7 +877,6 @@ tedSrlgIndex OBJECT-TYPE
      "This index is utilized to identify multiple SRLG values on a
      local or remote TE link.  This object represents an arbitrary
      value, which is locally defined in a router."
-
     REFERENCE
      "OSPF Extensions in support of GMPLS, RFC 4203, Section 1.3
        IS-IS Extensions in Support of GMPLS, RFC 5307, Section 1.4"
@@ -943,7 +924,6 @@ tedCreatedDeletedNotificationMaxRate OBJECT-TYPE
      existing entries in the TED table are expected to generate in a
      node.  This object provides the maximum number of notifications
      generated per minute."
-
     DEFVAL        {1}
 ::= { tedObjects 7 }
 
@@ -991,7 +971,6 @@ tedCompliances
     OBJECT IDENTIFIER ::= { tedConformance 1 }
 tedGroups
     OBJECT IDENTIFIER ::= { tedConformance 2 }
-
 -- Module Compliance
 
 tedModuleFullCompliance MODULE-COMPLIANCE
@@ -1034,7 +1013,6 @@ GROUP tedSwCapIndicationGroup
    DESCRIPTION
      "This group is mandatory for TE links that support Standard or
      Arbitrary SONET/SDH."
-
 GROUP tedSrlgGroup
    DESCRIPTION
      "This group is mandatory for TE links that support SRLG
@@ -1080,7 +1058,6 @@ GROUP tedSwCapIfMtuGroup
    DESCRIPTION
      "This group is mandatory for TE links that support the MTU of
      the local or remote TE link."
-
 GROUP tedSwCapIndicationGroup
    DESCRIPTION
      "This group is mandatory for TE links that support Standard or
@@ -1129,7 +1106,6 @@ tedObjectsGroup OBJECT-GROUP
          tedStatusChangeNotificationMaxRate,
          tedCreatedDeletedNotificationMaxRate
     }
-
     STATUS  current
     DESCRIPTION
      "The objects needed to implement notification."
@@ -1176,7 +1152,6 @@ tedSwCapGroup OBJECT-GROUP
          tedSwCapMaxLspBandwidthPri2,
          tedSwCapMaxLspBandwidthPri3,
          tedSwCapMaxLspBandwidthPri4,
-
          tedSwCapMaxLspBandwidthPri5,
          tedSwCapMaxLspBandwidthPri6,
          tedSwCapMaxLspBandwidthPri7
@@ -1216,7 +1191,6 @@ tedSwCapIndicationGroup OBJECT-GROUP
      "The objects needed to implement the indication of whether the
      interface supports Standard or Arbitrary SONET/SDH."
 ::= { tedGroups 9 }
-
 tedSrlgGroup OBJECT-GROUP
     OBJECTS {
          tedSrlg

@@ -44,7 +44,6 @@ dvbRcsMib MODULE-IDENTITY
          Broadcasting (DVB); Interaction Channel for Satellite
          Distribution Systems, European Telecommunications
          Standards Institute (ETSI)).
-
          It defines a set of MIB objects to characterize the
          behavior and performance of network-layer entities
          implementing DVB-RCS.
@@ -93,7 +92,6 @@ DvbRcsSatLabsProfileMap ::= TEXTUAL-CONVENTION
             spare3(5),
             spare4(6),
             spare5(7),
-
             spare6(8),
             spare7(9),
             spare8(10),
@@ -142,7 +140,6 @@ DvbRcsSatLabsOptionMap ::= TEXTUAL-CONVENTION
             multiTs(10) -> MULTITS
             gsTs(11) -> GSTS
             enhQoS(12) -> ENHQOS
-
             pep(13) -> PEP
             http(14) -> HTTP
             ftp(15) -> FTP
@@ -190,7 +187,6 @@ DvbRcsSatLabsOptionMap ::= TEXTUAL-CONVENTION
             spare11(30),
             spare12(31)
             }
-
 DvbRcsSatLabsFeatureMap ::= TEXTUAL-CONVENTION
        STATUS current
        DESCRIPTION
@@ -239,7 +235,6 @@ DvbRcsSatLabsFeatureMap ::= TEXTUAL-CONVENTION
                spare9(18),
                spare10(19),
                spare11(20),
-
                spare12(21),
                spare13(22),
                spare14(23),
@@ -288,7 +283,6 @@ dvbRcsSystemMibRevision        OBJECT-TYPE
         implemented MIB module revision.
         The supported REVISION of this module is reported."
 ::= {dvbRcsRcstSystem 1}
-
 --==============================================================
 -- Options declared according to the textual conventions
 --==============================================================
@@ -337,7 +331,6 @@ dvbRcsSystemLocation OBJECT-TYPE
               x digits 1-2 contain the degrees,
               x digits 3-7 contain the minutes in decimal;
              'y' 8 longitude digits;
-
               y digits 1-3 contain the degrees,
               y digits 4-8 contain the minutes in decimal;
              'z' 5 altitude digits;
@@ -386,7 +379,6 @@ dvbRcsSystemOduSspa OBJECT-TYPE
 dvbRcsSystemOduTxType OBJECT-TYPE
     SYNTAX              SnmpAdminString
     MAX-ACCESS          read-write
-
     STATUS              current
     DESCRIPTION
         "Type of transmitter installed in the ODU."
@@ -435,7 +427,6 @@ dvbRcsSystemOduTxLO OBJECT-TYPE
         "Frequency of Block Up-Converter Local Oscillator
         (in 100 Hz)."
 ::= {dvbRcsRcstSystem 13}
-
 dvbRcsSystemIduPep OBJECT IDENTIFIER ::= {dvbRcsRcstSystem 14}
 
 dvbRcsTcpPep OBJECT-TYPE
@@ -484,7 +475,6 @@ dvbRcsOduTxTypeTable OBJECT-TYPE
         "This table contains the identification of each well-
         known BUC type supported by the IDU and provides its
         associated index."
-
 ::={dvbRcsOduTx 1}
 
 dvbRcsOduTxTypeEntry OBJECT-TYPE
@@ -533,7 +523,6 @@ dvbRcsOduRxTypeTable OBJECT-TYPE
     SYNTAX  SEQUENCE OF DvbRcsOduRxTypeEntry
     MAX-ACCESS not-accessible
     STATUS  current
-
     DESCRIPTION
         "This table contains the identification of each well-
         known LNB type supported by the IDU and provides its
@@ -577,7 +566,6 @@ dvbRcsOduRxType OBJECT-TYPE
     DESCRIPTION
         "Index of the selected LNB type."
 ::={dvbRcsOduRx 2}
-
 --==============================================================
 -- ODU Antenna
 --==============================================================
@@ -626,7 +614,6 @@ dvbRcsOduAntennaType OBJECT-TYPE
     SYNTAX              Unsigned32
     MAX-ACCESS          read-write
     STATUS              current
-
     DESCRIPTION
         "Index of the selected antenna type."
 ::={dvbRcsOduAntenna 2}
@@ -675,7 +662,6 @@ dvbRcsNetworkOamInetAddressPrefixLength OBJECT-TYPE
 ::= {dvbRcsRcstNetwork 3}
 
 dvbRcsNetworkOamInetAddressAssign OBJECT-TYPE
-
     SYNTAX             INTEGER    {
                 oamInetAddressStatic    (1),
                 oamInetAddressDynamic   (2)
@@ -724,7 +710,6 @@ dvbRcsNetworkLanInetAddressPrefixLength OBJECT-TYPE
 dvbRcsNetworkAirInterfaceDefaultGatewayInetAddressType
 OBJECT-TYPE
     SYNTAX      InetAddressType
-
     MAX-ACCESS  read-write
     STATUS      current
     DESCRIPTION
@@ -773,7 +758,6 @@ dvbRcsPrimaryDnsServerInetAddressType OBJECT-TYPE
         dvbRcsPrimaryDnsServerInetAddress.  If the primary DNS
         server Internet address is unassigned or unknown, then
         the value of this object is unknown(0)."
-
 ::= { dvbRcsNetworkDnsServers 1}
 
 dvbRcsPrimaryDnsServerInetAddress OBJECT-TYPE
@@ -822,7 +806,6 @@ dvbRcsSecondaryDnsServerInetAddress OBJECT-TYPE
         object is the zero-length OCTET STRING.
         The InetAddressType is given by the
         dvbRcsSecondaryDnsServerInetAddressType object."
-
 ::= {dvbRcsNetworkDnsServers 5}
 
 dvbRcsSecondaryDnsServerInetAddressPrefixLength OBJECT-TYPE
@@ -870,7 +853,6 @@ dvbRcsNetworkNccMgtInetAddressPrefixLength OBJECT-TYPE
         If this address prefix is unknown or does not apply, the
         value is zero."
 ::= { dvbRcsRcstNetwork 14}
-
 dvbRcsNetworkConfigFileDownloadUrl OBJECT-TYPE
     SYNTAX              Uri (SIZE(0..65535))
     MAX-ACCESS          read-write
@@ -908,7 +890,6 @@ dvbRcsNetworkConfigFileUploadUrl OBJECT-TYPE
         only be used if DNS is supported by the RCST.
         The format of this parameter follows RFC 3986."
 ::= {dvbRcsRcstNetwork 17}
-
 dvbRcsNetworkLogFileUploadUrl OBJECT-TYPE
     SYNTAX              Uri(SIZE(0..65535))
     MAX-ACCESS          read-write
@@ -949,7 +930,6 @@ dvbRcsInstallAntennaAlignmentState OBJECT-TYPE
     }
     MAX-ACCESS          read-write
     STATUS              current
-
     DESCRIPTION
         "Indicates the alignment state of the antenna:
             (1)-Start;
@@ -991,7 +971,6 @@ dvbRcsInstallCwPower OBJECT-TYPE
         CW.  The resolution is 0.1 dBm and the accuracy is +/- 1
         dBm.  Reconfiguration is applied immediately to a CW."
 ::= {dvbRcsRcstInstall 4}
-
 dvbRcsInstallCoPolReading OBJECT-TYPE
     SYNTAX              Unsigned32
     UNITS               "x0.1 dB"
@@ -1040,7 +1019,6 @@ dvbRcsInstallStandByDuration OBJECT-TYPE
     DESCRIPTION
         "Time to wait in stand-by mode (in seconds)."
 ::= {dvbRcsRcstInstall 9}
-
 dvbRcsInstallTargetEsN0 OBJECT-TYPE
     SYNTAX              Unsigned32(0..315)
     UNITS               "x0.1 dB"
@@ -1089,7 +1067,6 @@ DvbRcsPktClassEntry ::= SEQUENCE {
             dvbRcsPktClassDscpMarkValue         DscpOrAny,
             dvbRcsPktClassIpProtocol            Unsigned32,
             dvbRcsPktClassSrcInetAddressType    InetAddressType,
-
             dvbRcsPktClassSrcInetAddress        InetAddress,
             dvbRcsPktClassSrcInetAddressPrefixLength
                                         InetAddressPrefixLength,
@@ -1138,7 +1115,6 @@ dvbRcsPktClassDscpHigh OBJECT-TYPE
 ::={dvbRcsPktClassEntry 3}
 
 dvbRcsPktClassDscpMarkValue OBJECT-TYPE
-
     SYNTAX              DscpOrAny
     MAX-ACCESS          read-create
     STATUS              current
@@ -1187,7 +1163,6 @@ dvbRcsPktClassSrcInetAddress OBJECT-TYPE
 
 dvbRcsPktClassSrcInetAddressPrefixLength OBJECT-TYPE
     SYNTAX              InetAddressPrefixLength
-
     MAX-ACCESS          read-create
     STATUS              current
     DESCRIPTION
@@ -1232,7 +1207,6 @@ dvbRcsPktClassDstInetAddressPrefixLength OBJECT-TYPE
         that the selectivity is inactive."
     DEFVAL { 0 }
 ::={dvbRcsPktClassEntry 11}
-
 dvbRcsPktClassSrcPortLow OBJECT-TYPE
     SYNTAX              InetPortNumber
     MAX-ACCESS          read-create
@@ -1281,7 +1255,6 @@ dvbRcsPktClassVlanUserPri OBJECT-TYPE
     SYNTAX              Integer32 (-1..7)
     MAX-ACCESS          read-create
     STATUS              current
-
     DESCRIPTION
       "This object specifies the VLAN User Priority to which a
        packet is compared.  A value of -1 indicates that the
@@ -1330,7 +1303,6 @@ dvbRcsPhbMappingEntry OBJECT-TYPE
 ::= {dvbRcsPhbMappingTable 1}
 
 DvbRcsPhbMappingEntry ::= SEQUENCE {
-
                 dvbRcsPhbIdentifier               Unsigned32,
                 dvbRcsPhbName
                                              SnmpAdminString,
@@ -1375,7 +1347,6 @@ dvbRcsPhbMappingRowStatus OBJECT-TYPE
         objects in this row may be modified at any time."
     DEFVAL { active }
 ::={dvbRcsPhbMappingEntry 4}
-
 --==============================================================
 --   dvbRcsRequestClassTable
 --==============================================================
@@ -1424,7 +1395,6 @@ dvbRcsRequestClassIndex OBJECT-TYPE
 ::={dvbRcsRequestClassEntry 1}
 
 dvbRcsRequestClassName OBJECT-TYPE
-
     SYNTAX              SnmpAdminString
     MAX-ACCESS          read-create
     STATUS              current
@@ -1473,7 +1443,6 @@ dvbRcsRequestClassCra OBJECT-TYPE
     DESCRIPTION
         "Defines the Continuous Rate Assignment (CRA) level for the
         Request Class in bits per second (bit/s)."
-
 ::={dvbRcsRequestClassEntry 7}
 
 dvbRcsRequestClassRbdcMax OBJECT-TYPE
@@ -1522,7 +1491,6 @@ dvbRcsRequestClassVbdcTimeout OBJECT-TYPE
 dvbRcsRequestClassVbdcMaxBackLog OBJECT-TYPE
     SYNTAX              Unsigned32
     UNITS               "bytes"
-
     MAX-ACCESS          read-create
     STATUS              current
     DESCRIPTION
@@ -1571,7 +1539,6 @@ DvbRcsPidPoolEntry ::= SEQUENCE {
         dvbRcsPidIndex                Unsigned32,
         dvbRcsPidValue                Unsigned32,
         dvbRcsPidPoolRowStatus        RowStatus
-
         }
 
 dvbRcsPidPoolIndex OBJECT-TYPE
@@ -1620,7 +1587,6 @@ dvbRcsQosGlobalRbdcMax OBJECT-TYPE
         "Global maximum RBDC that can be requested for the RCST,
         in number of 2 kbit/s."
 ::={dvbRcsRcstQos 5}
-
 dvbRcsQosGlobalVbdcMax OBJECT-TYPE
     SYNTAX              Unsigned32
     UNITS               "ATM cells/MPEG packets"
@@ -1669,7 +1635,6 @@ dvbRcsCtrlRebootCommand OBJECT-TYPE
     }
     MAX-ACCESS          read-write
     STATUS              current
-
     DESCRIPTION
         "This variable shall force the RCST to reboot:
             (1)- idle
@@ -1718,7 +1683,6 @@ dvbRcsCtrlCwEnable OBJECT-TYPE
     MAX-ACCESS       read-write
     STATUS           current
     DESCRIPTION
-
         "This variable will force the RCST to start transmission
         of CW, if the RCST is first set to the installation
         state and is properly configured for CW transmission:
@@ -1767,7 +1731,6 @@ dvbRcsCtrlOduRxDCEnable OBJECT-TYPE
     DESCRIPTION
         "Enables activation and deactivation of DC in the Rx IFL
         cable:
-
           (1) off
           (2) on"
     DEFVAL {on}
@@ -1816,7 +1779,6 @@ dvbRcsCtrlActivateConfigFileCommand OBJECT-TYPE
                                 idle            (1),
                                 activate        (2)
     }
-
     MAX-ACCESS          read-write
     STATUS              current
     DESCRIPTION
@@ -1865,7 +1827,6 @@ dvbRcsCtrlRcstRxReacquire OBJECT-TYPE
     MAX-ACCESS          read-write
     STATUS              current
     DESCRIPTION
-
         "This variable will force the RCST to acquire the
         forward link and start receiving:
            (1) idle
@@ -1914,7 +1875,6 @@ dvbRcsRcstFwdLinkStatus OBJECT-TYPE
     MAX-ACCESS          read-only
     STATUS              current
     DESCRIPTION
-
         "Provides the status of the RCST forward link.  Values
         for the forward link status are:
           Not acquired (0)
@@ -1963,7 +1923,6 @@ dvbRcsRcstAlternateSoftwareVersion OBJECT-TYPE
     MAX-ACCESS          read-only
     STATUS              current
     DESCRIPTION
-
         "Alternate (backup/new) RCST software version."
 ::={dvbRcsRcstState 7}
 
@@ -2011,7 +1970,6 @@ dvbRcsFwdStartEntry OBJECT-TYPE
         "An entry in the Forward Link Start Configuration table."
     INDEX {dvbRcsFwdStartIndex}
 ::= {dvbRcsFwdStartTable 1}
-
 DvbRcsFwdStartEntry ::= SEQUENCE {
                     dvbRcsFwdStartIndex         Unsigned32,
                     dvbRcsFwdStartPopId         Integer32,
@@ -2060,7 +2018,6 @@ dvbRcsFwdStartFrequency OBJECT-TYPE
 
 dvbRcsFwdStartPolar OBJECT-TYPE
     SYNTAX              INTEGER   {
-
                                   linearHorizontal (0),
                                   linearVertical   (1),
                                   circularLeft     (2),
@@ -2108,7 +2065,6 @@ dvbRcsFwdStartFormat OBJECT-TYPE
         supported, according to the claimed SatLabs profile
         support."
 ::={dvbRcsFwdStartEntry 5}
-
 dvbRcsFwdStartRolloff OBJECT-TYPE
     SYNTAX        INTEGER {
                           autoRolloff    (0),
@@ -2157,7 +2113,6 @@ dvbRcsFwdStartInnerFec OBJECT-TYPE
                                     fecRate25    (9),
                                     fecRate13   (10),
                                     fecRate14   (11),
-
                                     noInnerCode (12)
     }
     MAX-ACCESS          read-create
@@ -2206,7 +2161,6 @@ dvbRcsFwdStatusPopId OBJECT-TYPE
         "Population identifier applied at log-on:
             0-65535: specific StartPopId
         If the RCST was allowed to logon with any population,
-
         the RCST will report the base number of the announced
         population ID indicated by the RCS Map Table linkage
         descriptor used at logon."
@@ -2255,7 +2209,6 @@ DvbRcsFwdStatusEntry ::= SEQUENCE {
 dvbRcsFwdStatusIndex OBJECT-TYPE
     SYNTAX              Unsigned32 (1..8)
     MAX-ACCESS          not-accessible
-
     STATUS              current
     DESCRIPTION
         "Index of the forward link status table."
@@ -2304,7 +2257,6 @@ dvbRcsFwdStatusFormat OBJECT-TYPE
             2: DVB-S2 using VCM or ACM
             3: reserved"
 ::={dvbRcsFwdStatusEntry 5}
-
 dvbRcsFwdStatusFrequency OBJECT-TYPE
     SYNTAX              Unsigned32
     UNITS               "x100 kHz"
@@ -2353,7 +2305,6 @@ dvbRcsFwdStatusInnerFec OBJECT-TYPE
     MAX-ACCESS          read-only
     STATUS              current
     DESCRIPTION
-
         "Specifies the inner Forward Error Correction used on
         the forward link for transmission to the RCST.
         Supported values are:
@@ -2402,7 +2353,6 @@ dvbRcsFwdStatusRolloff OBJECT-TYPE
         Supported values are:
             0: undefined
             1: 0.20
-
             2: 0.25
             3: 0.35"
 ::={dvbRcsFwdStatusEntry 10}
@@ -2451,7 +2401,6 @@ dvbRcsFwdStatusFecFrame OBJECT-TYPE
             2: Normal frame
         The RCST will report a value that has been used for
         transmission to the RCST within the most recent 60
-
         seconds.
         If this is not relevant, the RCST will report
         'unknown'."
@@ -2500,7 +2449,6 @@ dvbRcsFwdStatusCnr OBJECT-TYPE
 ::={dvbRcsFwdStatusEntry 15}
 
 dvbRcsFwdStatusRxPower OBJECT-TYPE
-
     SYNTAX              Integer32
     UNITS               "0.1 dBm"
     MAX-ACCESS          read-only
@@ -2549,7 +2497,6 @@ dvbRcsRtnStatusEbN0 OBJECT-TYPE
     DESCRIPTION
         "The EbN0 value reported for the return link, referenced
         to the regular SYNC burst transmission, in 0.1 dB
-
         units."
 ::= {dvbRcsRtnStatus 1}
 
@@ -2598,7 +2545,6 @@ dvbRcsRcstCompliance1 MODULE-COMPLIANCE
          declared in objects
          dvbRcsSystemSatLabsOptionsDeclaration
          and dvbRcsSystemSatLabsFeaturesDeclaration
-
          respectively."
 
     MODULE  -- this module
@@ -2647,7 +2593,6 @@ GROUP dvbRcsRcstMpegQosGroup
 GROUP dvbRcsRcstGlobalQosGroup
      DESCRIPTION
          "This group is mandatory for an RCST that supports global
-
          RCST QoS configuration data.  Such RCST is qualified as
          supporting the RCST_PARA feature, as defined in the SatLabs
          System Recommendations."
@@ -2696,7 +2641,6 @@ OBJECT dvbRcsSystemOduAntennaSize
 
 OBJECT dvbRcsSystemOduAntennaGain
      MIN-ACCESS read-only
-
      DESCRIPTION
          "Write access must be supported if dvbRcsRcstOduListGroup is
          not supported."
@@ -2745,7 +2689,6 @@ OBJECT dvbRcsNetworkOamInetAddressType
 
 OBJECT dvbRcsNetworkOamInetAddress
      SYNTAX InetAddress (SIZE(4))
-
      DESCRIPTION
          "An implementation is only required to support IPv4
          addresses."
@@ -2794,7 +2737,6 @@ OBJECT dvbRcsSecondaryDnsServerInetAddressType
 
 OBJECT dvbRcsSecondaryDnsServerInetAddress
       SYNTAX InetAddress (SIZE(4))
-
       DESCRIPTION
           "An implementation is only required to support IPv4
           addresses."
@@ -2843,7 +2785,6 @@ OBJECT dvbRcsPktClassSrcInetAddressType
 
 OBJECT dvbRcsPktClassSrcInetAddress
      SYNTAX InetAddress (SIZE(4))
-
      DESCRIPTION
          "An implementation is only required to support IPv4
          addresses."
@@ -2891,7 +2832,6 @@ OBJECT dvbRcsRequestClassName
          management support.  Such RCST is qualified as supporting
          the SNMPMISC option, as defined in the SatLabs System
          Recommendations."
-
 OBJECT dvbRcsRequestClassChanId
      MIN-ACCESS read-only
      DESCRIPTION
@@ -2939,7 +2879,6 @@ OBJECT dvbRcsRequestClassRbdcMax
          "Create access only required if the RCST supports extended
          management support, according to the SNMPMISC option, as
          defined in the SatLabs System Recommendations."
-
 OBJECT dvbRcsRequestClassRbdcTimeout
      MIN-ACCESS read-only
      DESCRIPTION
@@ -2988,7 +2927,6 @@ OBJECT dvbRcsPidValue
 OBJECT dvbRcsPidPoolRowStatus
      MIN-ACCESS not-accessible
      DESCRIPTION
-
          "Read-only access required if the RCST supports MPEG traffic
          bursts, according to the MPEG_TRF option, as defined in the
          SatLabs System Recommendations.  Create access only required
@@ -3037,7 +2975,6 @@ dvbRcsRcstNetworkGroup OBJECT-GROUP
         dvbRcsNetworkOamInetAddressType,
         dvbRcsNetworkOamInetAddress,
         dvbRcsNetworkOamInetAddressPrefixLength,
-
         dvbRcsNetworkLanInetAddressType,
         dvbRcsNetworkLanInetAddress,
         dvbRcsNetworkLanInetAddressPrefixLength,
@@ -3081,7 +3018,6 @@ dvbRcsRcstDnsGroup OBJECT-GROUP
         "A collection of objects providing DNS management
         support."
 ::= {dvbRcsRcstGroups 4}
-
 --=============================================================
 --    object groups for RCST installation
 --=============================================================
@@ -3130,7 +3066,6 @@ dvbRcsRcstQosGroup OBJECT-GROUP
        dvbRcsPhbName,
        dvbRcsPhbRequestClassAssociation,
        dvbRcsPhbMappingRowStatus,
-
        dvbRcsRequestClassName,
        dvbRcsRequestClassChanId,
        dvbRcsRequestClassVccVpi,
@@ -3179,7 +3114,6 @@ dvbRcsRcstMpegQosGroup OBJECT-GROUP
    STATUS    current
    DESCRIPTION
        "A collection of objects providing access to
-
        MPEG-related link QoS configuration data."
 
 ::= {dvbRcsRcstGroups 9}
@@ -3228,7 +3162,6 @@ dvbRcsRcstExtControlGroup OBJECT-GROUP
     OBJECTS {
         dvbRcsCtrlRcstTxDisable,
         dvbRcsCtrlOduTxReferenceEnable,
-
         dvbRcsCtrlOduTxDCEnable,
         dvbRcsCtrlOduRxDCEnable,
         dvbRcsCtrlRcstLogonCommand,
@@ -3277,7 +3210,6 @@ dvbRcsFwdConfigGroup OBJECT-GROUP
         }
     STATUS    current
     DESCRIPTION
-
         "A collection of objects providing basic start forward
         link configuration support."
 ::= {dvbRcsRcstGroups 15}
@@ -3326,7 +3258,6 @@ dvbRcsRtnExtConfigGroup OBJECT-GROUP
    STATUS    current
    DESCRIPTION
        "A collection of objects providing extended return link
-
        configuration support."
 ::= {dvbRcsRcstGroups 18}
 

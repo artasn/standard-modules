@@ -41,7 +41,6 @@ snaDLC MODULE-IDENTITY
 --
 
 sdlc        OBJECT IDENTIFIER ::= { snaDLC 1 }
-
 --
 --  THE SDLC GROUP
 --  ==============
@@ -87,7 +86,6 @@ sdlcLSGroup   OBJECT IDENTIFIER ::= { sdlc 2 } -- Logical Link Stations
 --     ** e.  rs232AsyncPortTable        rs232AsyncPortIndex
 --
 --     ** rs232AsyncPortTable for ISO 3309.3 ( Start-Stop SDLC).
-
 --  *************************************************************
 --  *                                                           *
 --  *           THE SDLC PORT ADMINISTRATIVE TABLE              *
@@ -136,7 +134,6 @@ SdlcPortAdminEntry  ::= SEQUENCE
         sdlcPortAdminACTIVTO        TimeInterval,
         sdlcPortAdminPAUSE          TimeInterval,
         sdlcPortAdminSERVLIM        Integer32,
-
         sdlcPortAdminSlowPollTimer  TimeInterval
 }
 
@@ -185,7 +182,6 @@ sdlcPortAdminRole   OBJECT-TYPE
 sdlcPortAdminType   OBJECT-TYPE
                     SYNTAX      INTEGER
                     {
-
                          leased(1),
                          switched(2)
                     }
@@ -234,7 +230,6 @@ sdlcPortAdminISTATUS  OBJECT-TYPE
                     MAX-ACCESS  read-write
                     STATUS      current
                     DESCRIPTION
-
                         "This parameter controls the initial value of
                         the administrative status, ifAdminStatus, of
                         this SDLC port at port start-up.  Depending
@@ -282,7 +277,6 @@ sdlcPortAdminPAUSE  OBJECT-TYPE
                         port.  Depending on the implementation, a write
                         operation to this administered value  may not
                         take effect until the port is cycled inactive.
-
                         The object descriptor contains the name of an
                         NCP configuration parameter, PAUSE.  Please
                         note that the value of this object represents
@@ -331,7 +325,6 @@ sdlcPortAdminSlowPollTimer OBJECT-TYPE
                         where
                             sdlcPortAdminRole == primary
                         and
-
                             sdlcPortAdminTopology == multipoint "
                     DEFVAL { 2000 }
                     ::= { sdlcPortAdminEntry 9 }
@@ -380,7 +373,6 @@ SdlcPortOperEntry   ::= SEQUENCE
 }
 
 sdlcPortOperName    OBJECT-TYPE
-
                     SYNTAX      DisplayString (SIZE (1..8))
                     MAX-ACCESS  read-only
                     STATUS      current
@@ -429,7 +421,6 @@ sdlcPortOperType    OBJECT-TYPE
                         "This parameter defines whether the SDLC port
                         is currently operating as though connected to a
                         leased or switched line."
-
                     ::= { sdlcPortOperEntry 3 }
 
 sdlcPortOperTopology  OBJECT-TYPE
@@ -478,7 +469,6 @@ sdlcPortOperACTIVTO OBJECT-TYPE
                         note that the value of this object represents
                         1/100ths of a second while the NCP ACTIVTO is
                         represented in seconds.
-
                         A value of zero indicates no timeout."
                     ::= { sdlcPortOperEntry 6 }
 
@@ -527,7 +517,6 @@ sdlcPortOperSlowPollMethod OBJECT-TYPE
 
                         If sdlcPortOperSlowPollMethod == other, then
                         the polling characteristics are modeled in
-
                         vendor-specific objects.
 
                         This object only has meaning for SDLC ports
@@ -576,7 +565,6 @@ sdlcPortOperLastModifyTime    OBJECT-TYPE
                     STATUS      current
                     DESCRIPTION
                         "This object describes the value of sysUpTime
-
                          when this port definition was last modified.
                          If the port has not been modified, then this
                          value shall be zero."
@@ -607,7 +595,6 @@ sdlcPortOperLastFailCause    OBJECT-TYPE
                         value of undefined(1)."
                     DEFVAL { undefined }
                     ::= { sdlcPortOperEntry 13 }
-
 --  *************************************************************
 --  *                                                           *
 --  *           THE SDLC PORT STATISTICS TABLE                  *
@@ -656,7 +643,6 @@ SdlcPortStatsEntry ::= SEQUENCE
 }
 
 sdlcPortStatsPhysicalFailures OBJECT-TYPE
-
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
                     STATUS      current
@@ -705,7 +691,6 @@ sdlcPortStatsPollsIn OBJECT-TYPE
                          created."
 
                     ::= { sdlcPortStatsEntry 4 }
-
 sdlcPortStatsPollsOut OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
@@ -754,7 +739,6 @@ sdlcPortStatsRemoteBusies OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
                     STATUS      current
-
                     DESCRIPTION
                          "This object reflects the total number of
                          times that the adjacent (i.e., remote) SDLC
@@ -803,7 +787,6 @@ sdlcPortStatsOctetsOut OBJECT-TYPE
                     MAX-ACCESS  read-only
                     STATUS      current
                     DESCRIPTION
-
                          "This object reflects the total octets
                          transmitted to adjacent SDLC link stations on
                          this port.  This object covers the address,
@@ -852,7 +835,6 @@ sdlcPortStatsRNRLIMITs OBJECT-TYPE
 sdlcPortStatsRetriesExps OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
-
                     STATUS      current
                     DESCRIPTION
                          "This object reflects the total number of
@@ -885,7 +867,6 @@ sdlcPortStatsRetransmitsOut OBJECT-TYPE
                          stations on this port.  This object is
                          initialized to zero when the port is created."
                     ::= { sdlcPortStatsEntry 19 }
-
 --
 --  THE SDLC LINK STATION GROUP
 --  ===========================
@@ -934,7 +915,6 @@ sdlcLSAdminTable  OBJECT-TYPE
                     ::= { sdlcLSGroup 1 }
 
 sdlcLSAdminEntry    OBJECT-TYPE
-
                     SYNTAX      SdlcLSAdminEntry
                     MAX-ACCESS  not-accessible
                     STATUS      current
@@ -983,7 +963,6 @@ sdlcLSAdminName     OBJECT-TYPE
                     MAX-ACCESS  read-create
                     STATUS      current
                     DESCRIPTION
-
                         "An octet string that defines the local name of
                         the SDLC link station.  This field may be sent
                         in the XID3 control vector 0x0E, type 0xF7."
@@ -1032,7 +1011,6 @@ sdlcLSAdminMAXDATASend  OBJECT-TYPE
                         maximum PDU size that the ALS can receive is
                         known (via XID exchange) that value is
                         reflected in sdlcLSOperMAXDATASend and takes
-
                         precedence over this object.
 
                         This value includes the Transmission Header
@@ -1080,7 +1058,6 @@ sdlcLSAdminREPLYTO  OBJECT-TYPE
                         where sdlcPortAdminRole == primary "
                     DEFVAL { 100 }
                     ::= { sdlcLSAdminEntry 7 }
-
 sdlcLSAdminMAXIN    OBJECT-TYPE
                     SYNTAX      INTEGER (1..127)
                     MAX-ACCESS  read-create
@@ -1129,7 +1106,6 @@ sdlcLSAdminMAXOUT   OBJECT-TYPE
 sdlcLSAdminMODULO   OBJECT-TYPE
                     SYNTAX      INTEGER
                     {
-
                         eight(8),
                         onetwentyeight(128)
                     }
@@ -1178,7 +1154,6 @@ sdlcLSAdminRETRIESm OBJECT-TYPE
                         change the operational value,
                         sdlcLSOperRETRIESm, until the link station is
                         cycled inactive."
-
                     DEFVAL { 15 }
                     ::= { sdlcLSAdminEntry 11 }
 
@@ -1227,7 +1202,6 @@ sdlcLSAdminRETRIESn OBJECT-TYPE
 
                         The interval between retry sequences is
                         controlled by the object: sdlcLSAdminRETRIESn.
-
                         The retries per sequence is controlled by the
                         object:  sdlcLSAdminRETRIESm.
 
@@ -1276,7 +1250,6 @@ sdlcLSAdminDATMODE  OBJECT-TYPE
                     MAX-ACCESS  read-create
                     STATUS      current
                     DESCRIPTION
-
                         "This object controls whether communications
                         mode with the adjacent link station is
                         two-way-alternate (half) or two-way-simultaneous
@@ -1325,7 +1298,6 @@ sdlcLSAdminSimRim   OBJECT-TYPE
                     ::= { sdlcLSAdminEntry 17 }
 
 sdlcLSAdminXmitRcvCap OBJECT-TYPE
-
                     SYNTAX      INTEGER
                     {
                          twa(1),
@@ -1374,7 +1346,6 @@ sdlcLSOperTable     OBJECT-TYPE
                           corresponding objects in the
                           sdlcLSAdminTable."
                     ::= { sdlcLSGroup 2 }
-
 sdlcLSOperEntry     OBJECT-TYPE
                     SYNTAX      SdlcLSOperEntry
                     MAX-ACCESS  not-accessible
@@ -1423,7 +1394,6 @@ sdlcLSOperName      OBJECT-TYPE
                          received in the XID3 control vector 0x0E, type
                          0xF7."
                     ::= { sdlcLSOperEntry 1 }
-
 sdlcLSOperRole      OBJECT-TYPE
                     SYNTAX      INTEGER
                     {
@@ -1472,7 +1442,6 @@ sdlcLSOperMAXDATASend   OBJECT-TYPE
                         is received, then this value is implementation
                         dependent (for instance, it could be the value
                         of sdlcLSAdminMAXDATASend).
-
                         This value includes the Transmission Header
                         (TH) and the Request Header (RH)."
                     ::= { sdlcLSOperEntry 4 }
@@ -1520,7 +1489,6 @@ sdlcLSOperMAXOUT    OBJECT-TYPE
                         SDLC link station shall send without an
                         acknowledgement.  This shall range from 1 to
                         (sdlcLSAdminMODULO - 1).
-
                         This value may controlled by the administered
                         MAXOUT, sdlcLSAdminMAXOUT, or by the MAXIN value
                         received during the XID exchange."
@@ -1569,7 +1537,6 @@ sdlcLSOperRETRIESt  OBJECT-TYPE
                         1/100ths of a second) between retry sequences
                         for an SDLC link station if multiple retry
                         sequences are specified.  A retry sequence is a
-
                         series of retransmitted frames ( data or
                         control) for which no positive acknowledgement
                         is received.
@@ -1618,7 +1585,6 @@ sdlcLSOperRNRLIMIT  OBJECT-TYPE
 
                         The object descriptor contains the name of an
                         NCP configuration parameter, RNRLIMIT.  Please
-
                         note that the value of this object represents
                         1/100ths of a second while the NCP RNRLIMIT is
                         represented in minutes.
@@ -1667,7 +1633,6 @@ sdlcLSOperLastFailTime    OBJECT-TYPE
 sdlcLSOperLastFailCause    OBJECT-TYPE
                     SYNTAX      INTEGER
                     {
-
                         undefined(1),
                         rxFRMR(2),
                         txFRMR(3),
@@ -1716,7 +1681,6 @@ sdlcLSOperLastFailFRMRInfo  OBJECT-TYPE
                     MAX-ACCESS  read-only
                     STATUS      current
                     DESCRIPTION
-
                         "This object reflects the information field of
                         the FRMR frame if the last failure for this
                         SDLC link station was as a result of an invalid
@@ -1765,7 +1729,6 @@ sdlcLSOperSimRim    OBJECT-TYPE
                          no(1),
                          yes(2)
                     }
-
                     MAX-ACCESS  read-only
                     STATUS      current
                     DESCRIPTION
@@ -1814,7 +1777,6 @@ sdlcLSStatsTable  OBJECT-TYPE
 sdlcLSStatsEntry  OBJECT-TYPE
                     SYNTAX      SdlcLSStatsEntry
                     MAX-ACCESS  not-accessible
-
                     STATUS      current
                     DESCRIPTION
                         "A list of statistics for an SDLC link station."
@@ -1863,7 +1825,6 @@ SdlcLSStatsEntry ::= SEQUENCE
         sdlcLSStatsRetriesExps        Counter32,
         sdlcLSStatsRetransmitsIn      Counter32,
         sdlcLSStatsRetransmitsOut     Counter32
-
 }
 
 sdlcLSStatsBLUsIn   OBJECT-TYPE
@@ -1912,7 +1873,6 @@ sdlcLSStatsOctetsOut OBJECT-TYPE
                         transmitted to an adjacent SDLC link station
                         since link station startup.  This object covers
                         the address, control, and information field of
-
                         I-Frames only.  At link station startup time,
                         this object must be initialized to zero."
                     ::= { sdlcLSStatsEntry 4 }
@@ -1961,7 +1921,6 @@ sdlcLSStatsPollRspsIn OBJECT-TYPE
                     DESCRIPTION
                         "This object reflects the total number of poll
                         responses received from the adjacent SDLC link
-
                         station since station startup.  This value
                         includes I-frames that are received in response
                         to a poll.
@@ -2010,7 +1969,6 @@ sdlcLSStatsIFramesOut OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
                     STATUS      current
-
                     DESCRIPTION
                         "This object reflects the total I-frames
                         transmitted to an adjacent SDLC link station
@@ -2058,7 +2016,6 @@ sdlcLSStatsXIDsOut  OBJECT-TYPE
                         transmitted to an adjacent SDLC link station
                         since link station startup."
                     ::= { sdlcLSStatsEntry 16 }
-
 sdlcLSStatsTESTsIn   OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
@@ -2107,7 +2064,6 @@ sdlcLSStatsFRMRsIn  OBJECT-TYPE
                     STATUS      current
                     DESCRIPTION
                         "This object reflects the total frame reject
-
                         (FRMR) frames received from an adjacent SDLC
                         link station since link station startup."
                     ::= { sdlcLSStatsEntry 21 }
@@ -2156,7 +2112,6 @@ sdlcLSStatsRIMsIn   OBJECT-TYPE
                         startup.  At link station startup time, this
                         object must be initialized to zero."
                     ::= { sdlcLSStatsEntry 25 }
-
 sdlcLSStatsRIMsOut  OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
@@ -2205,7 +2160,6 @@ sdlcLSStatsUAIn     OBJECT-TYPE
                          startup time, this object must be initialized
                          to zero."
                     ::= { sdlcLSStatsEntry 29 }
-
 sdlcLSStatsUAOut    OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
@@ -2254,7 +2208,6 @@ sdlcLSStatsSNRMIn   OBJECT-TYPE
                          since link station startup.  At link station
                          startup time, this object must be initialized
                          to zero."
-
                     ::= { sdlcLSStatsEntry 33 }
 
 sdlcLSStatsSNRMOut  OBJECT-TYPE
@@ -2303,7 +2256,6 @@ sdlcLSStatsRNRLIMITs OBJECT-TYPE
                     DESCRIPTION
                         "This object reflects the total occurrences,
                         since startup, where this SDLC link station has
-
                         inactivated the link as a result of its
                         RNRLIMIT timer expiring.  At link station
                         startup time, this object must be initialized
@@ -2352,7 +2304,6 @@ sdlcLSStatsRetransmitsOut OBJECT-TYPE
                     SYNTAX      Counter32
                     MAX-ACCESS  read-only
                     STATUS      current
-
                     DESCRIPTION
                         "This object reflects the total number of
                          information frames retransmitted to a remote
@@ -2401,7 +2352,6 @@ sdlcLSStatusChange   NOTIFICATION-TYPE
                                   sdlcLSAddress,
                                   sdlcLSOperState,
                                   sdlcLSAdminState,
-
                                   sdlcLSOperLastFailTime,
                                   sdlcLSOperLastFailCause,
                                   sdlcLSOperLastFailFRMRInfo,
@@ -2450,7 +2400,6 @@ sdlcCoreCompliance MODULE-COMPLIANCE
                      MIN-ACCESS  read-only
                      DESCRIPTION
                          "Write access is not required."
-
                      OBJECT      sdlcPortAdminRole
                      MIN-ACCESS  read-only
                      DESCRIPTION
@@ -2499,7 +2448,6 @@ sdlcCoreCompliance MODULE-COMPLIANCE
                      OBJECT      sdlcLSAdminMAXDATARcv
                      MIN-ACCESS  read-only
                      DESCRIPTION
-
                          "Write access is not required."
 
                      OBJECT      sdlcLSAdminMAXIN
@@ -2548,7 +2496,6 @@ sdlcCoreCompliance MODULE-COMPLIANCE
                          "Write access is not required."
 
                      OBJECT      sdlcLSAdminSimRim
-
                      MIN-ACCESS  read-only
                      DESCRIPTION
                          "Write access is not required."
@@ -2597,7 +2544,6 @@ sdlcPrimaryMultipointCompliance  MODULE-COMPLIANCE
 
                      OBJECT      sdlcPortAdminSlowPollTimer
                      MIN-ACCESS  read-only
-
                      DESCRIPTION
                          "Write access is not required."
 
@@ -2646,7 +2592,6 @@ sdlcCorePortOperGroup OBJECT-GROUP
 
 sdlcCorePortStatsGroup OBJECT-GROUP
                      OBJECTS
-
                      {
                          sdlcPortStatsPhysicalFailures,
                          sdlcPortStatsInvalidAddresses,
@@ -2695,7 +2640,6 @@ sdlcCoreLSOperGroup  OBJECT-GROUP
                          sdlcLSOperState,
                          sdlcLSOperMAXDATASend,
                          sdlcLSOperMAXIN,
-
                          sdlcLSOperMAXOUT,
                          sdlcLSOperMODULO,
                          sdlcLSOperRETRIESm,
@@ -2744,7 +2688,6 @@ sdlcCoreLSStatsGroup OBJECT-GROUP
                          sdlcLSStatsTESTsIn,
                          sdlcLSStatsTESTsOut,
                          sdlcLSStatsREJsIn,
-
                          sdlcLSStatsREJsOut,
                          sdlcLSStatsFRMRsIn,
                          sdlcLSStatsFRMRsOut,
@@ -2793,7 +2736,6 @@ sdlcPrimaryMultipointGroup OBJECT-GROUP
                          sdlcPortOperSlowPollMethod,
                          sdlcPortOperSERVLIM,
                          sdlcPortOperSlowPollTimer
-
                      }
                      STATUS current
                      DESCRIPTION

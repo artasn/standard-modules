@@ -4,7 +4,6 @@ IMPORTS
     MODULE-IDENTITY, OBJECT-TYPE, mib-2,
     Counter32, Counter64, Integer32, Unsigned32, TimeTicks
         FROM SNMPv2-SMI
-
     TEXTUAL-CONVENTION, DisplayString, DateAndTime, TimeInterval
         FROM SNMPv2-TC
 
@@ -54,7 +53,6 @@ wwwMIB MODULE-IDENTITY
         "This WWW service MIB module is applicable to services
          realized by a family of 'Document Transfer Protocols'
          (DTP). Examples of DTPs are HTTP and FTP."
-
        -- revision history
 
        REVISION    "9902251400Z"
@@ -105,7 +103,6 @@ WwwOperStatus ::= TEXTUAL-CONVENTION
          and will be available soon."
     SYNTAX      INTEGER {
                     down(1),
-
                     running(2),
                     halted(3),
                     congested(4),
@@ -156,7 +153,6 @@ WwwServiceEntry ::= SEQUENCE {
     wwwServiceProtocol          OBJECT IDENTIFIER,
     wwwServiceName              DisplayString,
     wwwServiceType              INTEGER,
-
     wwwServiceStartTime         DateAndTime,
     wwwServiceOperStatus        WwwOperStatus,
     wwwServiceLastChange        DateAndTime
@@ -207,7 +203,6 @@ wwwServiceProtocol OBJECT-TYPE
          a registry of the OIDs which correspond to well-known
          application protocols.  If the application protocol is not
          listed in the registry, an OID value of the form
-
          {applTCPProtoID port} or {applUDPProtoID port} are used for
          TCP-based and UDP-based protocols, respectively. In either
          case 'port' corresponds to the primary port number being
@@ -258,7 +253,6 @@ wwwServiceOperStatus OBJECT-TYPE
     DESCRIPTION
         "Indicates the operational status of the WWW service."
     ::= { wwwServiceEntry 8 }
-
 wwwServiceLastChange OBJECT-TYPE
     SYNTAX      DateAndTime
     MAX-ACCESS  read-only
@@ -309,7 +303,6 @@ WwwSummaryEntry ::= SEQUENCE {
 wwwSummaryInRequests OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of requests successfully received."
@@ -360,7 +353,6 @@ wwwSummaryOutBytes OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "The number of content bytes transmitted."
     ::= { wwwSummaryEntry 7 }
 
@@ -411,7 +403,6 @@ wwwRequestInIndex OBJECT-TYPE
 wwwRequestInRequests OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of requests of this type received by this
@@ -462,7 +453,6 @@ WwwRequestOutEntry ::= SEQUENCE {
     wwwRequestOutBytes          Counter32,
     wwwRequestOutLastTime       DateAndTime
 }
-
 wwwRequestOutIndex OBJECT-TYPE
     SYNTAX      WwwRequestType
     MAX-ACCESS  not-accessible
@@ -513,7 +503,6 @@ wwwResponseInTable OBJECT-TYPE
     ::= { wwwProtocolStatistics 4 }
 
 wwwResponseInEntry OBJECT-TYPE
-
     SYNTAX      WwwResponseInEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -564,7 +553,6 @@ wwwResponseInLastTime OBJECT-TYPE
          response of this type was received by this WWW service. The
          value SHALL be '0000000000000000'H if no response of this
          type has been received yet."
-
     ::= { wwwResponseInEntry 4 }
 
 wwwResponseOutTable OBJECT-TYPE
@@ -615,7 +603,6 @@ wwwResponseOutBytes OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The number of content bytes per response type generated
-
          by this WWW service."
     ::= { wwwResponseOutEntry 3 }
 
@@ -665,7 +652,6 @@ WwwDocCtrlEntry ::= SEQUENCE {
     wwwDocCtrlBucketTimeInterval  TimeInterval,
     wwwDocCtrlTopNSize            Unsigned32
 }
-
 wwwDocCtrlLastNSize OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-write
@@ -715,7 +701,6 @@ wwwDocCtrlBuckets OBJECT-TYPE
          wwwDocCtrlBucketTimeInterval object."
     DEFVAL { 4 }        -- 4 buckets times 15 minutes = 1 hour
     ::= { wwwDocCtrlEntry 3 }
-
 wwwDocCtrlBucketTimeInterval OBJECT-TYPE
     SYNTAX      TimeInterval
     MAX-ACCESS  read-write
@@ -766,7 +751,6 @@ WwwDocLastNEntry ::= SEQUENCE {
 }
 
 wwwDocLastNIndex OBJECT-TYPE
-
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -817,7 +801,6 @@ wwwDocLastNResponseType OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "The protocol response type which was sent to the client
          as a result of this attempt to access a document. This
          object contains the type of the primary response if
@@ -868,7 +851,6 @@ wwwDocBucketEntry OBJECT-TYPE
          particular bucket."
     INDEX       { wwwServiceIndex, wwwDocBucketIndex }
     ::= { wwwDocBucketTable 1 }
-
 WwwDocBucketEntry ::= SEQUENCE {
     wwwDocBucketIndex           Unsigned32,
     wwwDocBucketTimeStamp       DateAndTime,
@@ -919,7 +901,6 @@ wwwDocBucketBytes OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The total number of content bytes which were transferred
          from this WWW service during the time interval over which
@@ -969,7 +950,6 @@ wwwDocAccessTopNIndex OBJECT-TYPE
          document with the highest access count will get the index
          value 1."
     ::= { wwwDocAccessTopNEntry 1 }
-
 wwwDocAccessTopNName OBJECT-TYPE
     SYNTAX      WwwDocName
     MAX-ACCESS  read-only
@@ -1019,7 +999,6 @@ wwwDocBytesTopNTable OBJECT-TYPE
          Entries with the same number of accesses and the same
          number of bytes will have an arbitrary order."
     ::= { wwwDocumentStatistics 5 }
-
 wwwDocBytesTopNEntry OBJECT-TYPE
     SYNTAX      WwwDocBytesTopNEntry
     MAX-ACCESS  not-accessible
@@ -1070,7 +1049,6 @@ wwwDocBytesTopNBytes OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The total number of content bytes that were transmitted
          as a result of attempts to access this document."
@@ -1121,7 +1099,6 @@ wwwMinimalCompliance MODULE-COMPLIANCE
     OBJECT wwwSummaryOutResponses
     DESCRIPTION
         "Instances of wwwSummaryOutResponses do not exist on pure
-
          WWW client implementations."
     ::= { wwwMIBCompliances 1 }
 
@@ -1172,7 +1149,6 @@ wwwFullCompliance MODULE-COMPLIANCE
         "Instances of wwwSummaryOutResponses do not exist on pure
          WWW client implementations."
     ::= { wwwMIBCompliances 2 }
-
 wwwServiceGroup OBJECT-GROUP
     OBJECTS {
         wwwServiceDescription,
@@ -1223,7 +1199,6 @@ wwwRequestInGroup OBJECT-GROUP
 wwwRequestOutGroup OBJECT-GROUP
     OBJECTS {
         wwwRequestOutRequests,
-
         wwwRequestOutBytes,
         wwwRequestOutLastTime
     }
@@ -1274,7 +1249,6 @@ wwwDocumentGroup OBJECT-GROUP
         wwwDocBucketAccesses,
         wwwDocBucketDocuments,
         wwwDocBucketBytes,
-
         wwwDocAccessTopNName,
         wwwDocAccessTopNAccesses,
         wwwDocAccessTopNBytes,

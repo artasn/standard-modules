@@ -44,7 +44,6 @@ ibmappnXidInformation          OBJECT IDENTIFIER ::= { ibmappnNode 8 }
 -- The sixth section applies to SNMP traffic for this APPN sub-agent
 -- The seventh section applies to APPN memory usage.
 -- The eighth section applies to XID activities.
-
 -- APPN General Information
 -- This section applies to both network and end nodes.
 
@@ -93,7 +92,6 @@ ibmappnNodeIdNum OBJECT-TYPE
           This node_id is used to identify the local node and is
           include in APPN alerts as well as being included in XIDs.
           A unique value is required for connections to SNA
-
           sub-area."
 
       ::=  { ibmappnGeneralInfoAndCaps 4 }
@@ -141,7 +139,6 @@ ibmappnNodeSegReasm OBJECT-TYPE
             segment generation is also supported."
 
       ::=  { ibmappnGeneralInfoAndCaps 8 }
-
 ibmappnNodeBindReasm OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
       ACCESS read-only
@@ -190,7 +187,6 @@ ibmappnNodeAdaptiveBindPacing  OBJECT-TYPE
 
 ibmappnNodeNnRcvRegChar OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -239,7 +235,6 @@ ibmappnNodeNnTreeUpdate  OBJECT-TYPE
       ::=  { ibmappnNnUniqueInfoAndCaps 5 }
 
 ibmappnNodeNnRouteAddResist   OBJECT-TYPE
-
       SYNTAX INTEGER
       ACCESS read-only
       STATUS mandatory
@@ -287,7 +282,6 @@ ibmappnNodeEnSegGen     OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
           "Indicates whether this end node supports segment generation."
-
       ::=  { ibmappnEnUniqueCaps 1 }
 
 ibmappnNodeEnModeCosMap    OBJECT-TYPE
@@ -333,7 +327,6 @@ ibmappnNodeEnSendRegChar OBJECT-TYPE
             supported."
 
       ::=  { ibmappnEnUniqueCaps 5 }
-
 -- **************************************************************
 -- APPN Port information
 --
@@ -382,7 +375,6 @@ IbmappnNodePortEntry ::= SEQUENCE {
 
 
 ibmappnNodePortName OBJECT-TYPE
-
       SYNTAX DisplayString (SIZE (1..8))
       ACCESS read-only
       STATUS mandatory
@@ -431,7 +423,6 @@ ibmappnNodePortPortType  OBJECT-TYPE
               }
       ACCESS read-only
       STATUS mandatory
-
       DESCRIPTION
            "Identifies the type of line used by this port."
 
@@ -479,7 +470,6 @@ ibmappnNodePortMaxIframeWindow OBJECT-TYPE
       DESCRIPTION
           "Maximum number of I-frames that can be received
            by the XID sender before an acknowledgement is received."
-
       ::=  { ibmappnNodePortEntry 8 }
 
 ibmappnNodePortDefLsGoodXids    OBJECT-TYPE
@@ -528,7 +518,6 @@ ibmappnNodePortDynLsBadXids    OBJECT-TYPE
 
 ibmappnNodePortSpecific OBJECT-TYPE
       SYNTAX OBJECT IDENTIFIER
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -576,7 +565,6 @@ ibmappnNodePortIpName OBJECT-TYPE
       DESCRIPTION
           "Administratively-assigned name for this APPN port.
            The name can be from one to eight characters."
-
       ::=  { ibmappnNodePortIpEntry 1 }
 
 ibmappnNodePortIpPortNum OBJECT-TYPE
@@ -625,7 +613,6 @@ ibmappnNodePortDlsName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..8))
       ACCESS read-only
       STATUS mandatory
-
       DESCRIPTION
           "Administratively-assigned name for this APPN DLS port.
            The name can be from one to eight characters."
@@ -674,7 +661,6 @@ ibmappnNodePortTrEntry OBJECT-TYPE
 
       INDEX
              {ibmappnNodePortTrName }
-
       ::= { ibmappnNodePortTrTable 1 }
 
 IbmappnNodePortTrEntry ::= SEQUENCE {
@@ -722,7 +708,6 @@ ibmappnNodePortDlcTraceTable OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Port table generic DLC trace table."
-
       ::= { ibmappnPortInformation 5 }
 
 ibmappnNodePortDlcTraceEntry OBJECT-TYPE
@@ -771,7 +756,6 @@ ibmappnNodePortDlcTracIndex OBJECT-TYPE
              table is full, which will result in previous entries
              being written over.  The mangement station can over
              come this by retrieving the table using this index to
-
              retrieve only the new table entries."
 
       ::=  { ibmappnNodePortDlcTraceEntry 2 }
@@ -820,7 +804,6 @@ ibmappnNodePortDlcTracRemoteAddr OBJECT-TYPE
            ip       = ld. ld. ld. ld / 2d
            tr       = lx: lx: lx: lx: lx: lx . lx
            dlsw     = lx: lx: lx: lx: lx: lx . lx
-
            ethernet = lx: lx: lx: lx: lx: lx . lx
            "
 
@@ -869,7 +852,6 @@ ibmappnNodePortDlcTracCmdType OBJECT-TYPE
                          respFrame(2),
                          curFrame(3),
                          icrFrame(4),
-
                          respAck(5),
                          dgrmFrame(6),
                          xidFrame(7),
@@ -918,7 +900,6 @@ ibmappnNodePortDlcTracCmdType OBJECT-TYPE
                          ipAlterSap(2023),
                          ipTestRsp(2024),
                          ipHaltLsNow(2025),
-
                          ipTestReq(2026),
 
 --              enumeration values between 4000 and 5999 are reserved
@@ -967,7 +948,6 @@ ibmappnNodePortDlcTracUseWan OBJECT-TYPE
                          other(1),
                          notApplicable(2),
                          useUnknown(3),
-
                          useWan(4),
                          useLan(5)
                          }
@@ -1016,7 +996,6 @@ IbmappnNodeLsEntry ::= SEQUENCE {
       ibmappnNodeLsName             DisplayString,
       ibmappnNodeLsPortName         DisplayString,
       ibmappnNodeLsDlcType          INTEGER,
-
       ibmappnNodeLsDynamic          INTEGER,
       ibmappnNodeLsState            INTEGER,
 -- ls defined data   / xid info
@@ -1064,7 +1043,6 @@ IbmappnNodeLsEntry ::= SEQUENCE {
       ibmappnNodeLsActiveTime       TimeTicks,
       ibmappnNodeLsCurrentStateTime TimeTicks
                                    }
-
 ibmappnNodeLsName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..8))
       ACCESS read-only
@@ -1113,7 +1091,6 @@ ibmappnNodeLsDynamic  OBJECT-TYPE
           Dynamic link stations are created when adjacent nodes
           that have not been locally defined establish a connection
           with this node."
-
       ::=  { ibmappnNodeLsEntry 4 }
 
 
@@ -1161,7 +1138,6 @@ ibmappnNodeLsLimResource  OBJECT-TYPE
            is deactivated when there are no sessions."
 
       ::=  { ibmappnNodeLsEntry 8 }
-
 ibmappnNodeLsMigration  OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
       ACCESS read-only
@@ -1210,7 +1186,6 @@ ibmappnNodeLsCpCpSession  OBJECT-TYPE
 
 ibmappnNodeLsTargetPacingCount  OBJECT-TYPE
       SYNTAX INTEGER
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -1258,7 +1233,6 @@ ibmappnNodeLsConnCost OBJECT-TYPE
            to 255, which indicates maximum cost.
            This is an administratively assigned value associated
            with the TG using this link station."
-
       ::=  { ibmappnNodeLsEntry 16 }
 
 ibmappnNodeLsByteCost  OBJECT-TYPE
@@ -1307,7 +1281,6 @@ ibmappnNodeLsDelay  OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Relative amount of time that it takes for a signal to
-
             travel the length of the logical link.  This time is
             represented in micro seconds, with some of the more
             common values enumerated.
@@ -1356,7 +1329,6 @@ ibmappnNodeLsInXidBytes OBJECT-TYPE
       SYNTAX Counter
       ACCESS read-only
       STATUS mandatory
-
       DESCRIPTION
            "Number of XID bytes received."
 
@@ -1404,7 +1376,6 @@ ibmappnNodeLsOutMsgBytes OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Number of message (I-frame) bytes sent."
-
       ::=  { ibmappnNodeLsEntry 28 }
 
 ibmappnNodeLsOutXidFrames OBJECT-TYPE
@@ -1453,7 +1424,6 @@ ibmappnNodeLsCurrentDelay  OBJECT-TYPE
       ::=  { ibmappnNodeLsEntry 32 }
 
 ibmappnNodeLsMaxDelay      OBJECT-TYPE
-
       SYNTAX INTEGER
       ACCESS read-only
       STATUS mandatory
@@ -1502,7 +1472,6 @@ ibmappnNodeLsGoodXids    OBJECT-TYPE
 
 ibmappnNodeLsBadXids    OBJECT-TYPE
     SYNTAX  Counter
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -1551,7 +1520,6 @@ ibmappnNodeLsStartTime     OBJECT-TYPE
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
-
            "The time (in hundredth of seconds) this link station
             has been active the last time since the time APPN was
             initialized."
@@ -1600,7 +1568,6 @@ ibmappnNodeLsIpEntry OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "The IP Name is used as the index to this table."
-
       INDEX
              {ibmappnNodeLsIpName }
 
@@ -1649,7 +1616,6 @@ ibmappnNodeLsLocalIpAddr OBJECT-TYPE
       ::=  { ibmappnNodeLsIpEntry 3 }
 
 ibmappnNodeLsLocalIpPortNum OBJECT-TYPE
-
       SYNTAX INTEGER
       ACCESS read-only
       STATUS mandatory
@@ -1698,7 +1664,6 @@ ibmappnNodeLsDlsTable OBJECT-TYPE
 
 ibmappnNodeLsDlsEntry OBJECT-TYPE
       SYNTAX IbmappnNodeLsDlsEntry
-
       ACCESS not-accessible
       STATUS mandatory
       DESCRIPTION
@@ -1747,7 +1712,6 @@ ibmappnNodeLsLocalDlsMac OBJECT-TYPE
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
-
            "Local MAC address."
 
       ::=  { ibmappnNodeLsDlsEntry 3 }
@@ -1796,7 +1760,6 @@ ibmappnNodeLsTrTable OBJECT-TYPE
 
 ibmappnNodeLsTrEntry OBJECT-TYPE
       SYNTAX IbmappnNodeLsTrEntry
-
       ACCESS not-accessible
       STATUS mandatory
       DESCRIPTION
@@ -1845,7 +1808,6 @@ ibmappnNodeLsLocalTrMac OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Local MAC address."
-
       ::=  { ibmappnNodeLsTrEntry 3 }
 
 ibmappnNodeLsLocalTrSap OBJECT-TYPE
@@ -1894,7 +1856,6 @@ ibmappnNodeLsStatusTable OBJECT-TYPE
             connection."
 
       ::= { ibmappnLinkStationInformation 5 }
-
 ibmappnNodeLsStatusEntry OBJECT-TYPE
       SYNTAX IbmappnNodeLsStatusEntry
       ACCESS not-accessible
@@ -1943,7 +1904,6 @@ ibmappnNodeLsStatusIndex       OBJECT-TYPE
 ibmappnNodeLsStatusTime    OBJECT-TYPE
       SYNTAX TimeTicks
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
           "Time (in hundreds of a second) since this node was last
@@ -1992,7 +1952,6 @@ ibmappnNodeLsStatusTgNum   OBJECT-TYPE
       DESCRIPTION
           "Number associated with the TG to this link station
            with a range from 0 to 256.  A value of 256 indicates
-
            the tg number has not been negotiated and is unknown at
            this time."
 
@@ -2041,7 +2000,6 @@ ibmappnNodeLsStatusXidLocalSense   OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
           "The error sense code associated with the rejection of the
-
            XID."
 
       ::=  { ibmappnNodeLsStatusEntry 10 }
@@ -2090,7 +2048,6 @@ ibmappnNodeLsStatusDlcType  OBJECT-TYPE
                          socket(4),
                          ethernet(5),
                          tr(6)
-
                          }
       ACCESS read-only
       STATUS mandatory
@@ -2139,7 +2096,6 @@ ibmappnNodeLsStatusRemoteAddr  OBJECT-TYPE
 
 -- **************************************************************
 -- APPN SNMP Performance Information
-
 --
 
 ibmappnSnmpInPkts OBJECT-TYPE
@@ -2188,7 +2144,6 @@ ibmappnSnmpInTotalVars OBJECT-TYPE
       DESCRIPTION
           "Total number of VARIABLES included in both
            GET and GETNEXT requests to the APPN SNMP sub-agent."
-
       ::=  { ibmappnSnmpInformation 5 }
 
 ibmappnSnmpInGetVars OBJECT-TYPE
@@ -2237,7 +2192,6 @@ ibmappnSnmpOutGenErrs OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Total number of undefined errors that
-
             occurred processing SNMP request to the
             APPN SNMP sub-agent."
 
@@ -2286,7 +2240,6 @@ ibmappnMemoryWarnThresh OBJECT-TYPE
       ::=  { ibmappnMemoryUse 3 }
 
 ibmappnMemoryCritThresh OBJECT-TYPE
-
       SYNTAX INTEGER
       ACCESS read-only
       STATUS mandatory
@@ -2334,7 +2287,6 @@ ibmappnNodeDynLsGoodXids    OBJECT-TYPE
              time this node was initialized."
 
     ::= { ibmappnXidInformation 3 }
-
 ibmappnNodeDynLsBadXids    OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -2383,7 +2335,6 @@ ibmappnNnTopology     OBJECT IDENTIFIER ::= { ibmappnNn 3  }
 -- database with the APPN CP fully-qualified name
 -- being used as the index to this table.
 -- This entire table could be retrieved using the GET NEXT command,
-
 -- however, due to the dynamics of APPN, nodes could come and
 -- go and status could change as the table is being
 -- retrieved.  Although in most cases the data retrieved will be valid,
@@ -2432,7 +2383,6 @@ ibmappnNnTopoMaxNodes   OBJECT-TYPE
 ibmappnNnTopoCurNumNodes OBJECT-TYPE
       SYNTAX Gauge
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
           "Current number of nodes in this node's topology database.
@@ -2481,7 +2431,6 @@ ibmappnNnTopoNodeLowRsns         OBJECT-TYPE
 ibmappnNnTopoNodeEqualRsns      OBJECT-TYPE
       SYNTAX Counter
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "Total number of topology node updates received by this
@@ -2530,7 +2479,6 @@ ibmappnNnTopoNodeStateUpdates  OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Total number of topology Node records built as a result
-
             of internally detected node state changes that affect APPN
             topology and routing.  Updates are sent via TDUs to all
             adjacent network nodes."
@@ -2579,7 +2527,6 @@ ibmappnNnTopoNodePurges     OBJECT-TYPE
 
 
 ibmappnNnTopoTgLowRsns         OBJECT-TYPE
-
       SYNTAX Counter
       ACCESS read-only
       STATUS mandatory
@@ -2628,7 +2575,6 @@ ibmappnNnTopoTgBadHighRsns      OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Total number of topology TG updates received by this
-
            node with an odd RSN greater than the current RSN.
            These updates represent a topology inconsistency detected
            by one of the APPN network nodes.
@@ -2676,7 +2622,6 @@ ibmappnNnTopoTgTimerUpdates OBJECT-TYPE
             from their topology database."
 
       ::=  { ibmappnNnTopo 19 }
-
 ibmappnNnTopoTgPurges     OBJECT-TYPE
       SYNTAX Counter
       ACCESS read-only
@@ -2725,7 +2670,6 @@ ibmappnNnTopoRouteTable OBJECT-TYPE
 
 
 ibmappnNnTopoRouteEntry OBJECT-TYPE
-
       SYNTAX IbmappnNnTopoRouteEntry
       ACCESS not-accessible
       STATUS mandatory
@@ -2773,7 +2717,6 @@ ibmappnNnTopoRouteCalcs OBJECT-TYPE
            "Number of routes calculated since last initialization."
 
       ::=  { ibmappnNnTopoRouteEntry 3 }
-
 ibmappnNnTopoRouteRejs OBJECT-TYPE
       SYNTAX Counter
       ACCESS read-only
@@ -2822,7 +2765,6 @@ IbmappnNnAdjNodeEntry ::= SEQUENCE {
       ibmappnNnAdjNodeAdjName            DisplayString,
       ibmappnNnAdjNodeCpCpSessStatus     INTEGER,
       ibmappnNnAdjNodeOutOfSeqTdus       Gauge,
-
       ibmappnNnAdjNodeLastFrsnSent       INTEGER,
       ibmappnNnAdjNodeLastFrsnRcvd       INTEGER
                                    }
@@ -2870,7 +2812,6 @@ ibmappnNnAdjNodeOutOfSeqTdus  OBJECT-TYPE
            depending on the network environment."
 
       ::=  { ibmappnNnAdjNodeEntry 3 }
-
 ibmappnNnAdjNodeLastFrsnSent  OBJECT-TYPE
       SYNTAX INTEGER (0..65535)
       ACCESS read-only
@@ -2919,7 +2860,6 @@ ibmappnNnTopologyEntry OBJECT-TYPE
       SYNTAX IbmappnNnTopologyEntry
       ACCESS not-accessible
       STATUS mandatory
-
       DESCRIPTION
            "The fully-qualified node name is used to
             index this table."
@@ -2968,7 +2908,6 @@ ibmappnNnNodeFrsn             OBJECT-TYPE
            only within each APPN network node.  A TDU can be
            associated with multiple APPN resources. This FRSN
            indicates the last time this resource was updated at
-
            this node."
 
       ::=  { ibmappnNnTopologyEntry 2 }
@@ -3017,7 +2956,6 @@ ibmappnNnNodeRouteAddResist   OBJECT-TYPE
           of using this node for intermediate session traffic.
           The value, which can be any integer 0-255,
           is used in route computation.  The lower the value,
-
           the more desirable the node is for intermediate routing."
 
       ::=  { ibmappnNnTopologyEntry 6 }
@@ -3066,7 +3004,6 @@ ibmappnNnNodeQuiescing     OBJECT-TYPE
       ::=  { ibmappnNnTopologyEntry 10 }
 
 ibmappnNnNodeGateway       OBJECT-TYPE
-
       SYNTAX INTEGER {yes(1), no(2)}
       ACCESS read-only
       STATUS mandatory
@@ -3115,7 +3052,6 @@ ibmappnNnNodeChainSupport OBJECT-TYPE
 ibmappnNnTgTopologyTable OBJECT-TYPE
       SYNTAX SEQUENCE OF IbmappnNnTgTopologyEntry
       ACCESS not-accessible
-
       STATUS mandatory
       DESCRIPTION
            "Portion of the APPN topology database
@@ -3164,7 +3100,6 @@ IbmappnNnTgTopologyEntry ::= SEQUENCE {
       ibmappnNnTgUsr1       INTEGER,
       ibmappnNnTgUsr2       INTEGER,
       ibmappnNnTgUsr3       INTEGER}
-
 ibmappnNnTgOwner  OBJECT-TYPE
       SYNTAX DisplayString (SIZE (3..17))
       ACCESS read-only
@@ -3213,7 +3148,6 @@ ibmappnNnTgFrsn             OBJECT-TYPE
 
 ibmappnNnTgEntryTimeLeft    OBJECT-TYPE
       SYNTAX INTEGER (0..31)
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -3262,7 +3196,6 @@ ibmappnNnTgOperational OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Indicates whether the transmission group
-
            is operational."
 
       ::=  { ibmappnNnTgTopologyEntry 9 }
@@ -3311,7 +3244,6 @@ ibmappnNnTgConnCost OBJECT-TYPE
            the TG. Range is from 0, which means no cost,
            to 255, which indicates maximum cost.
            This is an administratively assigned value associated
-
            with this TG."
 
 
@@ -3360,7 +3292,6 @@ ibmappnNnTgDelay  OBJECT-TYPE
                      maximum(2013265920)         --X'FF'
              }
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "Relative amount of time that it takes for a signal to
@@ -3408,7 +3339,6 @@ ibmappnNnTgUsr2  OBJECT-TYPE
            with this TG."
 
       ::=  { ibmappnNnTgTopologyEntry 19 }
-
 ibmappnNnTgUsr3  OBJECT-TYPE
       SYNTAX INTEGER (0..255)
       ACCESS read-only
@@ -3457,7 +3387,6 @@ IbmappnNnTopologyFREntry ::= SEQUENCE {
       ibmappnNnNodeFRName                     DisplayString,
       ibmappnNnNodeFRFrsn                     INTEGER,
       ibmappnNnNodeFREntryTimeLeft            INTEGER,
-
       ibmappnNnNodeFRType                     INTEGER,
 
       ibmappnNnNodeFRRsn                      INTEGER,
@@ -3505,7 +3434,6 @@ ibmappnNnNodeFREntryTimeLeft    OBJECT-TYPE
             network node entry. Range is 0-31."
 
       ::=  { ibmappnNnTopologyFREntry 3 }
-
 ibmappnNnNodeFRType    OBJECT-TYPE
       SYNTAX INTEGER {
                      networknode(1),
@@ -3554,7 +3482,6 @@ ibmappnNnNodeFRCongested        OBJECT-TYPE
            by other nodes when this congestion exists."
 
        ::= { ibmappnNnTopologyFREntry 7 }
-
 ibmappnNnNodeFRIsrDepleted OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
       ACCESS read-only
@@ -3603,7 +3530,6 @@ ibmappnNnNodeFRCentralDirectory OBJECT-TYPE
       DESCRIPTION
            "Indicates whether the node is central directory."
       ::=  { ibmappnNnTopologyFREntry 12 }
-
 ibmappnNnNodeFRIsr   OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
       ACCESS read-only
@@ -3652,7 +3578,6 @@ ibmappnNnTgTopologyFREntry OBJECT-TYPE
             FRSN, TG owner fully-qualified node name,
             TG destination fully-qualified node name, and TG number."
       INDEX
-
              {ibmappnNnTgFRFrsn,
               ibmappnNnTgFROwner,
               ibmappnNnTgFRDest,
@@ -3701,7 +3626,6 @@ ibmappnNnTgFROwner  OBJECT-TYPE
 ibmappnNnTgFRDest  OBJECT-TYPE
       SYNTAX DisplayString (SIZE (3..17))
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
           "Administratively-assigned fully-qualified
@@ -3750,7 +3674,6 @@ ibmappnNnTgFRDestVirtual  OBJECT-TYPE
       DESCRIPTION
            "Indicates whether the destination node is
            a virtual node."
-
       ::=  { ibmappnNnTgTopologyFREntry 6 }
 
 ibmappnNnTgFRDlcData  OBJECT-TYPE
@@ -3799,7 +3722,6 @@ ibmappnNnTgFRQuiescing OBJECT-TYPE
 
 ibmappnNnTgFRCpCpSession OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -3847,7 +3769,6 @@ ibmappnNnTgFRByteCost  OBJECT-TYPE
            with this TG."
 
       ::=  { ibmappnNnTgTopologyFREntry 14 }
-
 ibmappnNnTgFRSecurity  OBJECT-TYPE
       SYNTAX INTEGER {
                      nonsecure(1),                --X'01'
@@ -3896,7 +3817,6 @@ ibmappnNnTgFRModemClass        OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "This is used to have multiple images for a
-
             connection network.  For a connection network
            it is the same as in the TG vector; for
            a non-connection network it is X'00'."
@@ -3945,7 +3865,6 @@ ibmappnNnTgFRUsr3  OBJECT-TYPE
 ibmappnLocalTopology   OBJECT IDENTIFIER ::= { ibmappn 3 }
 ibmappnLocalThisNode   OBJECT IDENTIFIER ::= { ibmappnLocalTopology 1 }
 ibmappnLocalGeneral    OBJECT IDENTIFIER ::= { ibmappnLocalThisNode   1}
-
 ibmappnLocalNnSpecific OBJECT IDENTIFIER ::= { ibmappnLocalThisNode   2}
 ibmappnLocalTg         OBJECT IDENTIFIER ::= { ibmappnLocalThisNode   3}
 ibmappnLocalEnTopology OBJECT IDENTIFIER ::= { ibmappnLocalTopology 2 }
@@ -3994,7 +3913,6 @@ ibmappnLocalNodeName    OBJECT-TYPE
       ::=  { ibmappnLocalGeneral 1 }
 
 ibmappnLocalNodeType    OBJECT-TYPE
-
       SYNTAX INTEGER {
                      networknode(1),
                      endnode(2),
@@ -4043,7 +3961,6 @@ ibmappnLocalNnCongested        OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Indicates whether this node is congested.
-
             Other network nodes stop routing traffic to
             this node while this flag is on."
 
@@ -4092,7 +4009,6 @@ ibmappnLocalNnGateway       OBJECT-TYPE
 ibmappnLocalNnCentralDirectory OBJECT-TYPE
       SYNTAX INTEGER {yes(1), no(2)}
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "Indicates whether the node is a central directory."
@@ -4141,7 +4057,6 @@ ibmappnLocalNnFrsn     OBJECT-TYPE
 
 ibmappnLocalTgTable OBJECT-TYPE
       SYNTAX SEQUENCE OF IbmappnLocalTgEntry
-
       ACCESS not-accessible
       STATUS mandatory
       DESCRIPTION
@@ -4190,7 +4105,6 @@ IbmappnLocalTgEntry ::= SEQUENCE {
 ibmappnLocalTgDest  OBJECT-TYPE
       SYNTAX DisplayString (SIZE (3..17))
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "Administratively-assigned name for the
@@ -4239,7 +4153,6 @@ ibmappnLocalTgRsn       OBJECT-TYPE
       DESCRIPTION
            "The resource sequence number is assigned and
             controlled by the network node that owns this
-
             resource.  This is always an even unsigned
             number unless an error has occurred."
 
@@ -4288,7 +4201,6 @@ ibmappnLocalTgEffCap   OBJECT-TYPE
       ::=  { ibmappnLocalTgEntry 9 }
 
 ibmappnLocalTgConnCost OBJECT-TYPE
-
       SYNTAX INTEGER (0..255)
       ACCESS read-only
       STATUS mandatory
@@ -4337,7 +4249,6 @@ ibmappnLocalTgDelay  OBJECT-TYPE
                      maximum(2013265920)         --X'FF'
              }
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "Relative amount of time that it takes for a signal to
@@ -4386,7 +4297,6 @@ ibmappnLocalTgUsr3  OBJECT-TYPE
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
-
           "Value of the third user-defined TG
           characteristic for this TG.
           Range is 0-255."
@@ -4435,7 +4345,6 @@ IbmappnLocalEnEntry ::= SEQUENCE {
 
 ibmappnLocalEnName    OBJECT-TYPE
       SYNTAX DisplayString (SIZE (3..17))
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -4483,7 +4392,6 @@ ibmappnLocalEnTgTable OBJECT-TYPE
             node, network node, or end node."
 
       ::= { ibmappnLocalEnTopology 2 }
-
 ibmappnLocalEnTgEntry OBJECT-TYPE
       SYNTAX IbmappnLocalEnTgEntry
       ACCESS not-accessible
@@ -4532,7 +4440,6 @@ ibmappnLocalEnTgOrigin      OBJECT-TYPE
            This is the fully-qualified network name."
 
       ::=  { ibmappnLocalEnTgEntry 1 }
-
 ibmappnLocalEnTgDest        OBJECT-TYPE
       SYNTAX DisplayString (SIZE (3..17))
       ACCESS read-only
@@ -4581,7 +4488,6 @@ ibmappnLocalEnTgDlcData  OBJECT-TYPE
            "DLC specific data related to the link connection
            network.
            Token-Ring    - MAC/SAP
-
            X.25 Switched - dial digits
            X.21 Switched - dial digits
            Circuit Swtch - dial digits"
@@ -4629,7 +4535,6 @@ ibmappnLocalEnTgConnCost OBJECT-TYPE
            to 255."
 
       ::=  { ibmappnLocalEnTgEntry 10 }
-
 ibmappnLocalEnTgByteCost  OBJECT-TYPE
       SYNTAX INTEGER (0..255)
       ACCESS read-only
@@ -4678,7 +4583,6 @@ ibmappnLocalEnTgDelay  OBJECT-TYPE
 
 ibmappnLocalEnTgModemClass  OBJECT-TYPE
       SYNTAX INTEGER (0..65535)
-
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
@@ -4727,7 +4631,6 @@ ibmappnDirPerf  OBJECT IDENTIFIER ::= { ibmappnDir 1 }
 -- The APPN Directory Group
 
 -- The APPN Directory Database
-
 -- Each APPN network node maintains directories containing
 -- information on which LUs (applications) are available and
 -- where they are located.  LUs can be located within an APPN
@@ -4776,7 +4679,6 @@ ibmappnDirCurCaches OBJECT-TYPE
            "Current number of cache entries."
 
       ::=  { ibmappnDirPerf 2 }
-
 ibmappnDirCurHomeEntries  OBJECT-TYPE
       SYNTAX Gauge
       ACCESS read-only
@@ -4825,7 +4727,6 @@ ibmappnDirOutLocates   OBJECT-TYPE
 ibmappnDirOutBcastLocates   OBJECT-TYPE
       SYNTAX Counter
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "Number of broadcast locates sent."
@@ -4874,7 +4775,6 @@ ibmappnDirTable OBJECT-TYPE
       ACCESS not-accessible
       STATUS mandatory
       DESCRIPTION
-
            "Table containing information about
            all known LUs and TPs."
 
@@ -4922,7 +4822,6 @@ ibmappnDirServerName        OBJECT-TYPE
             is returned."
 
       ::=  { ibmappnDirEntry 2 }
-
 ibmappnDirLuOwnerName    OBJECT-TYPE
       SYNTAX DisplayString (SIZE (3..17))
       ACCESS read-only
@@ -4971,7 +4870,6 @@ ibmappnDirType             OBJECT-TYPE
                   search and the location information has been saved.
 
             3 - Register
-
                   The LU is at an end node that is in the domain
                   of the local network node.  Registered entries
                   are registered by the served end node."
@@ -5020,7 +4918,6 @@ ibmappnCos  OBJECT IDENTIFIER ::= { ibmappn 6  } --APPN COS
 --  COS Name
 --        Unqualified name identifying the class of service.
 --  Transmission priority
-
 --        Transmission priority associated with this class of service
 --   COS Node Row Table
 --          At least one node row must be specified. The default
@@ -5069,7 +4966,6 @@ ibmappnCos  OBJECT IDENTIFIER ::= { ibmappn 6  } --APPN COS
 --     Security            (max)
 --            Indicates the highest acceptable value for security
 --            for this row.  This value is one of seven values.
-
 --     Propagation delay   (min)
 --            Indicates the lowest acceptable propagation delay value
 --            for this row.
@@ -5118,7 +5014,6 @@ ibmappnCos  OBJECT IDENTIFIER ::= { ibmappn 6  } --APPN COS
 --  Index
 --  TG Row Weight
 --  Effective capacity  (min)
-
 --  Effective capacity  (max)
 --  Cost per conn time  (min)
 --  Cost per conn time  (max)
@@ -5167,7 +5062,6 @@ IbmappnCosModeEntry ::= SEQUENCE {
                                      }
 
 ibmappnCosModeName              OBJECT-TYPE
-
       SYNTAX DisplayString (SIZE (1..8))
       ACCESS read-only
       STATUS mandatory
@@ -5216,7 +5110,6 @@ ibmappnCosNameEntry OBJECT-TYPE
 IbmappnCosNameEntry ::= SEQUENCE {
       ibmappnCosName                     DisplayString,
       ibmappnCosTransPriority            INTEGER
-
                                  }
 
 
@@ -5265,7 +5158,6 @@ ibmappnCosNodeRowEntry OBJECT-TYPE
       ACCESS not-accessible
       STATUS mandatory
       DESCRIPTION
-
            "The COS name is the first index and a integer
             is the second index to insure a unique index."
 
@@ -5314,7 +5206,6 @@ ibmappnCosNodeRowWgt     OBJECT-TYPE
       ACCESS read-only
       STATUS mandatory
       DESCRIPTION
-
            "Weight to be associated with the nodes
             that fit the criteria specified by this node row."
 
@@ -5363,7 +5254,6 @@ ibmappnCosNodeRowMaxCongestAllow OBJECT-TYPE
       DESCRIPTION
            "Indicates whether high congestion will be
             tolerated.  The minimum and maximum parameters
-
             will allow specifying either low-congested,
             high-congested, or either to be used."
 
@@ -5412,7 +5302,6 @@ ibmappnCosTgRowEntry OBJECT-TYPE
       INDEX
              {ibmappnCosTgRowName,
               ibmappnCosTgRowIndex}
-
       ::= { ibmappnCosTgRowTable 1 }
 
 IbmappnCosTgRowEntry ::= SEQUENCE {
@@ -5461,7 +5350,6 @@ ibmappnCosTgRowIndex     OBJECT-TYPE
 --TG Row
 
 ibmappnCosTgRowWgt       OBJECT-TYPE
-
       SYNTAX DisplayString
       ACCESS read-only
       STATUS mandatory
@@ -5510,7 +5398,6 @@ ibmappnCosTgRowConnCostMin OBJECT-TYPE
            to 255."
 
       ::=  { ibmappnCosTgRowEntry 6 }
-
 ibmappnCosTgRowConnCostMax OBJECT-TYPE
       SYNTAX INTEGER (0..255)
       ACCESS read-only
@@ -5559,7 +5446,6 @@ ibmappnCosTgRowSecurityMin  OBJECT-TYPE
       STATUS mandatory
       DESCRIPTION
            "Minimum acceptable security
-
             for this Class of Service."
 
       ::=  { ibmappnCosTgRowEntry 10 }
@@ -5608,7 +5494,6 @@ ibmappnCosTgRowDelayMax  OBJECT-TYPE
                      terrestrial(9216),          --X'71'
                      packet(147456),             --X'91'
                      long(294912),               --X'99'
-
                      maximum(2013265920)         --X'FF'
              }
       ACCESS read-only
@@ -5657,7 +5542,6 @@ ibmappnCosTgRowUsr2Min  OBJECT-TYPE
 ibmappnCosTgRowUsr2Max  OBJECT-TYPE
       SYNTAX INTEGER (0..255)
       ACCESS read-only
-
       STATUS mandatory
       DESCRIPTION
            "A Maximum acceptable value for this

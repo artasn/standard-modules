@@ -1,0 +1,41 @@
+CMS-CEK-HKDF-SHA256-Module-2023
+  { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+    id-smime(16) id-mod(0) id-mod-CMS-CEK-HKDF-SHA256-2023(80) }
+
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+EXPORTS ALL;
+
+IMPORTS
+  AlgorithmIdentifier{}, CONTENT-ENCRYPTION, SMIME-CAPS
+  FROM AlgorithmInformation-2009 -- in RFC 5911
+    { iso(1) identified-organization(3) dod(6) internet(1)
+      security(5) mechanisms(5) pkix(7) id-mod(0)
+      id-mod-algorithmInformation-02(58) } ;
+
+
+--
+-- CEK-HKDF-SHA256 Algorithm
+--
+
+id-alg-cek-hkdf-sha256 OBJECT IDENTIFIER ::= { iso(1) member-body(2)
+    us(840) rsadsi(113549) pkcs(1) pkcs-9(9) id-smime(16) alg(3) 31 }
+
+ContentEncryptionAlgorithmIdentifier ::=
+    AlgorithmIdentifier{CONTENT-ENCRYPTION, { ... } }
+
+cea-CEKHKDFSHA256 CONTENT-ENCRYPTION ::= {
+    IDENTIFIER id-alg-cek-hkdf-sha256
+    PARAMS TYPE ContentEncryptionAlgorithmIdentifier ARE required
+    SMIME-CAPS { IDENTIFIED BY id-alg-cek-hkdf-sha256 } }
+
+--
+-- S/MIME Capability for CEK-HKDF-SHA256 Algorithm
+--
+
+SMimeCaps SMIME-CAPS ::= { cap-CMSCEKHKDFSHA256, ... }
+
+cap-CMSCEKHKDFSHA256 SMIME-CAPS ::=
+    { -- No value -- IDENTIFIED BY id-alg-cek-hkdf-sha256 }
+
+END

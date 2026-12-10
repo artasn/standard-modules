@@ -15,7 +15,6 @@ IMPORTS
     RowStatus,
     TruthValue
           FROM SNMPv2-TC                    -- [RFC2579]
-
     OBJECT-GROUP,
     MODULE-COMPLIANCE
           FROM SNMPv2-CONF                  -- [RFC2580]
@@ -64,7 +63,6 @@ pktcIetfSigMib MODULE-IDENTITY
         objects for the PacketCable and IPCablecom Signaling
         protocols.  This version of the MIB includes
         common signaling and Network Call Signaling
-
         (NCS)-related signaling objects.
 
         Copyright (C) The IETF Trust (2008).  This version of
@@ -113,7 +111,6 @@ PktcCodecType ::= TEXTUAL-CONVENTION
 
           The list of codecs is consistent with the IETF
           Real-Time Transport Protocol (RTP) Profile registry and
-
           the RTP Map Parameters Table in PacketCable Audio/Video
           Codecs Specification [PKT-SP-CODEC].  The literal codec
           name for each codec is listed below:
@@ -162,7 +159,6 @@ PktcRingCadence   ::= TEXTUAL-CONVENTION
     STATUS        current
     DESCRIPTION
           "This object provides an encoding scheme for ring
-
           cadences, including repeatability characteristics.  All
           fields in this object MUST be encoded in network-byte
           order.
@@ -209,7 +205,6 @@ PktcSigType     ::= TEXTUAL-CONVENTION
                    other(1),
                    ncs(2)
     }
-
 DtmfCode::=TEXTUAL-CONVENTION
     STATUS       current
     DESCRIPTION
@@ -258,7 +253,6 @@ PktcSubscriberSideSigProtocol::=TEXTUAL-CONVENTION
 
 pktcSigMibObjects OBJECT IDENTIFIER ::= { pktcIetfSigMib 1 }
 pktcSigDevObjects OBJECT IDENTIFIER ::=
-
                                         { pktcSigMibObjects 1 }
 pktcSigEndPntConfigObjects OBJECT IDENTIFIER ::=
                                         { pktcSigMibObjects 2 }
@@ -307,7 +301,6 @@ pktcSigDevCodecTable OBJECT-TYPE
                  1               pcma                3
                  2               pcma                2
                  2               pcmu                1
-
                  3               pcma                1
                  3               pcmu                2
                  4               pcmu                3
@@ -356,7 +349,6 @@ pktcSigDevCodecType  OBJECT-TYPE
     SYNTAX       PktcCodecType
     MAX-ACCESS   not-accessible
     STATUS       current
-
     DESCRIPTION
         " A codec type supported by this MTA."
     ::= { pktcSigDevCodecEntry 2 }
@@ -405,7 +397,6 @@ pktcSigDevCidSigProtocol  OBJECT-TYPE
     DESCRIPTION
         "This object is used to configure the subscriber-line
          protocol used for signaling on-hook caller id information.
-
          Different countries define different caller id signaling
          protocols to support caller identification.
 
@@ -453,7 +444,6 @@ pktcSigDevR2Cadence     OBJECT-TYPE
     DESCRIPTION
         " This object specifies ring cadence 2 (a user-defined
           field).
-
           The value of this MIB object MUST NOT persist across MTA
           reboots."
     ::= { pktcSigDevObjects 7 }
@@ -501,7 +491,6 @@ pktcSigDevR6Cadence     OBJECT-TYPE
     DESCRIPTION
         " This object specifies ring cadence 6 (a user-defined
           field).
-
           The value of this MIB object MUST NOT persist across MTA
           reboots."
     ::= { pktcSigDevObjects 11 }
@@ -550,7 +539,6 @@ pktcSigDefCallSigDscp  OBJECT-TYPE
     DESCRIPTION
         " The default value used in the IP header for setting the
           Differentiated Services Code Point (DSCP) value for call
-
           signaling.
 
           The value of this MIB object MUST NOT persist across MTA
@@ -599,7 +587,6 @@ pktcSigCapabilityEntry    OBJECT-TYPE
     DESCRIPTION
         " Entries in pktcMtaDevSigCapabilityTable - list of
           supported signaling types, versions, and vendor extensions
-
           for this MTA.  Each entry in the list provides for one
           signaling type and version combination.  If the device
           supports multiple versions of the same signaling type, it
@@ -648,7 +635,6 @@ pktcSigCapabilityVendorExt      OBJECT-TYPE
     STATUS        current
     DESCRIPTION
         " The vendor extension allows vendors to provide a list of
-
           additional capabilities.
 
           The syntax for this MIB object in ABNF ([RFC5234]) is
@@ -697,7 +683,6 @@ pktcSigPowerRingFrequency    OBJECT-TYPE
     DESCRIPTION
         " This object must only be provided via the configuration
           file during the provisioning process.  The power ring
-
           frequency is the frequency at which the sinusoidal voltage
           must travel down the twisted pair to make terminal
           equipment ring.  Different countries define different
@@ -746,7 +731,6 @@ pktcSigPulseSignalEntry    OBJECT-TYPE
           each particular value of pktcSigPulseSignalType.  Each
           entry in the pktcSigPulseSignalTable is indexed by the
           pktcSigPulseSignalType object.
-
           The conceptual rows MUST NOT persist across MTA reboots."
     INDEX { pktcSigPulseSignalType }
     ::= { pktcSigPulseSignalTable 1 }
@@ -795,7 +779,6 @@ pktcSigPulseSignalType    OBJECT-TYPE
 pktcSigPulseSignalFrequency    OBJECT-TYPE
     SYNTAX       INTEGER {
                  twentyfive(1),
-
                  twelvethousand(2),
                  sixteenthousand(3)
     }
@@ -844,7 +827,6 @@ pktcSigPulseSignalDbLevel    OBJECT-TYPE
     ::={pktcSigPulseSignalEntry 3 }
 
 pktcSigPulseSignalDuration    OBJECT-TYPE
-
     SYNTAX       Unsigned32 (0..5000)
     UNITS        "Milliseconds"
     MAX-ACCESS   read-write
@@ -893,7 +875,6 @@ pktcSigPulseSignalPulseInterval     OBJECT-TYPE
           initialRing                 200             50
           pulseLoopClose             1000             10
           pulseLoopOpen              1000             10
-
           enableMeterPulse           1000             10
           meterPulseBurst            1000             10
           pulseNoBattery             1000             10
@@ -942,7 +923,6 @@ pktcSigDevCidMode    OBJECT-TYPE
                  duringRingingETS(1),
                  dtAsETS(2),
                  rpAsETS(3),
-
                  lrAsETS(4),
                  lrETS(5)
                  }
@@ -991,7 +971,6 @@ pktcSigDevCidAfterRing     OBJECT-TYPE
 
           The following table defines the default values
           for this MIB object, depending on the signal type
-
          (pktcSigDevCidMode), and MUST be followed:
 
           Value of pktcSigDevCidMode       Default value
@@ -1040,7 +1019,6 @@ pktcSigDevCidAfterDTAS    OBJECT-TYPE
           lrETS                            any value (not used)
 
           An attempt to set this object while the value of
-
           pktcSigDevCidMode is not 'dtAsETS' or 'lrAsETS' will
           result in an 'inconsistentValue' error.
 
@@ -1089,7 +1067,6 @@ pktcSigDevRingAfterCID    OBJECT-TYPE
     SYNTAX       Unsigned32 (0|50..500)
     UNITS        "Milliseconds"
     MAX-ACCESS   read-write
-
     STATUS       current
     DESCRIPTION
         " This object specifies the delay between the end of the
@@ -1137,7 +1114,6 @@ pktcSigDevCidDTASAfterLR    OBJECT-TYPE
           The following table defines the default values
           for this MIB object, depending on the signal type
          (pktcSigDevCidMode), and MUST be followed:
-
           Value of pktcSigDevCidMode       Default value
 
           duringringingETS                 any value  (not used)
@@ -1185,7 +1161,6 @@ pktcSigDevVmwiMode    OBJECT-TYPE
 
           For the OSI method, the FSK or DTMF is sent after the Open
           Switching Interval.
-
           For the lrETS method, the Line Reversal occurs first,
           then the FSK or DTMF is sent.
 
@@ -1234,7 +1209,6 @@ pktcSigDevVmwiAfterDTAS    OBJECT-TYPE
 
 pktcSigDevVmwiAfterRPAS    OBJECT-TYPE
     SYNTAX       Unsigned32 (0|500..800)
-
     UNITS        "Milliseconds"
     MAX-ACCESS   read-write
     STATUS       current
@@ -1283,7 +1257,6 @@ pktcSigDevVmwiDTASAfterLR    OBJECT-TYPE
           The following table defines the default values
           for this MIB object, depending on the signal type
          (pktcSigDevVmwiMode), and MUST be followed:
-
           Value of pktcSigDevVmwiMode       Default value
 
           dtAsETS                           any value  (not used)
@@ -1331,7 +1304,6 @@ pktcSigDevRingCadenceEntry    OBJECT-TYPE
     MAX-ACCESS   not-accessible
     STATUS       current
     DESCRIPTION
-
         " Each entry in this row corresponds to a ring cadence
           that is being supported by the device.  The conceptual
           rows MUST NOT persist across MTA reboots."
@@ -1379,7 +1351,6 @@ pktcSigDevToneTable    OBJECT-TYPE
           audible tone itself; the delay between tones or the value
           of the tone repeat count are not applicable for the call
           waiting tones.
-
           The delay between tones or the repeat count is controlled
           by the objects pktcSigEndPntConfigCallWaitingDelay and
           pktcSigEndPntConfigCallWaitingMaxRep.  If the
@@ -1428,7 +1399,6 @@ pktcSigDevToneEntry    OBJECT-TYPE
 
           Each entry contains the tone generation parameters for
           a specific frequency group of the specific Tone Type.
-
           The different parameters can be provisioned via MTA
           configuration based on country specific needs.
           An MTA MUST populate all entries of this table for each
@@ -1477,7 +1447,6 @@ pktcSigDevToneType        OBJECT-TYPE
          of tone being accessed.
 
          The alertingSignal, specialDial, specialInfo, release,
-
          congestion, userDefined1, userDefined2, userDefined3,
          and userDefined4 tone types are used in
          the E line package."
@@ -1526,7 +1495,6 @@ pktcSigDevToneWholeToneRepeatCount      OBJECT-TYPE
          duration than the signal duration specified by the TO, the
          tone duration defined by the repeat count takes precedence
          over the TO and will end the signal event.  In this case,
-
          the TO represents a time not to be exceeded for the signal.
          It is recommended to ensure proper telephony signaling so that
          the TO duration setting should always be longer than the
@@ -1575,7 +1543,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
        SYNTAX       SEQUENCE OF PktcSigDevMultiFreqToneEntry
        MAX-ACCESS   not-accessible
        STATUS       current
-
        DESCRIPTION
            " This MIB table defines the characteristics of tones
              with multiple frequencies.  The constraints imposed
@@ -1624,7 +1591,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
        MAX-ACCESS   not-accessible
        STATUS       current
        DESCRIPTION
-
           "This MIB object represents the frequency reference
            of a multi-frequency tone."
        ::={ pktcSigDevMultiFreqToneEntry 1}
@@ -1673,7 +1639,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
        SYNTAX       INTEGER {
                      firstModulatedBySecond(1),
                      summation(2)
-
                     }
        MAX-ACCESS   read-only
        STATUS       current
@@ -1722,7 +1687,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
       SYNTAX       TenthdBm (-250..-110)
       UNITS        "1/10 of a dBm"
       MAX-ACCESS   read-only
-
       STATUS       current
       DESCRIPTION
           "This MIB object contains the decibel level for each
@@ -1771,7 +1735,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
        STATUS       current
        DESCRIPTION
           "This MIB object represents the duration for which the
-
            frequency reference corresponding to the tone type
            is turned off."
        ::={ pktcSigDevMultiFreqToneEntry 10}
@@ -1820,7 +1783,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
             This MIB object is used only when pktcSigDevCidMode is
             set to a value of 'lrETS'.  This timing has a range of
             300 to 800 ms.
-
             The following table defines the default values
             for this MIB object, depending on the signal type
            (pktcSigDevCidMode), and MUST be followed:
@@ -1869,7 +1831,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
             instead of 'A', 'B', 'C', or 'D'.
 
             The value of this MIB object MUST NOT persist across MTA
-
             reboots."
        REFERENCE
             "ETSI-EN-300-659-1 specification"
@@ -1918,7 +1879,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
             for signaling the information on Visual Message Waiting
             Indicator (VMWI).  Different countries define different
             VMWI signaling protocols to support VMWI service.
-
             Frequency shift keying (FSK) is most commonly used.
             DTMF is an alternative.
 
@@ -1967,7 +1927,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
        STATUS       current
        DESCRIPTION
            "This object identifies optional start codes used when
-
             the pktcSigDevVmwiSigProtocol is set to a value of
             'dtmf(2)'.  Different countries define different On Hook
             Data Transmission Protocol signaling codes to support
@@ -2015,7 +1974,6 @@ pktcSigDevToneSteady    OBJECT-TYPE
 
             For example,
               <A><S1>...<Sn> <D><S1>...<Sn> <B><S1>...<Sn> <C>.
-
             The DTMF code 'C' may be sent by the network as an end code
             for the transfer of information values, through which
             special events can be indicated to the user.  In some
@@ -2064,7 +2022,6 @@ pktcSigDevrpAsDtsDuration     OBJECT-TYPE
             BGC_D_48_9811_30_09_EDOC version 3.3"
        DEFVAL { 250 }
        ::= {pktcSigDevObjects 41 }
-
 --
 -- The Endpoint Config Table is used to define attributes that
 -- are specific to connection EndPoints.
@@ -2112,7 +2069,6 @@ PktcSigEndPntConfigEntry  ::= SEQUENCE {
     pktcSigEndPntConfigRingBackTO              Unsigned32,
     pktcSigEndPntConfigReorderToneTO           Unsigned32,
     pktcSigEndPntConfigStutterDialToneTO       Unsigned32,
-
     pktcSigEndPntConfigTSMax                   Unsigned32,
     pktcSigEndPntConfigMax1                    Unsigned32,
     pktcSigEndPntConfigMax2                    Unsigned32,
@@ -2161,7 +2117,6 @@ pktcSigEndPntConfigCallAgentId     OBJECT-TYPE
           communication with the CMS, it is highly recommended not
           to change this object's value using SNMP during normal
           operation."
-
     ::= {  pktcSigEndPntConfigEntry 1 }
 
 pktcSigEndPntConfigCallAgentUdpPort    OBJECT-TYPE
@@ -2210,7 +2165,6 @@ pktcSigEndPntConfigPartialDialTO     OBJECT-TYPE
 pktcSigEndPntConfigCriticalDialTO     OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "seconds"
-
     MAX-ACCESS   read-create
     STATUS       current
     DESCRIPTION
@@ -2259,7 +2213,6 @@ pktcSigEndPntConfigDialToneTO     OBJECT-TYPE
         " This object contains the default time out value for dial
           tone.  The MTA MUST NOT update this object with the
           value provided in the NCS message (if present).  If
-
           the value of the object is modified by the SNMP Management
           Station, the MTA MUST use the new value as a default only
           for a new signal requested by the NCS message.
@@ -2308,7 +2261,6 @@ pktcSigEndPntConfigOffHookWarnToneTO     OBJECT-TYPE
           off-hook warning tone.  The MTA MUST NOT update this object
           with the value provided in the NCS message (if present).  If
           the value of the object is modified by the SNMP Manager
-
           application, the MTA MUST use the new value as a default
           only for a new signal requested by the NCS message.  The
           time out (TO) elements are intended to limit the time a tone
@@ -2357,7 +2309,6 @@ pktcSigEndPntConfigRingBackTO     OBJECT-TYPE
           Station, the MTA MUST use the new value as a default only
           for a new signal requested by the NCS message.
           The time out (TO) elements are intended to limit the time
-
           a tone or frequency is generated.  When this MIB object is
           set to a value of '0', the MTA MUST NOT generate the
           corresponding frequency or tone, regardless of the
@@ -2406,7 +2357,6 @@ pktcSigEndPntConfigStutterDialToneTO     OBJECT-TYPE
           The time out (TO) elements are intended to limit the time
           a tone or frequency is generated.  When this MIB object is
           set to a value of '0', the MTA MUST NOT generate the
-
           corresponding frequency or tone, regardless of the
           definitions pertaining to frequency, tone duration, or
           cadence."
@@ -2455,7 +2405,6 @@ pktcSigEndPntConfigMax2     OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "This object contains the disconnect error threshold for
          signaling messages.  The pktcSigEndPntConfigMax2 object
          indicates the retransmission threshold at which the MTA
@@ -2504,7 +2453,6 @@ pktcSigEndPntConfigMWD     OBJECT-TYPE
     REFERENCE
         "PacketCable NCS Specification"
     DEFVAL { 600 }
-
     ::= { pktcSigEndPntConfigEntry 18 }
 
 pktcSigEndPntConfigTdinit     OBJECT-TYPE
@@ -2553,7 +2501,6 @@ pktcSigEndPntConfigTdmin     OBJECT-TYPE
 
 pktcSigEndPntConfigTdmax     OBJECT-TYPE
     SYNTAX      Unsigned32
-
     UNITS       "seconds"
     MAX-ACCESS  read-create
     STATUS      current
@@ -2602,7 +2549,6 @@ pktcSigEndPntConfigLongDurationKeepAlive     OBJECT-TYPE
     DESCRIPTION
         " Specifies a time out value, in minutes, for sending long
           duration call notification messages."
-
     REFERENCE
         "PacketCable NCS Specification"
     DEFVAL { 60 }
@@ -2651,7 +2597,6 @@ pktcSigEndPntConfigCallWaitingMaxRep     OBJECT-TYPE
 
 pktcSigEndPntConfigCallWaitingDelay     OBJECT-TYPE
     SYNTAX       Unsigned32 (1..100)
-
     UNITS        "seconds"
     MAX-ACCESS   read-create
     STATUS       current
@@ -2700,7 +2645,6 @@ pktcSigEndPntStatusError  OBJECT-TYPE
     SYNTAX INTEGER {
                operational (1),
                noSecurityAssociation (2),
-
                disconnected (3)
              }
     MAX-ACCESS   read-only
@@ -2748,7 +2692,6 @@ pktcSigEndPntConfigMinHookFlash    OBJECT-TYPE
              Object 'pktcSigEndPntConfigPulseDialMaxMakeTime'."
     DEFVAL { 300 }
     ::= { pktcSigEndPntConfigEntry 32 }
-
 pktcSigEndPntConfigMaxHookFlash    OBJECT-TYPE
     SYNTAX       Unsigned32 (20..1550)
     UNITS        "Milliseconds"
@@ -2797,7 +2740,6 @@ pktcSigEndPntConfigPulseDialMaxMakeTime    OBJECT-TYPE
     STATUS       current
     DESCRIPTION
         " This is the maximum make pulse width for the dial pulse.
-
           The value of pktcSigEndPntConfigPulseDialMaxMakeTime MUST
           be greater than pktcSigEndPntConfigPulseDialMinMakeTime.
           This object MUST only be provided via the configuration
@@ -2846,7 +2788,6 @@ pktcSigCompliances   OBJECT IDENTIFIER ::= { pktcSigConformance 1 }
 pktcSigGroups        OBJECT IDENTIFIER ::= { pktcSigConformance 2 }
 
 --
-
 -- compliance statements
 --
 
@@ -2895,7 +2836,6 @@ pktcSigDeviceGroup  OBJECT-GROUP
     pktcSigDevR1Cadence,
     pktcSigDevR2Cadence,
     pktcSigDevR3Cadence,
-
     pktcSigDevR4Cadence,
     pktcSigDevR5Cadence,
     pktcSigDevR6Cadence,
@@ -2944,7 +2884,6 @@ pktcSigEndpointGroup  OBJECT-GROUP
     pktcSigEndPntConfigLongDurationKeepAlive,
     pktcSigEndPntConfigThist,
     pktcSigEndPntConfigStatus,
-
     pktcSigEndPntConfigCallWaitingMaxRep,
     pktcSigEndPntConfigCallWaitingDelay,
     pktcSigEndPntStatusCallIpAddressType,
@@ -2993,7 +2932,6 @@ pktcInternationalGroup    OBJECT-GROUP
     pktcSigPulseSignalPulseInterval,
     pktcSigPulseSignalRepeatCount,
     pktcSigDevToneDbLevel,
-
     pktcSigDevToneFreqCounter,
     pktcSigDevToneWholeToneRepeatCount,
     pktcSigDevToneSteady,
@@ -3042,7 +2980,6 @@ pktcELinePackageGroup  OBJECT-GROUP
     pktcSigDevR3Cadence,
     pktcSigDevR4Cadence,
     pktcSigDevR5Cadence,
-
     pktcSigDevR6Cadence,
     pktcSigDevR7Cadence,
     pktcSigDevRgCadence,

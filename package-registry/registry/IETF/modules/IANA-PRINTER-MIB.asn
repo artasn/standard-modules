@@ -10,7 +10,6 @@ IMPORTS
 
 ianaPrinterMIB MODULE-IDENTITY
     LAST-UPDATED  "200406020000Z" -- June 2, 2004
-
     ORGANIZATION  "IANA"
     CONTACT-INFO  "Internet Assigned Numbers Authority
                   Postal: ICANN
@@ -59,7 +58,6 @@ PrtCoverStatusTC ::= TEXTUAL-CONVENTION
                   coverClosed(4),
                   interlockOpen(5),
                   interlockClosed(6)
-
                   }
 
 --
@@ -108,7 +106,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       -- Access Protocol (PAP)
                       --
                       -- prtChannelInformation entry:
-
                       --
                       -- Printer Name
                       --   Keyword:      Name
@@ -157,7 +154,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       --   Syntax:       Name
                       --   Multiplicity: Single
                       --   Description:  The tree's SAP name
-
                       --
                       -- NDS Printer object
                       --   Keyword:      NDSPrinter
@@ -206,7 +202,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       --   Multiplicity: Single
                       --   Description:  The bindery name of
                       --                 the PServer
-
                       --
                       -- NDS Tree
                       --   Keyword:      NDSTree
@@ -255,7 +250,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       -- [RFC3232].  This RFC should also be
                       -- referenced for other channel
                       -- enumerations utilizing TCP port
-
                       -- numbers 0 through 1024.
                   chCPAP(21),      -- TCP port 170
                       -- Digital Equipment Corp.
@@ -304,7 +298,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       -- Service Name
                       --   Keyword:      Service
                       --   Syntax:       Name
-
                       --   Status:       Conditionally
                       --                 Mandatory
                       --   Multiplicity: Single
@@ -353,7 +346,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       -- ADSP is part of the AppleTalk
                       -- suite of protocols.
                       -- It is a symmetric, connection-
-
                       -- oriented protocol that makes
                       -- possible the establishment
                       -- and maintenance of full-duplex
@@ -402,7 +394,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       -- and [RFC2616].
                   chNDPS(43),  -- Not in RFC 1759
                       -- Novell, Inc.
-
                       --
                       -- prtChannelInformation entry:
                       --
@@ -451,7 +442,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       --       'requesting-user-name'
                       --         authenticated user in 'requesting-
                       --         user-name'
-
                       --       'basic'
                       --         authenticated user via HTTP Basic
                       --         mechanism
@@ -500,7 +490,6 @@ PrtChannelTypeTC ::= TEXTUAL-CONVENTION
                       --       IPP/1.0 conforming Printer
                       --     '1.1'
                       --       IPP/1.1 conforming Printer
-
                       --   Conformance:  An IPP Printer should list
                       --     all IPP versions it supports (all listed
                       --     in each IPP Channel entry).  An IPP
@@ -549,7 +538,6 @@ PrtInterpreterLangFamilyTC ::= TEXTUAL-CONVENTION
                              -- the data stream between data intended
                              -- for a page description language.
                              -- Hewlett-Packard Co.
-
         langPS(6),           -- PostScript (tm) Language
                              -- Postscript - a trademark of Adobe
                              -- Systems Incorporated which may be
@@ -598,7 +586,6 @@ PrtInterpreterLangFamilyTC ::= TEXTUAL-CONVENTION
                              -- documents as a collection of data
                              -- objects (text, image, graphics, bar
                              -- codes), resources (fonts, overlays)
-
                              -- and page, form and finishing
                              -- instructions.
                              -- IBM Corporation.
@@ -647,7 +634,6 @@ PrtInterpreterLangFamilyTC ::= TEXTUAL-CONVENTION
                              -- simple-text:  character coded data,
                              -- including NUL, CR , LF, HT, and FF
                              -- control characters.  See ISO 10175
-
                              -- Document Printing Application (DPA)
                              -- [ISO10175].
         langNPAP(31),        -- Network Printer Alliance Protocol
@@ -696,7 +682,6 @@ PrtInterpreterLangFamilyTC ::= TEXTUAL-CONVENTION
                              -- IBM Japan
         langLIPS(39),        -- LBP Image Processing System
         langTIFF(40),        -- Tagged Image File Format (Aldus)
-
         langDiagnostic(41),
                              -- A hex dump of the input to the
                              -- interpreter
@@ -745,7 +730,6 @@ PrtInterpreterLangFamilyTC ::= TEXTUAL-CONVENTION
         langIDP(52),         -- Not in RFC 1759
                              -- Imaging Device Protocol
                              -- Apple Computer.
-
         langXJCL(53),        -- Not in RFC 1759
                              -- Xerox Job Control Language (JCL).
                              -- A Job Control language originally
@@ -794,7 +778,6 @@ PrtInterpreterLangFamilyTC ::= TEXTUAL-CONVENTION
                              -- MIME type 'image/jpeg'
         langCALS1(62),       -- Not in RFC 1759
                              -- US DOD CALS1 (see MIL-STD-1840)
-
                              -- MIME type 'application/cals-1840'
         langCALS2(63),       -- Not in RFC 1759
                              -- US DOD CALS2 (see MIL-STD-1840)
@@ -842,7 +825,6 @@ PrtOutputTypeTC ::= TEXTUAL-CONVENTION
                   mailBox(6),
                   continuousFanFold(7)
                   }
-
 --
 -- Marker Group TEXTUAL-CONVENTIONs
 --
@@ -891,7 +873,6 @@ PrtMarkerSuppliesTypeTC ::= TEXTUAL-CONVENTION
     SYNTAX    INTEGER {
                   other(1),
                   unknown(2),
-
                 -- Values for Printer MIB
                   toner(3),
                   wasteToner(4),
@@ -940,7 +921,6 @@ PrtMediaPathTypeTC ::= TEXTUAL-CONVENTION
     DESCRIPTION
         "The type of the media path for this media path."
     SYNTAX    INTEGER {
-
                   other(1),
                   unknown(2),
                   longEdgeBindingDuplex(3),
@@ -989,7 +969,6 @@ PrtConsoleDisableTC ::= TEXTUAL-CONVENTION
 
 PrtAlertTrainingLevelTC ::= TEXTUAL-CONVENTION
     -- This TC was extracted from prtAlertTrainingLevel in RFC 1759.
-
     STATUS    current
     DESCRIPTION
         "The level of training required to handle this alert, if
@@ -1038,7 +1017,6 @@ PrtAlertGroupTC ::= TEXTUAL-CONVENTION
     -- Values of 30 and greater are for use in MIBs that augment
     -- the Printer MIB, such as the Finisher MIB.
     -- This TC extracted from prtAlertGroup in RFC 1759.
-
     STATUS    current
     DESCRIPTION
         "The type of subunit within the printer model that this alert
@@ -1087,7 +1065,6 @@ PrtAlertCodeTC ::= TEXTUAL-CONVENTION
     STATUS    current
     DESCRIPTION
         "The code that describes the type of alert for this entry in
-
         the table.  Binary change event alerts describe states of the
         subunit while unary change event alerts describe a single
         event.  The same alert code can be used for a binary change
@@ -1136,7 +1113,6 @@ PrtAlertCodeTC ::= TEXTUAL-CONVENTION
                                 alert table.
 
         Optionally, the agent may generate a trap coincident with
-
         removing the binary change event and placing the unary change
         event alertRemovalOfBinaryChangeEntry(1801) in the alert
         table.  For such a trap, the prtAlertIndex sent with the above
@@ -1185,7 +1161,6 @@ PrtAlertCodeTC ::= TEXTUAL-CONVENTION
                   subunitRecoverableFailure(29),
                                                -- Not in RFC 1759
                   subunitUnrecoverableFailure(30),
-
                                                -- Not in RFC 1759
                   subunitRecoverableStorageError(31),
                                                -- Not in RFC 1759
@@ -1234,7 +1209,6 @@ PrtAlertCodeTC ::= TEXTUAL-CONVENTION
                       -- description of the medium required to
                       -- satisfy the request.
                   inputManualInputRequest(810), -- Not in RFC 1759
-
                       -- An interpreter has detected that manual
                       -- input is required in this subunit.  The
                       -- prtAlertDescription may be used to convey
@@ -1283,7 +1257,6 @@ PrtAlertCodeTC ::= TEXTUAL-CONVENTION
                   mediaPathMediaTrayAlmostFull(1302),
                   mediaPathMediaTrayFull(1303),
                   mediaPathCannotDuplexMediaSelected(1304),
-
                                         -- Not in RFC 1759
                 -- Interpreter Group
                   interpreterMemoryIncrease(1501),

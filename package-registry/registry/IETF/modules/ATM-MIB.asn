@@ -1,206 +1,107 @@
 ATM-MIB DEFINITIONS ::= BEGIN
 
 IMPORTS
-   MODULE-IDENTITY, OBJECT-TYPE, OBJECT-IDENTITY,
-   Counter32, Integer32, IpAddress
+   MODULE-IDENTITY, OBJECT-TYPE,
+   Counter32, Integer32, IpAddress, mib-2
        FROM SNMPv2-SMI
-   TEXTUAL-CONVENTION, DisplayString,
-   TimeStamp, RowStatus
+   DisplayString, RowStatus, TruthValue
        FROM SNMPv2-TC
    MODULE-COMPLIANCE, OBJECT-GROUP
        FROM SNMPv2-CONF
-   ifIndex, mib-2
-       FROM RFC1213-MIB;
+   InterfaceIndex, ifIndex
+       FROM IF-MIB
+   AtmAddr, AtmConnKind, AtmConnCastType,
+   AtmServiceCategory, AtmTrafficDescrParamIndex,
+   AtmVpIdentifier, AtmVcIdentifier,
+   AtmVorXAdminStatus, AtmVorXLastChange,
+   AtmVorXOperStatus, atmNoClpNoScr
+       FROM ATM-TC-MIB;
 
 
 atmMIB MODULE-IDENTITY
-     LAST-UPDATED "9406072245Z"
+     LAST-UPDATED "9810191200Z"
      ORGANIZATION "IETF AToM MIB Working Group"
      CONTACT-INFO
-      "          Masuma Ahmed
+       "          Kaj Tesink
          Postal:  Bellcore
                   331 Newman Springs Road
                   Red Bank, NJ 07701
-                  US
-         Tel:     +1 908 758 2515
-         Fax:     +1 908 758 4131
-         E-mail:  mxa@mail.bellcore.com
-
-                  Kaj Tesink
-         Postal:  Bellcore
-                  331 Newman Springs Road
-                  Red Bank, NJ 07701
-                  US
-         Tel:     +1 908 758 5254
-         Fax:     +1 908 758 4196
-         E-mail:  kaj@cc.bellcore.com"
+         Tel:     732-758-5254
+         Fax:     732-758-2269
+         E-mail:  kaj@bellcore.com"
      DESCRIPTION
       "This is the MIB Module for ATM and AAL5-related
        objects for managing ATM interfaces, ATM virtual
        links, ATM cross-connects, AAL5 entities, and
        and AAL5 connections."
+     REVISION      "9810191200Z"
+     DESCRIPTION
+      "The initial revision of this module was published
+       as RFC 1695. Key revisions include:
+       o  Textual Conventions and OBJECT IDENTITIES have
+          been moved to a separate MIB module.
+       o  Applicability of objects to PVCs, SVCs and Soft
+          PVCs has been clarified.
+       o  DEFVAL clauses have been added.
+       o  The relationship of ifIndex values with different
+          layers and sublayers related to ATM has been
+          clarified.
+       o  atmTrafficQosClass has been deprecated
+          and replaced with atmServiceCategory.
+       o  atmInterfaceCurrentMaxVpiBits and
+          atmInterfaceCurrentMaxVciBits have been added with
+          a description on their relationship with other
+          objects.
+       o  atmInterfaceAddressType and atmInterfaceAdminAddress
+          have been deprecated and replaced by
+          atmInterfaceSubscrAddress.
+       o  atmInterfaceTCAlarmState has been clarified.
+       o  atmTrafficDescrParamIndexNext has been introduced
+          in order to provide a manager a free
+          atmTrafficDescrParamIndex value.
+       o  The atmTrafficFrameDiscard capability has been added.
+       o  A connection topology type (atmVpl/VclCastType) and
+          a call control type (atmVpl/VclConnKind) have been
+          added.
+       o  aal2 has been added to atmVccAalType."
+     REVISION      "9406072245Z"
+     DESCRIPTION
+      "The RFC1695 version of this MIB module."
      ::= { mib-2 37 }
+
 
 atmMIBObjects  OBJECT IDENTIFIER ::= {atmMIB 1}
 
--- This ATM MIB Module consists of the following groups:
-
--- (1) ATM Interface configuration group
--- (2) ATM Interface DS3 PLCP group
--- (3) ATM Interface TC Sublayer group
--- (4) ATM Interface VPL configuration group
--- (5) ATM Interface VCL configuration group
--- (6) ATM VP Cross Connect group
--- (7) ATM VC Cross Connect group
--- (8) ATM Interface AAL5 VCC performance statistics
---     group
+-- {atmMIBObjects 1} has been moved to a separate
+-- specification [19].
 
 
-IfIndex ::= TEXTUAL-CONVENTION
-     STATUS     current
-     DESCRIPTION
-       "The value of this object identifies the interface
-        for which the entry contains management
-        information. The value of this object for a
-        particular interface has the same value as the
-        ifIndex object, defined in RFC 1213, for the same
-        interface."
-     SYNTAX     Integer32
+-- This ATM MIB Module consists of the following tables:
+-- (1) ATM Interface configuration table
+-- (2) ATM Interface DS3 PLCP table
+-- (3) ATM Interface TC Sublayer table
+-- (4) Atm Traffic Descriptor table
+-- (5) ATM Interface VPL configuration table
+-- (6) ATM Interface VCL configuration table
+-- (7) ATM VP Cross Connect table (for PVCs)
+-- (8) ATM VC Cross Connect table (for PVCs)
+-- (9) ATM Interface AAL5 VCC performance statistics
+--     table
 
+--    ATM Interface Configuration Parameters Table
 
-AtmTrafficDescrParamIndex ::= TEXTUAL-CONVENTION
-     STATUS     current
-     DESCRIPTION
-       "The value of this object identifies the row
-        in the atmTrafficDescrParamTable."
-     SYNTAX     Integer32
-
-atmTrafficDescriptorTypes  OBJECT IDENTIFIER ::=
-                                     {atmMIBObjects 1}
-
--- The following values are defined for use as
--- possible values of the ATM traffic descriptor type.
--- ATM Forum specified seven types of ATM traffic
--- descriptors.
-
-atmNoTrafficDescriptor  OBJECT-IDENTITY
-     STATUS     current
-     DESCRIPTION
-       "This identifies the no ATM traffic descriptor
-        type. Parameters 1, 2, 3, 4, and 5 are not used.
-        This traffic descriptor type can be used for
-        best effort traffic."
-     ::= { atmTrafficDescriptorTypes 1}
-
-atmNoClpNoScr  OBJECT-IDENTITY
-
-     STATUS     current
-     DESCRIPTION
-      "This traffic descriptor is for no CLP and
-       no Sustained Cell Rate.  The use of the
-       parameter vector for this type:
-       Parameter 1: CLP=0+1 peak cell rate in
-                    cells per second
-       Parameter 2: not used
-       Parameter 3: not used
-       Parameter 4: not used
-       Parameter 5: not used.
-       This traffic descriptor type can be used
-       for best effort traffic."
-   ::= { atmTrafficDescriptorTypes 2}
-
-atmClpNoTaggingNoScr OBJECT-IDENTITY
-     STATUS     current
-     DESCRIPTION
-      "This traffic descriptor is for no CLP without
-       tagging and no Sustained Cell Rate.  The use
-       of the parameter vector for this type:
-       Parameter 1: CLP=0+1 peak cell rate in
-                    cells per second
-       Parameter 2: CLP=0 peak cell rate in
-                    cells per second
-       Parameter 3: not used
-       Parameter 4: not used
-       Parameter 5: not used."
-     ::= { atmTrafficDescriptorTypes 3}
-
-atmClpTaggingNoScr OBJECT-IDENTITY
-    STATUS     current
-    DESCRIPTION
-      "This traffic descriptor is for CLP with
-       tagging and no Sustained Cell Rate.  The
-       use of the parameter vector for this type:
-       Parameter 1: CLP=0+1 peak cell rate in
-                    cells per second
-       Parameter 2: CLP=0 peak cell rate in
-                    cells per second with excess
-                    traffic tagged as CLP=1
-       Parameter 3: not used
-       Parameter 4: not used
-       Parameter 5: not used."
-    ::= { atmTrafficDescriptorTypes 4}
-
-atmNoClpScr OBJECT-IDENTITY
-     STATUS     current
-
-     DESCRIPTION
-      "This traffic descriptor is for no CLP
-       with Sustained Cell Rate.  The
-       use of the parameter vector for this type:
-       Parameter 1: CLP=0+1 peak cell rate in
-                    cells per second
-       Parameter 2: CLP=0+1 sustained cell rate in
-                    cells per second
-       Parameter 3: CLP=0+1 maximum burst size
-                    in cells
-       Parameter 4: not used
-       Parameter 5: not used."
-    ::= { atmTrafficDescriptorTypes 5}
-
-atmClpNoTaggingScr OBJECT-IDENTITY
-     STATUS     current
-     DESCRIPTION
-      "This traffic descriptor is for CLP
-       with Sustained Cell Rate and no tagging.
-       The use of the parameter vector for this type:
-       Parameter 1: CLP=0+1 peak cell rate in
-                    cells per second
-       Parameter 2: CLP=0 sustained cell rate in
-                    cells per second
-       Parameter 3: CLP=0 maximum burst size in cells
-       Parameter 4: not used
-       Parameter 5: not used."
-    ::= { atmTrafficDescriptorTypes 6}
-
-atmClpTaggingScr OBJECT-IDENTITY
-     STATUS     current
-     DESCRIPTION
-      "This traffic descriptor is for CLP
-       with tagging and Sustained Cell Rate.
-       The use of the parameter vector for this type:
-       Parameter 1: CLP=0+1 peak cell rate in
-                    cells per second
-       Parameter 2: CLP=0 sustained cell rate in
-                    cells per second with excess
-                    traffic tagged as CLP=1
-       Parameter 3: CLP=0 maximum burst size in cells
-       Parameter 4: not used
-       Parameter 5: not used."
-     ::= { atmTrafficDescriptorTypes 7}
-
-
---    ATM Interface Configuration Parameters Group
-
--- This group contains ATM specific
+-- This table contains ATM specific
 -- configuration information associated with
 -- an ATM interface beyond those
 -- supported using the ifTable.
 
 
-atmInterfaceConfTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF AtmInterfaceConfEntry
-     MAX-ACCESS   not-accessible
-     STATUS       current
+
+
+atmInterfaceConfTable  OBJECT-TYPE
+     SYNTAX         SEQUENCE OF AtmInterfaceConfEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This table contains ATM local interface
        configuration parameters, one entry per ATM
@@ -213,7 +114,8 @@ atmInterfaceConfEntry    OBJECT-TYPE
      STATUS         current
      DESCRIPTION
       "This list contains ATM interface configuration
-       parameters and state variables."
+       parameters and state variables and is indexed
+       by ifIndex values of ATM interfaces."
      INDEX { ifIndex }
      ::= { atmInterfaceConfTable  1}
 
@@ -224,60 +126,72 @@ AtmInterfaceConfEntry    ::= SEQUENCE  {
      atmInterfaceConfVccs            INTEGER,
      atmInterfaceMaxActiveVpiBits    INTEGER,
      atmInterfaceMaxActiveVciBits    INTEGER,
-     atmInterfaceIlmiVpi             INTEGER,
-     atmInterfaceIlmiVci             INTEGER,
+     atmInterfaceIlmiVpi             AtmVpIdentifier,
+     atmInterfaceIlmiVci             AtmVcIdentifier,
      atmInterfaceAddressType         INTEGER,
-     atmInterfaceAdminAddress        OCTET STRING,
+     atmInterfaceAdminAddress        AtmAddr,
      atmInterfaceMyNeighborIpAddress IpAddress,
-     atmInterfaceMyNeighborIfName    DisplayString
+     atmInterfaceMyNeighborIfName    DisplayString,
+     atmInterfaceCurrentMaxVpiBits   INTEGER,
+     atmInterfaceCurrentMaxVciBits   INTEGER,
+     atmInterfaceSubscrAddress       AtmAddr
           }
 
-atmInterfaceMaxVpcs    OBJECT-TYPE
-     SYNTAX       INTEGER  (0..4096)
-     MAX-ACCESS    read-write
-     STATUS         current
-     DESCRIPTION
-      "The maximum number of VPCs (PVCs and SVCs)
-       supported at this ATM interface.  At the ATM UNI,
 
-       the maximum number of VPCs (PVCs and SVCs)
-       ranges from 0 to 256 only."
-     ::= { atmInterfaceConfEntry 1}
-
-atmInterfaceMaxVccs    OBJECT-TYPE
-     SYNTAX       INTEGER  (0..65536)
+atmInterfaceMaxVpcs OBJECT-TYPE
+     SYNTAX         INTEGER  (0..4096)
      MAX-ACCESS     read-write
      STATUS         current
      DESCRIPTION
-      "The maximum number of VCCs (PVCs and SVCs)
+      "The maximum number of VPCs (PVPCs and SVPCs)
+       supported at this ATM interface. At the ATM UNI,
+       the maximum number of VPCs (PVPCs and SVPCs)
+       ranges from 0 to 256 only."
+     ::= { atmInterfaceConfEntry 1}
+
+atmInterfaceMaxVccs OBJECT-TYPE
+     SYNTAX         INTEGER  (0..65536)
+     MAX-ACCESS     read-write
+     STATUS         current
+     DESCRIPTION
+      "The maximum number of VCCs (PVCCs and SVCCs)
        supported at this ATM interface."
      ::= { atmInterfaceConfEntry 2}
 
-atmInterfaceConfVpcs    OBJECT-TYPE
-     SYNTAX       INTEGER  (0..4096)
+atmInterfaceConfVpcs  OBJECT-TYPE
+     SYNTAX         INTEGER  (0..4096)
      MAX-ACCESS     read-only
      STATUS         current
      DESCRIPTION
-      "The number of VPCs (PVCs and SVCs)
-       configured for use at this ATM interface.
+      "The number of VPCs (PVPC, Soft PVPC and SVPC)
+       currently in use at this ATM interface.  It includes
+       the number of PVPCs and Soft PVPCs that are configured
+       at the interface, plus the number of SVPCs
+       that are currently  established at the
+       interface.
+
        At the ATM UNI, the configured number of
-       VPCs (PVCs and SVCs) can range from
+       VPCs (PVPCs and SVPCs) can range from
        0 to 256 only."
      ::= { atmInterfaceConfEntry 3}
 
-atmInterfaceConfVccs    OBJECT-TYPE
-     SYNTAX       INTEGER  (0..65536)
-     MAX-ACCESS    read-only
-     STATUS        current
+atmInterfaceConfVccs  OBJECT-TYPE
+     SYNTAX         INTEGER  (0..65536)
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The number of VCCs (PVCs and SVCs)
-       configured for use at the ATM interface."
+      "The number of VCCs (PVCC, Soft PVCC and SVCC)
+       currently in use at this ATM interface.  It includes
+       the number of PVCCs and Soft PVCCs that are configured
+       at the interface, plus the number of SVCCs
+       that are currently  established at the
+       interface."
      ::= { atmInterfaceConfEntry 4}
 
-atmInterfaceMaxActiveVpiBits    OBJECT-TYPE
-     SYNTAX           INTEGER  (0..12)
-     MAX-ACCESS         read-write
-     STATUS             current
+atmInterfaceMaxActiveVpiBits  OBJECT-TYPE
+     SYNTAX         INTEGER (0..12)
+     MAX-ACCESS     read-write
+     STATUS         current
      DESCRIPTION
       "The  maximum number of active VPI bits
        configured for use at the ATM interface.
@@ -286,20 +200,19 @@ atmInterfaceMaxActiveVpiBits    OBJECT-TYPE
        0 to 8 only."
      ::= { atmInterfaceConfEntry 5}
 
-atmInterfaceMaxActiveVciBits    OBJECT-TYPE
-     SYNTAX             INTEGER  (0..16)
-
-     MAX-ACCESS         read-write
-     STATUS             current
+atmInterfaceMaxActiveVciBits  OBJECT-TYPE
+     SYNTAX         INTEGER (0..16)
+     MAX-ACCESS     read-write
+     STATUS         current
      DESCRIPTION
       "The maximum number of active VCI bits
        configured for use at this ATM interface."
      ::= { atmInterfaceConfEntry 6}
 
-atmInterfaceIlmiVpi         OBJECT-TYPE
-     SYNTAX          INTEGER (0..255)
-     MAX-ACCESS       read-write
-     STATUS           current
+atmInterfaceIlmiVpi OBJECT-TYPE
+     SYNTAX         AtmVpIdentifier
+     MAX-ACCESS     read-write
+     STATUS         current
      DESCRIPTION
       "The VPI value of the VCC supporting
        the ILMI at this ATM interface.  If the values of
@@ -309,10 +222,10 @@ atmInterfaceIlmiVpi         OBJECT-TYPE
      DEFVAL { 0 }
      ::= { atmInterfaceConfEntry 7}
 
-atmInterfaceIlmiVci         OBJECT-TYPE
-     SYNTAX          INTEGER (0..65535)
-     MAX-ACCESS       read-write
-     STATUS           current
+atmInterfaceIlmiVci OBJECT-TYPE
+     SYNTAX         AtmVcIdentifier
+     MAX-ACCESS     read-write
+     STATUS         current
      DESCRIPTION
       "The VCI value of the VCC supporting
        the ILMI at this ATM interface.  If the values of
@@ -322,40 +235,44 @@ atmInterfaceIlmiVci         OBJECT-TYPE
      DEFVAL { 16 }
      ::= { atmInterfaceConfEntry 8}
 
-atmInterfaceAddressType    OBJECT-TYPE
-     SYNTAX      INTEGER {
-                          private(1),
-                          nsapE164(2),
-                          nativeE164(3),
-                          other(4)
+atmInterfaceAddressType  OBJECT-TYPE
+     SYNTAX         INTEGER {
+                       private(1),
+                       nsapE164(2),
+                       nativeE164(3),
+                       other(4)
                          }
-     MAX-ACCESS    read-only
-     STATUS        current
+     MAX-ACCESS     read-only
+     STATUS         deprecated
      DESCRIPTION
       "The type of primary ATM address configured
        for use at this ATM interface."
      ::= { atmInterfaceConfEntry 9 }
 
-atmInterfaceAdminAddress    OBJECT-TYPE
+--  The atmInterfaceAdminAddress object has been replaced by
+--  atmInterfaceSubscrAddress.
 
-     SYNTAX      OCTET STRING (SIZE(0..255))
-     MAX-ACCESS    read-only
-     STATUS        current
+atmInterfaceAdminAddress OBJECT-TYPE
+     SYNTAX         AtmAddr
+     MAX-ACCESS     read-only
+     STATUS         deprecated
      DESCRIPTION
-      "An address assigned for administrative purposes,
+      "The primary address assigned for administrative purposes,
        for example, an address associated with the
-       service provider side of a public network UNI.
+       service provider side of a public network UNI
+       (thus, the value of this address corresponds
+       with the value of ifPhysAddress at the host side).
        If this interface has no assigned administrative
        address, or when the address used for
-       administrative  purposes is the same as that used
+       administrative purposes is the same as that used
        for ifPhysAddress, then this is an octet string of
        zero length."
      ::= { atmInterfaceConfEntry 10 }
 
 atmInterfaceMyNeighborIpAddress OBJECT-TYPE
-     SYNTAX       IpAddress
-     MAX-ACCESS   read-write
-     STATUS       current
+     SYNTAX         IpAddress
+     MAX-ACCESS     read-write
+     STATUS         current
      DESCRIPTION
       "The IP address of the neighbor system connected to
        the  far end of this interface, to which a Network
@@ -368,10 +285,10 @@ atmInterfaceMyNeighborIpAddress OBJECT-TYPE
        interaction with the neighbor system."
      ::= { atmInterfaceConfEntry 11 }
 
-atmInterfaceMyNeighborIfName    OBJECT-TYPE
-     SYNTAX       DisplayString
-     MAX-ACCESS   read-write
-     STATUS       current
+atmInterfaceMyNeighborIfName OBJECT-TYPE
+     SYNTAX         DisplayString
+     MAX-ACCESS     read-write
+     STATUS         current
      DESCRIPTION
       "The textual name of the interface on the neighbor
        system on the far end of this interface, and to
@@ -386,18 +303,66 @@ atmInterfaceMyNeighborIfName    OBJECT-TYPE
        may be obtained in different ways, e.g., by manual
        configuration, or through ILMI interaction with
        the neighbor system."
-
      ::= { atmInterfaceConfEntry 12 }
 
+atmInterfaceCurrentMaxVpiBits    OBJECT-TYPE
+     SYNTAX         INTEGER  (0..12)
+     MAX-ACCESS     read-only
+     STATUS         current
+     DESCRIPTION
+      "The maximum number of VPI Bits that may
+       currently be used at this ATM interface.
+       The value is the minimum of
+       atmInterfaceMaxActiveVpiBits, and the
+       atmInterfaceMaxActiveVpiBits of the interface's
+       UNI/NNI peer.
 
--- The ATM Interface DS3 PLCP Group
+       If the interface does not negotiate with
+       its peer to determine the number of VPI Bits
+       that can be used on the interface, then the
+       value of this object must equal
+       atmInterfaceMaxActiveVpiBits."
+     ::= { atmInterfaceConfEntry 13 }
 
--- This group contains the DS3 PLCP configuration and
+atmInterfaceCurrentMaxVciBits    OBJECT-TYPE
+     SYNTAX         INTEGER  (0..16)
+     MAX-ACCESS     read-only
+     STATUS         current
+     DESCRIPTION
+      "The maximum number of VCI Bits that may
+       currently be used at this ATM interface.
+       The value is the minimum of
+       atmInterfaceMaxActiveVciBits, and the
+       atmInterfaceMaxActiveVciBits of the interface's
+       UNI/NNI peer.
+
+       If the interface does not negotiate with
+       its peer to determine the number of VCI Bits
+       that can be used on the interface, then the
+       value of this object must equal
+       atmInterfaceMaxActiveVciBits."
+     ::= { atmInterfaceConfEntry 14 }
+
+atmInterfaceSubscrAddress OBJECT-TYPE
+     SYNTAX         AtmAddr
+     MAX-ACCESS     read-write
+     STATUS         current
+     DESCRIPTION
+      "The identifier assigned by a service provider
+       to the network side of a public network UNI.
+       If this interface has no assigned service provider
+       address, or for other interfaces this is an octet string
+       of zero length."
+     ::= { atmInterfaceConfEntry 15 }
+
+-- The ATM Interface DS3 PLCP Table
+
+-- This table contains the DS3 PLCP configuration and
 -- state parameters of those ATM interfaces
 -- which use DS3 PLCP for carrying ATM cells over DS3.
 
-atmInterfaceDs3PlcpTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF AtmInterfaceDs3PlcpEntry
+atmInterfaceDs3PlcpTable  OBJECT-TYPE
+     SYNTAX       SEQUENCE OF AtmInterfaceDs3PlcpEntry
      MAX-ACCESS   not-accessible
      STATUS       current
      DESCRIPTION
@@ -406,41 +371,41 @@ atmInterfaceDs3PlcpTable    OBJECT-TYPE
        ATM interface port."
      ::= { atmMIBObjects 3}
 
-atmInterfaceDs3PlcpEntry    OBJECT-TYPE
-     SYNTAX       AtmInterfaceDs3PlcpEntry
-     MAX-ACCESS   not-accessible
-     STATUS       current
+atmInterfaceDs3PlcpEntry OBJECT-TYPE
+     SYNTAX         AtmInterfaceDs3PlcpEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This list contains DS3 PLCP parameters and
-       state variables at the ATM interface."
-     INDEX    {ifIndex }
+       state variables at the ATM interface and is
+       indexed by the ifIndex value of the ATM interface."
+     INDEX    { ifIndex }
      ::= { atmInterfaceDs3PlcpTable 1}
 
 AtmInterfaceDs3PlcpEntry    ::= SEQUENCE  {
-     atmInterfaceDs3PlcpSEFSs         Counter32,
-     atmInterfaceDs3PlcpAlarmState    INTEGER,
-     atmInterfaceDs3PlcpUASs          Counter32
+     atmInterfaceDs3PlcpSEFSs       Counter32,
+     atmInterfaceDs3PlcpAlarmState  INTEGER,
+     atmInterfaceDs3PlcpUASs        Counter32
        }
 
 
-atmInterfaceDs3PlcpSEFSs    OBJECT-TYPE
-     SYNTAX       Counter32
-     MAX-ACCESS   read-only
-     STATUS       current
+atmInterfaceDs3PlcpSEFSs  OBJECT-TYPE
+     SYNTAX         Counter32
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "The number of DS3 PLCP Severely Errored Framing
-       Second (SEFS).  Each SEFS represents a
+       Seconds (SEFS). Each SEFS represents a
        one-second interval which contains
-       one or more SEF event."
+       one or more SEF events."
      ::= { atmInterfaceDs3PlcpEntry 1}
 
 atmInterfaceDs3PlcpAlarmState    OBJECT-TYPE
-
-     SYNTAX       INTEGER {
-                           noAlarm(1),
-                           receivedFarEndAlarm(2),
-                           incomingLOF(3)
-                                 }
+     SYNTAX         INTEGER {
+                       noAlarm(1),
+                       receivedFarEndAlarm(2),
+                       incomingLOF(3)
+                            }
      MAX-ACCESS     read-only
      STATUS         current
      DESCRIPTION
@@ -457,41 +422,42 @@ atmInterfaceDs3PlcpAlarmState    OBJECT-TYPE
        for more than 10 seconds."
      ::= { atmInterfaceDs3PlcpEntry 2}
 
-atmInterfaceDs3PlcpUASs    OBJECT-TYPE
-     SYNTAX       Counter32
-     MAX-ACCESS   read-only
-     STATUS       current
+atmInterfaceDs3PlcpUASs  OBJECT-TYPE
+     SYNTAX         Counter32
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "The counter associated with the number of
        Unavailable Seconds encountered by the PLCP."
      ::= { atmInterfaceDs3PlcpEntry 3}
 
 
--- The ATM Interface TC Sublayer Group
+-- The ATM Interface TC Sublayer Table
 
--- This group contains TC sublayer configuration and
+-- This table contains TC sublayer configuration and
 -- state parameters of those ATM interfaces
 -- which use TC sublayer for carrying ATM cells over
--- SONET or DS3.
+-- SONET/SDH or DS3.
 
 
-atmInterfaceTCTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF AtmInterfaceTCEntry
-     MAX-ACCESS   not-accessible
-     STATUS       current
+atmInterfaceTCTable  OBJECT-TYPE
+     SYNTAX         SEQUENCE OF AtmInterfaceTCEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This table contains ATM interface TC
        Sublayer parameters and state variables,
        one entry per ATM interface port."
      ::= { atmMIBObjects 4}
 
-atmInterfaceTCEntry    OBJECT-TYPE
-     SYNTAX          AtmInterfaceTCEntry
-     MAX-ACCESS      not-accessible
-     STATUS          current
+atmInterfaceTCEntry OBJECT-TYPE
+     SYNTAX         AtmInterfaceTCEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This list contains TC Sublayer parameters
-       and state variables at the ATM interface."
+       and state variables at the ATM interface and is
+       indexed by the ifIndex value of the ATM interface."
      INDEX  {ifIndex }
      ::= { atmInterfaceTCTable 1}
 
@@ -500,10 +466,10 @@ AtmInterfaceTCEntry    ::= SEQUENCE  {
      atmInterfaceTCAlarmState   INTEGER
        }
 
-atmInterfaceOCDEvents    OBJECT-TYPE
-     SYNTAX        Counter32
-     MAX-ACCESS    read-only
-     STATUS        current
+atmInterfaceOCDEvents  OBJECT-TYPE
+     SYNTAX         Counter32
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "The number of times the Out of Cell
        Delineation (OCD) events occur.  If seven
@@ -513,34 +479,34 @@ atmInterfaceOCDEvents    OBJECT-TYPE
        problem with the TC Sublayer."
      ::= { atmInterfaceTCEntry 1}
 
+
 atmInterfaceTCAlarmState    OBJECT-TYPE
-     SYNTAX        INTEGER {
-                            noAlarm(1),
-                            lcdFailure(2)
+     SYNTAX         INTEGER {
+                       noAlarm(1),
+                       lcdFailure(2)
                              }
-     MAX-ACCESS    read-only
-     STATUS        current
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "This variable indicates if there is an
        alarm present for the TC Sublayer.  The value
-       lcdFailure indicates that a Loss of
-       Cell Delineation (LCD) failure state has been
-       declared for the TC Sublayer.  Transition from
-       failure to the no alarm state occurs
-       when 6 consecutive ATM cells
-       are received with valid HEC, followed by
-       about 10 seconds of acceptable working signal."
+       lcdFailure(2) indicates that the TC Sublayer
+       is currently in the Loss of Cell Delineation
+       (LCD) defect maintenance state.  The value
+       noAlarm(1) indicates that the TC Sublayer
+       is currently not in the LCD defect
+       maintenance state."
       ::= { atmInterfaceTCEntry 2}
 
---  ATM Traffic Descriptor Parameter Group
+--  ATM Traffic Descriptor Parameter Table
 
--- This group contains a set of self-consistent
+-- This table contains a set of self-consistent
 -- ATM traffic parameters including the
--- ATM traffic QoS Class.
+-- ATM traffic service category.
 
 -- The ATM virtual link tables (i.e., VPL and VCL tables)
 -- will use this ATM Traffic Descriptor table
--- to assign traffic parameters and QoS Class
+-- to assign traffic parameters and service category
 -- to the receive and transmit directions of
 -- the ATM virtual links (i.e., VPLs and VCLs).
 -- The ATM VPL or VCL table will indicate a row
@@ -553,6 +519,10 @@ atmInterfaceTCAlarmState    OBJECT-TYPE
 -- exists, the manager must create a new row(s) in this
 -- table. If such a row is created, agent checks the
 -- sanity of that set of ATM traffic parameter values.
+
+-- The manager may use atmTrafficDescrParamIndexNext
+-- in order to obtain a free atmTrafficDescrParamIndex
+-- value.
 
 -- When creating a new row, the parameter values
 -- will be checked for self-consistency.
@@ -569,7 +539,7 @@ atmInterfaceTCAlarmState    OBJECT-TYPE
 
 
 atmTrafficDescrParamTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF AtmTrafficDescrParamEntry
+     SYNTAX       SEQUENCE OF AtmTrafficDescrParamEntry
      MAX-ACCESS   not-accessible
      STATUS       current
      DESCRIPTION
@@ -578,42 +548,47 @@ atmTrafficDescrParamTable    OBJECT-TYPE
      ::= { atmMIBObjects 5}
 
 atmTrafficDescrParamEntry    OBJECT-TYPE
-     SYNTAX           AtmTrafficDescrParamEntry
-     MAX-ACCESS       not-accessible
-
-     STATUS           current
+     SYNTAX         AtmTrafficDescrParamEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This list contains ATM traffic descriptor
        type and the associated parameters."
      INDEX  {atmTrafficDescrParamIndex}
-     ::= { atmTrafficDescrParamTable  1}
+     ::= { atmTrafficDescrParamTable 1}
 
-AtmTrafficDescrParamEntry    ::= SEQUENCE  {
-  atmTrafficDescrParamIndex   AtmTrafficDescrParamIndex,
-  atmTrafficDescrType         OBJECT IDENTIFIER,
-  atmTrafficDescrParam1       Integer32,
-  atmTrafficDescrParam2       Integer32,
-  atmTrafficDescrParam3       Integer32,
-  atmTrafficDescrParam4       Integer32,
-  atmTrafficDescrParam5       Integer32,
-  atmTrafficQoSClass          INTEGER,
-  atmTrafficDescrRowStatus    RowStatus
+AtmTrafficDescrParamEntry   ::= SEQUENCE  {
+  atmTrafficDescrParamIndex  AtmTrafficDescrParamIndex,
+  atmTrafficDescrType        OBJECT IDENTIFIER,
+  atmTrafficDescrParam1      Integer32,
+  atmTrafficDescrParam2      Integer32,
+  atmTrafficDescrParam3      Integer32,
+  atmTrafficDescrParam4      Integer32,
+  atmTrafficDescrParam5      Integer32,
+  atmTrafficQoSClass         INTEGER,
+  atmTrafficDescrRowStatus   RowStatus,
+  atmServiceCategory         AtmServiceCategory,
+  atmTrafficFrameDiscard     TruthValue
                }
 
-atmTrafficDescrParamIndex    OBJECT-TYPE
-     SYNTAX           AtmTrafficDescrParamIndex
-     MAX-ACCESS       not-accessible
-     STATUS        current
+atmTrafficDescrParamIndex OBJECT-TYPE
+     SYNTAX  AtmTrafficDescrParamIndex (1..2147483647)
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This object is used by the virtual link
        table (i.e., VPL or VCL table)
-       to identify the row of this table."
+       to identify the row of this table.
+       When creating a new row in the table
+       the value of this index may be obtained
+       by retrieving the value of
+       atmTrafficDescrParamIndexNext."
      ::= { atmTrafficDescrParamEntry  1}
 
-atmTrafficDescrType    OBJECT-TYPE
-     SYNTAX             OBJECT IDENTIFIER
-     MAX-ACCESS         read-create
-     STATUS             current
+atmTrafficDescrType OBJECT-TYPE
+     SYNTAX         OBJECT IDENTIFIER
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The value of this object identifies the type
        of ATM traffic descriptor.
@@ -627,13 +602,13 @@ atmTrafficDescrType    OBJECT-TYPE
            atmTrafficDescrParam3
            atmTrafficDescrParam4
            atmTrafficDescrParam5."
-      DEFVAL  { atmNoTrafficDescriptor }
+      DEFVAL  { atmNoClpNoScr }
       ::= { atmTrafficDescrParamEntry 2}
 
-atmTrafficDescrParam1    OBJECT-TYPE
-     SYNTAX             Integer32
-     MAX-ACCESS          read-create
-     STATUS              current
+atmTrafficDescrParam1 OBJECT-TYPE
+     SYNTAX         Integer32
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The first parameter of the ATM traffic descriptor
        used according to the value of
@@ -641,10 +616,10 @@ atmTrafficDescrParam1    OBJECT-TYPE
      DEFVAL  { 0 }
      ::= { atmTrafficDescrParamEntry 3}
 
-atmTrafficDescrParam2    OBJECT-TYPE
-     SYNTAX             Integer32
-     MAX-ACCESS          read-create
-     STATUS              current
+atmTrafficDescrParam2 OBJECT-TYPE
+     SYNTAX         Integer32
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The second parameter of the ATM traffic descriptor
        used according to the value of
@@ -652,10 +627,10 @@ atmTrafficDescrParam2    OBJECT-TYPE
      DEFVAL  { 0 }
      ::= { atmTrafficDescrParamEntry 4}
 
-atmTrafficDescrParam3    OBJECT-TYPE
-     SYNTAX             Integer32
-     MAX-ACCESS          read-create
-     STATUS              current
+atmTrafficDescrParam3 OBJECT-TYPE
+     SYNTAX         Integer32
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The third parameter of the ATM traffic descriptor
        used according to the value of
@@ -663,10 +638,10 @@ atmTrafficDescrParam3    OBJECT-TYPE
      DEFVAL  { 0 }
      ::= { atmTrafficDescrParamEntry 5}
 
-atmTrafficDescrParam4    OBJECT-TYPE
-     SYNTAX             Integer32
-     MAX-ACCESS          read-create
-     STATUS              current
+atmTrafficDescrParam4 OBJECT-TYPE
+     SYNTAX         Integer32
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The fourth parameter of the ATM traffic descriptor
        used according to the value of
@@ -674,11 +649,10 @@ atmTrafficDescrParam4    OBJECT-TYPE
      DEFVAL  { 0 }
      ::= { atmTrafficDescrParamEntry 6}
 
-atmTrafficDescrParam5    OBJECT-TYPE
-     SYNTAX             Integer32
-     MAX-ACCESS          read-create
-     STATUS              current
-
+atmTrafficDescrParam5 OBJECT-TYPE
+     SYNTAX         Integer32
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The fifth parameter of the ATM traffic descriptor
        used according to the value of
@@ -686,10 +660,10 @@ atmTrafficDescrParam5    OBJECT-TYPE
      DEFVAL  { 0 }
      ::= { atmTrafficDescrParamEntry 7}
 
-atmTrafficQoSClass   OBJECT-TYPE
+atmTrafficQoSClass  OBJECT-TYPE
      SYNTAX         INTEGER (0..255)
-     MAX-ACCESS      read-create
-     STATUS          current
+     MAX-ACCESS     read-create
+     STATUS         deprecated
      DESCRIPTION
       "The value of this object identifies the QoS Class.
        Four Service classes have been
@@ -707,11 +681,10 @@ atmTrafficQoSClass   OBJECT-TYPE
      DEFVAL  { 0 }
      ::= { atmTrafficDescrParamEntry 8}
 
-
-atmTrafficDescrRowStatus       OBJECT-TYPE
-     SYNTAX    RowStatus
-     MAX-ACCESS   read-create
-     STATUS          current
+atmTrafficDescrRowStatus  OBJECT-TYPE
+     SYNTAX         RowStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "This object is used to create
        a new row or modify or delete an
@@ -719,15 +692,38 @@ atmTrafficDescrRowStatus       OBJECT-TYPE
      DEFVAL  { active }
      ::= {atmTrafficDescrParamEntry 9}
 
+atmServiceCategory  OBJECT-TYPE
+     SYNTAX         AtmServiceCategory
+     MAX-ACCESS     read-create
+     STATUS         current
+     DESCRIPTION
+      "The ATM service category."
+     DEFVAL  { ubr }
+     ::= { atmTrafficDescrParamEntry 10}
 
---  ATM Interface Virtual Path Link (VPL) Group
 
--- This group contains configuration and state
+atmTrafficFrameDiscard    OBJECT-TYPE
+     SYNTAX       TruthValue
+     MAX-ACCESS   read-create
+     STATUS       current
+     DESCRIPTION
+      "If set to 'true', this object indicates that the network
+       is requested to treat data for this connection, in the
+       given direction, as frames (e.g. AAL5 CPCS_PDU's) rather
+       than as individual cells.  While the precise
+       implementation is network-specific, this treatment may
+       for example involve discarding entire frames during
+       congestion, rather than a few cells from many frames."
+     DEFVAL { true }
+     ::= { atmTrafficDescrParamEntry 11 }
+
+--  ATM Interface Virtual Path Link (VPL) Table
+
+-- This table contains configuration and state
 -- information of a bi-directional Virtual Path Link
 -- (VPL)
 
 -- This table can be used to create, delete or modify
-
 -- a VPL that is terminated in an ATM host or switch.
 -- This table can also be used to create, delete or
 -- modify a VPL which is cross-connected to another
@@ -754,22 +750,23 @@ atmTrafficDescrRowStatus       OBJECT-TYPE
 
 
 --  The ATM Interface VPL Table
-
-
-atmVplTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF AtmVplEntry
-     MAX-ACCESS   not-accessible
-     STATUS       current
+atmVplTable         OBJECT-TYPE
+     SYNTAX         SEQUENCE OF AtmVplEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "The Virtual Path Link (VPL) table.  A
        bi-directional VPL is modeled as one entry
-       in this table."
+       in this table. This table can be used for
+       PVCs, SVCs and Soft PVCs.
+       Entries are not present in this table for
+       the VPIs used by entries in the atmVclTable."
      ::= { atmMIBObjects 6}
 
-atmVplEntry    OBJECT-TYPE
-     SYNTAX           AtmVplEntry
-     MAX-ACCESS       not-accessible
-     STATUS           current
+atmVplEntry         OBJECT-TYPE
+     SYNTAX         AtmVplEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "An entry in the VPL table.  This entry is
        used to model a bi-directional VPL.
@@ -790,7 +787,7 @@ atmVplEntry    OBJECT-TYPE
      (2) The manager selects an existing row(s) in the
          atmTrafficDescrParamTable,
          thereby, selecting a set of self-consistent
-         ATM traffic parameters and the QoS Class
+         ATM traffic parameters and the service category
          for receive and transmit directions of the VPL.
 
     (2a) If no suitable row(s) in the
@@ -807,13 +804,17 @@ atmVplEntry    OBJECT-TYPE
          in the atmTrafficDescrParamTable.  The agent
          will check the availability of resources and
          may refuse the request.
+         If the transmit and receive service categories
+         are inconsistent, the agent should refuse the
+         request.
 
      (3) The manager activates the VPL by setting the
          the atmVplRowStatus to active(1).
          If this set is successful, the agent has
          reserved the resources to satisfy the requested
-         traffic parameter values and the QoS Class
+         traffic parameter values and the service category
          for that VPL.
+
      (4) If the VPL terminates a VPC in the ATM host
          or switch, the manager turns on the
          atmVplAdminStatus to up(1) to turn the VPL
@@ -844,145 +845,149 @@ atmVplEntry    OBJECT-TYPE
        associated resources."
      INDEX  {ifIndex, atmVplVpi }
      ::= { atmVplTable  1}
-
 AtmVplEntry    ::= SEQUENCE  {
-     atmVplVpi                       INTEGER,
-     atmVplAdminStatus               INTEGER,
-     atmVplOperStatus                INTEGER,
-     atmVplLastChange                TimeStamp,
+     atmVplVpi          AtmVpIdentifier,
+     atmVplAdminStatus  AtmVorXAdminStatus,
+     atmVplOperStatus   AtmVorXOperStatus,
+     atmVplLastChange   AtmVorXLastChange,
      atmVplReceiveTrafficDescrIndex
-                     AtmTrafficDescrParamIndex,
+                    AtmTrafficDescrParamIndex,
      atmVplTransmitTrafficDescrIndex
-                     AtmTrafficDescrParamIndex,
-     atmVplCrossConnectIdentifier    INTEGER,
-     atmVplRowStatus                 RowStatus
+                    AtmTrafficDescrParamIndex,
+     atmVplCrossConnectIdentifier INTEGER,
+     atmVplRowStatus    RowStatus,
+     atmVplCastType     AtmConnCastType,
+     atmVplConnKind     AtmConnKind
         }
 
 
-atmVplVpi    OBJECT-TYPE
-     SYNTAX    INTEGER  (1..4095)
+atmVplVpi           OBJECT-TYPE
+     SYNTAX         AtmVpIdentifier
      MAX-ACCESS     not-accessible
      STATUS         current
      DESCRIPTION
-      "The VPI value of the VPL.
-       Note that the VPI=0 is not used
-       for a VPL not associated with a VCL.
-       The maximum VPI value cannot
-       exceed the value allowable by the
-       atmInterfaceMaxVpiBits."
+      "The VPI value of the VPL."
      ::= { atmVplEntry 1}
 
 atmVplAdminStatus   OBJECT-TYPE
-     SYNTAX   INTEGER  {
-                        up(1),
-                        down(2)
-                            }
-     MAX-ACCESS   read-create
-     STATUS       current
+     SYNTAX         AtmVorXAdminStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
-      "This object is implemented only for a VPL which
-       terminates a VPC (i.e.,
-       one which is NOT cross-connected to other VPLs).
-       Its value specifies the desired administrative
-       state of the VPL.  The up and down states indicate
-       that the traffic flow is enabled and disabled
-       respectively for this VPL."
+      "This object is instanciated only for a VPL
+       which terminates a VPC (i.e., one which is
+       NOT cross-connected to other VPLs).
+       Its value specifies the desired
+       administrative state of the VPL."
      DEFVAL { down }
      ::= { atmVplEntry 2}
 
-
-atmVplOperStatus   OBJECT-TYPE
-     SYNTAX   INTEGER  {
-                        up(1),
-                        down(2),
-                        unknown(3)
-                            }
-     MAX-ACCESS   read-only
-     STATUS       current
+atmVplOperStatus    OBJECT-TYPE
+     SYNTAX         AtmVorXOperStatus
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "This object indicates the current operational
-       status of the VPL.  The up and down states
-       indicate that the VPL is currently
-       operational, or not operational, respectively.
-       The unknown state indicates that the status of
-       this VPL cannot be determined."
+      "The current operational status of the VPL."
      ::= { atmVplEntry 3}
 
-atmVplLastChange     OBJECT-TYPE
-     SYNTAX  TimeStamp
-     MAX-ACCESS  read-only
-     STATUS  current
+atmVplLastChange    OBJECT-TYPE
+     SYNTAX         AtmVorXLastChange
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of MIB II's sysUpTime object
-       at the time this VPL entered its current
-       operational state.  If the current state was
-       entered prior to the last re-initialization of the
-       agent, then this object contains a zero value."
+      "The value of sysUpTime at the time this
+       VPL entered its current operational state."
      ::= { atmVplEntry 4 }
 
-atmVplReceiveTrafficDescrIndex    OBJECT-TYPE
-     SYNTAX             AtmTrafficDescrParamIndex
-     MAX-ACCESS         read-create
-     STATUS             current
+atmVplReceiveTrafficDescrIndex  OBJECT-TYPE
+     SYNTAX         AtmTrafficDescrParamIndex
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The value of this object identifies the row
        in the atmTrafficDescrParamTable which
        applies to the receive direction of the VPL."
+     DEFVAL { 0 }
       ::= { atmVplEntry 5}
 
-atmVplTransmitTrafficDescrIndex    OBJECT-TYPE
-     SYNTAX             AtmTrafficDescrParamIndex
-     MAX-ACCESS         read-create
-     STATUS             current
+atmVplTransmitTrafficDescrIndex  OBJECT-TYPE
+     SYNTAX         AtmTrafficDescrParamIndex
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The value of this object identifies the row
        in the atmTrafficDescrParamTable which
        applies to the transmit direction of the VPL."
+     DEFVAL { 0 }
       ::= { atmVplEntry 6}
 
 atmVplCrossConnectIdentifier   OBJECT-TYPE
      SYNTAX         INTEGER (0..2147483647)
-     MAX-ACCESS      read-only
-     STATUS          current
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "This object is implemented only for a VPL
+      "This object is instantiated only for a VPL
        which is cross-connected to other VPLs
        that belong to the same VPC.  All such
        associated VPLs have the same value of this
        object, and all their cross-connections are
-       identified by entries in the
-       atmVpCrossConnectTable for which
-       atmVpCrossConnectIndex has the same value.
+       identified either by entries that are indexed
+       by the same value of atmVpCrossConnectIndex in
+       the atmVpCrossConnectTable of this MIB module or by
+       the same value of the cross-connect index in
+       the cross-connect table for SVCs and Soft PVCs
+       (defined in a separate MIB module).
+       At no time should entries in these respective
+       cross-connect tables exist simultaneously
+       with the same cross-connect index value.
        The value of this object is initialized by the
        agent after the associated entries in the
        atmVpCrossConnectTable have been created."
      ::= {atmVplEntry 7}
 
-atmVplRowStatus       OBJECT-TYPE
-     SYNTAX    RowStatus
-     MAX-ACCESS   read-create
-     STATUS          current
+atmVplRowStatus     OBJECT-TYPE
+     SYNTAX         RowStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "This object is used to create, delete
        or modify a row in this table.
        To create a new VCL, this object is
        initially set to 'createAndWait' or
-       'createAndGo'.  This object must not be
-
+       'createAndGo'.  This object should not be
        set to 'active' unless the following columnar
-       objects exist in this row:
+       objects have been set to their desired value
+       in this row:
        atmVplReceiveTrafficDescrIndex and
-       atmVplTransmitTrafficDescrIndex."
-     DEFVAL { active }
+       atmVplTransmitTrafficDescrIndex.
+       The DESCRIPTION of atmVplEntry provides
+       further guidance to row treatment in this table."
+     DEFVAL { createAndWait }
      ::= {atmVplEntry 8}
 
+atmVplCastType      OBJECT-TYPE
+     SYNTAX         AtmConnCastType
+     MAX-ACCESS     read-create
+     STATUS         current
+     DESCRIPTION
+      "The connection topology type."
+     DEFVAL { p2p }
+     ::= {atmVplEntry 9}
 
---  ATM Interface Virtual Channel Link (VCL) Group
+atmVplConnKind      OBJECT-TYPE
+     SYNTAX         AtmConnKind
+     MAX-ACCESS     read-create
+     STATUS         current
+     DESCRIPTION
+      "The use of call control."
+     DEFVAL { pvc }
+     ::= {atmVplEntry 10}
 
--- This group contains configuration and state
+--  ATM Interface Virtual Channel Link (VCL) Table
+
+-- This table contains configuration and state
 -- information of a bi-directional Virtual Channel
 -- Link (VCL) at an ATM interface.
-
 -- This table can be used to create, delete or modify
 -- a VCL that is terminated in an ATM host or switch.
 -- This table can also be
@@ -993,22 +998,23 @@ atmVplRowStatus       OBJECT-TYPE
 --  The ATM Interface VCL Table
 
 
-atmVclTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF AtmVclEntry
-     MAX-ACCESS   not-accessible
-     STATUS       current
+atmVclTable         OBJECT-TYPE
+     SYNTAX         SEQUENCE OF AtmVclEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "The Virtual Channel Link (VCL) table.  A
        bi-directional VCL is modeled as one entry
-       in this table."
+       in this table. This table can be used for
+       PVCs, SVCs and Soft PVCs."
      ::= { atmMIBObjects 7}
 
-atmVclEntry    OBJECT-TYPE
-     SYNTAX           AtmVclEntry
-     MAX-ACCESS       not-accessible
-     STATUS           current
+atmVclEntry         OBJECT-TYPE
+     SYNTAX         AtmVclEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "An entry in the VCL table.  This entry is
+      "An entry in the VCL table. This entry is
        used to model a bi-directional VCL.
        To create a VCL at an ATM interface,
        either of the following procedures are used:
@@ -1017,7 +1023,6 @@ atmVclEntry    OBJECT-TYPE
 
      (1) The management application creates
          a VCL entry in the atmVclTable
-
          by setting atmVclRowStatus to createAndWait(5).
          This may fail for the following reasons:
          - The selected VPI/VCI values are unavailable,
@@ -1028,9 +1033,8 @@ atmVclEntry    OBJECT-TYPE
      (2) The manager selects an existing row(s) in the
          atmTrafficDescrParamTable,
          thereby, selecting a set of self-consistent
-         ATM traffic parameters and the QoS Class
+         ATM traffic parameters and the service category
          for receive and transmit directions of the VCL.
-
     (2a) If no suitable row(s) in the
          atmTrafficDescrParamTable exists,
          the manager must create a new row(s)
@@ -1045,12 +1049,17 @@ atmVclEntry    OBJECT-TYPE
          in the atmTrafficDescrParamTable.  The agent
          will check the availability of resources and
          may refuse the request.
+         If the transmit and receive service categories
+         are inconsistent, the agent should refuse the
+         request.
 
      (3) The manager activates the VCL by setting the
-         the atmVclRowStatus to active(1).
+         the atmVclRowStatus to active(1) (for
+         requirements on this activation see the
+         description of atmVclRowStatus).
          If this set is successful, the agent has
          reserved the resources to satisfy the requested
-         traffic parameter values and the QoS Class
+         traffic parameter values and the service category
          for that VCL.
      (4) If the VCL terminates a VCC in the ATM host
          or switch, the manager turns on the
@@ -1074,7 +1083,6 @@ atmVclEntry    OBJECT-TYPE
       performs the setup on one operation but
       does not have the advantage of step-wise
       error checking.
-
       VCL Retirement
 
       A VCL is released by setting atmVclRowStatus to
@@ -1084,120 +1092,100 @@ atmVclEntry    OBJECT-TYPE
      ::= { atmVclTable  1}
 
 AtmVclEntry    ::= SEQUENCE  {
-     atmVclVpi                       INTEGER,
-     atmVclVci                       INTEGER,
-     atmVclAdminStatus               INTEGER,
-     atmVclOperStatus                INTEGER,
-     atmVclLastChange                TimeStamp,
+     atmVclVpi                     AtmVpIdentifier,
+     atmVclVci                     AtmVcIdentifier,
+     atmVclAdminStatus             AtmVorXAdminStatus,
+     atmVclOperStatus              AtmVorXOperStatus,
+     atmVclLastChange              AtmVorXLastChange,
      atmVclReceiveTrafficDescrIndex
-                     AtmTrafficDescrParamIndex,
+                           AtmTrafficDescrParamIndex,
      atmVclTransmitTrafficDescrIndex
-                     AtmTrafficDescrParamIndex,
-     atmVccAalType                   INTEGER,
-     atmVccAal5CpcsTransmitSduSize   INTEGER,
-     atmVccAal5CpcsReceiveSduSize    INTEGER,
-     atmVccAal5EncapsType            INTEGER,
-     atmVclCrossConnectIdentifier    INTEGER,
-     atmVclRowStatus                 RowStatus
+                           AtmTrafficDescrParamIndex,
+     atmVccAalType                 INTEGER,
+     atmVccAal5CpcsTransmitSduSize INTEGER,
+     atmVccAal5CpcsReceiveSduSize  INTEGER,
+     atmVccAal5EncapsType          INTEGER,
+     atmVclCrossConnectIdentifier  INTEGER,
+     atmVclRowStatus               RowStatus,
+     atmVclCastType                AtmConnCastType,
+     atmVclConnKind                AtmConnKind
             }
 
-atmVclVpi    OBJECT-TYPE
-     SYNTAX    INTEGER  (0..4095)
+atmVclVpi           OBJECT-TYPE
+     SYNTAX         AtmVpIdentifier
      MAX-ACCESS     not-accessible
      STATUS         current
      DESCRIPTION
-      "The VPI value of the VCL.
-       The maximum VPI value cannot
-       exceed the value allowable by the
-       atmInterfaceMaxVpiBits."
+      "The VPI value of the VCL."
      ::= { atmVclEntry 1}
 
-atmVclVci    OBJECT-TYPE
-     SYNTAX    INTEGER  (0..65535)
-
+atmVclVci           OBJECT-TYPE
+     SYNTAX         AtmVcIdentifier
      MAX-ACCESS     not-accessible
      STATUS         current
      DESCRIPTION
-      "The VCI value of the VCL.
-       The maximum VCI value cannot
-       exceed the value allowable by the
-       atmInterfaceMaxVciBits."
+      "The VCI value of the VCL."
      ::= { atmVclEntry 2}
 
 atmVclAdminStatus   OBJECT-TYPE
-     SYNTAX   INTEGER  {
-                        up(1),
-                        down(2)
-                            }
-     MAX-ACCESS   read-create
-     STATUS       current
+     SYNTAX         AtmVorXAdminStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
-      "This object is implemented only for a VCL which
-       terminates a VCC (i.e.,
-       one which is NOT cross-connected to other VCLs).
-       Its value specifies the desired administrative
-       state of the VCL.  The up and down states indicate
-       that the traffic flow is enabled and disabled
-       respectively for this VCL."
+      "This object is instanciated only for a VCL which
+       terminates a VCC (i.e., one which is NOT
+       cross-connected to other VCLs). Its value
+       specifies the desired administrative state of
+       the VCL."
+     DEFVAL { down }
      ::= { atmVclEntry 3}
 
-atmVclOperStatus   OBJECT-TYPE
-     SYNTAX   INTEGER  {
-                        up(1),
-                        down(2),
-                        unknown(3)
-                            }
-     MAX-ACCESS   read-only
-     STATUS       current
+atmVclOperStatus    OBJECT-TYPE
+     SYNTAX         AtmVorXOperStatus
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "This object indicates the current operational
-       status of the VCL.  The up and down states
-       indicate that the VCL is currently
-       operational, or not operational, respectively.
-       The unknown state indicates that the status of
-       this VCL cannot be determined."
+      "The current operational status of the VCL."
      ::= { atmVclEntry 4}
 
-atmVclLastChange     OBJECT-TYPE
-     SYNTAX  TimeStamp
-     MAX-ACCESS  read-only
-     STATUS  current
+atmVclLastChange    OBJECT-TYPE
+     SYNTAX         AtmVorXLastChange
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-
-      "The value of MIB II's sysUpTime object
-       at the time this VCL entered its current
-       operational state.  If the current state was
-       entered prior to the last re-initialization of the
-       agent, then this object contains a zero value."
+      "The value of sysUpTime at the time this VCL
+       entered its current operational state."
      ::= { atmVclEntry 5 }
 
-atmVclReceiveTrafficDescrIndex    OBJECT-TYPE
-     SYNTAX             AtmTrafficDescrParamIndex
-     MAX-ACCESS         read-create
-     STATUS             current
+atmVclReceiveTrafficDescrIndex  OBJECT-TYPE
+     SYNTAX         AtmTrafficDescrParamIndex
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The value of this object identifies the row
        in the ATM Traffic Descriptor Table which
        applies to the receive direction of this VCL."
+     DEFVAL { 0 }
       ::= { atmVclEntry 6}
 
-atmVclTransmitTrafficDescrIndex    OBJECT-TYPE
-     SYNTAX             AtmTrafficDescrParamIndex
-     MAX-ACCESS         read-create
-     STATUS             current
+atmVclTransmitTrafficDescrIndex  OBJECT-TYPE
+     SYNTAX         AtmTrafficDescrParamIndex
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The value of this object identifies the row
        of the ATM Traffic Descriptor Table which applies
        to the transmit direction of this VCL."
+     DEFVAL { 0 }
       ::= { atmVclEntry 7}
-
-atmVccAalType    OBJECT-TYPE
-     SYNTAX      INTEGER {
-                          aal1(1),
-                          aal34(2),
-                          aal5(3),
-                          other(4),
-                          unknown(5)
+atmVccAalType       OBJECT-TYPE
+     SYNTAX         INTEGER {
+                       aal1(1),
+                       aal34(2),
+                       aal5(3),
+                       other(4),
+                       unknown(5),
+                       aal2(6)
                          }
      MAX-ACCESS    read-create
      STATUS        current
@@ -1206,16 +1194,17 @@ atmVccAalType    OBJECT-TYPE
        local VCL end-point is also the VCC end-point,
        and AAL is in use.
        The type of AAL used on this VCC.
-       The AAL type includes AAL1, AAL3/4,
+       The AAL type includes AAL1, AAL2, AAL3/4,
        and AAL5. The other(4) may be user-defined
        AAL type.  The unknown type indicates that
        the AAL type cannot be determined."
+     DEFVAL { aal5 }
      ::= { atmVclEntry 8 }
 
 atmVccAal5CpcsTransmitSduSize OBJECT-TYPE
-     SYNTAX      INTEGER (1..65535)
-     MAX-ACCESS   read-create
-     STATUS       current
+     SYNTAX         INTEGER (1..65535)
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "An instance of this object only exists when the
        local VCL end-point is also the VCC end-point,
@@ -1226,9 +1215,9 @@ atmVccAal5CpcsTransmitSduSize OBJECT-TYPE
            ::= { atmVclEntry 9 }
 
 atmVccAal5CpcsReceiveSduSize OBJECT-TYPE
-     SYNTAX      INTEGER (1..65535)
-     MAX-ACCESS   read-create
-     STATUS       current
+     SYNTAX         INTEGER (1..65535)
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "An instance of this object only exists when the
        local VCL end-point is also the VCC end-point,
@@ -1237,9 +1226,8 @@ atmVccAal5CpcsReceiveSduSize OBJECT-TYPE
        supported on the receive direction of this VCC."
      DEFVAL { 9188 }
            ::= { atmVclEntry 10 }
-
 atmVccAal5EncapsType  OBJECT-TYPE
-     SYNTAX   INTEGER {
+     SYNTAX         INTEGER {
                     vcMultiplexRoutedProtocol(1),
                     vcMultiplexBridgedProtocol8023(2),
                     vcMultiplexBridgedProtocol8025(3),
@@ -1251,8 +1239,8 @@ atmVccAal5EncapsType  OBJECT-TYPE
                     other(9),
                     unknown(10)
                        }
-     MAX-ACCESS   read-create
-     STATUS        current
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "An instance of this object only exists when the
        local VCL end-point is also the VCC end-point,
@@ -1260,7 +1248,6 @@ atmVccAal5EncapsType  OBJECT-TYPE
        The type of data encapsulation used over
        the AAL5 SSCS layer. The definitions reference
        RFC 1483 Multiprotocol Encapsulation
-
        over ATM AAL5 and to the ATM Forum
        LAN Emulation specification."
      DEFVAL { llcEncapsulation }
@@ -1268,33 +1255,41 @@ atmVccAal5EncapsType  OBJECT-TYPE
 
 atmVclCrossConnectIdentifier   OBJECT-TYPE
      SYNTAX         INTEGER (0..2147483647)
-     MAX-ACCESS      read-only
-     STATUS          current
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "This object is implemented only for a VCL
+      "This object is instantiated only for a VCL
        which is cross-connected to other VCLs
        that belong to the same VCC.  All such
        associated VCLs have the same value of this
        object, and all their cross-connections are
-       identified by entries in the
-       atmVcCrossConnectTable for which
-       atmVcCrossConnectIndex has the same value.
+       identified either by entries that are indexed
+       by the same value of atmVcCrossConnectIndex in
+       the atmVcCrossConnectTable of this MIB module or by
+       the same value of the cross-connect index in
+       the cross-connect table for SVCs and Soft PVCs
+       (defined in a separate MIB module).
+
+       At no time should entries in these respective
+       cross-connect tables exist simultaneously
+       with the same cross-connect index value.
        The value of this object is initialized by the
        agent after the associated entries in the
        atmVcCrossConnectTable have been created."
      ::= {atmVclEntry 12}
 
-atmVclRowStatus          OBJECT-TYPE
-     SYNTAX       RowStatus
-     MAX-ACCESS   read-create
-     STATUS       current
+atmVclRowStatus     OBJECT-TYPE
+     SYNTAX         RowStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "This object is used to create, delete or
        modify a row in this table.  To create
        a new VCL, this object is initially set
        to 'createAndWait' or 'createAndGo'.
-       This object must not be set to 'active'
-       unless the following columnar objects exist
+       This object should not be
+       set to 'active' unless the following columnar
+       objects have been set to their desired value
        in this row:
        atmVclReceiveTrafficDescrIndex,
        atmVclTransmitTrafficDescrIndex.
@@ -1304,16 +1299,39 @@ atmVclRowStatus          OBJECT-TYPE
        In addition, for AAL5 connections only:
        atmVccAal5CpcsTransmitSduSize,
        atmVccAal5CpcsReceiveSduSize, and
-       atmVccAal5EncapsType."
-     DEFVAL { active }
+       atmVccAal5EncapsType. (The existence
+       of these objects imply the AAL connection type.).
+       The DESCRIPTION of atmVclEntry provides
+       further guidance to row treatment in this table."
+     DEFVAL { createAndWait }
            ::= {atmVclEntry 13}
 
---     ATM Virtual Path (VP) Cross Connect Group
+atmVclCastType      OBJECT-TYPE
+     SYNTAX         AtmConnCastType
+     MAX-ACCESS     read-create
+     STATUS         current
+     DESCRIPTION
+      "The connection topology type."
+     DEFVAL { p2p }
+           ::= {atmVclEntry 14}
 
--- This group contains configuration and state
--- information of all point-to-point,
+
+atmVclConnKind      OBJECT-TYPE
+     SYNTAX         AtmConnKind
+     MAX-ACCESS     read-create
+     STATUS         current
+     DESCRIPTION
+      "The use of call control."
+     DEFVAL { pvc }
+     ::= {atmVclEntry 15}
+
+
+--     ATM Virtual Path (VP) Cross Connect Table
+
+-- This table contains configuration and state
+-- information of point-to-point,
 -- point-to-multipoint, or multipoint-to-multipoint
--- VP cross-connects.
+-- VP cross-connects for PVCs.
 
 -- This table has read-create access and can be used
 -- to cross-connect the VPLs together in an ATM switch
@@ -1321,7 +1339,7 @@ atmVclRowStatus          OBJECT-TYPE
 -- is used to associate the related
 -- VPLs that are cross-connected together.
 
--- The ATM VP Cross Connect Group
+-- The ATM VP Cross Connect Table
 -- models each bi-directional VPC
 -- cross-connect as a set of entries in
 -- the atmVpCrossConnectTable. A
@@ -1357,10 +1375,13 @@ atmVclRowStatus          OBJECT-TYPE
 -- atmVpCrossConnectH2LOperStatus applies to the
 -- high->low  direction, as illustrated above.
 
-atmVpCrossConnectIndexNext    OBJECT-TYPE
-     SYNTAX  INTEGER (0..2147483647)
-     MAX-ACCESS  read-only
-     STATUS  current
+
+
+
+atmVpCrossConnectIndexNext  OBJECT-TYPE
+     SYNTAX         INTEGER (0..2147483647)
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "This object contains an appropriate value to
        be used for atmVpCrossConnectIndex when creating
@@ -1371,7 +1392,10 @@ atmVpCrossConnectIndexNext    OBJECT-TYPE
        management protocol retrieval operation to obtain
        the current value of this object.  After each
        retrieval, the agent should modify the value to
-       the next unassigned index."
+       the next unassigned index.
+       After a manager retrieves a value the agent will
+       determine through its local policy when this index
+       value will be made available for reuse."
      ::= { atmMIBObjects 8 }
 
 
@@ -1379,21 +1403,22 @@ atmVpCrossConnectIndexNext    OBJECT-TYPE
 
 
 atmVpCrossConnectTable OBJECT-TYPE
-     SYNTAX  SEQUENCE OF AtmVpCrossConnectEntry
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         SEQUENCE OF AtmVpCrossConnectEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The ATM VP Cross Connect table.  A bi-
-       directional VP cross-connect which
-       cross-connects two VPLs is modeled
-       as one entry in this table."
+      "The ATM VP Cross Connect table for PVCs.
+       An entry in this table models two
+       cross-connected VPLs.
+       Each VPL must have its atmConnKind set
+       to pvc(1)."
      ::= { atmMIBObjects 9 }
 
 
 atmVpCrossConnectEntry OBJECT-TYPE
-     SYNTAX  AtmVpCrossConnectEntry
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         AtmVpCrossConnectEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "An entry in the ATM VP Cross Connect table.
        This entry is used to model a bi-directional
@@ -1427,10 +1452,13 @@ atmVpCrossConnectEntry OBJECT-TYPE
           createAndWait(5).  The agent checks the
           requested topology and the mutual sanity of
           the ATM traffic parameters and
-          QoS Classes, i.e., the row creation fails if:
+          service categories, i.e., the row creation
+          fails if:
+          - the requested topology is incompatible with
+            associated values of atmVplCastType,
           - the requested topology is not supported
             by the agent,
-          - the traffic/QoS parameter values
+          - the traffic/service category parameter values
             associated with the requested row are
             incompatible with those of already existing
             rows for this VP cross-connect.
@@ -1454,8 +1482,7 @@ atmVpCrossConnectEntry OBJECT-TYPE
           atmVpCrossConnectRowStatus to active(1).  If
           this set is successful, the agent has reserved
           the resources specified by the ATM traffic
-
-          parameter and QoS Class values
+          parameter and Service category values
           for each direction of the VP cross-connect
           in an ATM switch or network.
 
@@ -1510,7 +1537,7 @@ atmVpCrossConnectEntry OBJECT-TYPE
        adding and/or deleting leafs to/from
        the VP topology as per the VP cross-connect
        establishment/retirement procedures.
-       Reconfiguration of traffic/QoS parameter
+       Reconfiguration of traffic/service category parameter
        values requires release of the VP cross-connect
        before those parameter values may by changed
        for individual VPLs."
@@ -1523,171 +1550,126 @@ atmVpCrossConnectEntry OBJECT-TYPE
 
 AtmVpCrossConnectEntry ::= SEQUENCE {
      atmVpCrossConnectIndex          INTEGER,
-     atmVpCrossConnectLowIfIndex     IfIndex,
-     atmVpCrossConnectLowVpi         INTEGER,
-     atmVpCrossConnectHighIfIndex    IfIndex,
-     atmVpCrossConnectHighVpi        INTEGER,
-     atmVpCrossConnectAdminStatus    INTEGER,
-     atmVpCrossConnectL2HOperStatus  INTEGER,
-     atmVpCrossConnectH2LOperStatus  INTEGER,
-     atmVpCrossConnectL2HLastChange  TimeStamp,
-     atmVpCrossConnectH2LLastChange  TimeStamp,
+     atmVpCrossConnectLowIfIndex     InterfaceIndex,
+     atmVpCrossConnectLowVpi         AtmVpIdentifier,
+     atmVpCrossConnectHighIfIndex    InterfaceIndex,
+     atmVpCrossConnectHighVpi        AtmVpIdentifier,
+     atmVpCrossConnectAdminStatus    AtmVorXAdminStatus,
+     atmVpCrossConnectL2HOperStatus  AtmVorXOperStatus,
+     atmVpCrossConnectH2LOperStatus  AtmVorXOperStatus,
+     atmVpCrossConnectL2HLastChange  AtmVorXLastChange,
+     atmVpCrossConnectH2LLastChange  AtmVorXLastChange,
      atmVpCrossConnectRowStatus      RowStatus
              }
-
 atmVpCrossConnectIndex OBJECT-TYPE
-     SYNTAX  INTEGER (1..2147483647)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         INTEGER (1..2147483647)
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "A unique value to identify this VP cross-connect."
+      "A unique value to identify this VP cross-connect.
+       For each VPL associated with this cross-connect,
+       the agent reports this cross-connect index value
+       in the atmVplCrossConnectIdentifier attribute of
+       the corresponding atmVplTable entries."
      ::= { atmVpCrossConnectEntry 1 }
 
 atmVpCrossConnectLowIfIndex OBJECT-TYPE
-     SYNTAX  IfIndex
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         InterfaceIndex
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to MIB II's
-       ifIndex value of the ATM interface port for this
-       VP cross-connect.  The term low implies
-
+      "The ifIndex value of the ATM interface for
+       this VP cross-connect. The term low implies
        that this ATM interface has the numerically lower
        ifIndex value than the other ATM interface
        identified in the same atmVpCrossConnectEntry."
      ::= { atmVpCrossConnectEntry 2 }
 
 atmVpCrossConnectLowVpi OBJECT-TYPE
-     SYNTAX  INTEGER  (1..4095)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         AtmVpIdentifier
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to the VPI
-       value at the ATM interface
+      "The VPI value at the ATM interface
        associated with the VP cross-connect that is
-       identified by atmVpCrossConnectLowIfIndex.
-       The VPI value cannot exceed the number
-       supported by the atmInterfaceMaxVpiBits
-       at the low ATM interface port."
+       identified by atmVpCrossConnectLowIfIndex."
      ::= { atmVpCrossConnectEntry 3 }
 
 atmVpCrossConnectHighIfIndex OBJECT-TYPE
-     SYNTAX  IfIndex
-     MAX-ACCESS  not-accessible
+     SYNTAX         InterfaceIndex
+     MAX-ACCESS     not-accessible
      STATUS  current
      DESCRIPTION
-      "The value of this object is equal to MIB II's
-       ifIndex value of the ATM interface port for
-       this VP cross-connect.  The term high
-       implies that this ATM interface has the
-       numerically higher ifIndex value than the
-       other ATM interface identified in the same
-       atmVpCrossConnectEntry."
+      "The ifIndex value of the ATM interface for
+       this VP cross-connect. The term high implies that
+       this ATM interface has the numerically higher
+       ifIndex value than the  other ATM interface
+       identified in the same atmVpCrossConnectEntry."
      ::= { atmVpCrossConnectEntry 4 }
 
 atmVpCrossConnectHighVpi OBJECT-TYPE
-     SYNTAX  INTEGER   (1..4095)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         AtmVpIdentifier
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to the VPI
-       value at the ATM interface associated with
-       the VP cross-connect that is identified
-       by atmVpCrossConnectHighIfIndex.
-       The VPI value cannot exceed the number
-       supported by the atmInterfaceMaxVpiBits
-       at the high ATM interface port."
+      "The VPI value at the ATM interface
+       associated with the VP cross-connect that is
+       identified by atmVpCrossConnectHighIfIndex."
      ::= { atmVpCrossConnectEntry 5 }
 
 atmVpCrossConnectAdminStatus OBJECT-TYPE
-
-     SYNTAX  INTEGER {
-                     up(1),
-                     down(2)
-             }
-     MAX-ACCESS  read-create
-     STATUS  current
+     SYNTAX         AtmVorXAdminStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
-      "The value of this object identifies the desired
-       administrative status of this bi-directional
-       VP cross-connect.  The up and down states
-       indicate that the traffic flow is enabled
-       and disabled respectively on this VP
-       cross-connect."
+      "The desired administrative status of this
+       bi-directional VP cross-connect."
      DEFVAL { down }
      ::= { atmVpCrossConnectEntry 6 }
 
 atmVpCrossConnectL2HOperStatus OBJECT-TYPE
-     SYNTAX  INTEGER {
-               up(1),
-               down(2),
-               unknown(3)
-                 }
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXOperStatus
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of this object identifies the current
-       operational status of the VP cross-connect
+      "The operational status of the VP cross-connect
        in one direction; (i.e., from the low to
-       high direction).  The up and down states indicate
-       that this ATM VP cross-connect from low
-       to high direction is operational or not
-       operational respectively.
-       The unknown state indicates that
-       the state of it cannot be determined."
+       high direction)."
      ::= { atmVpCrossConnectEntry 7 }
 
 atmVpCrossConnectH2LOperStatus OBJECT-TYPE
-     SYNTAX  INTEGER {
-               up(1),
-               down(2),
-               unknown(3)
-                  }
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXOperStatus
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of this object identifies the current
-       operational status of the VP cross-connect
+      "The operational status of the VP cross-connect
        in one direction; (i.e., from the high to
-
-       low direction).  The up and down states indicate
-       that this ATM VP cross-connect from high
-       to low direction is operational or not
-       operational respectively.  The
-       unknown state indicates that the state
-       of it cannot be determined."
+       low direction)."
      ::= { atmVpCrossConnectEntry 8 }
 
 atmVpCrossConnectL2HLastChange OBJECT-TYPE
-     SYNTAX  TimeStamp
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXLastChange
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of MIB II's sysUpTime object
-       at the time this VP cross-connect entered
-       its current operational state in the low to
-       high direction.  If the current state was
-       entered prior to the last re-initialization of the
-       agent, then this object contains a zero value."
+      "The value of sysUpTime at the time this
+       VP cross-connect entered its current operational
+       state in the low to high direction."
      ::= { atmVpCrossConnectEntry 9 }
-
 atmVpCrossConnectH2LLastChange OBJECT-TYPE
-     SYNTAX  TimeStamp
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXLastChange
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of MIB II's sysUpTime object at the
-       time this VP cross-connect entered its current
-       operational state in the high to low direction.
-       If the current state was entered prior to the
-       last re-initialization of the agent,
-       then this object contains a zero value."
+       "The value of sysUpTime at the time this
+       VP cross-connect entered its current operational
+       in the high to low direction."
      ::= { atmVpCrossConnectEntry 10 }
 
 atmVpCrossConnectRowStatus OBJECT-TYPE
-     SYNTAX  RowStatus
-     MAX-ACCESS  read-create
-     STATUS  current
+     SYNTAX         RowStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The status of this entry in the
        atmVpCrossConnectTable.  This object is used to
@@ -1696,25 +1678,19 @@ atmVpCrossConnectRowStatus OBJECT-TYPE
        or to change or delete an existing cross-connect.
        This object must be initially set
        to `createAndWait' or 'createAndGo'.
-       This object cannot be set to `active'
-       unless the following columnar object exists
-
-       in this row: atmVpCrossConnectAdminStatus.
        To turn on a VP cross-connect,
        the atmVpCrossConnectAdminStatus
        is set to `up'."
-     DEFVAL { active }
+     DEFVAL { createAndWait }
      ::= { atmVpCrossConnectEntry 11 }
 
 
---     ATM Virtual Channel (VC) Cross Connect Group
+--     ATM Virtual Channel (VC) Cross Connect Table
 
--- This group contains configuration and state
--- information of a bi-directional VC cross-connect.
-
--- This group is used to model a bi-directional
--- point-to-point, point-to-multipoint or
--- multipoint-to-multipoint VC cross-connects.
+-- This table contains configuration and state
+-- information of point-to-point,
+-- point-to-multipoint or multipoint-to-multipoint
+-- VC cross-connects for PVCs.
 
 -- This table has read-create access and is used
 -- to cross-connect the VCLs together in an ATM switch
@@ -1723,54 +1699,57 @@ atmVpCrossConnectRowStatus OBJECT-TYPE
 -- the related VCLs that are cross-connected together.
 
 
--- The step-wise procedures described for setting
--- up a VP cross-connect are also used for setting up
+
+-- The model using step-wise procedures described for setting
+-- up a VP cross-connect is also used for setting up
 -- a VC cross-connect.
-
-
-atmVcCrossConnectIndexNext    OBJECT-TYPE
-     SYNTAX  INTEGER (0..2147483647)
-     MAX-ACCESS  read-only
-     STATUS  current
+atmVcCrossConnectIndexNext  OBJECT-TYPE
+     SYNTAX         INTEGER (0..2147483647)
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "This object contains an appropriate value to
        be used for atmVcCrossConnectIndex when creating
        entries in the atmVcCrossConnectTable.  The value
        0 indicates that no unassigned entries are
-       available. To obtain the atmVpCrossConnectIndex
+       available. To obtain the atmVcCrossConnectIndex
        value for a new entry, the manager issues a
        management protocol retrieval operation to obtain
        the current value of this object.  After each
        retrieval, the agent should modify the value to
-       the next unassigned index."
+       the next unassigned index.
+       After a manager retrieves a value the agent will
+       determine through its local policy when this index
+       value will be made available for reuse."
      ::= { atmMIBObjects 10 }
 
 
 --  The ATM VC Cross Connect Table
 
+
 atmVcCrossConnectTable OBJECT-TYPE
-     SYNTAX  SEQUENCE OF AtmVcCrossConnectEntry
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         SEQUENCE OF AtmVcCrossConnectEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The ATM VC Cross Connect table.  A bi-
-       directional VC cross-connect which
-       cross-connects two end points (i.e., VCLs)
-       is modeled as one entry in this table."
+      "The ATM VC Cross Connect table for PVCs.
+       An entry in this table models two
+       cross-connected VCLs.
+       Each VCL must have its atmConnKind set
+       to pvc(1)."
      ::= { atmMIBObjects 11 }
 
 
 atmVcCrossConnectEntry OBJECT-TYPE
-     SYNTAX  AtmVcCrossConnectEntry
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX       AtmVcCrossConnectEntry
+     MAX-ACCESS   not-accessible
+     STATUS       current
      DESCRIPTION
       "An entry in the ATM VC Cross Connect table.
        This entry is used to model a bi-directional ATM
        VC cross-connect cross-connecting two end points.
 
        Step-wise Procedures to set up a VC Cross-connect
-
        Once the entries in the atmVclTable are created,
        the following procedures are used
        to cross-connect the VCLs together to
@@ -1796,12 +1775,14 @@ atmVcCrossConnectEntry OBJECT-TYPE
           setting atmVcCrossConnectRowStatus to
           createAndWait(5).  The agent checks the
           requested topology and the mutual sanity of
-
           the ATM traffic parameters and
-          QoS Classes, i.e., the row creation fails if:
+          service categories, i.e., the row creation
+          fails if:
+          - the requested topology is incompatible with
+            associated values of atmVclCastType,
           - the requested topology is not supported
             by the agent,
-          - the traffic/QoS parameter values
+          - the traffic/service category parameter values
             associated with the requested row are
             incompatible with those of already existing
             rows for this VC cross-connect.
@@ -1825,7 +1806,7 @@ atmVcCrossConnectEntry OBJECT-TYPE
           atmVcCrossConnectRowStatus to active(1).  If
           this set is successful, the agent has reserved
           the resources specified by the ATM traffic
-          parameter and QoS Class values
+          parameter and Service category values
           for each direction of the VC cross-connect
           in an ATM switch or network.
 
@@ -1845,7 +1826,6 @@ atmVcCrossConnectEntry OBJECT-TYPE
        In contrast to the negotiated VC cross-connect
        establishment which allows for detailed error
        checking i.e., set errors are explicitly linked to
-
        particular resource acquisition failures), the
        one-shot VC cross-connect establishment
        performs the setup on one operation but does
@@ -1882,7 +1862,7 @@ atmVcCrossConnectEntry OBJECT-TYPE
        adding and/or deleting leafs to/from
        the VC topology as per the VC cross-connect
        establishment/retirement procedures.
-       Reconfiguration of traffic/QoS parameter
+       Reconfiguration of traffic/service category parameter
        values requires release of the VC cross-connect
        before those parameter values may by changed
        for individual VCLs."
@@ -1897,200 +1877,151 @@ atmVcCrossConnectEntry OBJECT-TYPE
 
 AtmVcCrossConnectEntry ::= SEQUENCE {
      atmVcCrossConnectIndex          INTEGER,
-     atmVcCrossConnectLowIfIndex     IfIndex,
-     atmVcCrossConnectLowVpi         INTEGER,
-     atmVcCrossConnectLowVci         INTEGER,
-     atmVcCrossConnectHighIfIndex    IfIndex,
-     atmVcCrossConnectHighVpi        INTEGER,
-     atmVcCrossConnectHighVci        INTEGER,
-     atmVcCrossConnectAdminStatus    INTEGER,
-     atmVcCrossConnectL2HOperStatus  INTEGER,
-     atmVcCrossConnectH2LOperStatus  INTEGER,
-     atmVcCrossConnectL2HLastChange  TimeStamp,
-     atmVcCrossConnectH2LLastChange  TimeStamp,
+     atmVcCrossConnectLowIfIndex     InterfaceIndex,
+     atmVcCrossConnectLowVpi         AtmVpIdentifier,
+     atmVcCrossConnectLowVci         AtmVcIdentifier,
+     atmVcCrossConnectHighIfIndex    InterfaceIndex,
+     atmVcCrossConnectHighVpi        AtmVpIdentifier,
+     atmVcCrossConnectHighVci        AtmVcIdentifier,
+     atmVcCrossConnectAdminStatus    AtmVorXAdminStatus,
+     atmVcCrossConnectL2HOperStatus  AtmVorXOperStatus,
+     atmVcCrossConnectH2LOperStatus  AtmVorXOperStatus,
+     atmVcCrossConnectL2HLastChange  AtmVorXLastChange,
+     atmVcCrossConnectH2LLastChange  AtmVorXLastChange,
      atmVcCrossConnectRowStatus      RowStatus
              }
 
 atmVcCrossConnectIndex OBJECT-TYPE
-     SYNTAX  INTEGER (1..2147483647)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         INTEGER (1..2147483647)
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "A unique value to identify this VC cross-connect."
+      "A unique value to identify this VC cross-connect.
+       For each VCL associated with this cross-connect,
+       the agent reports this cross-connect index value
+       in the atmVclCrossConnectIdentifier attribute of
+       the corresponding atmVclTable entries."
      ::= { atmVcCrossConnectEntry 1 }
 
 atmVcCrossConnectLowIfIndex OBJECT-TYPE
-     SYNTAX  IfIndex
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         InterfaceIndex
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to MIB II's
-       ifIndex value of the ATM interface port for this
-       VC cross-connect.  The term low implies
+      "The ifIndex value of the ATM interface for this
+       VC cross-connect. The term low implies
        that this ATM interface has the numerically lower
        ifIndex value than the other ATM interface
        identified in the same atmVcCrossConnectEntry."
      ::= { atmVcCrossConnectEntry 2 }
 
 atmVcCrossConnectLowVpi OBJECT-TYPE
-     SYNTAX  INTEGER  (0..4095)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         AtmVpIdentifier
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to the VPI
-       value at the ATM interface
+      "The VPI value at the ATM interface
        associated with the VC cross-connect that is
-       identified by atmVcCrossConnectLowIfIndex.
-       The VPI value cannot exceed the number
-       supported by the atmInterfaceMaxVpiBits
-
-       at the low ATM interface port."
+       identified by atmVcCrossConnectLowIfIndex."
      ::= { atmVcCrossConnectEntry 3 }
 
 atmVcCrossConnectLowVci OBJECT-TYPE
-     SYNTAX  INTEGER  (0..65535)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         AtmVcIdentifier
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to the VCI
-       value at the ATM interface
+      "The VCI value at the ATM interface
        associated with this VC cross-connect that is
-       identified by atmVcCrossConnectLowIfIndex.
-       The VCI value cannot exceed the number
-       supported by the atmInterfaceMaxVciBits
-       at the low ATM interface port."
+       identified by atmVcCrossConnectLowIfIndex."
      ::= { atmVcCrossConnectEntry 4 }
 
 atmVcCrossConnectHighIfIndex OBJECT-TYPE
-     SYNTAX  IfIndex
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         InterfaceIndex
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to MIB II's
-       ifIndex value for the ATM interface port for
-       this VC cross-connect.  The term high
-       implies that this VC cross-connect
+      "The ifIndex value for the ATM interface for
+       this VC cross-connect. The term high implies
        that this ATM interface has the numerically higher
        ifIndex value than the other ATM interface
        identified in the same atmVcCrossConnectEntry."
      ::= { atmVcCrossConnectEntry 5 }
 
 atmVcCrossConnectHighVpi OBJECT-TYPE
-     SYNTAX  INTEGER   (0..4095)
-     MAX-ACCESS  not-accessible
-     STATUS  current
+     SYNTAX         AtmVpIdentifier
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to the VPI
-       value at the ATM interface
+      "The VPI value at the ATM interface
        associated with the VC cross-connect that is
-       identified by atmVcCrossConnectHighIfIndex.
-       The VPI value cannot exceed
-       the number supported by the atmInterfaceMaxVpiBits
-       at the high ATM interface port."
+       identified by atmVcCrossConnectHighIfIndex."
      ::= { atmVcCrossConnectEntry 6 }
 
 atmVcCrossConnectHighVci OBJECT-TYPE
-     SYNTAX  INTEGER   (0..65535)
-     MAX-ACCESS  not-accessible
-
-     STATUS  current
+     SYNTAX         AtmVcIdentifier
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
-      "The value of this object is equal to the VCI
-       value at the ATM interface
+      "The VCI value at the ATM interface
        associated with the VC cross-connect that is
-       identified by atmVcCrossConnectHighIfIndex.
-       The VCI value cannot exceed
-       the number supported by the atmInterfaceMaxVciBits
-       at the high ATM interface port."
+       identified by atmVcCrossConnectHighIfIndex."
      ::= { atmVcCrossConnectEntry 7 }
 
 atmVcCrossConnectAdminStatus OBJECT-TYPE
-     SYNTAX  INTEGER {
-               up(1),
-               down(2)
-               }
-     MAX-ACCESS  read-create
-     STATUS  current
+     SYNTAX         AtmVorXAdminStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
-      "The value of this object identifies the desired
-       administrative status of this bi-directional
-       VC cross-connect. The up and down states
-       indicate that the traffic flow is enabled or
-       disabled respectively on this VC cross-connect."
+      "The desired administrative status of this
+       bi-directional VC cross-connect."
      DEFVAL { down }
      ::= { atmVcCrossConnectEntry 8 }
 
 atmVcCrossConnectL2HOperStatus OBJECT-TYPE
-     SYNTAX  INTEGER {
-               up(1),
-               down(2),
-               unknown(3)
-             }
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXOperStatus
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of this object identifies the current
-       operational status of the VC cross-connect
-       in one direction; (i.e., from the low to
-       high direction).  The up and down states indicate
-       that this ATM VC cross-connect from low
-       to high direction is operational or not
-       operational respectively.  The unknown state
-       indicates that the state of it cannot be
-       determined."
+      "The current operational status of the
+       VC cross-connect in one direction; (i.e.,
+       from the low to high direction)."
      ::= { atmVcCrossConnectEntry 9 }
 
+
 atmVcCrossConnectH2LOperStatus OBJECT-TYPE
-     SYNTAX  INTEGER {
-               up(1),
-               down(2),
-               unknown(3)
-             }
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXOperStatus
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of this object identifies the current
-       operational status of the VC cross-connect
-       in one direction; (i.e., from the high to
-       low direction).  The up and down states indicate
-       that this ATM VC cross-connect from high
-       to low direction is operational or not
-       operational respectively.  The unknown state
-       indicates that the state of it cannot be
-       determined."
+      "The current operational status of the
+       VC cross-connect in one direction; (i.e.,
+       from the high to low direction)."
      ::= { atmVcCrossConnectEntry 10 }
 
 atmVcCrossConnectL2HLastChange OBJECT-TYPE
-     SYNTAX  TimeStamp
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXLastChange
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of MIB II's sysUpTime object
-       at the time this VC cross-connect entered
-       its current operational state in low to high
-       direction.  If the current state was
-       entered prior to the last re-initialization of the
-       agent, then this object contains a zero value."
+      "The value of sysUpTime at the time this
+       VC cross-connect entered its current
+       operational state in low to high direction."
      ::= { atmVcCrossConnectEntry 11 }
 
 atmVcCrossConnectH2LLastChange OBJECT-TYPE
-     SYNTAX  TimeStamp
-     MAX-ACCESS  read-only
-     STATUS  current
+     SYNTAX         AtmVorXLastChange
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
-      "The value of MIB II's sysUpTime object
-       at the time this VC cross-connect entered
-       its current operational state in high to low
-       direction.  If the current state was
-       entered prior to the last re-initialization of the
-       agent, then this object contains a zero value."
+      "The value of sysUpTime at the time this
+       VC cross-connect entered its current
+       operational state in high to low direction."
      ::= { atmVcCrossConnectEntry 12 }
 
 atmVcCrossConnectRowStatus OBJECT-TYPE
-     SYNTAX  RowStatus
-
-     MAX-ACCESS  read-create
-     STATUS  current
+     SYNTAX         RowStatus
+     MAX-ACCESS     read-create
+     STATUS         current
      DESCRIPTION
       "The status of this entry in the
        atmVcCrossConnectTable.  This object is used to
@@ -2098,66 +2029,65 @@ atmVcCrossConnectRowStatus OBJECT-TYPE
        VCLs which are created using the atmVclTable
        or to change or delete existing cross-connect.
        This object must be initially set to
-       `createAndWait' or 'createAndGo'.  This object
-       cannot be set to `active' unless the following
-       columnar object exists in this row:
-       atmVcCrossConnectAdminStatus.
+       `createAndWait' or 'createAndGo'.
        To turn on a VC cross-connect,
        the atmVcCrossConnectAdminStatus
        is set to `up'."
+     DEFVAL { createAndWait }
      ::= { atmVcCrossConnectEntry 13 }
 
 
 -- AAL5 Virtual Channel Connection Performance Statistics
--- Group
+-- Table
 
--- This group contains the AAL5
+-- This table contains the AAL5
 -- performance statistics of a VCC at the
 -- interface associated with an AAL5 entity in an ATM
 -- host or ATM switch.
 
 
-aal5VccTable    OBJECT-TYPE
-     SYNTAX      SEQUENCE OF Aal5VccEntry
-     MAX-ACCESS   not-accessible
-     STATUS       current
+aal5VccTable        OBJECT-TYPE
+     SYNTAX         SEQUENCE OF Aal5VccEntry
+     MAX-ACCESS     not-accessible
+     STATUS         current
      DESCRIPTION
       "This table contains AAL5 VCC performance
        parameters."
      ::= { atmMIBObjects 12 }
 
-aal5VccEntry    OBJECT-TYPE
+aal5VccEntry        OBJECT-TYPE
      SYNTAX         Aal5VccEntry
      MAX-ACCESS     not-accessible
      STATUS         current
      DESCRIPTION
       "This list contains the AAL5 VCC
-       performance parameters."
+       performance parameters and is indexed
+       by ifIndex values of AAL5 interfaces
+       and the associated VPI/VCI values."
      INDEX { ifIndex, aal5VccVpi, aal5VccVci }
      ::= { aal5VccTable 1 }
 
 Aal5VccEntry    ::= SEQUENCE  {
-
-     aal5VccVpi                        INTEGER,
-     aal5VccVci                        INTEGER,
-     aal5VccCrcErrors                  Counter32,
-     aal5VccSarTimeOuts                Counter32,
-     aal5VccOverSizedSDUs              Counter32
+     aal5VccVpi             AtmVpIdentifier,
+     aal5VccVci             AtmVcIdentifier,
+     aal5VccCrcErrors       Counter32,
+     aal5VccSarTimeOuts     Counter32,
+     aal5VccOverSizedSDUs   Counter32
           }
 
 
-aal5VccVpi               OBJECT-TYPE
-     SYNTAX       INTEGER  (0..4095)
-     MAX-ACCESS    not-accessible
+aal5VccVpi          OBJECT-TYPE
+     SYNTAX         AtmVpIdentifier
+     MAX-ACCESS     not-accessible
      STATUS         current
      DESCRIPTION
       "The VPI value of the AAL5 VCC at the
        interface identified by the ifIndex."
      ::= { aal5VccEntry 1 }
 
-aal5VccVci               OBJECT-TYPE
-     SYNTAX       INTEGER  (0..65535)
-     MAX-ACCESS    not-accessible
+aal5VccVci          OBJECT-TYPE
+     SYNTAX         AtmVcIdentifier
+     MAX-ACCESS     not-accessible
      STATUS         current
      DESCRIPTION
       "The VCI value of the AAL5 VCC at the
@@ -2165,19 +2095,19 @@ aal5VccVci               OBJECT-TYPE
      ::= { aal5VccEntry 2 }
 
 aal5VccCrcErrors    OBJECT-TYPE
-     SYNTAX  Counter32
-     MAX-ACCESS  read-only
-     STATUS           current
+     SYNTAX         Counter32
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "The number of AAL5 CPCS PDUs received with
        CRC-32 errors on this AAL5 VCC at the
        interface associated with an AAL5 entity."
      ::= { aal5VccEntry 3 }
 
-aal5VccSarTimeOuts    OBJECT-TYPE
-     SYNTAX  Counter32
-     MAX-ACCESS  read-only
-     STATUS           current
+aal5VccSarTimeOuts  OBJECT-TYPE
+     SYNTAX         Counter32
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "The number of partially re-assembled AAL5
        CPCS PDUs which were discarded
@@ -2186,20 +2116,48 @@ aal5VccSarTimeOuts    OBJECT-TYPE
        were not fully re-assembled within the
        required time period.  If the re-assembly
        timer is not supported, then this object
-
        contains a zero value."
      ::= { aal5VccEntry 4 }
 
-aal5VccOverSizedSDUs    OBJECT-TYPE
-     SYNTAX  Counter32
-     MAX-ACCESS  read-only
-     STATUS           current
+aal5VccOverSizedSDUs OBJECT-TYPE
+     SYNTAX         Counter32
+     MAX-ACCESS     read-only
+     STATUS         current
      DESCRIPTION
       "The number of AAL5 CPCS PDUs discarded
        on this AAL5 VCC at the interface
        associated with an AAL5 entity because the
        AAL5 SDUs were too large."
      ::= { aal5VccEntry 5 }
+
+
+--
+-- The following object may be used in conjunction with
+-- the atmTrafficDescrParamTable for the creation of
+-- new table entries.
+--
+
+atmTrafficDescrParamIndexNext  OBJECT-TYPE
+     SYNTAX         INTEGER (0..2147483647)
+     MAX-ACCESS     read-only
+     STATUS         current
+     DESCRIPTION
+      "This object contains an appropriate value to
+       be used for atmTrafficDescrParamIndex when
+       creating entries in the
+       atmTrafficDescrParamTable.
+       The value 0 indicates that no unassigned
+       entries are available. To obtain the
+       atmTrafficDescrParamIndex value for a new
+       entry, the manager issues a management
+       protocol retrieval operation to obtain the
+       current value of this object.  After each
+       retrieval, the agent should modify the value
+       to the next unassigned index.
+       After a manager retrieves a value the agent will
+       determine through its local policy when this index
+       value will be made available for reuse."
+     ::= { atmMIBObjects 13 }
 
 
 -- Conformance Information
@@ -2214,331 +2172,322 @@ atmMIBCompliances   OBJECT IDENTIFIER
 
 -- Compliance Statements
 
-atmMIBCompliance       MODULE-COMPLIANCE
-     STATUS      current
+atmMIBCompliance2    MODULE-COMPLIANCE
+     STATUS         current
      DESCRIPTION
        "The compliance statement for SNMP entities
         including networks which have ATM and
         AAL5 interfaces."
 
      MODULE -- this module
-       MANDATORY-GROUPS  {atmInterfaceConfGroup,
-                          atmTrafficDescrGroup}
+--
+-- ****** Interface and Traffic Descriptor Support ***
+--
+       MANDATORY-GROUPS  {atmInterfaceConfGroup2,
+                          atmTrafficDescrGroup2 }
 
-       OBJECT   atmInterfaceMaxVpcs
-       MIN-ACCESS read-only
+       OBJECT         atmInterfaceMaxVpcs
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceMaxVccs
-       MIN-ACCESS read-only
+       OBJECT         atmInterfaceMaxVccs
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceMaxActiveVpiBits
-       MIN-ACCESS read-only
+       OBJECT         atmInterfaceMaxActiveVpiBits
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required.
+          At the ATM UNI the maximum number of
+          active VPI bits configured for use ranges
+          from 0 to 8 only.
+          Implementations may support smaller ranges."
+       OBJECT         atmInterfaceMaxActiveVciBits
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required.
+          Implementations may support smaller ranges."
+
+       OBJECT         atmInterfaceIlmiVpi
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceMaxActiveVciBits
-       MIN-ACCESS read-only
+       OBJECT         atmInterfaceIlmiVci
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceIlmiVpi
-       MIN-ACCESS read-only
+       OBJECT         atmInterfaceMyNeighborIpAddress
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceIlmiVci
-       MIN-ACCESS read-only
+       OBJECT         atmInterfaceMyNeighborIfName
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+       OBJECT         atmInterfaceSubscrAddress
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceMyNeighborIpAddress
-       MIN-ACCESS read-only
+       OBJECT         atmTrafficDescrParamIndexNext
+       DESCRIPTION
+         "This object is only required for systems
+          that support the creation of entries in
+          the atmTrafficDescrParamTable."
+
+       OBJECT         atmTrafficDescrType
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmInterfaceMyNeighborIfName
-       MIN-ACCESS read-only
+       OBJECT         atmTrafficDescrParam1
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmTrafficDescrType
-       MIN-ACCESS read-only
+       OBJECT         atmTrafficDescrParam2
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmTrafficDescrParam1
-       MIN-ACCESS read-only
+       OBJECT         atmTrafficDescrParam3
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmTrafficDescrParam2
-       MIN-ACCESS read-only
+       OBJECT         atmTrafficDescrParam4
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmTrafficDescrParam3
-       MIN-ACCESS read-only
-       DESCRIPTION
-
-         "Write access is not required."
-
-       OBJECT   atmTrafficDescrParam4
-       MIN-ACCESS read-only
+       OBJECT         atmTrafficDescrParam5
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmTrafficDescrParam5
-       MIN-ACCESS read-only
+       OBJECT         atmServiceCategory
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmTrafficQoSClass
-       MIN-ACCESS read-only
-       DESCRIPTION
-         "Write access is not required."
-
-       OBJECT   atmTrafficDescrRowStatus
-       SYNTAX   INTEGER {active(1)}
+       OBJECT         atmTrafficDescrRowStatus
+       SYNTAX         INTEGER {active(1)}
                         -- subset of RowStatus
-       MIN-ACCESS read-only
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required, and only one
           of the six enumerated values for the
           RowStatus textual convention need be
           supported, specifically: active(1)."
 
-       GROUP   atmInterfaceDs3PlcpGroup
+       OBJECT         atmTrafficFrameDiscard
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+--
+-- ****** DS3 PLCP Support **************************
+--
+       GROUP          atmInterfaceDs3PlcpGroup
        DESCRIPTION
          "This group is mandatory only for those
           ATM interfaces which implement the
           DS3 PLCP layer."
-
-       GROUP   atmInterfaceTCGroup
+--
+-- ****** TC Sublayer Support ********************************
+--
+       GROUP          atmInterfaceTCGroup
        DESCRIPTION
          "This group is mandatory only for those
           ATM interfaces which implement the
           TC Sublayer."
 
-       GROUP   atmVpcTerminationGroup
+--
+-- ****** VPC Support *******************************
+--
+       GROUP          atmVpcTerminationGroup2
        DESCRIPTION
          "This group is mandatory only for those
           ATM interfaces which implement ATM
           VPLs that terminate VPCs (i.e., ones which
           are NOT cross-connected to other VPLs)."
 
-       GROUP   atmVpCrossConnectGroup
+       GROUP          atmVplCrossConnectGroup
        DESCRIPTION
-
          "This group is mandatory only for those
           ATM interfaces which implement ATM
           VPLs that are not associated with VCLs
-          and are cross-connected to other VPLs."
-
-       OBJECT   atmVplVpi
-       SYNTAX   INTEGER (1..255)
+          and are cross-connected to other VPLs
+          for VPCs."
+       GROUP          atmVpPvcCrossConnectGroup
        DESCRIPTION
-         "For ATM UNIs supporting VPCs, the VPI value
-          ranges from 1 to 255."
+         "This group is mandatory only for those
+          ATM interfaces which implement ATM
+          VPLs that are not associated with VCLs
+          and are cross-connected to other VPLs
+          for permanent VPCs (i.e., PVCs).
+          This group is not used to crossconnect
+          a PVC with an SVC to form a Soft PVC."
 
-       OBJECT   atmVplAdminStatus
-       MIN-ACCESS read-only
-       DESCRIPTION
-         "Write access is not required."
-
-       OBJECT   atmVplReceiveTrafficDescrIndex
-       MIN-ACCESS read-only
-       DESCRIPTION
-         "Write access is not required."
-
-       OBJECT   atmVplTransmitTrafficDescrIndex
-       MIN-ACCESS read-only
+       OBJECT         atmVplAdminStatus
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmVplRowStatus
-       SYNTAX   INTEGER {active(1)}
+       OBJECT         atmVplReceiveTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVplTransmitTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVplRowStatus
+       SYNTAX         INTEGER {active(1)}
                         -- subset of RowStatus
-       MIN-ACCESS read-only
+       MIN-ACCESS      read-only
        DESCRIPTION
          "Write access is not required, and only one
           of the six enumerated values for the
           RowStatus textual convention need be
           supported, specifically: active(1)."
 
-       OBJECT   atmVpCrossConnectLowVpi
-       SYNTAX   INTEGER (1..255)
-       DESCRIPTION
-         "For ATM UNIs supporting VPCs, the VPI value
-          at the numerically lower ATM interface port
-          index number ranges from 1 to 255."
-
-       OBJECT   atmVpCrossConnectHighVpi
-       SYNTAX   INTEGER (1..255)
-       DESCRIPTION
-         "For ATM UNIs supporting VPCs, the VPI value
-          at the numerically higher ATM interface port
-
-          index number ranges from 1 to 255."
-
-       OBJECT   atmVpCrossConnectAdminStatus
-       MIN-ACCESS read-only
+       OBJECT         atmVplCastType
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmVpCrossConnectRowStatus
-       SYNTAX   INTEGER {active(1)}
+       OBJECT         atmVplConnKind
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVpCrossConnectAdminStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVpCrossConnectRowStatus
+       SYNTAX         INTEGER {active(1)}
                         -- subset of RowStatus
-       MIN-ACCESS read-only
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required, and only one
           of the six enumerated values for the
           RowStatus textual convention need be
           supported, specifically: active(1)."
 
-       GROUP   atmVccTerminationGroup
+--
+-- ****** VCC Support *******************************
+--
+       GROUP          atmVccTerminationGroup2
        DESCRIPTION
          "This group is mandatory only for those
           ATM interfaces which implement ATM
           VCLs that terminate VCCs (i.e., ones which
           are NOT cross-connected to other VCLs)."
 
-       GROUP   atmVcCrossConnectGroup
+       GROUP          atmVclCrossConnectGroup
        DESCRIPTION
          "This group is mandatory only for those
           ATM interfaces which implement ATM
-          VCLs that are cross-connected to
-          other VCLs."
+          VCLs that are cross-connected to other VCLs
+          for VCCs."
 
-       OBJECT   atmVclVpi
-       SYNTAX   INTEGER (0..255)
+       GROUP          atmVcPvcCrossConnectGroup
        DESCRIPTION
-         "For ATM UNIs supporting VCCs, the VPI value
-          ranges from 0 to 255."
+         "This group is mandatory only for those
+          ATM interfaces which implement ATM
+          VCLs that are cross-connected to other
+          VCLs for permanent VCCs (i.e., PVCs).
+          This group is not used to crossconnect
+          a PVC with an SVC to form a Soft PVC."
 
-       OBJECT   atmVclAdminStatus
-       MIN-ACCESS read-only
-       DESCRIPTION
-         "Write access is not required."
-
-       OBJECT   atmVclReceiveTrafficDescrIndex
-       MIN-ACCESS read-only
+       OBJECT         atmVclAdminStatus
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmVclTransmitTrafficDescrIndex
-
-       MIN-ACCESS read-only
+       OBJECT         atmVclReceiveTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+       OBJECT         atmVclTransmitTrafficDescrIndex
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT     atmVccAalType
-       MIN-ACCESS read-only
+       OBJECT         atmVccAalType
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmVclRowStatus
-       SYNTAX   INTEGER {active(1)}
+       OBJECT         atmVclRowStatus
+       SYNTAX         INTEGER {active(1)}
                         -- subset of RowStatus
-       MIN-ACCESS read-only
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required, and only one
           of the six enumerated values for the
           RowStatus textual convention need be
           supported, specifically: active(1)."
 
-       OBJECT   atmVcCrossConnectLowVpi
-       SYNTAX   INTEGER (0..255)
-       DESCRIPTION
-         "For ATM UNIs supporting VCCs, the VPI value
-          at the numerically lower ATM interface port
-          index number ranges from 0 to 255."
-
-       OBJECT   atmVcCrossConnectHighVpi
-       SYNTAX   INTEGER (0..255)
-       DESCRIPTION
-         "For ATM UNIs supporting VCCs, the VPI value
-          at the numerically higher ATM interface port
-          index number ranges from 0 to 255."
-
-       OBJECT   atmVcCrossConnectAdminStatus
-       MIN-ACCESS read-only
+       OBJECT         atmVclCastType
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT   atmVcCrossConnectRowStatus
-       SYNTAX   INTEGER { active(1)}
+       OBJECT         atmVclConnKind
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVcCrossConnectAdminStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVcCrossConnectRowStatus
+       SYNTAX         INTEGER { active(1)}
                         -- subset of RowStatus
-       MIN-ACCESS read-only
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required, and only one
           of the six enumerated values for the
           RowStatus textual convention need be
           supported, specifically: active(1)."
-
-       GROUP   aal5VccGroup
+--
+-- ****** AAL5 Support ******************************
+--
+       GROUP          aal5VccGroup
        DESCRIPTION
          "This group is mandatory for the
           AAL5 virtual connections only."
-
-       OBJECT   aal5VccVpi
-       SYNTAX   INTEGER (0..255)
-       DESCRIPTION
-         "For ATM UNIs supporting AAL5 VCCs,
-          the VPI value ranges from 0 to 255."
-
-       OBJECT     atmVccAal5CpcsTransmitSduSize
-       MIN-ACCESS read-only
+       OBJECT         atmVccAal5CpcsTransmitSduSize
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT     atmVccAal5CpcsReceiveSduSize
-       MIN-ACCESS read-only
+       OBJECT         atmVccAal5CpcsReceiveSduSize
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
 
-       OBJECT     atmVccAal5EncapsType
-       MIN-ACCESS read-only
+       OBJECT         atmVccAal5EncapsType
+       MIN-ACCESS     read-only
        DESCRIPTION
          "Write access is not required."
-        ::= { atmMIBCompliances 1 }
+        ::= { atmMIBCompliances 2 }
 
 
 -- Units of Conformance
-
-atmInterfaceConfGroup    OBJECT-GROUP
-       OBJECTS {
-             atmInterfaceMaxVpcs, atmInterfaceMaxVccs,
-             atmInterfaceConfVpcs, atmInterfaceConfVccs,
-             atmInterfaceMaxActiveVpiBits,
-             atmInterfaceMaxActiveVciBits,
-             atmInterfaceIlmiVpi,
-             atmInterfaceIlmiVci,
-             atmInterfaceAddressType,
-             atmInterfaceAdminAddress,
-             atmInterfaceMyNeighborIpAddress,
-             atmInterfaceMyNeighborIfName}
-       STATUS     current
-       DESCRIPTION
-         "A collection of objects providing configuration
-          information about an ATM interface."
-       ::= { atmMIBGroups 1 }
-
-atmTrafficDescrGroup    OBJECT-GROUP
-       OBJECTS {
-           atmTrafficDescrType, atmTrafficDescrParam1,
-           atmTrafficDescrParam2, atmTrafficDescrParam3,
-           atmTrafficDescrParam4, atmTrafficDescrParam5,
-           atmTrafficQoSClass, atmTrafficDescrRowStatus}
-       STATUS     current
-       DESCRIPTION
-          "A collection of objects providing information
-           about ATM traffic descriptor type and
-           the associated parameters."
-       ::= { atmMIBGroups 2 }
 
 atmInterfaceDs3PlcpGroup    OBJECT-GROUP
        OBJECTS {atmInterfaceDs3PlcpSEFSs,
@@ -2559,13 +2508,433 @@ atmInterfaceTCGroup    OBJECT-GROUP
            about TC sublayer at an ATM interface."
        ::= { atmMIBGroups 4 }
 
+aal5VccGroup    OBJECT-GROUP
+       OBJECTS {atmVccAal5CpcsTransmitSduSize,
+           atmVccAal5CpcsReceiveSduSize,
+           atmVccAal5EncapsType,
+           aal5VccCrcErrors, aal5VccSarTimeOuts,
+           aal5VccOverSizedSDUs }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing
+           AAL5 configuration and performance statistics
+           of a VCC."
+       ::= { atmMIBGroups 9 }
+
+atmInterfaceConfGroup2    OBJECT-GROUP
+       OBJECTS {
+             atmInterfaceMaxVpcs, atmInterfaceMaxVccs,
+             atmInterfaceConfVpcs, atmInterfaceConfVccs,
+             atmInterfaceMaxActiveVpiBits,
+             atmInterfaceMaxActiveVciBits,
+             atmInterfaceIlmiVpi,
+             atmInterfaceIlmiVci,
+             atmInterfaceMyNeighborIpAddress,
+             atmInterfaceMyNeighborIfName,
+             atmInterfaceCurrentMaxVpiBits,
+             atmInterfaceCurrentMaxVciBits,
+             atmInterfaceSubscrAddress }
+       STATUS     current
+       DESCRIPTION
+         "A collection of objects providing configuration
+          information about an ATM interface."
+       ::= { atmMIBGroups 10 }
+
+atmTrafficDescrGroup2    OBJECT-GROUP
+       OBJECTS {
+           atmTrafficDescrType, atmTrafficDescrParam1,
+           atmTrafficDescrParam2, atmTrafficDescrParam3,
+           atmTrafficDescrParam4, atmTrafficDescrParam5,
+           atmTrafficDescrRowStatus, atmServiceCategory,
+           atmTrafficFrameDiscard,
+           atmTrafficDescrParamIndexNext }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing information
+           about ATM traffic descriptor type and
+           the associated parameters."
+       ::= { atmMIBGroups 11 }
+
+atmVpcTerminationGroup2    OBJECT-GROUP
+       OBJECTS  {atmVplOperStatus, atmVplAdminStatus,
+           atmVplLastChange,
+           atmVplReceiveTrafficDescrIndex,
+           atmVplTransmitTrafficDescrIndex,
+           atmVplRowStatus, atmVplCastType,
+           atmVplConnKind }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing information
+           about a VPL at an ATM interface which
+           terminates a VPC (i.e., one which is NOT
+           cross-connected to other VPLs)."
+       ::= { atmMIBGroups 12 }
+
+atmVccTerminationGroup2    OBJECT-GROUP
+       OBJECTS {atmVclOperStatus, atmVclAdminStatus,
+            atmVclLastChange,
+            atmVclReceiveTrafficDescrIndex,
+            atmVclTransmitTrafficDescrIndex,
+            atmVccAalType, atmVclRowStatus,
+            atmVclCastType, atmVclConnKind }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing information
+           about a VCL at an ATM interface
+           which terminates a VCC (i.e., one which is
+           NOT cross-connected to other VCLs)."
+       ::= { atmMIBGroups 13 }
+
+atmVplCrossConnectGroup    OBJECT-GROUP
+       OBJECTS { atmVplReceiveTrafficDescrIndex,
+           atmVplTransmitTrafficDescrIndex,
+           atmVplOperStatus, atmVplLastChange,
+           atmVplRowStatus,
+           atmVplCastType, atmVplConnKind }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing
+           information about the VPLs that
+           are cross-connected together."
+       ::= { atmMIBGroups 14 }
+
+atmVpPvcCrossConnectGroup    OBJECT-GROUP
+       OBJECTS { atmVpCrossConnectAdminStatus,
+           atmVpCrossConnectL2HOperStatus,
+           atmVpCrossConnectH2LOperStatus,
+           atmVpCrossConnectL2HLastChange,
+           atmVpCrossConnectH2LLastChange,
+           atmVpCrossConnectRowStatus,
+           atmVplCrossConnectIdentifier,
+           atmVpCrossConnectIndexNext }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing
+           information about a VP cross-connect
+           for PVCs. These objects are not used
+           for Soft PVCs or SVCs."
+       ::= { atmMIBGroups 15 }
+
+atmVclCrossConnectGroup    OBJECT-GROUP
+       OBJECTS { atmVclReceiveTrafficDescrIndex,
+           atmVclTransmitTrafficDescrIndex,
+           atmVclOperStatus, atmVclLastChange,
+           atmVclRowStatus,
+           atmVclCastType, atmVclConnKind }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing
+           information about the VCLs that
+           are cross-connected together."
+       ::= { atmMIBGroups 16 }
+
+atmVcPvcCrossConnectGroup    OBJECT-GROUP
+       OBJECTS { atmVcCrossConnectAdminStatus,
+           atmVcCrossConnectL2HOperStatus,
+           atmVcCrossConnectH2LOperStatus,
+           atmVcCrossConnectL2HLastChange,
+           atmVcCrossConnectH2LLastChange,
+           atmVcCrossConnectRowStatus,
+           atmVclCrossConnectIdentifier,
+           atmVcCrossConnectIndexNext }
+       STATUS     current
+       DESCRIPTION
+          "A collection of objects providing
+           information about a VC cross-connect
+           for PVCs. These objects are not used
+           for Soft PVCs or SVCs."
+       ::= { atmMIBGroups 17 }
+
+
+-- Deprecated Definitions - Objects
+
+-- atmInterfaceAddressType
+-- atmTrafficQoSClass
+
+
+-- Deprecated Definitions - Compliance
+
+atmMIBCompliance    MODULE-COMPLIANCE
+     STATUS         deprecated
+     DESCRIPTION
+       "The compliance statement for SNMP entities
+        including networks which have ATM and
+        AAL5 interfaces."
+
+     MODULE -- this module
+       MANDATORY-GROUPS  {atmInterfaceConfGroup,
+                          atmTrafficDescrGroup}
+
+       OBJECT         atmInterfaceMaxVpcs
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceMaxVccs
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceMaxActiveVpiBits
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceMaxActiveVciBits
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceIlmiVpi
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceIlmiVci
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceMyNeighborIpAddress
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmInterfaceMyNeighborIfName
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrType
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrParam1
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrParam2
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrParam3
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrParam4
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrParam5
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficQoSClass
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmTrafficDescrRowStatus
+       SYNTAX         INTEGER {active(1)}
+                        -- subset of RowStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required, and only one
+          of the six enumerated values for the
+          RowStatus textual convention need be
+          supported, specifically: active(1)."
+
+       GROUP          atmInterfaceDs3PlcpGroup
+       DESCRIPTION
+         "This group is mandatory only for those
+          ATM interfaces which implement the
+          DS3 PLCP layer."
+       GROUP          atmInterfaceTCGroup
+       DESCRIPTION
+         "This group is mandatory only for those
+          ATM interfaces which implement the
+          TC Sublayer."
+
+       GROUP          atmVpcTerminationGroup
+       DESCRIPTION
+         "This group is mandatory only for those
+          ATM interfaces which implement ATM
+          VPLs that terminate VPCs (i.e., ones which
+          are NOT cross-connected to other VPLs)."
+
+       GROUP          atmVpCrossConnectGroup
+       DESCRIPTION
+         "This group is mandatory only for those
+          ATM interfaces which implement ATM
+          VPLs that are not associated with VCLs
+          and are cross-connected to other VPLs."
+
+       OBJECT         atmVplAdminStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVplReceiveTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVplTransmitTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVplRowStatus
+       SYNTAX         INTEGER {active(1)}
+                        -- subset of RowStatus
+       MIN-ACCESS      read-only
+       DESCRIPTION
+         "Write access is not required, and only one
+          of the six enumerated values for the
+          RowStatus textual convention need be
+          supported, specifically: active(1)."
+
+       OBJECT         atmVpCrossConnectAdminStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVpCrossConnectRowStatus
+       SYNTAX         INTEGER {active(1)}
+                        -- subset of RowStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required, and only one
+          of the six enumerated values for the
+          RowStatus textual convention need be
+          supported, specifically: active(1)."
+
+       GROUP          atmVccTerminationGroup
+       DESCRIPTION
+         "This group is mandatory only for those
+          ATM interfaces which implement ATM
+          VCLs that terminate VCCs (i.e., ones which
+          are NOT cross-connected to other VCLs)."
+
+       GROUP          atmVcCrossConnectGroup
+       DESCRIPTION
+         "This group is mandatory only for those
+          ATM interfaces which implement ATM
+          VCLs that are cross-connected to
+          other VCLs."
+
+       OBJECT         atmVclAdminStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVclReceiveTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVclTransmitTrafficDescrIndex
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVccAalType
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVclRowStatus
+       SYNTAX         INTEGER {active(1)}
+                        -- subset of RowStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required, and only one
+          of the six enumerated values for the
+          RowStatus textual convention need be
+          supported, specifically: active(1)."
+
+       OBJECT         atmVcCrossConnectAdminStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVcCrossConnectRowStatus
+       SYNTAX         INTEGER { active(1)}
+                        -- subset of RowStatus
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required, and only one
+          of the six enumerated values for the
+          RowStatus textual convention need be
+          supported, specifically: active(1)."
+
+       GROUP          aal5VccGroup
+       DESCRIPTION
+         "This group is mandatory for the
+          AAL5 virtual connections only."
+
+       OBJECT         atmVccAal5CpcsTransmitSduSize
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVccAal5CpcsReceiveSduSize
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+
+       OBJECT         atmVccAal5EncapsType
+       MIN-ACCESS     read-only
+       DESCRIPTION
+         "Write access is not required."
+        ::= { atmMIBCompliances 1 }
+
+
+-- Deprecated Definitions - Groups
+atmInterfaceConfGroup    OBJECT-GROUP
+       OBJECTS {
+             atmInterfaceMaxVpcs, atmInterfaceMaxVccs,
+             atmInterfaceConfVpcs, atmInterfaceConfVccs,
+             atmInterfaceMaxActiveVpiBits,
+             atmInterfaceMaxActiveVciBits,
+             atmInterfaceIlmiVpi,
+             atmInterfaceIlmiVci,
+             atmInterfaceAddressType,
+             atmInterfaceAdminAddress,
+             atmInterfaceMyNeighborIpAddress,
+             atmInterfaceMyNeighborIfName }
+       STATUS     deprecated
+       DESCRIPTION
+         "A collection of objects providing configuration
+          information about an ATM interface."
+       ::= { atmMIBGroups 1 }
+
+atmTrafficDescrGroup    OBJECT-GROUP
+       OBJECTS {
+           atmTrafficDescrType, atmTrafficDescrParam1,
+           atmTrafficDescrParam2, atmTrafficDescrParam3,
+           atmTrafficDescrParam4, atmTrafficDescrParam5,
+           atmTrafficQoSClass, atmTrafficDescrRowStatus}
+       STATUS     deprecated
+       DESCRIPTION
+          "A collection of objects providing information
+           about ATM traffic descriptor type and
+           the associated parameters."
+       ::= { atmMIBGroups 2 }
+
 atmVpcTerminationGroup    OBJECT-GROUP
        OBJECTS  {atmVplOperStatus, atmVplAdminStatus,
            atmVplLastChange,
            atmVplReceiveTrafficDescrIndex,
            atmVplTransmitTrafficDescrIndex,
            atmVplRowStatus }
-       STATUS     current
+       STATUS     deprecated
        DESCRIPTION
           "A collection of objects providing
            information about a VPL at an ATM interface
@@ -2575,13 +2944,12 @@ atmVpcTerminationGroup    OBJECT-GROUP
        ::= { atmMIBGroups 5 }
 
 atmVccTerminationGroup    OBJECT-GROUP
-
        OBJECTS {atmVclOperStatus, atmVclAdminStatus,
            atmVclLastChange,
             atmVclReceiveTrafficDescrIndex,
             atmVclTransmitTrafficDescrIndex,
             atmVccAalType, atmVclRowStatus }
-       STATUS     current
+       STATUS     deprecated
        DESCRIPTION
           "A collection of objects providing information
            about a VCL at an ATM interface
@@ -2601,7 +2969,7 @@ atmVpCrossConnectGroup    OBJECT-GROUP
            atmVpCrossConnectRowStatus,
            atmVplCrossConnectIdentifier,
            atmVpCrossConnectIndexNext }
-       STATUS     current
+       STATUS     deprecated
        DESCRIPTION
           "A collection of objects providing
            information about a VP cross-connect
@@ -2620,27 +2988,16 @@ atmVcCrossConnectGroup    OBJECT-GROUP
            atmVcCrossConnectH2LLastChange,
            atmVcCrossConnectRowStatus,
            atmVclCrossConnectIdentifier,
-            atmVcCrossConnectIndexNext }
-       STATUS     current
+           atmVcCrossConnectIndexNext }
+       STATUS     deprecated
        DESCRIPTION
           "A collection of objects providing
-
            information about a VC cross-connect
            and the associated VCLs that are
            cross-connected together."
        ::= { atmMIBGroups 8 }
 
-aal5VccGroup    OBJECT-GROUP
-       OBJECTS {atmVccAal5CpcsTransmitSduSize,
-           atmVccAal5CpcsReceiveSduSize,
-           atmVccAal5EncapsType,
-           aal5VccCrcErrors, aal5VccSarTimeOuts,
-           aal5VccOverSizedSDUs }
-       STATUS     current
-       DESCRIPTION
-          "A collection of objects providing
-           AAL5 configuration and performance statistics
-           of a VCC."
-       ::= { atmMIBGroups 9 }
+
+-- {atmMIB 3} has been used by [19].
 
 END

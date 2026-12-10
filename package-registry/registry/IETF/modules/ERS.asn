@@ -44,7 +44,6 @@ EvidenceRecord ::= SEQUENCE {
     cryptoInfos               [0] CryptoInfos OPTIONAL,
     encryptionInfo            [1] EncryptionInfo OPTIONAL,
     archiveTimeStampSequence  ArchiveTimeStampSequence
-
 }
 
 CryptoInfos ::= SEQUENCE SIZE (1..MAX) OF AttributeSet{{...}}

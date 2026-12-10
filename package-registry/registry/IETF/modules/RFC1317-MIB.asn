@@ -44,7 +44,6 @@ rs232PortTable OBJECT-TYPE
 rs232PortEntry OBJECT-TYPE
     SYNTAX Rs232PortEntry
     ACCESS not-accessible
-
     STATUS mandatory
     DESCRIPTION
         "Status and parameter values for a port."
@@ -93,7 +92,6 @@ rs232PortInSigNumber OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
     STATUS mandatory
-
     DESCRIPTION
         "The number of input signals for the port in the
         input signal table (rs232PortInSigTable).  The table
@@ -142,7 +140,6 @@ rs232AsyncPortTable OBJECT-TYPE
     DESCRIPTION
         "A list of asynchronous port entries.  The maximum
         entry number is given by the value of rs232Number.
-
         Entries need not exist for synchronous ports."
     ::= { rs232 3 }
 
@@ -191,7 +188,6 @@ rs232AsyncPortBits OBJECT-TYPE
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
-
         "The port's number of bits in a character."
     ::= { rs232AsyncPortEntry 2 }
 
@@ -240,7 +236,6 @@ rs232AsyncPortParityErrs OBJECT-TYPE
 
 rs232AsyncPortFramingErrs OBJECT-TYPE
     SYNTAX Counter
-
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
@@ -289,7 +284,6 @@ rs232SyncPortEntry OBJECT-TYPE
 Rs232SyncPortEntry ::=
     SEQUENCE {
         rs232SyncPortIndex
-
             INTEGER,
         rs232SyncPortClockSource
             INTEGER,
@@ -338,7 +332,6 @@ rs232SyncPortFrameCheckErrs OBJECT-TYPE
 rs232SyncPortTransmitUnderrunErrs OBJECT-TYPE
     SYNTAX Counter
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "Total number of frames that failed to be
@@ -387,7 +380,6 @@ rs232SyncPortAbortedFrames OBJECT-TYPE
 rs232InSigTable OBJECT-TYPE
     SYNTAX SEQUENCE OF Rs232InSigEntry
     ACCESS not-accessible
-
     STATUS mandatory
     DESCRIPTION
         "A list of port input control signal entries."
@@ -436,7 +428,6 @@ rs232InSigName OBJECT-TYPE
             cts    Clear to Send
             dsr    Data Set Ready
             dtr    Data Terminal Ready
-
             ri     Ring Indicator
             dcd    Received Line Signal Detector
             sq     Signal Quality Detector
@@ -485,7 +476,6 @@ rs232OutSigEntry OBJECT-TYPE
         "Output control signal status for a hardware port."
     INDEX { rs232OutSigPortIndex, rs232OutSigName }
     ::= { rs232OutSigTable 1 }
-
 Rs232OutSigEntry ::=
     SEQUENCE {
         rs232OutSigPortIndex
@@ -531,7 +521,6 @@ rs232OutSigName OBJECT-TYPE
     REFERENCE
         "EIA Standard RS-232-C, August 1969."
     ::= { rs232OutSigEntry 2 }
-
 rs232OutSigState OBJECT-TYPE
     SYNTAX INTEGER { none(1), on(2), off(3) }
     ACCESS read-only

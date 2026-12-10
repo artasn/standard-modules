@@ -43,7 +43,6 @@ dnsServMIB MODULE-IDENTITY
             "The MIB module for entities implementing the server side
             of the Domain Name System (DNS) protocol."
     ::= { dns 1 }
-
 dnsServMIBObjects       OBJECT IDENTIFIER ::= { dnsServMIB 1 }
 
 -- (Old-style) groups in the DNS server MIB.
@@ -92,7 +91,6 @@ DnsNameAsIndex ::= TEXTUAL-CONVENTION
             to DNS names.
 
             Note that it is theoretically possible for a valid DNS
-
             name to exceed the allowed length of an SNMP object
             identifer, and thus be impossible to represent in tables
             in this MIB that are indexed by DNS name.  Sampling of
@@ -140,7 +138,6 @@ DnsQClass ::= TEXTUAL-CONVENTION
     REFERENCE
             "RFC-1035 section 3.2.5."
     SYNTAX  INTEGER (0..65535)
-
 DnsQType ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "2d"
     STATUS  current
@@ -185,7 +182,6 @@ DnsRespCode ::= TEXTUAL-CONVENTION
     REFERENCE
             "RFC-1035 section 4.1.1."
     SYNTAX  INTEGER (0..15)
-
 -- Server Configuration Group
 
 dnsServConfigImplementIdent OBJECT-TYPE
@@ -234,7 +230,6 @@ dnsServConfigResetTime OBJECT-TYPE
     SYNTAX      DnsTime
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "If the server has a persistent state (e.g., a process)
             and supports a `reset' operation (e.g., can be told to
@@ -283,7 +278,6 @@ dnsServCounterAuthNoNames OBJECT-TYPE
             "Number of queries for which `authoritative no such name'
             responses were made."
     ::= { dnsServCounter 3 }
-
 dnsServCounterAuthNoDataResps OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -332,7 +326,6 @@ dnsServCounterErrors OBJECT-TYPE
 
 dnsServCounterRelNames OBJECT-TYPE
     SYNTAX      Counter32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -381,7 +374,6 @@ dnsServCounterEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "This table contains count information for each DNS class
-
             and type value known to the server.  The index allows
             management software to to create indices to the table to
             get the specific information desired, e.g., number of
@@ -429,7 +421,6 @@ dnsServCounterQClass OBJECT-TYPE
             "The class of record being counted in this row of the
             table."
     ::= { dnsServCounterEntry 2 }
-
 dnsServCounterQType OBJECT-TYPE
     SYNTAX      DnsType
     MAX-ACCESS  not-accessible
@@ -473,7 +464,6 @@ dnsServCounterResponses OBJECT-TYPE
             initialization for the kind of query identified on this
             row of the table."
     ::= { dnsServCounterEntry 6 }
-
 -- Server Optional Counter Group
 
 -- The Server Optional Counter Group is intended for those systems
@@ -522,7 +512,6 @@ dnsServOptCounterSelfAuthAns OBJECT-TYPE
     DESCRIPTION
             "Number of requests the server has processed which
             originated from a resolver on the same host for which
-
             there has been an authoritative answer."
     ::= { dnsServOptCounter 1 }
 
@@ -571,7 +560,6 @@ dnsServOptCounterSelfNonAuthNoDatas OBJECT-TYPE
 
 dnsServOptCounterSelfReferrals OBJECT-TYPE
     SYNTAX      Counter32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -620,7 +608,6 @@ dnsServOptCounterSelfReqUnparses OBJECT-TYPE
             "Number of requests received which were unparseable and
             which originated from a resolver on the same host."
     ::= { dnsServOptCounter 10 }
-
 dnsServOptCounterSelfOtherErrors OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -669,7 +656,6 @@ dnsServOptCounterFriendsNonAuthDatas OBJECT-TYPE
             "Number of queries originating from friends which were
             non-authoritatively answered (cached data). The
             definition of friends is a locally defined matter."
-
     ::= { dnsServOptCounter 15 }
 
 dnsServOptCounterFriendsNonAuthNoDatas OBJECT-TYPE
@@ -718,7 +704,6 @@ dnsServOptCounterFriendsRelNames OBJECT-TYPE
 dnsServOptCounterFriendsReqRefusals OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "Number of DNS requests refused by the server which were
@@ -767,7 +752,6 @@ dnsServZoneTable OBJECT-TYPE
 dnsServZoneEntry OBJECT-TYPE
     SYNTAX      DnsServZoneEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "An entry in the name server zone table.  New rows may be
@@ -816,7 +800,6 @@ dnsServZoneClass OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "DNS class of the RRs in this zone."
-
     ::= { dnsServZoneEntry 2 }
 
 dnsServZoneLastReloadSuccess OBJECT-TYPE
@@ -865,7 +848,6 @@ dnsServZoneSerial OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "Zone serial number (from the SOA RR) of the zone
-
             represented by this row of the table.  If the zone has
             not been successfully loaded within the memory of this
             name server, the value of this variable is zero."
@@ -914,7 +896,6 @@ dnsServZoneSrcTable OBJECT-TYPE
 dnsServZoneSrcEntry OBJECT-TYPE
     SYNTAX      DnsServZoneSrcEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "An entry in the name server zone source table."
@@ -963,7 +944,6 @@ dnsServZoneSrcAddr OBJECT-TYPE
 dnsServZoneSrcStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
             "The status of the information represented in this row of
@@ -1010,7 +990,6 @@ dnsServCounterGroup OBJECT-GROUP
             "A collection of objects providing basic instrumentation
             of a DNS name server."
     ::= { dnsServMIBGroups 2 }
-
 dnsServOptCounterGroup OBJECT-GROUP
     OBJECTS   { dnsServOptCounterSelfAuthAns,
                 dnsServOptCounterSelfAuthNoNames,
@@ -1059,7 +1038,6 @@ dnsServZoneGroup OBJECT-GROUP
             "A collection of objects providing configuration control
             of a DNS name server which loads authoritative zones."
     ::= { dnsServMIBGroups 4 }
-
 -- Compliances.
 
 dnsServMIBCompliances OBJECT IDENTIFIER ::= { dnsServMIB 3 }

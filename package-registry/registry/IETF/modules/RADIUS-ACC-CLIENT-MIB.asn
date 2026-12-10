@@ -17,7 +17,6 @@ radiusAccClientMIB MODULE-IDENTITY
              " Bernard Aboba
                Microsoft
                One Microsoft Way
-
                Redmond, WA  98052
                US
                Phone: +1 425 936 6605
@@ -65,7 +64,6 @@ radiusAccClientInvalidServerAddresses OBJECT-TYPE
             "The number of RADIUS Accounting-Response packets
              received from unknown addresses."
       ::= { radiusAccClient 1 }
-
 radiusAccClientIdentifier OBJECT-TYPE
       SYNTAX SnmpAdminString
       MAX-ACCESS read-only
@@ -112,7 +110,6 @@ RadiusAccServerEntry ::= SEQUENCE {
       radiusAccClientUnknownTypes                    Counter32,
       radiusAccClientPacketsDropped                  Counter32
 }
-
 radiusAccServerIndex OBJECT-TYPE
       SYNTAX     Integer32 (1..2147483647)
       MAX-ACCESS not-accessible
@@ -159,7 +156,6 @@ radiusAccClientRoundTripTime  OBJECT-TYPE
 --
 -- Responses - MalformedResponses - BadAuthenticators -
 -- UnknownTypes - PacketsDropped = Successfully received
-
 radiusAccClientRequests OBJECT-TYPE
       SYNTAX Counter32
       UNITS "packets"
@@ -208,7 +204,6 @@ radiusAccClientMalformedResponses OBJECT-TYPE
              authenticators and unknown types are not included as
              malformed accounting responses."
       REFERENCE "RFC 2866 section 3"
-
       ::= { radiusAccServerEntry 8 }
 
 radiusAccClientBadAuthenticators OBJECT-TYPE
@@ -257,7 +252,6 @@ radiusAccClientTimeouts OBJECT-TYPE
 radiusAccClientUnknownTypes OBJECT-TYPE
       SYNTAX Counter32
       UNITS "packets"
-
       MAX-ACCESS read-only
       STATUS deprecated
       DESCRIPTION
@@ -306,7 +300,6 @@ RadiusAccServerExtEntry ::= SEQUENCE {
       radiusAccServerInetAddress                 InetAddress,
       radiusAccClientServerInetPortNumber        InetPortNumber,
       radiusAccClientExtRoundTripTime            TimeTicks,
-
       radiusAccClientExtRequests                 Counter32,
       radiusAccClientExtRetransmissions          Counter32,
       radiusAccClientExtResponses                Counter32,
@@ -355,7 +348,6 @@ radiusAccServerInetAddressType OBJECT-TYPE
          MAX-ACCESS read-only
          STATUS current
          DESCRIPTION
-
                "The UDP port the client is using to send requests
                 to this accounting server.  The value zero (0) is
                 invalid."
@@ -404,7 +396,6 @@ radiusAccClientExtRetransmissions OBJECT-TYPE
       DESCRIPTION
             "The number of RADIUS Accounting-Request packets
              retransmitted to this RADIUS accounting server.
-
              Retransmissions include retries where the
              Identifier and Acct-Delay have been updated, as
              well as those in which they remain the same.
@@ -453,7 +444,6 @@ radiusAccClientExtBadAuthenticators OBJECT-TYPE
       UNITS "packets"
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
             "The number of RADIUS Accounting-Response
              packets that contained invalid authenticators
@@ -502,7 +492,6 @@ radiusAccClientExtTimeouts OBJECT-TYPE
            managed entity is reinitialized, as indicated by the
            current value of radiusAccClientCounterDiscontinuity."
       REFERENCE "RFC 2866 section 2"
-
       ::= { radiusAccServerExtEntry  12 }
 
 radiusAccClientExtUnknownTypes OBJECT-TYPE
@@ -547,7 +536,6 @@ radiusAccClientCounterDiscontinuity OBJECT-TYPE
                 reinitialization of the RADIUS Accounting Client
                 module within the managed entity."
          ::= { radiusAccServerExtEntry 15 }
-
 -- conformance information
 
 radiusAccClientMIBConformance  OBJECT IDENTIFIER
@@ -596,7 +584,6 @@ radiusAccClientExtMIBCompliance MODULE-COMPLIANCE
      OBJECT radiusAccServerInetAddress
      SYNTAX InetAddress ( SIZE (4|16) )
      DESCRIPTION
-
            "An implementation is only required to support
             IPv4 and globally unique IPv6 addresses."
 
@@ -645,7 +632,6 @@ radiusAccClientExtMIBGroup OBJECT-GROUP
                radiusAccClientExtUnknownTypes,
                radiusAccClientExtPacketsDropped,
                radiusAccClientCounterDiscontinuity
-
          }
      STATUS  current
      DESCRIPTION

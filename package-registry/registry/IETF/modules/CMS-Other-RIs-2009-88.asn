@@ -31,7 +31,6 @@ id-ri-ocsp-response OBJECT IDENTIFIER ::= { id-ri 2 }
 -- RevocationInfoChoice for SCVP response
 -- OID included in otherRevInfoFormat
 -- SCVPReqRes included in otherRevInfo
-
 id-ri-scvp OBJECT IDENTIFIER ::= { id-ri 4 }
 
 SCVPReqRes ::= SEQUENCE {

@@ -41,7 +41,6 @@ IMPORTS
       PKIXAttributeCertificate { iso(1) identified-organization(3)
       dod(6) internet(1) security(5) mechanisms(5) pkix(7)
       id-mod(0) id-mod-attribute-cert(12) };
-
 -- This defines the GL symmetric key distribution object identifier
 -- arc.
 
@@ -90,7 +89,6 @@ DeleteGL ::= GeneralName
 -- This defines the Add GL Member control attribute.
 
 id-skd-glAddMember OBJECT IDENTIFIER ::= { id-skd 3 }
-
 GLAddMember ::= SEQUENCE {
   glName    GeneralName,
   glMember  GLMember }
@@ -138,7 +136,6 @@ GLNewKeyAttributes ::= SEQUENCE {
 
 id-skd-glAddOwner OBJECT IDENTIFIER ::= { id-skd 6 }
 id-skd-glRemoveOwner OBJECT IDENTIFIER ::= { id-skd 7 }
-
 GLOwnerAdministration ::= SEQUENCE {
   glName       GeneralName,
   glOwnerInfo  GLOwnerInfo }
@@ -185,7 +182,6 @@ GLAQueryResponse ::= SEQUENCE {
 id-cmc-glaRR OBJECT IDENTIFIER ::= { iso(1)
   identified-organization(3) dod(6) internet(1) security(5)
   mechanisms(5) pkix(7) cmc(7) glaRR(99) }
-
 -- This defines the Algorithm Request.
 
 id-cmc-gla-skdAlgRequest OBJECT IDENTIFIER ::= { id-cmc-glaRR 1 }
@@ -230,7 +226,6 @@ GLKey ::= SEQUENCE {
 id-cet-skdFailInfo  OBJECT IDENTIFIER ::= { iso(1)
   identified-organization(3) dod(6) internet(1) security(5)
   mechanisms(5) pkix(7) cet(15) skdFailInfo(1) }
-
 SKDFailInfo ::= INTEGER {
   unspecified           (0),
   closedGL              (1),

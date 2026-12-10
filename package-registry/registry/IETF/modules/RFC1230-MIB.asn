@@ -22,7 +22,6 @@ dot4    OBJECT IDENTIFIER ::= { experimental 7 }
 MacAddress ::= OCTET STRING (SIZE (6))    -- a 6 octet
                                           -- address in the
                                           -- "canonical" order
-
                                           -- defined by IEEE
                                           -- 802.1a.
 -- 16-bit addresses, if needed, are represented by setting
@@ -71,7 +70,6 @@ dot4Entry  OBJECT-TYPE
                    parameter values for an 802.4 interface."
            INDEX   { dot4IfIndex }
            ::= { dot4Table 1 }
-
 Dot4Entry  ::= SEQUENCE {
                    dot4IfIndex
                        INTEGER,
@@ -120,7 +118,6 @@ dot4IfIndex  OBJECT-TYPE
            STATUS  mandatory
            DESCRIPTION
                    "The value of this object identifies the
-
                    802.4 interface for which this entry
                    contains management information.  The
                    value of this object for a particular
@@ -169,7 +166,6 @@ dot4Commands OBJECT-TYPE
            SYNTAX  INTEGER {
                        no-op(1),
                        enterRing(2),
-
                        exitRing(3),
                        reset(4),
                        initialize(5)
@@ -217,7 +213,6 @@ dot4NextStation OBJECT-TYPE
                    "The MAC address of this station's
                    successor in the logical ring."
            ::= { dot4Entry 6 }
-
 dot4PreviousStation OBJECT-TYPE
            SYNTAX  MacAddress
            ACCESS  read-only
@@ -266,7 +261,6 @@ dot4HiPriTokenHoldTime OBJECT-TYPE
 dot4TargetRotTimeClass4 OBJECT-TYPE
            SYNTAX  OctetTime
            ACCESS  read-only
-
            STATUS  mandatory
            DESCRIPTION
                    "If the priority scheme is being used,
@@ -315,7 +309,6 @@ dot4TargetRotTimeClass0 OBJECT-TYPE
                    must stop transmitting frames at this
                    access class on the next rotation.  If
                    the priority scheme is not being used,
-
                    this object has the value 0."
            ::= { dot4Entry 13 }
 
@@ -363,7 +356,6 @@ dot4MaxInterSolicitCount OBJECT-TYPE
                    determined randomly by the station on a
                    per-use basis."
            ::= { dot4Entry 16 }
-
 dot4MaxRetries OBJECT-TYPE
            SYNTAX  INTEGER (0..7)
            ACCESS  read-only
@@ -412,7 +404,6 @@ dot4InitTable  OBJECT-TYPE
            STATUS  mandatory
            DESCRIPTION
                    "This table contains Token Bus
-
                    initialization parameters, one entry per
                    802.4 interface."
            ::= { dot4 2 }
@@ -461,7 +452,6 @@ dot4InitIfIndex  OBJECT-TYPE
            DESCRIPTION
                    "The value of this object identifies the
                    802.4 interface for which this entry
-
                    contains management information.  The
                    value of this object for a particular
                    interface has the same value as the
@@ -508,7 +498,6 @@ dot4InitHiPriTokenHoldTime OBJECT-TYPE
                    dot4HiPriTokenHoldTime when the station
                    is initialized."
            ::= { dot4InitEntry 5 }
-
 dot4InitTargetRotTimeClass4 OBJECT-TYPE
            SYNTAX  OctetTime
            ACCESS  read-write
@@ -557,7 +546,6 @@ dot4InitRingMaintTimerInitValue OBJECT-TYPE
                    "The value assigned to the object
                    dot4RingMaintTimerInitValue when the
                    station is initialized."
-
            ::= { dot4InitEntry 10 }
 
 dot4InitMinPostSilencePreambLen OBJECT-TYPE
@@ -606,7 +594,6 @@ dot4StatsTable  OBJECT-TYPE
                    significance, in order to maintain
                    a 32-bit counter in software."
            ::= { dot4 3 }
-
 dot4StatsEntry  OBJECT-TYPE
            SYNTAX  Dot4StatsEntry
            ACCESS  not-accessible
@@ -655,7 +642,6 @@ dot4StatsIfIndex  OBJECT-TYPE
                    802.4 interface for which this entry
                    contains management information.  The
                    value of this object for a particular
-
                    interface has the same value as the
                    ifIndex object, defined in [4,6], for the
                    same interface."
@@ -704,7 +690,6 @@ dot4StatsTokenPassFails OBJECT-TYPE
            SYNTAX  Counter
            ACCESS  read-only
            STATUS  mandatory
-
            DESCRIPTION
                    "The number of times the station failed in
                    passing the token to the next station."
@@ -753,7 +738,6 @@ dot4StatsFrameFrags OBJECT-TYPE
 
 dot4StatsFrameTooLongs OBJECT-TYPE
            SYNTAX  Counter
-
            ACCESS  read-only
            STATUS  mandatory
            DESCRIPTION
@@ -802,7 +786,6 @@ dot4ModemInitFailed OBJECT IDENTIFIER ::= { dot4Errors 1 }
 
 -- The Full-Duplex Loop Back Test is a common test, defined
 -- in [11] as:
-
 --
 --    testFullDuplexLoopBack
 --
@@ -851,7 +834,6 @@ dot4ChipSets       OBJECT IDENTIFIER ::= { dot4 6 }
 --
 -- for use as the value of ifExtnsChipSet when the specific
 -- chip set is unknown.
-
 --
 -- This MIB defines the following for use as values of
 -- ifExtnsChipSet:

@@ -44,7 +44,6 @@ dlurMIB MODULE-IDENTITY
                 network devices with DLUR capabilities.  This MIB
                 contains information that is useful for managing an APPN
                 product that implements a DLUR (Dependent Logical Unit
-
                 Requester).  The DLUR product has a client/server
                 relationship with an APPN product that implements a DLUS
                 (Dependent Logical Unit Server)."
@@ -93,7 +92,6 @@ dlurReleaseLevel OBJECT-TYPE
           To insure consistent display, this one-byte value is encoded
           here as two displayable characters that are equivalent to a
           hexadecimal display.  For example, if the one-byte value as
-
           encoded in CV51 is X'01', this object will contain the
           displayable string '01'."
 
@@ -142,7 +140,6 @@ dlurDefaultDefPrimDlusName OBJECT-TYPE
       DESCRIPTION
           "The SNA name of the defined default primary DLUS for all of
           the PUs served by this DLUR.  This can be overridden for a
-
           particular PU by a defined primary DLUS for that PU,
           represented by the dlurPuDefPrimDlusName object."
 
@@ -191,7 +188,6 @@ dlurDefaultDefBackupDlusTable OBJECT-TYPE
           overridden for a particular PU by a list of defined backup
           DLUSs for that PU, represented by the
           dlurPuDefBackupDlusNameTable.  Entries in this table are
-
           ordered from most preferred default backup DLUS to least
           preferred."
 
@@ -240,7 +236,6 @@ dlurDefaultDefBackupDlusName OBJECT-TYPE
 --
 --  The following table carries information about the PUs that this APPN
 --  node is supporting via DLUR.
-
 -- *********************************************************************
 dlurPuInfo OBJECT IDENTIFIER ::= { dlurObjects 2 }
 
@@ -289,7 +284,6 @@ dlurPuName OBJECT-TYPE
 dlurPuSscpSuppliedName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (0..17))
       MAX-ACCESS read-only
-
       STATUS current
       DESCRIPTION
           "The SNA name of the PU.  This value is supplied to a PU by the
@@ -338,7 +332,6 @@ dlurPuStatus OBJECT-TYPE
 
 dlurPuAnsSupport OBJECT-TYPE
       SYNTAX INTEGER {
-
                      continue(1),
                      stop(2)
                      }
@@ -387,7 +380,6 @@ dlurPuLsName OBJECT-TYPE
 
 dlurPuDlusSessnStatus OBJECT-TYPE
       SYNTAX INTEGER {
-
                       reset(1),
                       pendingActive(2),
                       active(3),
@@ -436,7 +428,6 @@ dlurPuActiveDlusName OBJECT-TYPE
       DESCRIPTION
           "The SNA name of the active DLUS for this PU.  If its length
           is not zero, this name follows the SnaControlPointName textual
-
           convention.  A zero-length string indicates that the PU does
           not currently have an active DLUS."
 
@@ -485,7 +476,6 @@ dlurPuDefBackupDlusEntry OBJECT-TYPE
           for the PU to least preferred."
 
       INDEX { dlurPuDefBackupDlusPuName,
-
               dlurPuDefBackupDlusIndex }
 
       ::= { dlurPuDefBackupDlusTable 1 }
@@ -534,7 +524,6 @@ dlurPuDefBackupDlusName OBJECT-TYPE
 --  sessions for communication, for the purpose of status, information
 --  about these two sessions is combined to yield a single status for the
 --  requester/server connection.
-
 -- *********************************************************************
 
 dlurDlusInfo OBJECT IDENTIFIER ::= { dlurObjects 3 }
@@ -583,7 +572,6 @@ dlurDlusSessnStatus OBJECT-TYPE
                      }
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "Status of the CPSVRMGR pipe between the DLUR and this DLUS.
           This is a combination of the separate states for the
@@ -632,7 +620,6 @@ dlurGroups            OBJECT IDENTIFIER ::= { dlurConformance 2 }
 dlurCompliance MODULE-COMPLIANCE
       STATUS current
       DESCRIPTION
-
           "The compliance statement for the SNMPv2 entities which
           implement the DLUR MIB."
 

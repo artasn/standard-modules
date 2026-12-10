@@ -21,7 +21,6 @@ PhivAddr ::= OCTET STRING (SIZE (2))
 -- standard DECnet Phase IV addresses. DECnet addresses are
 -- hierarchically structured numbers assigned to a particular
 -- DECnet node. The address is structured so that the area
-
 -- number is contained in the most significant 6 bits of the
 -- first octet.  The next 2 bits of the first octet contain
 -- the first two bits of the host address.  The remainder of
@@ -70,7 +69,6 @@ phivSystemState OBJECT-TYPE
          The possible states are:
          ON          Allows logical links.
          OFF         Allows no new links, terminates existing
-
                      links, and stops routing traffic through.
          SHUT        Allows no new logical links, does not
                      destroy existing logical links, and goes
@@ -117,7 +115,6 @@ phivMgmtMgmtVers OBJECT-TYPE
 
 -- The implementation of the Session Layer Group is mandatory for
 -- all systems that implement session layer communications.
-
 phivSessionSystemName OBJECT-TYPE
     SYNTAX DisplayString ( SIZE (0..6) )
     ACCESS read-only
@@ -165,7 +162,6 @@ phivSessionOutTimer OBJECT-TYPE
 -- communications.
 
 -- Remote State Table
-
 phivEndRemoteTable OBJECT-TYPE
     SYNTAX SEQUENCE OF PhivEndRemoteEntry
     ACCESS not-accessible
@@ -213,7 +209,6 @@ phivEndRemoteState OBJECT-TYPE
         off (2),
         shut (3),
         restricted (4)
-
     }
     ACCESS read-write
     STATUS mandatory
@@ -262,7 +257,6 @@ phivEndDelay OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "This read-only parameter is the average round trip
-
         delay in seconds to the destination node. This
         parameter is kept on a remote node basis."
     ::= { phivEndRemoteEntry 5 }
@@ -311,7 +305,6 @@ PhivEndCountEntry ::=
         phivEndCountTotalMessRec
             PhivCounter,
         phivEndCountTotalMessSent
-
             PhivCounter,
         phivEndCountConnectsRecd
             PhivCounter (0..65535),
@@ -358,7 +351,6 @@ phivEndCountUsrBytesSent OBJECT-TYPE
     DESCRIPTION
         "Number of user bytes sent to the target host."
     ::= { phivEndCountEntry 4 }
-
 phivEndUCountUsrMessRec OBJECT-TYPE
      SYNTAX PhivCounter
      ACCESS read-only
@@ -406,7 +398,6 @@ phivEndCountTotalMessSent OBJECT-TYPE
     DESCRIPTION
         "Number of messages sent to the target host."
     ::= { phivEndCountEntry 10 }
-
 phivEndCountConnectsRecd OBJECT-TYPE
     SYNTAX PhivCounter (0..65535)
     ACCESS read-only
@@ -455,7 +446,6 @@ phivEndNSPVers OBJECT-TYPE
     SYNTAX DisplayString (SIZE (0..255) )
     ACCESS read-only
     STATUS mandatory
-
     DESCRIPTION
         "This read-only parameter represents the version number
         of the node End Communication S/W. The format is
@@ -504,7 +494,6 @@ phivEndInactivityTimer OBJECT-TYPE
         "This value represents the maximum duration of inactivity
         (no data in either direction) on a logical link before
         the node checks to see if the logical link still works.
-
         If no activity occurs within the minimum number of
         seconds, End Communication generates artificial
         traffic to test the link (End Communication
@@ -553,7 +542,6 @@ phivRouteBroadcastRouteTimer OBJECT-TYPE
 
 phivRouteBuffSize OBJECT-TYPE
     SYNTAX INTEGER (1..65535)
-
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
@@ -600,7 +588,6 @@ phivRouteMaxAddr OBJECT-TYPE
         therefore, number of nodes that can be known about
         by the executor node's home area."
     ::= { routing 4 }
-
 phivRouteMaxBdcastNonRouters OBJECT-TYPE
     SYNTAX INTEGER (0..65535)
     ACCESS read-write
@@ -649,7 +636,6 @@ phivRouteMaxCost OBJECT-TYPE
         The path cost is the sum of the circuit costs along
         a path between two nodes. This parameter defines the
         point where the executor node's Routing routing
-
         decision algorithm declares another node unreachable
         because the cost of the least costly path to the
         other node is excessive. For correct operation, this
@@ -697,7 +683,6 @@ phivRouteMaxVisits OBJECT-TYPE
         routing distance is the length of the least costly
         path between a given pair of nodes.)"
     ::= { routing 11 }
-
 phivRouteRoutingTimer OBJECT-TYPE
     SYNTAX INTEGER (1..65535)
     ACCESS read-write
@@ -746,7 +731,6 @@ phivRouteType OBJECT-TYPE
         area
 
         A routing node has full routing capability. A
-
         nonrouting node contains a subset of the Routing
         routing modules. The III and IV indicate the DNA
         phase of the node. Nonrouting nodes can deliver
@@ -793,7 +777,6 @@ phivRouteCountOverSzePktLoss OBJECT-TYPE
     DESCRIPTION
         "Number of Oversized packet losses."
     ::= { routing 18 }
-
 phivRouteCountPacketFmtErr OBJECT-TYPE
     SYNTAX PhivCounter (0..127)
     ACCESS read-only
@@ -842,7 +825,6 @@ phivLevel1RouteEntry OBJECT-TYPE
 PhivLevel1RouteEntry ::=
     SEQUENCE {
         phivLevel1RouteNodeAddr
-
             PhivAddr,
         phivLevel1RouteCircuitIndex
             INTEGER,
@@ -891,7 +873,6 @@ phivLevel1RouteHops OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "This read-only parameter represents the number of hops
         over to a destination node. A hop is Routing value
         representing the logical distance between two nodes in
@@ -935,7 +916,6 @@ phivRouteSystemAddr OBJECT-TYPE
     DESCRIPTION
         "DECnet Phase IV node address."
     ::= { routing 24 }
-
 -- Circuit Group
 
 -- The implementation of the Circuit Group is mandatory for
@@ -984,7 +964,6 @@ PhivCircuitParametersEntry ::=
         phivCircuitExecCost
             INTEGER (1..25),
         phivCircuitExecHelloTimer
-
             INTEGER (1..8191)
     }
  phivCircuitIndex OBJECT-TYPE
@@ -1033,7 +1012,6 @@ phivCircuitCommonSubState OBJECT-TYPE
         autodumping (9),
         autotriggering (10),
         synchronizing (11),
-
         failed (12),
         running (13)
     }
@@ -1082,7 +1060,6 @@ phivCircuitCommonType OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "Represents the type of the circuit. For X.25 circuits,
         the value must be set to X25. For DDCMP and Ethernet
         circuits it is read only and is the same value as the
@@ -1131,7 +1108,6 @@ phivCircuitExecHelloTimer OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "This value determines the frequency of Routing Hello
-
         messages sent to the adjacent node on the circuit."
     ::= { phivCircuitParametersEntry 10 }
 
@@ -1180,7 +1156,6 @@ PhivCircuitCountEntry ::=
             PhivCounter (0..255),
         phivCircuitCountAdjDown
             PhivCounter,
-
         phivCircuitCountPeakAdj
             PhivCounter,
         phivCircuitCountBytesRecd
@@ -1227,7 +1202,6 @@ phivCircuitCountTermCongLoss OBJECT-TYPE
         "Number of terminating congestion losses on this
         circuit."
     ::= { phivCircuitCountEntry 4 }
-
 phivCircuitCountCorruptLoss OBJECT-TYPE
     SYNTAX PhivCounter (0..255)
     ACCESS read-only
@@ -1275,7 +1249,6 @@ phivCircuitCountInitFailure OBJECT-TYPE
     DESCRIPTION
         "Number of Initialization failures on this circuit."
     ::= { phivCircuitCountEntry 10 }
-
 phivCircuitCountAdjDown OBJECT-TYPE
     SYNTAX PhivCounter
     ACCESS read-only
@@ -1324,7 +1297,6 @@ phivCircuitCountDataBlocksRecd OBJECT-TYPE
     SYNTAX PhivCounter
     ACCESS read-only
     STATUS mandatory
-
     DESCRIPTION
         "Number of data blocks received on this circuit."
     ::= { phivCircuitCountEntry 15 }
@@ -1373,7 +1345,6 @@ phivCircuitCountZeroCount OBJECT-TYPE
 
 -- The implementation of the DDCMP Circuit Group is mandatory for
 -- all systems which support DDCMP circuits.
-
 -- DDCMP Parameters Table
 
 phivDDCMPCircuitParametersTable OBJECT-TYPE
@@ -1419,7 +1390,6 @@ phivDDCMPCircuitAdjNodeAddr OBJECT-TYPE
     DESCRIPTION
         "The address of the adjacent node."
     ::= { phivDDCMPCircuitParametersEntry 2 }
-
 phivDDCMPCircuitTributary OBJECT-TYPE
     SYNTAX INTEGER (0..255)
     ACCESS read-only
@@ -1468,7 +1438,6 @@ PhivDDCMPCircuitCountEntry ::=
         phivDDCMPCircuitSelectTimeouts
             PhivCounter (0..255)
     }
-
 phivDDCMPCircuitErrorsInbd OBJECT-TYPE
     SYNTAX PhivCounter (0..255)
     ACCESS read-only
@@ -1516,7 +1485,6 @@ phivDDCMPCircuitLocalBuffErrors  OBJECT-TYPE
     DESCRIPTION
         "Number of local buffer errors."
     ::= { phivDDCMPCircuitCountEntry 6 }
-
 phivDDCMPCircuitSelectIntervalsElap OBJECT-TYPE
     SYNTAX PhivCounter (0..65535)
     ACCESS read-only
@@ -1563,7 +1531,6 @@ PhivDDCMPLineCountEntry ::=
         phivDDCMPLineCountLocalStationErrs
             PhivCounter (0..255)
     }
-
 phivDDCMPLineCountIndex OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
@@ -1612,7 +1579,6 @@ phivControlSchedTimer OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "This value represents the number of milliseconds
-
         between recalculation of tributary polling priorities."
     DEFVAL { 200 }
     ::= { control 1 }
@@ -1661,7 +1627,6 @@ phivControlParametersTable OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "Information about control circuit parameters."
-
     ::= { control 5 }
 
 phivControlParametersEntry OBJECT-TYPE
@@ -1710,7 +1675,6 @@ phivControlCircuitIndex OBJECT-TYPE
         control circuit.
          This is the same value as phivCircuitIndex."
     ::= { phivControlParametersEntry 1 }
-
 phivControlBabbleTimer OBJECT-TYPE
     SYNTAX INTEGER (1..65535)
     ACCESS read-write
@@ -1757,7 +1721,6 @@ phivControlDyingBase OBJECT-TYPE
         0-255.  If not set, the defaults are: active, 255;
         inactive, 0; and dying, 0."
     ::= { phivControlParametersEntry 5 }
-
 phivControlDyingIncrement OBJECT-TYPE
     SYNTAX INTEGER (0..255)
     ACCESS read-write
@@ -1805,7 +1768,6 @@ phivControlInactTreshold OBJECT-TYPE
         0-255."
     DEFVAL { 8 }
     ::= { phivControlParametersEntry 9 }
-
 phivControlPollingState OBJECT-TYPE
     SYNTAX INTEGER {
         automatic (1),
@@ -1853,7 +1815,6 @@ phivControlPollingSubState OBJECT-TYPE
         displayed as a tag on the polling state, for example:
         AUTOMATIC-INACTIVE."
     ::= { phivControlParametersEntry 11 }
-
 phivControlTransTimer OBJECT-TYPE
     SYNTAX INTEGER (0..65535)
     ACCESS read-write
@@ -1902,7 +1863,6 @@ PhivEthLinkParametersEntry ::=
             INTEGER (0..127),
         phivEthHardwareAddr
             OCTET STRING
-
      }
 phivEthLinkIndex OBJECT-TYPE
     SYNTAX INTEGER
@@ -1951,7 +1911,6 @@ phivEthHardwareAddr OBJECT-TYPE
     DESCRIPTION
         "This read-only parameter is the address that is
         associated with the line device hardware as seen by
-
         the DECnet Software.  This value is not the same as
         ifPhysAddress."
     ::= { phivEthLinkParametersEntry 5 }
@@ -2000,7 +1959,6 @@ PhivCountersCountEntry ::=
         phivCountersCountDataBlksRecd
             PhivCounter,
         phivCountersCountDataBlksSent
-
             PhivCounter,
         phivCountersCountMcastBlksRecd
             PhivCounter,
@@ -2049,7 +2007,6 @@ phivCountersCountBytesSent OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "Number of bytes sent over this link."
-
     ::= { phivCountersCountEntry 3 }
 
 phivCountersCountDataBlocksRecd OBJECT-TYPE
@@ -2098,7 +2055,6 @@ phivCountersCountDataBlksSent OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "Number of data blocks sent over this link."
     ::= { phivCountersCountEntry 9 }
 
@@ -2147,7 +2103,6 @@ phivCountersCountSendFailure OBJECT-TYPE
 phivCountersCountCollDetectFailure OBJECT-TYPE
     SYNTAX INTEGER ( 0..65535 )
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "Number of collision detect check failures over this
@@ -2194,7 +2149,6 @@ phivCountersCountUsrBuffUnav OBJECT-TYPE
     DESCRIPTION
         "Number of user buffer unavailables."
     ::= { phivCountersCountEntry 20 }
-
 -- Adjacency Group
 
 -- The implementation of the Adjacency Group is mandatory for all
@@ -2243,7 +2197,6 @@ phivAdjCircuitIndex OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-only
     STATUS mandatory
-
     DESCRIPTION
         "A unique index value for each known circuit."
     ::= { phivAdjEntry 1 }
@@ -2291,7 +2244,6 @@ phivAdjCircuitEtherServPhysAddr OBJECT-TYPE
         circuit. This parameter is a qualifier for SERVICE
         SUBSTATE."
     ::= { phivAdjEntry 5 }
-
 phivAdjType OBJECT-TYPE
     SYNTAX INTEGER {
         routing-III (1),
@@ -2340,7 +2292,6 @@ phivAdjState OBJECT-TYPE
         On adjacencies over a circuit of type
         (phivCircuitCommonType) Ethernet, CI, or FDDI, with an
         adjacent node of type (phivAdjType) NONROUTING IV,
-
         this variable will always take on the value UP.
 
         On adjacencies over a circuit of type
@@ -2389,7 +2340,6 @@ phivLineTable OBJECT-TYPE
     DESCRIPTION
         "The Line Table."
     ::= { line 1 }
-
 phivLineEntry OBJECT-TYPE
     SYNTAX PhivLineEntry
     ACCESS not-accessible
@@ -2437,7 +2387,6 @@ phivLineName OBJECT-TYPE
     ACCESS read-only
     STATUS mandatory
     DESCRIPTION
-
         "The name of the line on this row of the table."
     ::= { phivLineEntry 2 }
 
@@ -2486,7 +2435,6 @@ phivLineService OBJECT-TYPE
     SYNTAX INTEGER {
           starting (1),
           reflecting (2),
-
           looping (3),
           other (4)
     }
@@ -2535,7 +2483,6 @@ phivLineProtocol OBJECT-TYPE
         fddi (15)
     }
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "This value represents the protocol used on the line
@@ -2584,7 +2531,6 @@ phivNonBroadcastEntry OBJECT-TYPE
     DESCRIPTION
         "There is one entry in the table for each
         Non Broadcast line."
-
     INDEX  { phivNonBroadcastIndex }
     ::= { phivNonBroadcastTable 1 }
 
@@ -2632,7 +2578,6 @@ phivNonBroadcastController OBJECT-TYPE
         back from within the controller itself. This is
         accomplished without any manual intervention other
         than the setting of this parameter value.
-
  OTHER indicates function is not supported
         Note that these values are incremented by one compared to
         the standard DECnet values."
@@ -2681,7 +2626,6 @@ phivNonBroadcastClock OBJECT-TYPE
         EXTERNAL For normal clock operating mode, where the
         clock signal is supplied externally to the controller.
         Note that these values are incremented by one compared to
-
         the standard DECnet values."
     ::= { phivNonBroadcastEntry 4 }
 
@@ -2730,7 +2674,6 @@ PhivAreaEntry ::=
         phivAreaHops
           INTEGER,
         phivAreaNextNode
-
           PhivAddr,
         phivAreaCircuitIndex
           INTEGER
@@ -2779,7 +2722,6 @@ phivAreaHops OBJECT-TYPE
 phivAreaNextNode OBJECT-TYPE
     SYNTAX PhivAddr
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
         "The next node on the circuit used to get to the
@@ -2828,7 +2770,6 @@ phivRouteMaxArea OBJECT-TYPE
         therefore, number of areas that can be known about
         by the executor node's Routing. This parameter is only
         applicable if the executor node is of type AREA."
-
     ::= { area 4 }
 
 END

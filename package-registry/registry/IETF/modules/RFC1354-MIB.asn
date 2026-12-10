@@ -26,7 +26,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
 
 --  The IP Forwarding Table obsoletes and replaces the ipRoute
 --  Table current in MIB-I and MIB-II.  It adds knowledge of
-
 --  the autonomous system of the next hop, multiple next hop
 --  support, and policy routing support.
 
@@ -75,7 +74,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
             ipForwardProto
                 INTEGER,
             ipForwardAge
-
                 INTEGER,
             ipForwardInfo
                 OBJECT IDENTIFIER,
@@ -124,7 +122,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
            those  systems  that  do  not support arbitrary
            subnet masks, an agent constructs the value  of
            the  ipForwardMask  by  reference to the IP Ad-
-
            dress Class.
 
            Any assignment (implicit or  otherwise)  of  an
@@ -173,7 +170,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
                0 0 0 0  ==>   0      0 0 0 1  ==>   2
                0 0 1 0  ==>   4      0 0 1 1  ==>   6
                0 1 0 0  ==>   8      0 1 0 1  ==>  10
-
                0 1 1 0  ==>  12      0 1 1 1  ==>  14
                1 0 0 0  ==>  16      1 0 0 1  ==>  18
                1 0 1 0  ==>  20      1 0 1 1  ==>  22
@@ -222,7 +218,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
         DESCRIPTION
            "The type of route.  Note that local(3)  refers
            to  a route for which the next hop is the final
-
            destination; remote(4) refers to  a  route  for
            which  the  next  hop is not the final destina-
            tion.
@@ -271,7 +266,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
            "The routing mechanism via which this route was
            learned.  Inclusion of values for gateway rout-
            ing protocols is not  intended  to  imply  that
-
            hosts should support those protocols."
         ::= { ipForwardEntry 7 }
 
@@ -320,7 +314,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
            protocol indicated by ipForwardProto, zero."
         DEFVAL { 0 }
         ::= { ipForwardEntry 10 }
-
     ipForwardMetric1 OBJECT-TYPE
         SYNTAX   INTEGER
         ACCESS   read-write
@@ -369,7 +362,6 @@ ipForward  OBJECT IDENTIFIER ::= { ip 24 }
         STATUS   mandatory
         DESCRIPTION
            "An alternate routing metric  for  this  route.
-
            The  semantics of this metric are determined by
            the routing-protocol specified in  the  route's
            ipForwardProto  value.   If  this metric is not

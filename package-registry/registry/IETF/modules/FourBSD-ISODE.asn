@@ -31,7 +31,6 @@ fourBSD-isode-support MODULE-CONFORMANCE
                          both protocol and media addresses"
 
         VARIATION       ifAdminStatus
-
             SYNTAX      INTEGER { up(1), down(2) }
             DESCRIPTION "Unable to set test mode on 4BSD"
 
@@ -80,7 +79,6 @@ fourBSD-isode-support MODULE-CONFORMANCE
             WRITE-SYNTAX INTEGER { invalid(2), dynamic(3),
                                    static(4) }
             DESCRIPTION "Information limited on 4BSD"
-
         VARIATION       tcpConnState
             ACCESS      read-only
             DESCRIPTION "Unable to set this on 4BSD"

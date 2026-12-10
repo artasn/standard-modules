@@ -43,7 +43,6 @@ EXPORTS -- EVERYTHING
 
     ObjectName ::=
         OBJECT IDENTIFIER
-
     -- syntax of objects in the MIB
 
     ObjectSyntax ::=
@@ -92,7 +91,6 @@ EXPORTS -- EVERYTHING
 
                arbitrary
                    Opaque
-
        -- other application-wide types, as they are
        -- defined, will be added here
            }

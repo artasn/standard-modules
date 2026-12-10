@@ -15,7 +15,6 @@ radiusDynAuthClientMIB MODULE-IDENTITY
        ORGANIZATION "IETF RADEXT Working Group"
        CONTACT-INFO
               " Stefaan De Cnodder
-
                 Alcatel
                 Francis Wellesplein 1
                 B-2018 Antwerp
@@ -64,7 +63,6 @@ radiusDynAuthClientDisconInvalidServerAddresses OBJECT-TYPE
        STATUS current
        DESCRIPTION
              "The number of Disconnect-Ack and Disconnect-NAK packets
-
               received from unknown addresses.  This counter may
               experience a discontinuity when the DAC module
               (re)starts, as indicated by the value of
@@ -113,7 +111,6 @@ RadiusDynAuthServerEntry ::= SEQUENCE {
        radiusDynAuthServerID                        SnmpAdminString,
        radiusDynAuthClientRoundTripTime             TimeTicks,
        radiusDynAuthClientDisconRequests            Counter32,
-
        radiusDynAuthClientDisconAuthOnlyRequests    Counter32,
        radiusDynAuthClientDisconRetransmissions     Counter32,
        radiusDynAuthClientDisconAcks                Counter32,
@@ -162,7 +159,6 @@ radiusDynAuthServerAddressType OBJECT-TYPE
              "The type of IP address of the RADIUS Dynamic
               Authorization Server referred to in this table entry."
        ::= { radiusDynAuthServerEntry 2 }
-
 radiusDynAuthServerAddress OBJECT-TYPE
        SYNTAX     InetAddress
        MAX-ACCESS read-only
@@ -210,7 +206,6 @@ radiusDynAuthClientRoundTripTime OBJECT-TYPE
               A value of zero is returned if no reply has been
               received yet from this server."
        ::= { radiusDynAuthServerEntry 6 }
-
 radiusDynAuthClientDisconRequests OBJECT-TYPE
        SYNTAX     Counter32
        UNITS      "requests"
@@ -259,7 +254,6 @@ radiusDynAuthClientDisconRetransmissions OBJECT-TYPE
               when the DAC module (re)starts, as indicated by the
               value of radiusDynAuthClientCounterDiscontinuity."
        REFERENCE
-
              "RFC 3576, Section 2.1, Disconnect Messages (DM)."
        ::= { radiusDynAuthServerEntry 9 }
 
@@ -308,7 +302,6 @@ radiusDynAuthClientDisconNakAuthOnlyRequest OBJECT-TYPE
               'Authorize Only' received from this Dynamic
               Authorization Server.  This counter may experience a
               discontinuity when the DAC module (re)starts, as
-
               indicated by the value of
               radiusDynAuthClientCounterDiscontinuity."
        REFERENCE
@@ -357,7 +350,6 @@ radiusDynAuthClientDisconBadAuthenticators OBJECT-TYPE
        UNITS      "replies"
        MAX-ACCESS read-only
        STATUS     current
-
        DESCRIPTION
              "The number of RADIUS Disconnect-Ack and Disconnect-NAK
               packets that contained invalid Authenticator field
@@ -406,7 +398,6 @@ radiusDynAuthClientDisconTimeouts OBJECT-TYPE
        ::= { radiusDynAuthServerEntry 17 }
 
 radiusDynAuthClientDisconPacketsDropped OBJECT-TYPE
-
        SYNTAX     Counter32
        UNITS      "replies"
        MAX-ACCESS read-only
@@ -455,7 +446,6 @@ radiusDynAuthClientCoAAuthOnlyRequest OBJECT-TYPE
               counter may experience a discontinuity when the DAC
               module (re)starts, as indicated by the value of
               radiusDynAuthClientCounterDiscontinuity."
-
        REFERENCE
              "RFC 3576, Section 2.2, Change-of-Authorization
               Messages (CoA)."
@@ -504,7 +494,6 @@ radiusDynAuthClientCoANaks OBJECT-TYPE
               RADIUS CoA-NAK packets received with a Service-Type
               attribute with value 'Authorize Only' and the RADIUS
               CoA-NAK packets received because no session context
-
               was found.  This counter may experience a discontinuity
               when the DAC module (re)starts, as indicated by the
               value of radiusDynAuthClientCounterDiscontinuity."
@@ -553,7 +542,6 @@ radiusDynAuthClientMalformedCoAResponses OBJECT-TYPE
        UNITS      "replies"
        MAX-ACCESS read-only
        STATUS     current
-
        DESCRIPTION
              "The number of malformed RADIUS CoA-Ack and CoA-NAK
               packets received from this Dynamic Authorization
@@ -602,7 +590,6 @@ radiusDynAuthClientCoAPendingRequests OBJECT-TYPE
        ::= { radiusDynAuthServerEntry 28 }
 
 radiusDynAuthClientCoATimeouts OBJECT-TYPE
-
        SYNTAX     Counter32
        UNITS      "timeouts"
        MAX-ACCESS read-only
@@ -651,7 +638,6 @@ radiusDynAuthClientUnknownTypes OBJECT-TYPE
               This counter may experience a discontinuity when the
               DAC module (re)starts, as indicated by the value of
               radiusDynAuthClientCounterDiscontinuity."
-
        REFERENCE
              "RFC 3576, Section 2.3, Packet Format."
        ::= { radiusDynAuthServerEntry 31 }
@@ -700,7 +686,6 @@ radiusDynAuthClientMIBCompliance MODULE-COMPLIANCE
        DESCRIPTION
            "An implementation is only required to support IPv4 and
             globally unique IPv6 addresses."
-
        GROUP              radiusDynAuthClientAuthOnlyGroup
        DESCRIPTION
              "Only required for Dynamic Authorization Clients that
@@ -749,7 +734,6 @@ radiusDynAuthClientMIBGroup OBJECT-GROUP
                  radiusDynAuthClientCounterDiscontinuity
                }
        STATUS  current
-
        DESCRIPTION
              "The collection of objects providing management of
               a RADIUS Dynamic Authorization Client."

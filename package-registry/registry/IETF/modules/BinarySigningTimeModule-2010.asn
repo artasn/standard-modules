@@ -33,7 +33,6 @@ BEGIN
   --   and to AuthEnvDataAttributeSet in [RFC5083] with the
   --   new modules in this document, RFC 6268.
   --
-
   aa-binarySigningTime ATTRIBUTE ::= {
     TYPE BinarySigningTime
     IDENTIFIED BY id-aa-binarySigningTime }

@@ -1,7 +1,6 @@
 IANA-IPPM-METRICS-REGISTRY-MIB DEFINITIONS ::= BEGIN
 
 IMPORTS
-
     OBJECT-IDENTITY, MODULE-IDENTITY, mib-2
         FROM SNMPv2-SMI;
 
@@ -49,7 +48,6 @@ DESCRIPTION
     "Initial version of the IPPM metrics registry module.
      This version published as RFC 4148."
 ::= { mib-2 128 }
-
 ianaIppmMetrics OBJECT-IDENTITY
     STATUS       current
     DESCRIPTION
@@ -98,7 +96,6 @@ ietfIntervalTemporalConnectivity OBJECT-IDENTITY
         "Type-P1-P2-Interval-Temporal-Connectivity"
     REFERENCE "RFC2678, section 6."
     ::= { ianaIppmMetrics 5 }
-
 --
 -- RFC 2679 "A One-way Delay Metric for IPPM"
 --
@@ -144,7 +141,6 @@ ietfOneWayDelayInversePercentile OBJECT-IDENTITY
         "Type-P-One-way-Delay-Inverse-Percentile"
     REFERENCE "RFC2679, section 5.4."
     ::= { ianaIppmMetrics 11 }
-
 --
 -- RFC 2680 "One-way Packet Loss Metric for IPPM"
 --
@@ -193,7 +189,6 @@ ietfRoundTripDelayPercentile OBJECT-IDENTITY
     DESCRIPTION
         "Type-P-Round-trip-Delay-Percentile"
     REFERENCE "RFC2681, section 4.1."
-
     ::= { ianaIppmMetrics 17 }
 
 ietfRoundTripDelayMedian OBJECT-IDENTITY
@@ -241,7 +236,6 @@ ietfOneWayLossNoticeableRate OBJECT-IDENTITY
         "Type-P-One-Way-Loss-Noticeable-Rate"
     REFERENCE " RFC3357, section 6.1."
     ::= { ianaIppmMetrics 23 }
-
 ietfOneWayLossPeriodTotal OBJECT-IDENTITY
     STATUS     current
     DESCRIPTION
@@ -290,7 +284,6 @@ ietfOneWayIpdvPercentile OBJECT-IDENTITY
 
 ietfOneWayIpdvInversePercentile OBJECT-IDENTITY
     STATUS     current
-
     DESCRIPTION
         "Type-P-One-way-ipdv-inverse-percentile"
     REFERENCE " RFC3393, section 4.4."

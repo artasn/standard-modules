@@ -6,7 +6,6 @@ IMPORTS
 
     TEXTUAL-CONVENTION
         FROM SNMPv2-TC;                               -- RFC 2579
-
 ianaBfdTCStdMib MODULE-IDENTITY
 
     LAST-UPDATED
@@ -55,7 +54,6 @@ SYNTAX INTEGER {
     noDiagnostic(0),
     controlDetectionTimeExpired(1),
     echoFunctionFailed(2),
-
     neighborSignaledSessionDown(3),
     forwardingPlaneReset(4),
     pathDown(5),
@@ -104,7 +102,6 @@ SYNTAX INTEGER {
 IANAbfdSessStateTC ::= TEXTUAL-CONVENTION
 STATUS         current
 DESCRIPTION
-
     "BFD session state.  State failing(5) is only applicable if
      corresponding session is running in BFD version 0."
 
@@ -153,7 +150,6 @@ DESCRIPTION
      before the object(s) that use the
      IANAbfdSessAuthenticationKeyTC textual convention, if they
      appear in the same logical row.
-
      The value of an IANAbfdSessAuthenticationKeyTC must
      always be consistent with the value of the associated
      IANAbfdSessAuthenticationTypeTC object.  Attempts to set an

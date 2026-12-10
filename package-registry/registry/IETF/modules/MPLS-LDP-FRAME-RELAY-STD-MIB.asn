@@ -11,7 +11,6 @@ IMPORTS
 
     RowStatus,
     StorageType
-
         FROM SNMPv2-TC                                  --  [RFC2579]
 
     DLCI
@@ -60,7 +59,6 @@ mplsLdpFrameRelayStdMIB MODULE-IDENTITY
         configuring and monitoring the Multiprotocol Label
         Switching (MPLS), Label Distribution Protocol (LDP),
         utilizing Frame Relay as the Layer 2 media."
-
     REVISION "200406030000Z"  -- June 6, 2004
     DESCRIPTION
         "Initial version published as part of RFC 3815."
@@ -109,7 +107,6 @@ mplsLdpEntityFrameRelayEntry OBJECT-TYPE
         optional parameters associated with the LDP entity."
     INDEX       {  mplsLdpEntityLdpId,
                    mplsLdpEntityIndex
-
                 }
     ::= { mplsLdpEntityFrameRelayTable 1 }
 
@@ -157,7 +154,6 @@ mplsLdpEntityFrameRelayMergeCap OBJECT-TYPE
         Frame Relay Session Parameter, field M (for Frame Relay
         Merge Capabilities).  The Frame Relay Session Parameter
         is an optional parameter in the Initialization Message.
-
         The description from rfc3036.txt is:
         'M, Frame Relay Merge Capabilities
            Specifies the merge capabilities of a Frame
@@ -206,7 +202,6 @@ mplsLdpEntityFrameRelayLRComponents OBJECT-TYPE
          complete description of this feature."
      REFERENCE
         "RFC3036, LDP Specification, Section 3.5.3
-
         Initialization Message."
     ::= { mplsLdpEntityFrameRelayEntry 3 }
 
@@ -255,7 +250,6 @@ mplsLdpEntityFrameRelayVcDirectionality OBJECT-TYPE
         "RFC3036, LDP Specification, Section 3.5.3
         Initialization Message."
     ::= { mplsLdpEntityFrameRelayEntry 4 }
-
 mplsLdpEntityFrameRelayStorageType  OBJECT-TYPE
     SYNTAX      StorageType
     MAX-ACCESS  read-create
@@ -304,7 +298,6 @@ mplsLdpEntityFrameRelayLRTable  OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This table contains information about the
-
         Optional Parameters for the Frame Relay Session
         in the LDP Initialization Message, specifically
         it contains information about the Frame Relay
@@ -352,7 +345,6 @@ mplsLdpEntityFrameRelayLRMinDlci OBJECT-TYPE
         "RFC3034, Use of Label Switching on Frame Relay
         Networks Specification."
     ::= { mplsLdpEntityFrameRelayLREntry 1 }
-
 mplsLdpEntityFrameRelayLRMaxDlci OBJECT-TYPE
     SYNTAX      DLCI
     MAX-ACCESS  read-create
@@ -401,7 +393,6 @@ mplsLdpEntityFrameRelayLRStorageType  OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "The storage type for this conceptual row.
         Conceptual rows having the value 'permanent(4)'
         need not allow write-access to any columnar
@@ -450,7 +441,6 @@ mplsLdpFrameRelaySessionTable OBJECT-TYPE
         Each row represents a single label range intersection.
 
         NOTE:  this table cannot use the 'AUGMENTS'
-
         clause because there is not necessarily a one-to-one
         mapping between this table and the
         mplsLdpSessionTable."
@@ -499,7 +489,6 @@ mplsLdpFrameRelaySessionMaxDlci OBJECT-TYPE
     DESCRIPTION
         "The upper bound of DLCIs which are supported."
     ::= { mplsLdpFrameRelaySessionEntry 2 }
-
 mplsLdpFrameRelaySessionLen OBJECT-TYPE
     SYNTAX      INTEGER {
                     tenDlciBits(0),
@@ -548,7 +537,6 @@ mplsLdpFrameRelayModuleFullCompliance MODULE-COMPLIANCE
     WRITE-SYNTAX RowStatus { createAndGo(4), destroy(6) }
     DESCRIPTION
        "Support for createAndWait and notInService is not required."
-
     ::= { mplsLdpFrameRelayCompliances 1 }
 
 --
@@ -597,7 +585,6 @@ mplsLdpFrameRelayModuleReadOnlyCompliance MODULE-COMPLIANCE
     MIN-ACCESS   read-only
     DESCRIPTION
        "Write access is not required."
-
     OBJECT       mplsLdpEntityFrameRelayLRLen
     MIN-ACCESS   read-only
     DESCRIPTION

@@ -44,7 +44,6 @@ Ipv6AddressIfIdentifier ::= TEXTUAL-CONVENTION
         of up to 8 octets in network byte-order.
 
        This object is obsoleted by IP-MIB::Ipv6AddressIfIdentifierTC."
-
      SYNTAX      OCTET STRING (SIZE (0..8))
 
 Ipv6IfIndex ::= TEXTUAL-CONVENTION

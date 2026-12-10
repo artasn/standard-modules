@@ -36,7 +36,6 @@
      Bing Liu
      Huawei Technologies Co., Ltd
      Q14, Huawei Campus, No. 156 Beiqing Road
-
      Hai-Dian District, Beijing 100095
      China
      Email: leo.liubing@huawei.com
@@ -84,7 +83,6 @@
  -- ==============================================================
  -- Textual Conventions Used in This MIB Module
  -- ==============================================================
-
  RulePSID ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "0x:"
     STATUS       current
@@ -132,7 +130,6 @@
         INDEX   {  ifIndex,
                    mapRuleID }
     ::=  { mapRuleTable 1 }
-
  MapRuleEntry  ::=
     SEQUENCE {
      mapRuleID                   Unsigned32,
@@ -180,7 +177,6 @@ mapRuleIPv6Prefix OBJECT-TYPE
 
 -- The object mapRuleIPv4Prefix is IPv4 specific; hence, it does
 -- not use the version-agnostic InetAddress.
-
  mapRuleIPv4Prefix OBJECT-TYPE
      SYNTAX     InetAddressIPv4
      MAX-ACCESS read-only
@@ -228,7 +224,6 @@ mapRuleIPv6Prefix OBJECT-TYPE
      SYNTAX     Unsigned32(0..16)
      MAX-ACCESS read-only
      STATUS     current
-
      DESCRIPTION
         "The bit length value of the number of significant bits in
          the PSID field.  When it is set to 0, the PSID
@@ -277,7 +272,6 @@ mapRuleType OBJECT-TYPE
     SYNTAX     SEQUENCE OF MapSecurityCheckEntry
     MAX-ACCESS  not-accessible
     STATUS     current
-
     DESCRIPTION
        "The (conceptual) table containing information on
         MAP security checks.  This table can be used for
@@ -326,7 +320,6 @@ mapRuleType OBJECT-TYPE
      ::= { mapSecurityCheckEntry 2 }
 
  -- Conformance Information
-
  mapMIBConformance OBJECT IDENTIFIER ::= {mapMIB 2}
  mapMIBCompliances OBJECT IDENTIFIER ::= { mapMIBConformance 1 }
  mapMIBGroups OBJECT IDENTIFIER ::= { mapMIBConformance 2 }

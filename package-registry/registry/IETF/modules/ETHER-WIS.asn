@@ -44,7 +44,6 @@ etherWisMIB MODULE-IDENTITY
                     USA
                Tel: +1 650-964-8391
             E-mail: heard@pobox.com"
-
     DESCRIPTION
       "The objects in this MIB module are used in conjunction
       with objects in the SONET-MIB and the MAU-MIB to manage
@@ -88,7 +87,6 @@ etherWisObjects     OBJECT IDENTIFIER ::= { etherWisMIB 1 }
 etherWisObjectsPath OBJECT IDENTIFIER ::= { etherWisMIB 2 }
 
 etherWisConformance OBJECT IDENTIFIER ::= { etherWisMIB 3 }
-
 -- groups in the Ethernet WIS MIB module
 
 etherWisDevice      OBJECT IDENTIFIER ::= { etherWisObjects 1 }
@@ -130,7 +128,6 @@ EtherWisDeviceEntry ::=
         etherWisDeviceRxTestPatternMode     INTEGER,
         etherWisDeviceRxTestPatternErrors   Gauge32
         }
-
 etherWisDeviceTxTestPatternMode OBJECT-TYPE
     SYNTAX  INTEGER {
                 none(1),
@@ -172,7 +169,6 @@ etherWisDeviceRxTestPatternMode OBJECT-TYPE
             }
     MAX-ACCESS  read-write
     STATUS  current
-
     DESCRIPTION
        "This variable controls the receive test pattern mode.
        The value none(1) puts the the WIS receive path into the
@@ -215,7 +211,6 @@ etherWisDeviceRxTestPatternErrors OBJECT-TYPE
        (2.8.1), and 45.2.2.8, 10G WIS test pattern error counter
        register (2.9)."
      ::= { etherWisDeviceEntry 3 }
-
 -- The Section group
 
 -- These objects provide WIS extensions to
@@ -261,7 +256,6 @@ etherWisSectionCurrentJ0Transmitted OBJECT-TYPE
     REFERENCE
        "[IEEE 802.3 Std.], 30.8.1.1.8, aJ0ValueTX."
      ::= { etherWisSectionCurrentEntry 1 }
-
 etherWisSectionCurrentJ0Received OBJECT-TYPE
     SYNTAX  OCTET STRING (SIZE (16))
     MAX-ACCESS  read-only
@@ -304,7 +298,6 @@ EtherWisPathCurrentEntry ::=
         etherWisPathCurrentJ1Transmitted    OCTET STRING,
         etherWisPathCurrentJ1Received       OCTET STRING
         }
-
 etherWisPathCurrentStatus OBJECT-TYPE
     SYNTAX  BITS {
                 etherWisPathLOP(0),
@@ -343,7 +336,6 @@ etherWisPathCurrentStatus OBJECT-TYPE
           this bit is set, sonetPathSignalLabelMismatch
           MUST be set in the corresponding instance of
           sonetPathCurrentStatus.
-
        etherWisPathLCD(3)
           This bit is set to indicate that an
           LCD-P (Loss of Codegroup Delination - Path)
@@ -381,7 +373,6 @@ etherWisPathCurrentJ1Received OBJECT-TYPE
     REFERENCE
        "[IEEE 802.3 Std.], 30.8.1.1.24, aJ1ValueRX."
      ::= { etherWisPathCurrentEntry 3 }
-
 -- The Far End Path group
 
 -- These objects provide WIS extensions to
@@ -429,7 +420,6 @@ etherWisFarEndPathCurrentStatus OBJECT-TYPE
           A far end payload defect (i.e., far end
           PLM-P or LCD-P) is currently being signaled
           in G1 bits 5-7.
-
        etherWisFarEndServerDefect(1)
           A far end server defect (i.e., far end
           LOP-P or AIS-P) is currently being signaled
@@ -471,7 +461,6 @@ etherWisDeviceGroupExtra OBJECT-GROUP
        "A collection of objects that support
        optional WIS device test features."
      ::= { etherWisGroups 2 }
-
 etherWisSectionGroup OBJECT-GROUP
     OBJECTS {
         etherWisSectionCurrentJ0Transmitted,
@@ -520,7 +509,6 @@ etherWisCompliance MODULE-COMPLIANCE
        IF-INVERTED-STACK-MIB  ifInvCompliance
        EtherLike-MIB          dot3Compliance2
        MAU-MIB                mauModIfCompl3"
-
     MODULE  -- this module
         MANDATORY-GROUPS {
             etherWisDeviceGroupBasic,
@@ -562,7 +550,6 @@ etherWisCompliance MODULE-COMPLIANCE
             "An implementation is not required to
             allow values other than zero to be
             written to this object."
-
     MODULE SONET-MIB
         MANDATORY-GROUPS {
             sonetMediumStuff2,
@@ -610,7 +597,6 @@ etherWisCompliance MODULE-COMPLIANCE
         DESCRIPTION
             "Write access is not required, nor is support for values
             other than sonetNoLoop(0) and sonetFacilityLoop(1)."
-
         OBJECT       sonetSESthresholdSet
         MIN-ACCESS   read-only
         DESCRIPTION

@@ -15,7 +15,6 @@ floatTcMIB    MODULE-IDENTITY
 
     DESCRIPTION  "Textual conventions for the representation
                   of floating-point numbers.
-
                   Copyright (c) 2011 IETF Trust and the persons
                   identified as authors of the code.  All rights
                   reserved.

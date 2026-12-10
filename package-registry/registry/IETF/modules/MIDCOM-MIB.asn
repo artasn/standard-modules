@@ -21,7 +21,6 @@ IMPORTS
     InetPortNumber,
     InetAddressPrefixLength
         FROM INET-ADDRESS-MIB            -- RFC 4001
-
     InterfaceIndexOrZero
         FROM IF-MIB                      -- RFC 2863
 
@@ -70,7 +69,6 @@ midcomMIB MODULE-IDENTITY
     DESCRIPTION
         "This MIB module defines a set of basic objects for
          configuring middleboxes, such as firewalls and network
-
          address translators, in order to enable communication
          across these devices.
 
@@ -119,7 +117,6 @@ midcomTransaction     OBJECT IDENTIFIER ::= { midcomObjects 1 }
 
 --  Configuration objects that can be used for retrieving
 --  middlebox capability information (mandatory) and for
-
 --  setting parameters of the implementation of transaction
 --  objects (optional)
 midcomConfig   OBJECT IDENTIFIER ::= { midcomObjects 2 }
@@ -168,7 +165,6 @@ midcomRuleEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "An entry describing a particular MIDCOM policy rule."
-
     INDEX { midcomRuleOwner, midcomGroupIndex, midcomRuleIndex }
     ::= { midcomRuleTable 1 }
 
@@ -217,7 +213,6 @@ midcomRuleOwner OBJECT-TYPE
 midcomRuleIndex OBJECT-TYPE
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "The value of this object must be unique in
@@ -265,7 +260,6 @@ midcomRuleAdminStatus OBJECT-TYPE
          reserve(1) or enable(2), several objects must be set in
          advance.  They serve as parameters of the policy rule to be
          established.
-
          When object midcomRuleAdminStatus is set to reserve(1),
          then the following objects in the same entry are of
          relevance:
@@ -314,7 +308,6 @@ midcomRuleOperStatus OBJECT-TYPE
                     checkingRequest(3),
                     incorrectRequest(4),
                     processingRequest(5),
-
                     requestRejected(6),
                     reserved(7),
                     enabled(8),
@@ -363,7 +356,6 @@ midcomRuleOperStatus OBJECT-TYPE
            this value while processing a request.
 
          - requestRejected(6) indicates that a request to establish
-
            a policy rule specified by the entry was rejected.  The
            reason for rejection is indicated by the value of
            midcomRuleError.
@@ -412,7 +404,6 @@ midcomRuleOperStatus OBJECT-TYPE
          - timedOut(9) indicates that the lifetime of a previously
            established policy rule has expired and that the policy
            rule is terminated for this reason.
-
          - terminatedOnRequest(10) indicates that a previously
            established policy rule was terminated by an SNMP
            manager setting the midcomRuleLifetime to 0 or
@@ -461,7 +452,6 @@ midcomRuleStorageType OBJECT-TYPE
          If midcomRuleStorageType has the value permanent(4),
          then all objects in this row whose MAX-ACCESS value
          is read-create must be read-only."
-
     DEFVAL { volatile }
     ::= { midcomRuleEntry 6 }
 
@@ -510,7 +500,6 @@ midcomRuleError OBJECT-TYPE
          the transition into the operational status reserved(7)
          or enabled(8) failed.  Implementations must reset the
          error message to a zero-length string when a new
-
          attempt to change the policy rule status to reserved(7)
          or enabled(8) is started.
 
@@ -559,7 +548,6 @@ midcomRuleInterface OBJECT-TYPE
          topology information for specifying one.  Writing to this
          object in any state other than newEntry(1) or setting(2)
          will always fail with an 'inconsistentValue' error.
-
          Note that this error code is SNMP specific.  If the MIB
          module is used with other protocols than SNMP, errors with
          similar semantics specific to those protocols should be
@@ -608,7 +596,6 @@ midcomRuleFlowDirection OBJECT-TYPE
 
          The semantics of this object depends on the protocol
          the rule relates to.  If the rule is independent of
-
          the transport protocol (midcomRuleTransportProtocol
          has a value of 0) or if the transport protocol is UDP,
          then the value of midcomRuleFlowDirection indicates
@@ -657,7 +644,6 @@ midcomRuleFlowDirection OBJECT-TYPE
 
          If object midcomRuleOperStatus of the same entry has the
          value enabled(8), then this object indicates the enabled
-
          flow direction.
 
          If object midcomRuleOperStatus of the same entry has a
@@ -706,7 +692,6 @@ midcomRuleMaxIdleTime OBJECT-TYPE
          value enabled(8), then this object indicates the maximum
          idle time of the policy rule.  Note that even if a maximum
          idle time greater than zero was requested, the middlebox
-
          may not be able to support maximum idle times and set the
          value of this object to zero when entering state
          enabled(8).
@@ -755,7 +740,6 @@ midcomRuleTransportProtocol OBJECT-TYPE
          If object midcomRuleOperStatus of the same entry has a
          value other than newEntry(1), setting(2), reserved(7), or
          enabled(8), then the value of this object is irrelevant."
-
     DEFVAL { 0 }
     ::= { midcomRuleEntry 12 }
 
@@ -804,7 +788,6 @@ midcomRulePortRange OBJECT-TYPE
          value other than newEntry(1), setting(2), reserved(7), or
          enabled(8), then the value of this object is irrelevant."
     DEFVAL { single }
-
     ::= { midcomRuleEntry 13}
 
 midcomRuleInternalIpVersion OBJECT-TYPE
@@ -853,7 +836,6 @@ midcomRuleExternalIpVersion OBJECT-TYPE
          This object is used as input to a request for establishing
          a policy rule as well as for indicating the properties of
          an established policy rule.
-
          If object midcomRuleOperStatus of the same entry has the
          value newEntry(1) or setting(2), then this object can be
          written by a manager in order to specify the IP version
@@ -902,7 +884,6 @@ midcomRuleInternalIpAddr OBJECT-TYPE
          If object midcomRuleOperStatus of the same entry has the
          value reserved(7) or enabled(8), then this object will
          have the value which it had before the transition to this
-
          state.
 
          If object midcomRuleOperStatus of the same entry has a
@@ -950,7 +931,6 @@ midcomRuleInternalIpPrefixLength OBJECT-TYPE
          value reserved(7) or enabled(8), then this object will
          have the value which it had before the transition to this
          state.
-
          If object midcomRuleOperStatus of the same entry has a
          value other than newEntry(1), setting(2), reserved(7), or
          enabled(8), then the value of this object is irrelevant."
@@ -999,7 +979,6 @@ midcomRuleExternalIpAddr OBJECT-TYPE
     SYNTAX      InetAddress
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "The external IP address (A3).
 
@@ -1048,7 +1027,6 @@ midcomRuleExternalIpPrefixLength OBJECT-TYPE
          restrict allowed values for this object to 0 and 128.
 
          This object is used as input to a request for establishing
-
          a policy rule as well as for indicating the properties of
          an established policy rule.
 
@@ -1097,7 +1075,6 @@ midcomRuleExternalPort OBJECT-TYPE
          requested to be established.  Writing to this object in
          any state other than newEntry(1), setting(2) or reserved(7)
          will always fail with an 'inconsistentValue' error.
-
          Note that this error code is SNMP specific.  If the MIB
          module is used with other protocols than SNMP, errors with
          similar semantics specific to those protocols should be
@@ -1146,7 +1123,6 @@ midcomRuleOutsideIpAddr OBJECT-TYPE
         "The outside IP address at the middlebox (A2).
 
          The value of this object is relevant only if
-
          object midcomRuleOperStatus of the same entry has
          a value of either reserved(7) or enabled(8)."
     ::= { midcomRuleEntry 24 }
@@ -1195,7 +1171,6 @@ midcomRuleLifetime OBJECT-TYPE
 
          Unlike other parameters of the policy rule, this parameter
          can still be written in state reserved(7) and enabled(8).
-
          Writing to this object is processed by the MIDCOM-MIB
          implementation by choosing a lifetime value that is
          greater than 0 and less than or equal to the minimum of
@@ -1244,7 +1219,6 @@ midcomRuleRowStatus OBJECT-TYPE
     DESCRIPTION
         "A control that allows entries to be added and removed from
          this table.
-
          Entries can also be removed from this table by setting
          objects midcomRuleLifetime and midcomRuleStorageTime of
          an entry to 0.
@@ -1293,7 +1267,6 @@ midcomGroupTable OBJECT-TYPE
     ::= { midcomTransaction 4 }
 
 midcomGroupEntry OBJECT-TYPE
-
     SYNTAX      MidcomGroupEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -1342,7 +1315,6 @@ midcomGroupLifetime OBJECT-TYPE
          set to 0, still the corresponding entry in the
          midcomGroupTable will exist as long as terminated
          member policy rules are stored as entries in the
-
          midcomRuleTable.
 
          Writing to this object is processed by the MIDCOM-MIB
@@ -1391,7 +1363,6 @@ midcomGroupLifetime OBJECT-TYPE
 midcomConfigMaxLifetime OBJECT-TYPE
     SYNTAX      Unsigned32
     UNITS       "seconds"
-
     MAX-ACCESS  read-write
     STATUS      current
     DESCRIPTION
@@ -1440,7 +1411,6 @@ midcomConfigIfEntry OBJECT-TYPE
     DESCRIPTION
         "An entry describing the capabilities of a middlebox
          with respect to the indexed IP interface."
-
     INDEX { midcomConfigIfIndex }
     ::= { midcomConfigIfTable 1 }
 
@@ -1489,7 +1459,6 @@ midcomConfigIfBits OBJECT-TYPE
                     firewall(4),
                     nat(5),
                     portTranslation(6),
-
                     protocolTranslation(7),
                     twiceNat(8),
                     inside(9)
@@ -1538,7 +1507,6 @@ midcomConfigIfBits OBJECT-TYPE
          interface.  This bit is only relevant if nat(5) is set.
 
          If the inside(9) bit is set, then the indexed interface is
-
          an inside interface with respect to NAT functionality.
          Otherwise, it is an outside interface.  This bit is only
          relevant if nat(5) is set.  An SNMP agent supporting both
@@ -1587,7 +1555,6 @@ midcomConfigFirewallTable OBJECT-TYPE
         policy rules can be configured.  For a single firewall
         implementation at a particular IP interface, all MIDCOM
         policy rules are realized as firewall rules with the same
-
         priority.  Also, a firewall rule group name can be
         configured.
 
@@ -1636,7 +1603,6 @@ midcomConfigFirewallIndex OBJECT-TYPE
          middlebox, the interface referred to before
          re-initialization cannot be uniquely mapped anymore to a
          particular entry in the ifTable, then the entry in the
-
          midcomConfigFirewallTable MUST be deleted.
 
          If the object has a value of 0, then values specified by
@@ -1685,7 +1651,6 @@ midcomConfigFirewallPriority OBJECT-TYPE
 --
 -- Resources subtree
 --
-
 -- The MIDCOM resources subtree contains a set of managed
 -- objects describing the currently used resources of NAT
 -- and firewall implementations.
@@ -1734,7 +1699,6 @@ midcomResourceTable OBJECT-TYPE
         MIDCOM policy rule.
 
         The midcomResourceTable augments the
-
         midcomRuleTable."
     ::= { midcomMonitoring 1 }
 
@@ -1783,7 +1747,6 @@ midcomRscNatInternalAddrBindId OBJECT-TYPE
         bind that is used by this policy rule.  A NAT bind
         describes the mapping of internal addresses to
         outside addresses.  MIDCOM-MIB implementations can
-
         read this object to learn the corresponding NAT bind
         resource for this particular policy rule.
 
@@ -1832,7 +1795,6 @@ midcomRscNatInsideAddrBindId OBJECT-TYPE
 midcomRscNatSessionId1 OBJECT-TYPE
     SYNTAX      MidcomNatSessionIdOrZero
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
        "This object refers to the first allocated NAT session for
@@ -1880,7 +1842,6 @@ midcomRscFirewallRuleId OBJECT-TYPE
 --
 
 midcomStatistics      OBJECT IDENTIFIER ::= { midcomMonitoring 2 }
-
 midcomCurrentOwners OBJECT-TYPE
     SYNTAX      Gauge32
     MAX-ACCESS  read-only
@@ -1929,7 +1890,6 @@ midcomTotalRejectedReserveRules OBJECT-TYPE
        "The total number of policy reserve rules that failed
         while being processed and entered state requestRejected(6)."
     ::= { midcomStatistics 5 }
-
 midcomCurrentActiveReserveRules OBJECT-TYPE
     SYNTAX      Gauge32
     MAX-ACCESS  read-only
@@ -1978,7 +1938,6 @@ midcomTotalIncorrectEnableRules OBJECT-TYPE
 
 midcomTotalRejectedEnableRules OBJECT-TYPE
     SYNTAX      Counter32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -2027,7 +1986,6 @@ midcomTotalTerminatedEnableRules OBJECT-TYPE
 --
 
 midcomUnsolicitedRuleEvent NOTIFICATION-TYPE
-
     OBJECTS     { midcomRuleOperStatus, midcomRuleLifetime }
     STATUS      current
     DESCRIPTION
@@ -2075,7 +2033,6 @@ midcomSolicitedGroupEvent NOTIFICATION-TYPE
 --
 -- Conformance information
 --
-
 midcomCompliances OBJECT IDENTIFIER ::= { midcomConformance 1 }
 midcomGroups      OBJECT IDENTIFIER ::= { midcomConformance 2 }
 
@@ -2124,7 +2081,6 @@ midcomCompliance MODULE-COMPLIANCE
     DESCRIPTION
        "Write access is not required.  When write access is
         not supported, return 128 as the value of this object.
-
         A value of 128 means that the function represented by
         this option is not supported."
     OBJECT midcomRuleMaxIdleTime
@@ -2173,7 +2129,6 @@ midcomRuleGroup OBJECT-GROUP
         midcomRuleTransportProtocol,
         midcomRulePortRange,
         midcomRuleInternalIpVersion,
-
         midcomRuleExternalIpVersion,
         midcomRuleInternalIpAddr,
         midcomRuleInternalIpPrefixLength,
@@ -2222,7 +2177,6 @@ midcomConfigFirewallGroup OBJECT-GROUP
 
 midcomResourceGroup OBJECT-GROUP
     OBJECTS {
-
         midcomRscNatInternalAddrBindMode,
         midcomRscNatInternalAddrBindId,
         midcomRscNatInsideAddrBindMode,
@@ -2260,7 +2214,6 @@ midcomStatisticsGroup OBJECT-GROUP
         "A collection of objects providing statistical
          information about the MIDCOM server."
     ::= { midcomGroups 5 }
-
 midcomNotificationsGroup NOTIFICATION-GROUP
      NOTIFICATIONS {
          midcomUnsolicitedRuleEvent,

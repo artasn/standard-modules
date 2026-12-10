@@ -1,0 +1,69 @@
+RelatedCertificate { iso(1) identified-organization(3) dod(6)
+  internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
+  id-mod-related-cert-2023(115)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+IMPORTS
+
+  ATTRIBUTE, EXTENSION
+         FROM PKIX-CommonTypes-2009  -- in RFC 5912
+         { iso(1) identified-organization(3) dod(6) internet(1)
+               security(5) mechanisms(5) pkix(7) id-mod(0)
+               id-mod-pkixCommon-02(57) }
+
+  IssuerAndSerialNumber, DigestAlgorithmIdentifier
+         FROM CryptographicMessageSyntax-2010 -- in RFC 6268
+         { iso(1) member-body(2) us(840) rsadsi(113549)
+               pkcs(1) pkcs-9(9) smime(16) modules(0)
+               id-mod-cms-2009(58) }
+
+  BinaryTime
+         FROM BinarySigningTimeModule -- in RFC 6019
+         { iso(1) member-body(2) us(840) rsadsi(113549)
+               pkcs(1) pkcs-9(9) smime(16) modules(0)
+               id-mod-binarySigningTime(27) } ;
+
+
+-- Object identifier arcs
+
+id-pe OBJECT IDENTIFIER  ::= { iso(1) identified-organization(3)
+  dod(6) internet(1) security(5) mechanisms(5) pkix(7) 1 }
+
+id-aa OBJECT IDENTIFIER ::= { iso(1) member-body(2) usa(840)
+  rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) 2 }
+
+
+-- relatedCertificate Extension
+
+id-pe-relatedCert OBJECT IDENTIFIER ::= { id-pe 36 }
+
+RelatedCertificate ::= SEQUENCE {
+  hashAlgorithm DigestAlgorithmIdentifier,
+  hashValue     OCTET STRING }
+
+ext-relatedCertificate EXTENSION ::= {
+  SYNTAX RelatedCertificate
+  IDENTIFIED BY id-pe-relatedCert }
+
+
+-- relatedCertRequest Attribute
+
+id-aa-relatedCertRequest OBJECT IDENTIFIER ::= { id-aa 60 }
+
+RequesterCertificate ::= SEQUENCE {
+  certID        IssuerAndSerialNumber,
+  requestTime   BinaryTime,
+  locationInfo  UniformResourceIdentifiers,
+  signature     BIT STRING }
+
+UniformResourceIdentifiers ::= SEQUENCE SIZE (1..MAX) OF URI
+
+URI ::= IA5String
+
+aa-relatedCertRequest ATTRIBUTE ::= {
+  TYPE RequesterCertificate
+  IDENTIFIED BY id-aa-relatedCertRequest }
+
+END

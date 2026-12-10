@@ -26,7 +26,6 @@ ianaSmfMIB MODULE-IDENTITY
                   smfCapabilitiesRssaID objects defined
                   in the SMF-MIB."
     REVISION     "201410100000Z"  -- October 10, 2014
-
     DESCRIPTION
        "Initial version of this MIB as published in RFC 7367.
 
@@ -75,7 +74,6 @@ IANAsmfOpModeIdTC ::= TEXTUAL-CONVENTION
          IANA-maintained registries.  (The
          latest arrangements can be obtained by contacting the
          IANA.)
-
          Requests for new values SHOULD be made to IANA via
          email (iana@iana.org)."
    REFERENCE
@@ -124,7 +122,6 @@ IANAsmfRssaIdTC ::= TEXTUAL-CONVENTION
               This algorithm is an extension to the basic sMPR
               election algorithm that results in a shared
               (non-source-specific) SMF CDS.  Thus, its forwarding
-
               rules are not dependent upon previous hop information,
               similar to eCDS.
 

@@ -42,7 +42,6 @@ FddiTimeNano ::= INTEGER (0..2147483647)
 -- [8 ms is 100000 in 80 nsec units, which is then converted
 -- to two's complement] but be reported as 8000000 in SNMP
 -- since it is encoded here as FddiTimeNano.
-
 FddiTimeMilli ::= INTEGER (0..2147483647)
 -- This data type is used for some FDDI timers. It specifies
 -- time in 1 millisecond units, in normal integer
@@ -91,7 +90,6 @@ fddimibSMT          OBJECT IDENTIFIER ::= { fddimib 1 }
 fddimibMAC          OBJECT IDENTIFIER ::= { fddimib 2 }
 
 fddimibMACCounters  OBJECT IDENTIFIER ::= { fddimib 3 }
-
 fddimibPATH         OBJECT IDENTIFIER ::= { fddimib 4 }
 
 fddimibPORT         OBJECT IDENTIFIER ::= { fddimib 5 }
@@ -140,7 +138,6 @@ FddimibSMTEntry ::=
     SEQUENCE {
         fddimibSMTIndex
             INTEGER,
-
         fddimibSMTStationId
             FddiSMTStationIdType,
         fddimibSMTOpVersionId
@@ -189,7 +186,6 @@ FddimibSMTEntry ::=
             FddiTimeMilli,
         fddimibSMTTransitionTimeStamp
             FddiTimeMilli,
-
         fddimibSMTStationAction
             INTEGER
     }
@@ -237,7 +233,6 @@ fddimibSMTHiVersionId OBJECT-TYPE
     REFERENCE
             "ANSI { fddiSMT 14 }"
     ::= { fddimibSMTEntry 4 }
-
 fddimibSMTLoVersionId OBJECT-TYPE
     SYNTAX  INTEGER (1..65535)
     ACCESS  read-only
@@ -286,7 +281,6 @@ fddimibSMTMACCts OBJECT-TYPE
 
 fddimibSMTNonMasterCts OBJECT-TYPE
     SYNTAX  INTEGER (0..2)
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -335,7 +329,6 @@ fddimibSMTAvailablePaths OBJECT-TYPE
     ::= { fddimibSMTEntry 11 }
 
 fddimibSMTConfigCapabilities OBJECT-TYPE
-
     SYNTAX  INTEGER (0..3)
     ACCESS  read-only
     STATUS  mandatory
@@ -384,7 +377,6 @@ fddimibSMTConfigPolicy OBJECT-TYPE
     ::= { fddimibSMTEntry 13 }
 
 fddimibSMTConnectionPolicy OBJECT-TYPE
-
     SYNTAX  INTEGER (32768..65535)
     ACCESS  read-write
     STATUS  mandatory
@@ -433,7 +425,6 @@ fddimibSMTTNotify OBJECT-TYPE
     SYNTAX  INTEGER (2..30)
     ACCESS  read-write
     STATUS  mandatory
-
     DESCRIPTION
             "The timer, expressed in seconds, used in the
             Neighbor Notification protocol. It has a range of
@@ -482,7 +473,6 @@ fddimibSMTBypassPresent OBJECT-TYPE
 fddimibSMTECMState OBJECT-TYPE
     SYNTAX  INTEGER {
                 ec0(1), -- Out
-
                 ec1(2), -- In
                 ec2(3), -- Trace
                 ec3(4), -- Leave
@@ -531,7 +521,6 @@ fddimibSMTRemoteDisconnectFlag OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "A flag indicating that the station was remotely
-
             disconnected from the network as a result of
             receiving an fddiSMTAction, disconnect (refer to
             ANSI SMT 6.4.5.3) in a Parameter Management Frame.
@@ -580,7 +569,6 @@ fddimibSMTTransitionTimeStamp OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "This variable assumes the value of
             TransitionTimeStamp (refer to ANSI SMT 8.3.2.1)."
     REFERENCE
@@ -629,7 +617,6 @@ fddimibSMTStationAction OBJECT-TYPE
             Attempts to set this object to all other values
             results in an appropriate error.  The result of
             setting this variable to path-Test(4) or self-
-
             Test(5) is implementation-specific."
     REFERENCE
             "ANSI { fddiSMT 60 }"
@@ -678,7 +665,6 @@ fddimibMACEntry OBJECT-TYPE
 FddimibMACEntry ::=
     SEQUENCE {
         fddimibMACSMTIndex
-
                 INTEGER,
         fddimibMACIndex
                 INTEGER,
@@ -727,7 +713,6 @@ FddimibMACEntry ::=
         fddimibMACErrorCts
                 Counter,
         fddimibMACLostCts
-
                 Counter,
         fddimibMACFrameErrorThreshold
                 INTEGER,
@@ -776,7 +761,6 @@ fddimibMACIfIndex OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The value of the MIB-II ifIndex corresponding to
             this MAC.  If none is applicable, 0 is returned."
     REFERENCE
@@ -825,7 +809,6 @@ fddimibMACTVXCapability OBJECT-TYPE
     REFERENCE
             "ANSI { fddiMAC 14 }"
     ::= { fddimibMACEntry 6 }
-
 fddimibMACAvailablePaths OBJECT-TYPE
     SYNTAX  INTEGER (0..7)
     ACCESS  read-only
@@ -874,7 +857,6 @@ fddimibMACUpstreamNbr OBJECT-TYPE
             "The MAC's upstream neighbor's long individual MAC
             address. It has an initial value of the SMT-
             Unknown-MAC Address and is only modified as
-
             specified by the Neighbor Information Frame
             protocol (refer to ANSI SMT 7.2.1 and 8.2)."
     REFERENCE
@@ -923,7 +905,6 @@ fddimibMACOldDownstreamNbr OBJECT-TYPE
             7.2.1 and 8.2)."
     REFERENCE
             "ANSI { fddiMAC 27 }"
-
     ::= { fddimibMACEntry 12 }
 
 fddimibMACDupAddressTest OBJECT-TYPE
@@ -972,7 +953,6 @@ fddimibMACDownstreamPORTType OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "Indicates the PC-Type of the first port that is
-
             downstream of this MAC (the exit port)."
     REFERENCE
             "ANSI { fddiMAC 33 }"
@@ -1021,7 +1001,6 @@ fddimibMACTNeg OBJECT-TYPE
     ::= { fddimibMACEntry 18 }
 
 fddimibMACTMax OBJECT-TYPE
-
     SYNTAX  FddiTimeNano
     ACCESS  read-only
     STATUS  mandatory
@@ -1070,7 +1049,6 @@ fddimibMACCopiedCts OBJECT-TYPE
             successfully copied into the station's receive
             buffers (C bit set) by this MAC (refer to ANSI MAC
             7.5). Note that this count does not include MAC
-
             frames."
     REFERENCE
             "ANSI { fddiMAC 72 }"
@@ -1119,7 +1097,6 @@ fddimibMACFrameErrorThreshold OBJECT-TYPE
     SYNTAX  INTEGER (0..65535)
     ACCESS  read-write
     STATUS  mandatory
-
     DESCRIPTION
             "A threshold for determining when a MAC Condition
             report (see ANSI 8.3.1.1) shall be generated.
@@ -1168,7 +1145,6 @@ fddimibMACDaFlag OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The RMT flag Duplicate Address Flag, DA_Flag
             (refer to ANSI 10.2.1.2)."
     REFERENCE
@@ -1217,7 +1193,6 @@ fddimibMACHardwarePresent OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "This variable indicates the presence of
-
             underlying hardware support for this MAC object.
             If the value of this object is false(2), the
             reporting of the objects in this entry may be
@@ -1266,7 +1241,6 @@ fddimibMACCountersEntry OBJECT-TYPE
             common to a given MAC."
     INDEX   { fddimibMACSMTIndex, fddimibMACIndex }
     ::= { fddimibMACCountersTable 1 }
-
 FddimibMACCountersEntry ::=
     SEQUENCE {
         fddimibMACTokenCts
@@ -1315,7 +1289,6 @@ fddimibMACTvxExpiredCts OBJECT-TYPE
 fddimibMACNotCopiedCts OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "A count that should as closely as possible match
@@ -1364,7 +1337,6 @@ fddimibMACRingOpCts OBJECT-TYPE
 
 fddimibMACNotCopiedRatio OBJECT-TYPE
     SYNTAX  INTEGER (0..65535)
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -1413,7 +1385,6 @@ fddimibPATHNumber OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The total number of PATHs possible (across all
             SMTs) on this network management application
             entity.  The value for this variable must remain
@@ -1462,7 +1433,6 @@ fddimibPATHSMTIndex OBJECT-TYPE
     SYNTAX  INTEGER (1..65535)
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The value of the SMT index associated with this
             PATH."
@@ -1511,7 +1481,6 @@ fddimibPATHTVXLowerBound OBJECT-TYPE
 
 fddimibPATHTMaxLowerBound OBJECT-TYPE
     SYNTAX  FddiTimeNano
-
     ACCESS  read-write
     STATUS  mandatory
     DESCRIPTION
@@ -1560,7 +1529,6 @@ fddimibPATHMaxTReq OBJECT-TYPE
     REFERENCE
             "ANSI { fddiPATH 23 }"
     ::= { fddimibPATHEntry 5 }
-
 -- the PATH Configuration table
 
 fddimibPATHConfigTable OBJECT-TYPE
@@ -1609,7 +1577,6 @@ fddimibPATHConfigSMTIndex OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
             "The value of the SMT index associated with this
-
             configuration entry."
     ::= { fddimibPATHConfigEntry 1 }
 
@@ -1658,7 +1625,6 @@ fddimibPATHConfigCurrentPath OBJECT-TYPE
              concatenated(5), thru(6)
            }
     ACCESS read-only
-
     STATUS mandatory
     DESCRIPTION
             "The current insertion status for this resource on
@@ -1707,7 +1673,6 @@ fddimibPORTEntry OBJECT-TYPE
 
 FddimibPORTEntry ::=
     SEQUENCE {
-
         fddimibPORTSMTIndex
                 INTEGER,
         fddimibPORTIndex
@@ -1756,7 +1721,6 @@ FddimibPORTEntry ::=
                 INTEGER,
         fddimibPORTHardwarePresent
                 INTEGER,
-
         fddimibPORTAction
                 INTEGER
     }
@@ -1805,7 +1769,6 @@ fddimibPORTNeighborType OBJECT-TYPE
             This variable has an initial value of none, and is
             only modified in PC_RCode(3)_Actions (refer to
             ANSI SMT 9.6.3.2)."
-
     REFERENCE
             "ANSI { fddiPORT 13 }"
     ::= { fddimibPORTEntry 4 }
@@ -1854,7 +1817,6 @@ fddimibPORTMACIndicated OBJECT-TYPE
 fddimibPORTCurrentPath OBJECT-TYPE
     SYNTAX  INTEGER {
                 ce0(1), -- isolated
-
                 ce1(2), -- local
                 ce2(3), -- secondary
                 ce3(4), -- primary
@@ -1903,7 +1865,6 @@ fddimibPORTAvailablePaths OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "Indicates the Paths which are available to this
             Port. In the absence of faults, the A and B Ports
             will always have both the Primary and Secondary
@@ -1952,7 +1913,6 @@ fddimibPORTConnectionCapabilities OBJECT-TYPE
             capabilities of the port. The pc-mac-lct bit
             indicates that the station has the capability of
             setting the PC_MAC_LCT Flag. The pc-mac-loop bit
-
             indicates that the station has the capability of
             setting the PC_MAC_Loop Flag (refer to ANSI
             9.4.3.2).
@@ -2001,7 +1961,6 @@ fddimibPORTLerEstimate OBJECT-TYPE
             from 10**-4 to 10**-15 and is reported as the
             absolute value of the base 10 logarithm (refer to
             ANSI SMT 9.4.7.5.)."
-
     REFERENCE
             "ANSI { fddiPORT 51 }"
     ::= { fddimibPORTEntry 15 }
@@ -2050,7 +2009,6 @@ fddimibPORTLerAlarm OBJECT-TYPE
             connection will generate an alarm. It ranges from
             10**-4 to 10**-15 and is reported as the absolute
             value of the base 10 logarithm of the estimate
-
             (default of 8)."
     REFERENCE
             "ANSI { fddiPORT 59 }"
@@ -2099,7 +2057,6 @@ fddimibPORTPCWithhold OBJECT-TYPE
     SYNTAX  INTEGER {
                  none(1),
                  m-m(2),
-
                  otherincompatible(3),
                  pathnotavailable(4)
             }
@@ -2148,7 +2105,6 @@ fddimibPORTAction OBJECT-TYPE
             disablePORT(4),
             startPORT(5),
             stopPORT(6)
-
             }
     ACCESS  read-write
     STATUS  mandatory

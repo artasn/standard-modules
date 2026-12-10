@@ -34,7 +34,6 @@ ipv6UdpMIB MODULE-IDENTITY
         (http://trustee.ietf.org/license-info)."
    REVISION "201702220000Z"
    DESCRIPTION
-
         "Obsoleting this MIB module; it has been replaced by
         the revised UDP-MIB (RFC 4113)."
    REVISION "9801290000Z"
@@ -83,7 +82,6 @@ ipv6UdpEntry OBJECT-TYPE
    ::= { ipv6UdpTable 1 }
 
 Ipv6UdpEntry ::= SEQUENCE {
-
    ipv6UdpLocalAddress    Ipv6Address,
    ipv6UdpLocalPort       INTEGER,
    ipv6UdpIfIndex         Ipv6IfIndexOrZero }
@@ -132,7 +130,6 @@ ipv6UdpIfIndex OBJECT-TYPE
          value of ipv6IfIndex.
 
          The value of this object must remain constant during
-
          the life of this UDP endpoint.
 
          This object is obsoleted by the zone identifier in

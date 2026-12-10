@@ -4,13 +4,14 @@ GenAlgo {joint-iso-itu-t ds(5) module(1) genAlgo(48) 10}
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
 
--- EXPORTS All 
+-- EXPORTS All
 
 IMPORTS
 
   ALGORITHM
-    FROM
-      PKI-Stub {joint-iso-itu-t ds(5) module(1) pki-stub(999) 10} WITH SUCCESSORS ;
+    FROM AuthenticationFramework
+      {joint-iso-itu-t ds(5) module(1) authenticationFramework(7) 10}
+                                                WITH SUCCESSORS ;
 
 -- The following object identifier is allocated by Rec. ITU-T X.501 | ISO/IEC 9594-2
 

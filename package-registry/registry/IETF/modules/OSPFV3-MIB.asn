@@ -39,7 +39,6 @@
                          Almora, Uttarakhand
                          India
                          vishwas@ipinfusion.com"
-
           DESCRIPTION
              "The MIB module for OSPF version 3.
 
@@ -88,7 +87,6 @@
           DESCRIPTION
               "Initial version, published as RFC 5643"
           ::= { mib-2 191 }
-
  -- Textual conventions
 
  Ospfv3UpToRefreshIntervalTC ::= TEXTUAL-CONVENTION
@@ -137,7 +135,6 @@
           SYNTAX      Unsigned32 (1..'FFFFFFFF'h)
 
  Ospfv3AreaIdTC ::= TEXTUAL-CONVENTION
-
           DISPLAY-HINT "d"
           STATUS      current
           DESCRIPTION
@@ -186,7 +183,6 @@
               Extending OSPF to Support Demand Circuits,
               Section 2.2, The LS age field"
           SYNTAX      Unsigned32 (0..3600 | 32768..36368)
-
  -- Top-level structure of MIB
  ospfv3Notifications  OBJECT IDENTIFIER ::= { ospfv3MIB 0 }
  ospfv3Objects        OBJECT IDENTIFIER ::= { ospfv3MIB 1 }
@@ -233,7 +229,6 @@
              entity SHOULD save the change to non-volatile
              storage."
          ::= { ospfv3GeneralGroup 2 }
-
  ospfv3VersionNumber OBJECT-TYPE
          SYNTAX          INTEGER { version3 (3) }
          MAX-ACCESS      read-only
@@ -282,7 +277,6 @@
 
  ospfv3AsScopeLsaCksumSum OBJECT-TYPE
          SYNTAX          Unsigned32
-
          MAX-ACCESS      read-only
          STATUS          current
          DESCRIPTION
@@ -331,7 +325,6 @@
  ospfv3ExtLsaCount OBJECT-TYPE
          SYNTAX          Gauge32
          MAX-ACCESS      read-only
-
          STATUS          current
          DESCRIPTION
               "The number of External (LS type 0x4005) in the
@@ -380,7 +373,6 @@
              This object is persistent, and when written, the
              entity SHOULD save the change to non-volatile
              storage."
-
          ::= { ospfv3GeneralGroup 12 }
 
  ospfv3DemandExtensions OBJECT-TYPE
@@ -429,7 +421,6 @@
         DESCRIPTION
             "The router's support for OSPF graceful restart.
             Options include no restart support, only planned
-
             restarts, or both planned and unplanned restarts.
 
             This object is persistent, and when written, the
@@ -478,7 +469,6 @@
                                unplannedRestart(3)
                              }
         MAX-ACCESS   read-only
-
         STATUS       current
         DESCRIPTION
            "The current status of OSPF graceful restart capability."
@@ -527,7 +517,6 @@
              the generation of OSPFv3 notifications.  If it is
              set to false (2), these notifications are not
              generated.
-
              This object is persistent, and when written, the
              entity SHOULD save the change to non-volatile
              storage."
@@ -575,7 +564,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
        "The value of sysUpTime on the most recent occasion
         at which any one of this MIB's counters suffered
         a discontinuity.
-
         If no such discontinuities have occurred since the last
         re-initialization of the local management subsystem,
         then this object contains a zero value."
@@ -624,7 +612,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              change to non-volatile storage."
          INDEX           { ospfv3AreaId }
          ::= { ospfv3AreaTable 1 }
-
  Ospfv3AreaEntry ::= SEQUENCE {
          ospfv3AreaId
                  Ospfv3AreaIdTC,
@@ -670,7 +657,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          REFERENCE
              "OSPF Version 2, Appendix C.2, Area parameters"
          ::= { ospfv3AreaEntry 1 }
-
  ospfv3AreaImportAsExtern OBJECT-TYPE
          SYNTAX          INTEGER {
                          importExternal(1),   -- normal area
@@ -716,7 +702,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              pass."
          DEFVAL { 0 }
          ::= { ospfv3AreaEntry 4 }
-
  ospfv3AreaAsBdrRtrCount OBJECT-TYPE
          SYNTAX          Gauge32
          MAX-ACCESS      read-only
@@ -764,7 +749,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              "The variable ospfv3AreaSummary controls the
              import of Inter-Area LSAs into stub and
              NSSA areas.  It has no effect on other areas.
-
              If it is noAreaSummary, the router will neither
              originate nor propagate Inter-Area LSAs into the
              stub or NSSA area.  It will only advertise a
@@ -813,7 +797,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
  ospfv3AreaNssaTranslatorState OBJECT-TYPE
          SYNTAX          INTEGER {
                          enabled(1),
-
                          elected(2),
                          disabled(3)
                          }
@@ -859,7 +842,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              system and at other times as indicated by the
              value of ospfv3DiscontinuityTime."
          ::= { ospfv3AreaEntry 14 }
-
  ospfv3AreaStubMetricType OBJECT-TYPE
          SYNTAX       INTEGER {
                          ospfv3Metric(1),   -- OSPF Metric
@@ -908,7 +890,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          INDEX           { ospfv3AsLsdbType,
                            ospfv3AsLsdbRouterId,
                            ospfv3AsLsdbLsid }
-
          ::= { ospfv3AsLsdbTable 1 }
 
  Ospfv3AsLsdbEntry ::= SEQUENCE {
@@ -956,7 +937,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          SYNTAX          Ospfv3LsIdTC
          MAX-ACCESS      not-accessible
          STATUS          current
-
          DESCRIPTION
              "The Link State ID is an LS type-specific field
              containing a unique identifier;
@@ -1002,7 +982,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
               Extending OSPF to Support Demand Circuits,
               Section 2.2, The LS age field."
          ::= { ospfv3AsLsdbEntry 5 }
-
  ospfv3AsLsdbChecksum OBJECT-TYPE
          SYNTAX          Integer32
          MAX-ACCESS      read-only
@@ -1050,7 +1029,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              advertisements from throughout the area that the
              device is attached to."
          ::= { ospfv3Objects 4 }
-
  ospfv3AreaLsdbEntry OBJECT-TYPE
          SYNTAX          Ospfv3AreaLsdbEntry
          MAX-ACCESS      not-accessible
@@ -1099,7 +1077,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          SYNTAX          Unsigned32(0..'FFFFFFFF'h)
          MAX-ACCESS      not-accessible
          STATUS          current
-
          DESCRIPTION
              "The type of the link state advertisement.
              Each link state type has a separate
@@ -1147,7 +1124,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              of sequence numbers is linearly ordered.  The
              larger the sequence number, the more recent the
              advertisement."
-
          REFERENCE
              "OSPF Version 2, Section 12.1.6, LS sequence
              number"
@@ -1194,7 +1170,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              "The entire link state advertisement, including
              its header."
          ::= { ospfv3AreaLsdbEntry 8 }
-
  ospfv3AreaLsdbTypeKnown OBJECT-TYPE
          SYNTAX          TruthValue
          MAX-ACCESS      read-only
@@ -1243,7 +1218,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
                  Ospfv3LsIdTC,
          ospfv3LinkLsdbSequence
                  Ospfv3LsaSequenceTC,
-
          ospfv3LinkLsdbAge
                  Ospfv3LsaAgeTC,
          ospfv3LinkLsdbChecksum
@@ -1292,7 +1266,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              originating router in the Autonomous System."
          REFERENCE
              "OSPF Version 2, Appendix C.1, Global parameters"
-
          ::= { ospfv3LinkLsdbEntry 4 }
 
  ospfv3LinkLsdbLsid OBJECT-TYPE
@@ -1341,7 +1314,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              advertisement in seconds.  The high-order bit
              of the LS age field is considered the DoNotAge
              bit for support of on-demand circuits."
-
          REFERENCE
              "OSPF Version 2, Section 12.1.1, LS age;
               Extending OSPF to Support Demand Circuits,
@@ -1390,7 +1362,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          MAX-ACCESS      not-accessible
          STATUS          current
          DESCRIPTION
-
              "The Host/Metric Table indicates what hosts are
              directly attached to the router and their
              corresponding metrics."
@@ -1438,7 +1409,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              "OSPF Version 2, Appendix C.7, Host route
              parameters"
          ::= { ospfv3HostEntry 1 }
-
  ospfv3HostAddress OBJECT-TYPE
          SYNTAX          InetAddress
          MAX-ACCESS      not-accessible
@@ -1487,7 +1457,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              interface."
          REFERENCE
              "OSPF Version 2, Appendix C.2, Area parameters"
-
          ::= { ospfv3HostEntry 5 }
 
  -- OSPFv3 Interface Table
@@ -1536,7 +1505,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
                  Ospfv3UpToRefreshIntervalTC,
          ospfv3IfRetransInterval
                  Ospfv3UpToRefreshIntervalTC,
-
          ospfv3IfHelloInterval
                  HelloRange,
          ospfv3IfRtrDeadInterval
@@ -1582,7 +1550,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              It corresponds to the interface index of the
              IPv6 interface on which OSPFv3 is configured."
          ::= { ospfv3IfEntry 1 }
-
  ospfv3IfInstId OBJECT-TYPE
          SYNTAX          Ospfv3IfInstIdTC
          MAX-ACCESS      not-accessible
@@ -1628,7 +1595,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              will be advertised as an internal route to some
              area.  The value 'disabled' denotes that the
              interface is external to OSPFv3.
-
              Note that a value of 'disabled' for the object
              ospfv3AdminStatus will override a value of
              'enabled' for the interface."
@@ -1677,7 +1643,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          DESCRIPTION
              "The number of seconds between link state
              advertisement retransmissions for adjacencies
-
              belonging to this interface.  This value is
              also used when retransmitting database
              description and Link State Request packets."
@@ -1723,7 +1688,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
              non-broadcast multi-access neighbor."
          DEFVAL          { 120 }
          ::= { ospfv3IfEntry 11 }
-
  ospfv3IfState OBJECT-TYPE
          SYNTAX          INTEGER {
                          down(1),
@@ -1770,7 +1734,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          DESCRIPTION
              "The number of times this OSPFv3 interface has
              changed its state or an error has occurred.
-
              Discontinuities in the value of this counter
              can occur at re-initialization of the management
              system and at other times as indicated by the
@@ -1819,7 +1782,6 @@ ospfv3DiscontinuityTime OBJECT-TYPE
          SYNTAX          Gauge32
          MAX-ACCESS      read-only
          STATUS          current
-
          DESCRIPTION
              "The total number of Link-scope link state
              advertisements in this link's link state
@@ -1867,7 +1829,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
         UNITS        "seconds"
         MAX-ACCESS   read-create
         STATUS       current
-
         DESCRIPTION
            "Defines how often the neighbor will be probed."
         DEFVAL          { 120 }
@@ -1915,7 +1876,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              "Information about this router's virtual
              interfaces that the OSPFv3 Process is configured
              to carry on."
-
          REFERENCE
              "OSPF for IPv6, Appendix C.4, Virtual Link
              Parameters"
@@ -1963,7 +1923,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
          ospfv3VirtIfLinkLsaCksumSum
                  Unsigned32
          }
-
  ospfv3VirtIfAreaId OBJECT-TYPE
          SYNTAX          Ospfv3AreaIdTC
          MAX-ACCESS      not-accessible
@@ -2012,7 +1971,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              transmit a Link State Update packet over this
              interface."
          DEFVAL          { 1 }
-
          ::= { ospfv3VirtIfEntry 5 }
 
  ospfv3VirtIfRetransInterval OBJECT-TYPE
@@ -2058,7 +2016,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              neighbor."
          DEFVAL          { 60 }
          ::= { ospfv3VirtIfEntry 8 }
-
  ospfv3VirtIfState OBJECT-TYPE
          SYNTAX          INTEGER {
                          down(1),
@@ -2107,7 +2064,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              "The total number of Link-scope link state
              advertisements in this virtual link's link state
              database."
-
          ::= { ospfv3VirtIfEntry 12 }
 
  ospfv3VirtIfLinkLsaCksumSum OBJECT-TYPE
@@ -2156,7 +2112,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
                  InterfaceIndex,
          ospfv3NbrIfInstId
                  Ospfv3IfInstIdTC,
-
          ospfv3NbrRtrId
                  Ospfv3RouterIdTC,
          ospfv3NbrAddressType
@@ -2203,7 +2158,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              can be reached.  This ID has local link
              significance only."
          ::= { ospfv3NbrEntry 2 }
-
  ospfv3NbrRtrId OBJECT-TYPE
          SYNTAX          Ospfv3RouterIdTC
          MAX-ACCESS      not-accessible
@@ -2252,7 +2206,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              that the neighbor is not eligible to become the
              Designated Router on this particular network."
          ::= { ospfv3NbrEntry 7 }
-
  ospfv3NbrState OBJECT-TYPE
          SYNTAX          INTEGER {
                          down(1),
@@ -2300,7 +2253,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
          SYNTAX          TruthValue
          MAX-ACCESS      read-only
          STATUS          current
-
          DESCRIPTION
              "Indicates whether Hellos are being suppressed
              to the neighbor."
@@ -2347,7 +2299,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
                              }
         MAX-ACCESS   read-only
         STATUS       current
-
         DESCRIPTION
            "Describes the outcome of the last attempt at acting
            as a graceful restart helper for the neighbor.
@@ -2396,7 +2347,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              The information in this table is persistent,
              and when written, the entity SHOULD save the
              change to non-volatile storage."
-
          REFERENCE
              "OSPF Version 2, Section 10, The Neighbor Data
              Structure"
@@ -2444,7 +2394,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
          SYNTAX          InetAddressType
          MAX-ACCESS      not-accessible
          STATUS          current
-
          DESCRIPTION
              "The address type of ospfv3NbrAddress.  Only IPv6
              addresses without zone index are expected."
@@ -2493,7 +2442,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
          STATUS          current
          DESCRIPTION
              "A table describing all virtual neighbors."
-
          REFERENCE
              "OSPF Version 2, Section 15, Virtual Links"
          ::= { ospfv3Objects 11 }
@@ -2540,7 +2488,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
          ospfv3VirtNbrRestartHelperExitReason
                  INTEGER
          }
-
  ospfv3VirtNbrArea OBJECT-TYPE
          SYNTAX          Ospfv3AreaIdTC
          MAX-ACCESS      not-accessible
@@ -2589,7 +2536,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
          SYNTAX          InetAddress
          MAX-ACCESS      read-only
          STATUS          current
-
          DESCRIPTION
              "The IPv6 address advertised by this virtual neighbor.
              It must be a global scope address."
@@ -2636,7 +2582,6 @@ ospfv3IfDemandNbrProbeInterval OBJECT-TYPE
              system and at other times as indicated by the
              value of ospfv3DiscontinuityTime."
          ::= { ospfv3VirtNbrEntry 9 }
-
  ospfv3VirtNbrLsRetransQLen OBJECT-TYPE
          SYNTAX          Gauge32
          MAX-ACCESS      read-only
@@ -2685,7 +2630,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
             "Remaining time in the current OSPF graceful restart
             interval, if the router is acting as a restart
             helper for the neighbor."
-
         ::= { ospfv3VirtNbrEntry 14 }
 
  ospfv3VirtNbrRestartHelperExitReason OBJECT-TYPE
@@ -2731,7 +2675,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
              subsumes another range, the most specific
              match is the preferred one."
          ::= { ospfv3Objects 12 }
-
  ospfv3AreaAggregateEntry OBJECT-TYPE
          SYNTAX          Ospfv3AreaAggregateEntry
          MAX-ACCESS      not-accessible
@@ -2780,7 +2723,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
          REFERENCE
              "OSPF Version 2, Appendix C.2, Area parameters"
          ::= { ospfv3AreaAggregateEntry 1 }
-
  ospfv3AreaAggregateAreaLsdbType OBJECT-TYPE
          SYNTAX          INTEGER {
                          interAreaPrefixLsa(8195), -- 0x2003
@@ -2829,7 +2771,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
 
  ospfv3AreaAggregateRowStatus OBJECT-TYPE
          SYNTAX          RowStatus
-
          MAX-ACCESS      read-create
          STATUS          current
          DESCRIPTION
@@ -2878,7 +2819,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
              "The OSPFv3 Process's Link-scope LSDB for virtual
              interfaces.  The LSDB contains the Link-scope link
              state advertisements from virtual interfaces."
-
          ::= { ospfv3Objects 13 }
 
  ospfv3VirtLinkLsdbEntry OBJECT-TYPE
@@ -2927,7 +2867,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
              traverses.  By definition, this is not
              Area 0."
          ::= { ospfv3VirtLinkLsdbEntry 1 }
-
  ospfv3VirtLinkLsdbIfNeighbor OBJECT-TYPE
          SYNTAX          Ospfv3RouterIdTC
          MAX-ACCESS      not-accessible
@@ -2975,7 +2914,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
  -- integer.  It starts with the value '80000001'h
  -- or -'7FFFFFFF'h, and increments until '7FFFFFFF'h.
  -- Thus, a typical sequence number will be very negative.
-
  ospfv3VirtLinkLsdbSequence OBJECT-TYPE
          SYNTAX          Ospfv3LsaSequenceTC
          MAX-ACCESS      read-only
@@ -3024,7 +2962,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
          REFERENCE
              "OSPF Version 2, Section 12.1.7, LS checksum"
          ::= { ospfv3VirtLinkLsdbEntry 8 }
-
  ospfv3VirtLinkLsdbAdvertisement OBJECT-TYPE
          SYNTAX          OCTET STRING (SIZE (1..65535))
          MAX-ACCESS      read-only
@@ -3070,7 +3007,6 @@ ospfv3VirtNbrRestartHelperStatus OBJECT-TYPE
          Used by the ospfv3ConfigError and
          ospfv3ConfigVirtError notifications."
      ::= { ospfv3NotificationEntry 1 }
-
  ospfv3PacketType OBJECT-TYPE
      SYNTAX       INTEGER {
                      hello(1),
@@ -3119,7 +3055,6 @@ ospfv3VirtIfStateChange NOTIFICATION-TYPE
 ospfv3NbrStateChange NOTIFICATION-TYPE
      OBJECTS { ospfv3RouterId, -- The originator of the notification
                ospfv3NbrState  -- The new state
-
         }
      STATUS       current
      DESCRIPTION
@@ -3168,7 +3103,6 @@ ospfv3IfConfigError NOTIFICATION-TYPE
          optionMismatch should cause a notification only if it
          prevents an adjacency from forming."
      ::= { ospfv3Notifications 4 }
-
 ospfv3VirtIfConfigError NOTIFICATION-TYPE
      OBJECTS { ospfv3RouterId, -- The originator of the notification
         ospfv3VirtIfState,     -- State of the interface
@@ -3216,7 +3150,6 @@ ospfv3LsdbOverflow NOTIFICATION-TYPE
         ospfv3ExtAreaLsdbLimit -- Limit on External LSAs
         }
      STATUS       current
-
      DESCRIPTION
          "An ospfv3LsdbOverflow notification signifies that the
          number of LSAs in the router's link state
@@ -3263,7 +3196,6 @@ ospfv3NssaTranslatorStatusChange NOTIFICATION-TYPE
          Translator Status transitions from or to any defined
          status on a per-area basis."
      ::= { ospfv3Notifications 11 }
-
 ospfv3RestartStatusChange NOTIFICATION-TYPE
      OBJECTS { ospfv3RouterId, -- The originator of the notification
                ospfv3RestartStatus,  -- new status
@@ -3311,7 +3243,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
      ::= { ospfv3Notifications 14 }
 
  -- Conformance Information
-
  ospfv3Groups      OBJECT IDENTIFIER ::= { ospfv3Conformance 1 }
  ospfv3Compliances OBJECT IDENTIFIER ::= { ospfv3Conformance 2 }
 
@@ -3358,7 +3289,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
          DESCRIPTION
              "This group is required for OSPFv3 systems that
              support attached hosts."
-
          GROUP           ospfv3NotificationObjectGroup
          DESCRIPTION
              "This group is required for OSPFv3 systems that
@@ -3407,7 +3337,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
        MODULE -- this module
             MANDATORY-GROUPS {
                     ospfv3BasicGroup,
-
                     ospfv3AreaGroup,
                     ospfv3IfGroup,
                     ospfv3VirtIfGroup,
@@ -3456,7 +3385,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
 
        OBJECT ospfv3RouterId
        MIN-ACCESS read-only
-
        DESCRIPTION
             "Write access is not required."
 
@@ -3504,7 +3432,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
        MIN-ACCESS read-only
        DESCRIPTION
             "Write access is not required."
-
        OBJECT ospfv3StubRouterAdvertisement
        MIN-ACCESS read-only
        DESCRIPTION
@@ -3549,7 +3476,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
        MIN-ACCESS read-only
        DESCRIPTION
             "Write access is not required."
-
        OBJECT ospfv3HostMetric
        MIN-ACCESS read-only
        DESCRIPTION
@@ -3594,7 +3520,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
        MIN-ACCESS read-only
        DESCRIPTION
             "Write access is not required."
-
        OBJECT ospfv3IfHelloInterval
        MIN-ACCESS read-only
        DESCRIPTION
@@ -3639,7 +3564,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
        MIN-ACCESS read-only
        DESCRIPTION
             "Write access is not required."
-
        OBJECT ospfv3IfTEDisabled
        MIN-ACCESS read-only
        DESCRIPTION
@@ -3684,7 +3608,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
        MIN-ACCESS read-only
        DESCRIPTION
             "Write access is not required."
-
        OBJECT ospfv3AreaAggregateRowStatus
        MIN-ACCESS read-only
        DESCRIPTION
@@ -3732,7 +3655,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
                          ospfv3RestartTime
                          }
          STATUS          current
-
          DESCRIPTION
              "These objects are used for managing/monitoring
              OSPFv3 global parameters."
@@ -3781,7 +3703,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
                          ospfv3AreaLsdbSequence,
                          ospfv3AreaLsdbAge,
                          ospfv3AreaLsdbChecksum,
-
                          ospfv3AreaLsdbAdvertisement,
                          ospfv3AreaLsdbTypeKnown
                          }
@@ -3830,7 +3751,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
                          ospfv3IfRtrDeadInterval,
                          ospfv3IfPollInterval,
                          ospfv3IfState,
-
                          ospfv3IfDesignatedRouter,
                          ospfv3IfBackupDesignatedRouter,
                          ospfv3IfEvents,
@@ -3879,7 +3799,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
                          ospfv3NbrPriority,
                          ospfv3NbrState,
                          ospfv3NbrEvents,
-
                          ospfv3NbrLsRetransQLen,
                          ospfv3NbrHelloSuppressed,
                          ospfv3NbrIfId,
@@ -3925,7 +3844,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
              "These virtual neighbor objects are used for
              managing/monitoring OSPFv3 virtual neighbors."
          ::= { ospfv3Groups 11 }
-
  ospfv3AreaAggregateGroup OBJECT-GROUP
          OBJECTS         {
                          ospfv3AreaAggregateRowStatus,
@@ -3974,7 +3892,6 @@ ospfv3VirtNbrRestartHelperStatusChange NOTIFICATION-TYPE
                          ospfv3IfConfigError,
                          ospfv3VirtIfConfigError,
                          ospfv3IfRxBadPacket,
-
                          ospfv3VirtIfRxBadPacket,
                          ospfv3LsdbOverflow,
                          ospfv3LsdbApproachingOverflow,

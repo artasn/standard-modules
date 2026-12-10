@@ -37,7 +37,6 @@ FddiSMTStationIdType ::= OCTET STRING (SIZE (8))
 -- with the low order 6 octet (xx) from a unique IEEE
 -- assigned address.  The high order two bits of the IEEE
 -- address, the group address bit and the administration bit
-
 -- (Universal/Local) bit should both be zero.  The first two
 -- octets, the yy octets, are implementor-defined.
 --
@@ -86,7 +85,6 @@ snmpFddiSMTNumber OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The number of SMT implementations (regardless of
             their current state) on this network management
             application entity.  The value for this variable
@@ -135,7 +133,6 @@ SnmpFddiSMTEntry ::=
             INTEGER,
         snmpFddiSMTMasterCt
             INTEGER,
-
         snmpFddiSMTPathsAvailable
             INTEGER,
         snmpFddiSMTConfigCapabilities
@@ -181,7 +178,6 @@ snmpFddiSMTStationId OBJECT-TYPE
     REFERENCE
             "ANSI { fddiSMT 11 }"
     ::= { snmpFddiSMTEntry 2 }
-
 snmpFddiSMTOpVersionId OBJECT-TYPE
     SYNTAX  INTEGER (1..65535)
     ACCESS  read-write
@@ -230,7 +226,6 @@ snmpFddiSMTNonMasterCt OBJECT-TYPE
     SYNTAX  INTEGER (0..2)
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The number of Non Master PORTs (A, B, or S PORTs)
             in the station or concentrator."
@@ -279,7 +274,6 @@ snmpFddiSMTConfigCapabilities OBJECT-TYPE
     SYNTAX  INTEGER (0..3)
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "A value that indicates capabilities that are
             present in the node.  If 'holdAvailable' is
@@ -325,7 +319,6 @@ snmpFddiSMTConfigPolicy OBJECT-TYPE
     REFERENCE
             "ANSI { fddiSMT 26 }"
     ::= { snmpFddiSMTEntry 11 }
-
 snmpFddiSMTConnectionPolicy OBJECT-TYPE
     SYNTAX  INTEGER (0..65535)
     ACCESS  read-write
@@ -374,7 +367,6 @@ snmpFddiSMTConnectionPolicy OBJECT-TYPE
     REFERENCE
             "ANSI { fddiSMT 27 }"
     ::= { snmpFddiSMTEntry 12 }
-
 snmpFddiSMTTNotify OBJECT-TYPE
     SYNTAX  INTEGER (2..30)
     ACCESS  read-write
@@ -423,7 +415,6 @@ snmpFddiSMTECMState OBJECT-TYPE
 snmpFddiSMTCFState OBJECT-TYPE
     SYNTAX  INTEGER {
                 cf0(1), -- Isolated
-
                 cf1(2), -- Wrap_S
                 cf2(3), -- Wrap_A
                 cf3(4), -- Wrap_B
@@ -472,7 +463,6 @@ snmpFddiSMTRemoteDisconnectFlag OBJECT-TYPE
             disconnected from the network.  A station requires
             a Connect Action (SM_CM_CONNECT.request (Connect))
             to rejoin and clear the flag (refer to ANSI
-
             6.4.5.2)."
     REFERENCE
             "ANSI { fddiSMT 44 }"
@@ -521,7 +511,6 @@ snmpFddiSMTStationAction OBJECT-TYPE
             results in a badValue error.  Agents may elect to
             return a badValue error on attempts to set this
             variable to path-Test(4) or self-Test(5)."
-
     REFERENCE
             "ANSI { fddiSMT 60 }"
     ::= { snmpFddiSMTEntry 19 }
@@ -570,7 +559,6 @@ SnmpFddiMACEntry ::=
     SEQUENCE {
         snmpFddiMACSMTIndex
                 INTEGER,
-
         snmpFddiMACIndex
                 INTEGER,
         snmpFddiMACFrameStatusCapabilities
@@ -619,7 +607,6 @@ SnmpFddiMACEntry ::=
                 INTEGER,
         snmpFddiMACRMTState
                 INTEGER,
-
         snmpFddiMACDaFlag
                 INTEGER,
         snmpFddiMACUnaDaFlag
@@ -668,7 +655,6 @@ snmpFddiMACFrameStatusCapabilities OBJECT-TYPE
             "A value that indicates the MAC's bridge and end-
             station capabilities for operating in a bridged
             FDDI network.
-
             The value is a sum.  This value initially takes
             the value zero, then for each capability present,
             2 raised to a power is added to the sum.  The
@@ -717,7 +703,6 @@ snmpFddiMACTVXGreatestLowerBound OBJECT-TYPE
     SYNTAX  FddiTime
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The greatest lower bound of TVX supported for
             this MAC."
@@ -766,7 +751,6 @@ snmpFddiMACCurrentPath OBJECT-TYPE
 
 snmpFddiMACUpstreamNbr OBJECT-TYPE
     SYNTAX  FddiMACLongAddressType -- OCTET STRING (SIZE (6))
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -815,7 +799,6 @@ snmpFddiMACPathsRequested OBJECT-TYPE
 
             The value is a sum which represents the individual
             PATHs that are desired.  This value initially
-
             takes the value zero, then for each type of PATH
             that this node is, 2 raised to a power is added to
             the sum.  The powers are according to the
@@ -864,7 +847,6 @@ snmpFddiMACTReq OBJECT-TYPE
             "The value of T-Req (refer to ANSI MAC 2.2.1 and
             ANSI MAC 7.3.5.2)."
     REFERENCE
-
             "ANSI { fddiMAC 51 }"
     ::= { snmpFddiMACEntry 14 }
 
@@ -911,7 +893,6 @@ snmpFddiMACTMin OBJECT-TYPE
     REFERENCE
             "ANSI { fddiMAC 55 }"
     ::= { snmpFddiMACEntry 18 }
-
 snmpFddiMACCurrentFrameStatus OBJECT-TYPE
     SYNTAX  INTEGER (0..7)
     ACCESS  read-write
@@ -960,7 +941,6 @@ snmpFddiMACErrorCts OBJECT-TYPE
     REFERENCE
             "ANSI { fddiMAC 81 }"
     ::= { snmpFddiMACEntry 21 }
-
 snmpFddiMACLostCts OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -1009,7 +989,6 @@ snmpFddiMACFrameErrorRatio OBJECT-TYPE
     REFERENCE
             "ANSI { fddiMAC 96 }"
     ::= { snmpFddiMACEntry 24 }
-
 snmpFddiMACRMTState OBJECT-TYPE
     SYNTAX  INTEGER {
                 rm0(1), -- Isolated
@@ -1058,7 +1037,6 @@ snmpFddiMACFrameCondition OBJECT-TYPE
     SYNTAX  INTEGER { true(1), false(2) }
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "Indicates the MAC Condition is active when set.
             Cleared when the condition clears and on power
@@ -1107,7 +1085,6 @@ snmpFddiMACChipSet OBJECT-TYPE
             syntactically valid object identifier, and any
             conformant implementation of ASN.1 and the BER
             must be able to generate and recognize this
-
             value."
     ::= { snmpFddiMACEntry 29 }
 
@@ -1156,7 +1133,6 @@ snmpFddiMACAction OBJECT-TYPE
 
 -- the PORT group
 -- Implementation of the PORT group is mandatory for all
-
 -- systems which implement manageable FDDI subsystems.
 
 snmpFddiPORTNumber OBJECT-TYPE
@@ -1205,7 +1181,6 @@ SnmpFddiPORTEntry ::=
         snmpFddiPORTPCNeighbor
                 INTEGER,
         snmpFddiPORTConnectionPolicies
-
                 INTEGER,
         snmpFddiPORTRemoteMACIndicated
                 INTEGER,
@@ -1254,7 +1229,6 @@ snmpFddiPORTSMTIndex OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The value of the SMT index associated with this
             PORT."
     ::= { snmpFddiPORTEntry 1 }
@@ -1303,7 +1277,6 @@ snmpFddiPORTConnectionPolicies OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "A value that indicates the node's PORT policies.
-
             Pc-MAC-LCT, Pc-MAC-Loop, and Pc-MAC-Placement
             indicate how the respective PC Signaling
             Capability flags should  be set (refer to ANSI SMT
@@ -1352,7 +1325,6 @@ snmpFddiPORTCEState OBJECT-TYPE
             information for this PORT."
     REFERENCE
             "ANSI { fddiPORT 16 }"
-
     ::= { snmpFddiPORTEntry 7 }
 
 snmpFddiPORTPathsRequested OBJECT-TYPE
@@ -1401,7 +1373,6 @@ snmpFddiPORTMACPlacement OBJECT-TYPE
     REFERENCE
             "ANSI { fddiPORT 18 }"
     ::= { snmpFddiPORTEntry 9 }
-
 snmpFddiPORTAvailablePaths OBJECT-TYPE
     SYNTAX  INTEGER (0..7)
     ACCESS  read-only
@@ -1450,7 +1421,6 @@ snmpFddiPORTBSFlag OBJECT-TYPE
     SYNTAX  INTEGER { true(1), false(2) }
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The Break State, BS_Flag (refer to ANSI SMT
             9.4.3.4)."
@@ -1499,7 +1469,6 @@ snmpFddiPORTLemCts OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The aggregate link error monitor error count, set
-
             to zero only on station power_up."
     REFERENCE
             "ANSI { fddiPORT 53 }"
@@ -1547,7 +1516,6 @@ snmpFddiPORTConnectState OBJECT-TYPE
             the PC-Withhold flag state.  The supported values
             and their corresponding PCM states and PC-Withhold
             condition, when relevant, are:
-
               disabled: (PC0:Off, PC9:Maint)
 
             connecting: (PC1(Break) || PC3 (Connect) || PC4
@@ -1596,7 +1564,6 @@ snmpFddiPORTPCWithhold OBJECT-TYPE
 snmpFddiPORTLerCondition OBJECT-TYPE
     SYNTAX  INTEGER { true(1), false(2) }
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "This variable is set to true whenever LerEstimate
@@ -1645,7 +1612,6 @@ snmpFddiPORTChipSet OBJECT-TYPE
             syntactically valid object identifier, and any
             conformant implementation of ASN.1 and the BER
             must be able to generate and recognize this
-
             value."
     ::= { snmpFddiPORTEntry 24 }
 
@@ -1693,7 +1659,6 @@ snmpFddiPORTAction OBJECT-TYPE
 -- the ATTACHMENT group
 -- Implementation of the ATTACHMENT group is mandatory for
 -- all systems which implement manageable FDDI subsystems.
-
 snmpFddiATTACHMENTNumber OBJECT-TYPE
     SYNTAX  INTEGER (0..65535)
     ACCESS  read-only
@@ -1742,7 +1707,6 @@ snmpFddiATTACHMENTEntry OBJECT-TYPE
             PORT Pair that represents the ATTACHMENT."
     INDEX   { snmpFddiATTACHMENTSMTIndex,
                                    snmpFddiATTACHMENTIndex }
-
     ::= { snmpFddiATTACHMENTTable 1 }
 
 SnmpFddiATTACHMENTEntry ::=
@@ -1791,7 +1755,6 @@ snmpFddiATTACHMENTClass OBJECT-TYPE
     SYNTAX  INTEGER {
                 single-attachment(1),
                 dual-attachment(2),
-
                 concentrator(3)
             }
     ACCESS  read-only
@@ -1840,7 +1803,6 @@ snmpFddiATTACHMENTIMaxExpiration OBJECT-TYPE
 
 snmpFddiATTACHMENTInsertedStatus OBJECT-TYPE
     SYNTAX  INTEGER { true(1), false(2), unimplemented(3) }
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -1889,7 +1851,6 @@ snmpFddiATTACHMENTInsertPolicy OBJECT-TYPE
 
        snmpFddiPHYMACChipSets -- Chips which implement both
                               -- the PHY and MAC functions
-
                OBJECT IDENTIFIER ::= { snmpFddiChipSets 3 }
 
                               -- None defined at present

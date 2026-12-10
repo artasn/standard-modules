@@ -41,7 +41,6 @@ IPAddressRange      ::= SEQUENCE {
    max                  IPAddress }
 
 IPAddress           ::= BIT STRING
-
 -- Autonomous System Identifier Delegation Extension OID --
 
 id-pe-autonomousSysIds  OBJECT IDENTIFIER ::= { id-pe 8 }

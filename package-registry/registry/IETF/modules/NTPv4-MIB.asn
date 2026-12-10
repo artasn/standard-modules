@@ -8,7 +8,6 @@ IMPORTS
         FROM SNMPv2-CONF -- RFC 2580
     DisplayString, TEXTUAL-CONVENTION
         FROM SNMPv2-TC -- RFC 2579
-
     InetAddressType, InetAddress
         FROM INET-ADDRESS-MIB -- RFC 4001
     Utf8String
@@ -57,7 +56,6 @@ ntpSnmpMIB MODULE-IDENTITY
          to the license terms contained in, the Simplified BSD License
          set forth in Section 4.c of the IETF Trust's Legal Provisions
          Relating to IETF Documents
-
          (http://trustee.ietf.org/license-info)."
 
     REVISION     "201005170000Z"
@@ -105,7 +103,6 @@ NtpDateTime ::= TEXTUAL-CONVENTION
 -- Section 1: General NTP Entity information objects
 --            (relatively static information)
 --
-
 ntpEntSoftwareName OBJECT-TYPE
     SYNTAX      Utf8String
     MAX-ACCESS  read-only
@@ -150,7 +147,6 @@ ntpEntTimeResolution OBJECT-TYPE
         is represented as divisions of a second, e.g., a value of 1000
         translates to 1.0 ms."
     ::= { ntpEntInfo  5 }
-
 ntpEntTimePrecision OBJECT-TYPE
     SYNTAX      Integer32
     MAX-ACCESS  read-only
@@ -199,7 +195,6 @@ ntpEntStatusCurrentMode OBJECT-TYPE
                              reliability).
             syncToRefclock(5) - NTP is synchronized to a local
                                 hardware refclock (e.g., GPS).
-
             syncToRemoteServer(6) - NTP is synchronized to a remote
                                     NTP server ('upstream' server).
             unknown(99) - The state of NTP is unknown."
@@ -248,7 +243,6 @@ ntpEntStatusNumberOfRefSources OBJECT-TYPE
     DESCRIPTION
         "The number of reference sources configured for NTP."
     ::= { ntpEntStatus 6 }
-
 ntpEntStatusDispersion OBJECT-TYPE
     SYNTAX      DisplayString
     MAX-ACCESS  read-only
@@ -297,7 +291,6 @@ ntpEntStatusLeapSecond OBJECT-TYPE
         "Date the next known leap second will occur.  If there is
          no leap second announced, then this object should be 0."
     ::= { ntpEntStatus 10 }
-
 ntpEntStatusLeapSecDirection OBJECT-TYPE
     SYNTAX      Integer32 (-1..1)
     MAX-ACCESS  read-only
@@ -345,7 +338,6 @@ ntpEntStatusBadVersion OBJECT-TYPE
         "The total number of NTP messages that were delivered
          to this NTP entity and were for an unsupported NTP
          version.
-
          Discountinuities in the value of this counter can occur
          upon cold start or reinitialization of the NTP entity, the
          management system and at other times as indicated by
@@ -394,7 +386,6 @@ ntpEntStatPktModeEntry OBJECT-TYPE
     SYNTAX      NtpEntStatPktModeEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "A statistical record of the number of packets sent and
          received for each packet mode."
@@ -443,7 +434,6 @@ ntpEntStatPktReceived OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The number of NTP packets received with this packet mode.
-
          Discountinuities in the value of this counter can occur
          upon cold start or reinitialization of the NTP entity, the
          management system and at other times as indicated by
@@ -492,7 +482,6 @@ ntpAssocId      OBJECT-TYPE
     DESCRIPTION
         "The association ID.  This is an internal, unique ID."
     ::= { ntpAssociationEntry 1 }
-
 ntpAssocName    OBJECT-TYPE
     SYNTAX      Utf8String
     MAX-ACCESS  read-only
@@ -540,7 +529,6 @@ ntpAssocOffset  OBJECT-TYPE
         "The time offset to the association as a string."
     -- including unit, e.g., "0.032 ms" or "1.232 s"
     ::= { ntpAssociationEntry 6 }
-
 ntpAssocStratum OBJECT-TYPE
     SYNTAX      NtpStratum
     MAX-ACCESS  read-only
@@ -589,7 +577,6 @@ ntpAssociationStatisticsEntry OBJECT-TYPE
     DESCRIPTION
         "The table entry of statistics for current associations."
     INDEX       { ntpAssocId }
-
     ::= { ntpAssociationStatisticsTable 1 }
 
 NtpAssociationStatisticsEntry   ::= SEQUENCE {
@@ -638,7 +625,6 @@ ntpAssocStatProtocolError OBJECT-TYPE
         "The total number of NTP messages that were delivered
          to this NTP entity from this association and this entity
          was not able to process due to an NTP protocol error.
-
          Discountinuities in the value of this counter can occur
          upon cold start or reinitialization of the NTP entity, the
          management system and at other times as indicated by
@@ -686,7 +672,6 @@ ntpEntNotifBits OBJECT-TYPE
          This value is stored persistently and will be restored to its
          last set value upon cold start or restart."
     ::= { ntpEntControl 2 }
-
 --
 -- Section 5: Notification objects
 --
@@ -735,7 +720,6 @@ ntpEntNotifSyspeerChanged NOTIFICATION-TYPE
 ntpEntNotifAddAssociation NOTIFICATION-TYPE
     OBJECTS  { ntpEntStatusDateTime, ntpAssocName, ntpEntNotifMessage }
     STATUS      current
-
     DESCRIPTION
         "The notification to be sent when a new association is
          mobilized."
@@ -784,7 +768,6 @@ ntpEntConformance OBJECT IDENTIFIER ::= { ntpSnmpMIB 2 }
 
 ntpEntCompliances OBJECT IDENTIFIER ::= { ntpEntConformance 1 }
 ntpEntGroups      OBJECT IDENTIFIER ::= { ntpEntConformance 2 }
-
 ntpEntNTPCompliance MODULE-COMPLIANCE
     STATUS      current
     DESCRIPTION
@@ -833,7 +816,6 @@ ntpEntObjectsGroup1 OBJECT-GROUP
 
 ntpEntObjectsGroup2 OBJECT-GROUP
     OBJECTS {
-
               ntpEntTimeResolution,
               ntpEntTimePrecision,
               ntpEntTimeDistance,
@@ -882,7 +864,6 @@ ntpEntNotifGroup NOTIFICATION-GROUP
                     ntpEntNotifHeartbeat
     }
     STATUS      current
-
     DESCRIPTION
         "A collection of notifications for the NTP MIB"
     ::= { ntpEntGroups 3 }

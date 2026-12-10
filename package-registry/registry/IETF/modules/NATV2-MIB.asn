@@ -40,7 +40,6 @@ natv2MIB MODULE-IDENTITY
               Canada
 
               Email: sperreault@jive.com
-
               Tina Tsou
               Huawei Technologies
               Bantian, Longgang
@@ -88,7 +87,6 @@ natv2MIB MODULE-IDENTITY
      ::= { mib-2 234 }
 
 -- Textual conventions
-
 ProtocolNumber ::= TEXTUAL-CONVENTION
     DISPLAY-HINT "d"
     STATUS current
@@ -137,7 +135,6 @@ Natv2InstanceIndex ::= TEXTUAL-CONVENTION
          update of the entity's natv2InstanceDiscontinuityTime
          object until the next update of that object.  If a NAT
          instance is deleted, its assigned index value MUST NOT
-
          be assigned to another NAT instance at least until
          reinitialization of the entity's management system."
     SYNTAX Unsigned32 (1..4294967295)
@@ -186,7 +183,6 @@ natv2NotificationPoolUsageLow NOTIFICATION-TYPE
          notification has been disabled by setting the value of the
          threshold to -1.  It is reported subject to the rate
          limitation specified by natv2PortMapNotificationInterval.
-
          Address pool usage is calculated as the percentage of the
          total number of ports allocated to the address pool that are
          already in use, for the most-mapped protocol at the time
@@ -235,7 +231,6 @@ natv2NotificationInstanceAddressMapEntriesHigh NOTIFICATION-TYPE
         "This notification is triggered when the value of
          natv2InstanceAddressMapEntries equals or exceeds the value
          of the natv2InstanceThresholdAddressMapEntriesHigh object
-
          for the NAT instance, unless disabled by setting that
          threshold to -1.  Reporting is subject to the rate limitation
          given by natv2InstanceNotificationInterval.
@@ -283,7 +278,6 @@ NOTIFICATION-TYPE
          subscriber, unless disabled by setting that threshold to -1.
          Reporting is subject to the rate limitation given by
          natv2SubscriberNotificationInterval.
-
          natv2SubscriberPortMapEntries and
          natv2SubscriberPortMapCreations are members of table
          natv2SubscriberTable indexed by the subscriber for
@@ -330,7 +324,6 @@ Natv2SubscriberEntry ::=
 -- State
         natv2SubscriberAddressMapEntries           Unsigned32,
         natv2SubscriberPortMapEntries              Unsigned32,
-
 -- Counters and last discontinuity time
         natv2SubscriberTranslations                Counter64,
         natv2SubscriberAddressMapCreations         Counter64,
@@ -379,7 +372,6 @@ natv2SubscriberInternalRealm OBJECT-TYPE
          subsequent to initial configuration of the subscriber.  If
          this happens, it MUST be treated as a point of discontinuity
          requiring an update of natv2SubscriberDiscontinuityTime.
-
          When the subscriber sends a packet to the NAT through a
          DS-Lite (RFC 6333) tunnel, this is the realm of the outer
          packet header source address.  Other tunneled access is out
@@ -427,7 +419,6 @@ natv2SubscriberInternalPrefixLength OBJECT-TYPE
          bits.  If a single address is assigned, this will be 32
          for IPv4 and 128 for IPv6."
     ::= { natv2SubscriberEntry 5 }
-
 -- State objects
 
 natv2SubscriberAddressMapEntries OBJECT-TYPE
@@ -476,7 +467,6 @@ natv2SubscriberTranslations OBJECT-TYPE
          increasing in the periods between updates of the entity's
          natv2SubscriberDiscontinuityTime.  If a manager detects a
          change in the latter since the last time it sampled this
-
          counter, it SHOULD NOT make use of the difference between
          the latest value of the counter and any value retrieved
          before the new value of natv2SubscriberDiscontinuityTime."
@@ -524,7 +514,6 @@ natv2SubscriberAddressMapFailureDrops OBJECT-TYPE
     SYNTAX Counter64
     MAX-ACCESS read-only
     STATUS current
-
     DESCRIPTION
         "The cumulative number of packets originated by this
          subscriber that were dropped because the packet would have
@@ -572,7 +561,6 @@ natv2SubscriberPortMapFailureDrops OBJECT-TYPE
          is incremented when all ports for the protocol concerned
          over the whole of the selected address pool are already
          in use.
-
          As a third case, if no address pools have been configured
          for the external realm concerned, then this counter is
          incremented because all ports for the protocol involved over
@@ -620,7 +608,6 @@ natv2SubscriberLimitPortMapEntries OBJECT-TYPE
          counted in natv2InstancePortMapFailureDrops.
 
          Limit is disabled if set to zero."
-
     DEFVAL
          { 0 }
     ::= { natv2SubscriberEntry 15 }
@@ -667,7 +654,6 @@ natv2SubscriberNotificationInterval OBJECT-TYPE
 natv2MIBInstanceObjects OBJECT IDENTIFIER ::= { natv2MIB 2 }
 
 -- Instance table
-
 natv2InstanceTable OBJECT-TYPE
     SYNTAX SEQUENCE OF Natv2InstanceEntry
     MAX-ACCESS not-accessible
@@ -716,7 +702,6 @@ natv2InstanceTable OBJECT-TYPE
          RFC 5508 (ICMP); and RFC 5597 (Datagram Congestion Control
          Protocol (DCCP))."
     ::= { natv2MIBInstanceObjects 1 }
-
 natv2InstanceEntry OBJECT-TYPE
     SYNTAX Natv2InstanceEntry
     MAX-ACCESS not-accessible
@@ -765,7 +750,6 @@ natv2InstanceIndex OBJECT-TYPE
     SYNTAX Natv2InstanceIndex
     MAX-ACCESS not-accessible
     STATUS current
-
     DESCRIPTION
         "NAT instance index.  It is up to the implementation to
          determine which values correspond to in-service NAT
@@ -810,7 +794,6 @@ natv2InstancePortMappingBehavior OBJECT-TYPE
          external address and port for all destination address and
          port combinations reached through the same external realm
          and using the given protocol.
-
          addressDependent(1) maps to the same external address and
          port for all destination ports at the same destination
          address reached through the same external realm and using
@@ -859,7 +842,6 @@ natv2InstanceFilteringBehavior OBJECT-TYPE
          application friendliness or security takes priority."
     REFERENCE
         "RFC 4787, Section 5."
-
     ::= { natv2InstanceEntry 4 }
 
 natv2InstancePoolingBehavior OBJECT-TYPE
@@ -907,7 +889,6 @@ natv2InstanceFragmentBehavior OBJECT-TYPE
          fragmentInOrder(1) implies the ability to translate
          fragments only if they are received in order, so that in
          particular the header is in the first packet.  If a fragment
-
          is received out of order, it is dropped and counted in
          natv2InstanceFragmentDrops.
 
@@ -955,7 +936,6 @@ natv2InstancePortMapEntries OBJECT-TYPE
          and port for a given protocol to an internal realm, address,
          and port.  This definition includes 'hairpin' mappings, where
          the external realm is the same as the internal one.  Port map
-
          entries are also tracked per subscriber and per protocol and
          address pool within the instance."
     REFERENCE
@@ -1003,7 +983,6 @@ natv2InstancePortMapCreations  OBJECT-TYPE
     SYNTAX Counter64
     MAX-ACCESS read-only
     STATUS current
-
     DESCRIPTION
         "The cumulative number of port map entries created by the
          NAT instance, including static mappings.  Port map
@@ -1051,7 +1030,6 @@ natv2InstancePortMapEntryLimitDrops OBJECT-TYPE
          on number of port map entries for the NAT instance
          given by natv2InstanceLimitPortMapEntries has
          already been reached.
-
          This value MUST be monotone increasing in the periods
          between updates of the entity's
          natv2InstanceDiscontinuityTime.  If a manager detects a
@@ -1100,7 +1078,6 @@ natv2InstanceAddressMapFailureDrops OBJECT-TYPE
          between updates of the entity's
          natv2InstanceDiscontinuityTime.  If a manager detects a
          change in the latter since the last time it sampled this
-
          counter, it SHOULD NOT make use of the difference between
          the latest value of the counter and any value retrieved
          before the new value of natv2InstanceDiscontinuityTime."
@@ -1149,7 +1126,6 @@ natv2InstancePortMapFailureDrops OBJECT-TYPE
          counter, it SHOULD NOT make use of the difference between
          the latest value of the counter and any value retrieved
          before the new value of natv2InstanceDiscontinuityTime."
-
     REFERENCE
         "Pooling behavior: RFC 4787, end of Section 4.1."
     ::= { natv2InstanceEntry 16 }
@@ -1198,7 +1174,6 @@ natv2InstanceOtherResourceFailureDrops OBJECT-TYPE
          change in the latter since the last time it sampled this
          counter, it SHOULD NOT make use of the difference between
          the latest value of the counter and any value retrieved
-
          before the new value of natv2InstanceDiscontinuityTime."
     ::= { natv2InstanceEntry 18 }
 
@@ -1247,7 +1222,6 @@ natv2InstanceThresholdPortMapEntriesHigh OBJECT-TYPE
          natv2NotificationInstancePortMapEntriesHigh may be
          triggered, unless the notification is disabled by setting
          the threshold to -1.  Reporting is subject to the minimum
-
          inter-notification interval given by
          natv2InstanceNotificationInterval.  If multiple notifications
          are triggered during one interval, the agent MUST report
@@ -1295,7 +1269,6 @@ natv2InstanceLimitAddressMapEntries OBJECT-TYPE
     DEFVAL
         { 0 }
     ::= { natv2InstanceEntry 23 }
-
 natv2InstanceLimitPortMapEntries OBJECT-TYPE
     SYNTAX Unsigned32
     MAX-ACCESS read-write
@@ -1344,7 +1317,6 @@ natv2InstanceLimitSubscriberActives OBJECT-TYPE
     SYNTAX Unsigned32
     MAX-ACCESS read-write
     STATUS current
-
     DESCRIPTION
         "Limit on number of total number of active subscribers
          supported by the NAT instance.  An active subscriber is
@@ -1392,7 +1364,6 @@ Natv2ProtocolEntry ::=
     SEQUENCE {
         natv2ProtocolInstanceIndex          Natv2InstanceIndex,
         natv2ProtocolNumber                     ProtocolNumber,
-
 -- State
         natv2ProtocolPortMapEntries             Unsigned32,
 -- Statistics.  Discontinuity object from instance table reused here.
@@ -1441,7 +1412,6 @@ natv2ProtocolPortMapEntries OBJECT-TYPE
          mappings, where the external realm is the same as the
          internal one.  Port map entries are also tracked per
          subscriber, per instance, and per address pool within the
-
          instance."
     REFERENCE
         "RFC 7659, Sections 3.3.5 and 3.3.9.
@@ -1490,7 +1460,6 @@ natv2ProtocolPortMapFailureDrops OBJECT-TYPE
     DESCRIPTION
         "The cumulative number of packets dropped because the packet
          would have triggered the creation of a new port map entry,
-
          but no port could be allocated for the protocol concerned.
          The usual case for this will be for a NAT instance that
          supports address pooling and the 'Paired' pooling behavior
@@ -1539,7 +1508,6 @@ natv2PoolTable OBJECT-TYPE
     DESCRIPTION
        "Table of address pools, applicable only if these are
         supported by the NAT instance.  An address pool is a set of
-
         addresses and ports in a particular realm, available for
         assignment to the 'external' portion of a mapping.  Where more
         than one pool has been configured for the realm, policy
@@ -1588,7 +1556,6 @@ Natv2PoolEntry ::=
          natv2PoolNotifiedPortMapProtocol       ProtocolNumber,
          natv2PoolNotificationInterval          Unsigned32
     }
-
 natv2PoolInstanceIndex OBJECT-TYPE
     SYNTAX Natv2InstanceIndex
     MAX-ACCESS not-accessible
@@ -1637,7 +1604,6 @@ natv2PoolAddressType OBJECT-TYPE
 
 natv2PoolMinimumPort OBJECT-TYPE
     SYNTAX InetPortNumber
-
     MAX-ACCESS read-only
     STATUS current
     DESCRIPTION
@@ -1686,7 +1652,6 @@ natv2PoolPortMapEntries OBJECT-TYPE
          static mappings.  This definition includes 'hairpin'
          mappings, where the external realm is the same as the
          internal one.  Port map entries are also tracked per
-
          subscriber, per instance, and per protocol within the
          instance."
     REFERENCE
@@ -1735,7 +1700,6 @@ natv2PoolAddressMapFailureDrops OBJECT-TYPE
     SYNTAX Counter64
     MAX-ACCESS read-only
     STATUS current
-
     DESCRIPTION
         "The cumulative number of packets originated by the
          subscriber that were dropped because the packet would have
@@ -1784,7 +1748,6 @@ natv2PoolPortMapFailureDrops OBJECT-TYPE
          between updates of the entity's
          natv2PoolDiscontinuityTime.  If a manager detects a
          change in the latter since the last time it sampled this
-
          counter, it SHOULD NOT make use of the difference between
          the latest value of the counter and any value retrieved
          before the new value of natv2PoolDiscontinuityTime."
@@ -1833,7 +1796,6 @@ natv2PoolThresholdUsageLow OBJECT-TYPE
          value of natv2PoolNotifiedPortMapEntries."
     REFERENCE
         "RFC 7659, Sections 3.1.2 and 3.3.6."
-
     DEFVAL { -1 }
     ::= { natv2PoolEntry 14 }
 
@@ -1882,7 +1844,6 @@ natv2PoolNotifiedPortMapEntries OBJECT-TYPE
 
 natv2PoolNotifiedPortMapProtocol OBJECT-TYPE
     SYNTAX ProtocolNumber
-
     MAX-ACCESS accessible-for-notify
     STATUS current
     DESCRIPTION
@@ -1931,7 +1892,6 @@ natv2PoolRangeEntry OBJECT-TYPE
          natv2PoolRangePoolIndex,
          natv2PoolRangeRowIndex
     }
-
     ::= { natv2PoolRangeTable 1 }
 
 Natv2PoolRangeEntry ::=
@@ -1979,7 +1939,6 @@ natv2PoolRangeBegin OBJECT-TYPE
          (IPv4 or IPv6) is given by natv2PoolAddressType
          in natv2PoolTable."
     ::= { natv2PoolRangeEntry 4 }
-
 natv2PoolRangeEnd OBJECT-TYPE
     SYNTAX InetAddress
     MAX-ACCESS read-only
@@ -2027,7 +1986,6 @@ natv2AddressMapEntry OBJECT-TYPE
             natv2AddressMapInternalAddress,
             natv2AddressMapRowIndex }
     ::= { natv2AddressMapTable 1 }
-
 Natv2AddressMapEntry ::=
     SEQUENCE {
         natv2AddressMapInstanceIndex       Natv2InstanceIndex,
@@ -2076,7 +2034,6 @@ natv2AddressMapInternalRealm OBJECT-TYPE
     REFERENCE
         "DS-Lite: RFC 6333, Sections 5.7 (for well-known addresses)
          and 6.6 (on the need to have the IPv6 tunnel address in
-
          the NAT mapping tables)."
     ::= { natv2AddressMapEntry 2 }
 
@@ -2125,7 +2082,6 @@ natv2AddressMapRowIndex OBJECT-TYPE
         "Index of a conceptual row corresponding to a mapping of the
          given internal realm and address to a single external realm
          and address.  Multiple rows will be present because of a
-
          promiscuous external address selection policy, policies
          associating the same internal address with different address
          pools, or because the same internal realm-address
@@ -2174,7 +2130,6 @@ natv2AddressMapInternalMappedAddress OBJECT-TYPE
 natv2AddressMapExternalRealm OBJECT-TYPE
     SYNTAX SnmpAdminString (SIZE(0..32))
     MAX-ACCESS read-only
-
     STATUS current
     DESCRIPTION
         "External address realm to which this mapping maps the
@@ -2223,7 +2178,6 @@ natv2AddressMapExternalPoolIndex OBJECT-TYPE
          to support this object or if no pool was configured for the
          given external realm."
     ::= { natv2AddressMapEntry 11 }
-
 natv2AddressMapSubscriberIndex OBJECT-TYPE
     SYNTAX Natv2SubscriberIndexOrZero
     MAX-ACCESS read-only
@@ -2272,7 +2226,6 @@ natv2PortMapEntry OBJECT-TYPE
             natv2PortMapProtocol,
             natv2PortMapExternalRealm,
             natv2PortMapExternalAddressType,
-
             natv2PortMapExternalAddress,
             natv2PortMapExternalPort }
     ::= { natv2PortMapTable 1 }
@@ -2321,7 +2274,6 @@ natv2PortMapExternalRealm OBJECT-TYPE
 
 natv2PortMapExternalAddressType OBJECT-TYPE
     SYNTAX InetAddressType
-
     MAX-ACCESS not-accessible
     STATUS current
     DESCRIPTION
@@ -2370,7 +2322,6 @@ natv2PortMapInternalRealm OBJECT-TYPE
          in identifying it separately."
     REFERENCE
         "DS-Lite: RFC 6333."
-
     ::= { natv2PortMapEntry 7 }
 
 natv2PortMapInternalAddressType OBJECT-TYPE
@@ -2419,7 +2370,6 @@ natv2PortMapInternalMappedAddress OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS current
     DESCRIPTION
-
         "Internal address actually translated by this mapping.  In the
          general case, this is the same as
          natv2PortMapInternalRealmAddress.  The address type is given
@@ -2468,7 +2418,6 @@ natv2PortMapSubscriberIndex OBJECT-TYPE
         "Subscriber using this map entry.  Zero if the implementation
          does not support subscribers but has chosen to support
          this object."
-
     ::= { natv2PortMapEntry 14 }
 
 -- Conformance section.  Specifies three cumulatively more extensive
@@ -2517,7 +2466,6 @@ natv2MIBCGNCompliance MODULE-COMPLIANCE
                            natv2CGNDeviceLevelGroup,
                            natv2CGNInstanceLevelGroup
                          }
-
     ::= { natv2MIBCompliances 3 }
 
 -- Groups
@@ -2566,7 +2514,6 @@ natv2BasicInstanceLevelGroup OBJECT-GROUP
 -- from natv2AddressMapTable
               natv2AddressMapExternalRealm,
               natv2AddressMapExternalAddressType,
-
               natv2AddressMapExternalAddress,
 -- from natv2PortMapTable
               natv2PortMapInternalRealm,
@@ -2615,7 +2562,6 @@ natv2PooledInstanceLevelGroup OBJECT-GROUP
 -- from natv2PoolRangeTable
                     natv2PoolRangeBegin,
                     natv2PoolRangeEnd,
-
 -- from natv2AddressMapTable
                     natv2AddressMapExternalPoolIndex,
 -- from natv2PortMapTable
@@ -2664,7 +2610,6 @@ natv2CGNDeviceLevelGroup OBJECT-GROUP
     ::= { natv2MIBGroups 6 }
 
 natv2CGNInstanceLevelGroup OBJECT-GROUP
-
     OBJECTS {
    -- from natv2InstanceTable
               natv2InstanceSubscriberActiveLimitDrops,

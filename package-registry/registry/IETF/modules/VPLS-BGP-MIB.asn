@@ -31,7 +31,6 @@ vplsBgpMIB MODULE-IDENTITY
        "
         V. J. Shah
         Email: vshah@juniper.net
-
         The L2VPN Working Group (email distribution l2vpn@ietf.org,
         http://www.ietf.org/wg/l2vpn/charter/)
         "
@@ -80,7 +79,6 @@ vplsBgpConformance   OBJECT IDENTIFIER
        MAX-ACCESS      not-accessible
        STATUS          current
        DESCRIPTION
-
             "This table specifies information for configuring
              and monitoring BGP-specific parameters for
              Virtual Private LAN Service (VPLS)."
@@ -129,7 +127,6 @@ vplsBgpConformance   OBJECT IDENTIFIER
           to RFC 4761.  Hence we have limited the range of
           this object to 65535."
      DEFVAL           { 0 }
-
      ::= { vplsBgpConfigEntry 1 }
 
   -- Vpls Edge Device (VE) Identifier Table
@@ -177,7 +174,6 @@ vplsBgpConformance   OBJECT IDENTIFIER
      DESCRIPTION
          "A secondary index identifying a VE within an
           instance of a VPLS service.
-
           The VE ID takes 2 octets in VPLS BGP NLRI according
           to RFC 4761.  Hence, we have limited the range of
           this object to 65535."
@@ -226,7 +222,6 @@ vplsBgpConformance   OBJECT IDENTIFIER
        STATUS        current
        DESCRIPTION
             "This variable indicates the storage type for this
-
              row."
        DEFVAL { volatile }
        ::= { vplsBgpVEEntry 6 }
@@ -275,7 +270,6 @@ vplsBgpConformance   OBJECT IDENTIFIER
         SYNTAX          Unsigned32 (1..65535)
         MAX-ACCESS      read-only
         STATUS          current
-
         DESCRIPTION
              "Identifies the local VE with which this pseudowire
               is associated.
@@ -324,7 +318,6 @@ vplsBgpModuleFullCompliance MODULE-COMPLIANCE
    ::= { vplsBgpCompliances 1 }
 
 -- Compliance requirement for read-only implementations.
-
 vplsBgpModuleReadOnlyCompliance MODULE-COMPLIANCE
    STATUS current
    DESCRIPTION
@@ -373,7 +366,6 @@ vplsBgpModuleReadOnlyCompliance MODULE-COMPLIANCE
      OBJECTS {
          vplsBgpConfigVERangeSize
      }
-
      STATUS          current
      DESCRIPTION
           "The group of objects supporting configuration

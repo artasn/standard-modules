@@ -11,7 +11,6 @@ Extensions{}, EXTENSION, ATTRIBUTE, SingleAttribute{}
 FROM PKIX-CommonTypes-2009
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
     mechanisms(5) pkix(7) id-mod(0) id-mod-pkixCommon-02(57)}
-
 AlgorithmIdentifier{}, PUBLIC-KEY, SIGNATURE-ALGORITHM
 FROM AlgorithmInformation-2009
     {iso(1) identified-organization(3) dod(6) internet(1) security(5)
@@ -59,7 +58,6 @@ id-qt-cps      OBJECT IDENTIFIER ::=  { id-qt 1 }
     -- OID for CPS qualifier
 id-qt-unotice  OBJECT IDENTIFIER ::=  { id-qt 2 }
     -- OID for user notice qualifier
-
 -- access descriptor definitions
 
 id-ad-ocsp         OBJECT IDENTIFIER ::= { id-ad 1 }
@@ -108,7 +106,6 @@ at-initials ATTRIBUTE ::=
 id-at-generationQualifier AttributeType ::= { id-at 44 }
 at-generationQualifier ATTRIBUTE ::=
     { TYPE X520name IDENTIFIED BY id-at-generationQualifier }
-
 -- Directory string type --
 
 DirectoryString{INTEGER:maxSize} ::= CHOICE {
@@ -157,7 +154,6 @@ at-x520OrganizationName ATTRIBUTE ::=
 X520OrganizationName ::= DirectoryString {ub-organization-name}
 
 -- Naming attributes of type X520OrganizationalUnitName
-
 id-at-organizationalUnitName AttributeType ::= { id-at 11 }
 
 at-x520OrganizationalUnitName ATTRIBUTE ::=
@@ -206,7 +202,6 @@ at-x520Pseudonym ATTRIBUTE ::= { TYPE DirectoryString {ub-pseudonym}
 id-domainComponent      AttributeType ::=
      { itu-t(0) data(9) pss(2342) ucl(19200300) pilot(100)
      pilotAttributeType(1) 25 }
-
 at-domainComponent ATTRIBUTE ::= {TYPE IA5String
     IDENTIFIED BY id-domainComponent }
 
@@ -255,7 +250,6 @@ TBSCertificate  ::=  SEQUENCE  {
     signature            AlgorithmIdentifier{SIGNATURE-ALGORITHM,
                               {SignatureAlgorithms}},
     issuer               Name,
-
     validity             Validity,
     subject              Name,
     subjectPublicKeyInfo SubjectPublicKeyInfo,
@@ -304,7 +298,6 @@ TBSCertList  ::=  SEQUENCE  {
         revocationDate   Time,
         ... ,
         [[2:                  -- if present, version MUST be v2
-
         crlEntryExtensions  Extensions{{CrlEntryExtensions}}
                                 OPTIONAL
         ]], ...
@@ -352,7 +345,6 @@ ub-emailaddress-length INTEGER ::= 255
 ub-locality-name INTEGER ::= 128
 ub-common-name INTEGER ::= 64
 ub-name INTEGER ::= 32768
-
 -- Note - upper bounds on string types, such as TeletexString, are
 -- measured in characters.  Excepting PrintableString or IA5String, a
 -- significantly greater number of octets will be required to hold
@@ -401,7 +393,6 @@ ub-name INTEGER ::= 32768
 --      signature value for automatic decoding.
 --
 SIGNED{ToBeSigned} ::= SEQUENCE {
-
    toBeSigned           ToBeSigned,
    algorithmIdentifier  SEQUENCE {
        algorithm        SIGNATURE-ALGORITHM.

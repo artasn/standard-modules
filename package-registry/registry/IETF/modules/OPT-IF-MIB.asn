@@ -25,7 +25,6 @@ optIfMibModule MODULE-IDENTITY
         Mailing Lists:
            General Discussion: atommib@research.telcordia.com
            To Subscribe: atommib-request@research.telcordia.com
-
         Editor: Hing-Kam Lam
         Postal: Lucent Technologies, Room 4C-616
                 101 Crawfords Corner Road
@@ -71,7 +70,6 @@ OptIfDEGM ::= TEXTUAL-CONVENTION
      defect (dDEG).  A dDEG shall be declared if OptIfDEGM
      consecutive bad PM Seconds are detected."
   SYNTAX  Unsigned32 (2..10)
-
 OptIfDEGThr ::= TEXTUAL-CONVENTION
   STATUS  current
   DESCRIPTION
@@ -120,7 +118,6 @@ OptIfIntervalNumber ::= TEXTUAL-CONVENTION
   DESCRIPTION
     "Uniquely identifies a 15-minute interval.  The interval
      identified by 1 is the most recently completed interval, and
-
      the interval identified by n is the interval immediately
      preceding the one identified by n-1."
   SYNTAX  Unsigned32 (1..96)
@@ -169,7 +166,6 @@ optIfCompl OBJECT IDENTIFIER ::= { optIfConfs 2 }
 -- OTMn Table
 
 optIfOTMnTable OBJECT-TYPE
-
   SYNTAX  SEQUENCE OF OptIfOTMnEntry
   MAX-ACCESS  not-accessible
   STATUS  current
@@ -218,7 +214,6 @@ optIfOTMnReduced OBJECT-TYPE
   ::= { optIfOTMnEntry 2 }
 
 optIfOTMnBitRates OBJECT-TYPE
-
   SYNTAX  BITS { bitRateK1(0), bitRateK2(1), bitRateK3(2) }
   MAX-ACCESS  read-only
   STATUS  current
@@ -267,7 +262,6 @@ optIfOTMnTcmMax OBJECT-TYPE
   MAX-ACCESS  read-write
   STATUS  current
   DESCRIPTION
-
     "This object identifies the maximum number of TCM
      levels allowed for any Optical Channel contained
      in this OTM.  A new TCM activation will be rejected
@@ -316,7 +310,6 @@ optIfPerfMonIntervalEntry OBJECT-TYPE
   SYNTAX  OptIfPerfMonIntervalEntry
   MAX-ACCESS  not-accessible
   STATUS  current
-
   DESCRIPTION
     "A conceptual row that contains 15-minute performance
      monitoring interval information of an interface."
@@ -365,7 +358,6 @@ optIfPerfMonIntervalNumIntervals OBJECT-TYPE
     "The number of 15-minute intervals for which performance
      monitoring data is available.  The number is the same for all
      the associated sub layers of the interface.
-
      An optical interface must be capable of supporting at least
      n intervals, where n is defined as follows:
          The minimum value of n is 4.
@@ -414,7 +406,6 @@ optIfOTSnConfigEntry OBJECT-TYPE
   ::= { optIfOTSnConfigTable 1 }
 
 OptIfOTSnConfigEntry ::=
-
   SEQUENCE {
     optIfOTSnDirectionality              OptIfDirectionality,
     optIfOTSnAprStatus                   SnmpAdminString,
@@ -463,7 +454,6 @@ optIfOTSnAprControl OBJECT-TYPE
 optIfOTSnTraceIdentifierTransmitted OBJECT-TYPE
   SYNTAX  OptIfTxTI
   MAX-ACCESS  read-write
-
   STATUS  current
   DESCRIPTION
     "The trace identifier transmitted.
@@ -512,7 +502,6 @@ optIfOTSnSAPIExpected OBJECT-TYPE
 
 optIfOTSnTraceIdentifierAccepted OBJECT-TYPE
   SYNTAX  OptIfAcTI
-
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
@@ -561,7 +550,6 @@ optIfOTSnTIMActEnabled OBJECT-TYPE
   ::= { optIfOTSnConfigEntry 9 }
 
 optIfOTSnCurrentStatus OBJECT-TYPE
-
   SYNTAX  BITS {
     bdiP(0),
     bdiO(1),
@@ -610,7 +598,6 @@ OptIfOTSnSinkCurrentEntry ::=
     optIfOTSnSinkCurrentSuspectedFlag             TruthValue,
     optIfOTSnSinkCurrentInputPower                Integer32,
     optIfOTSnSinkCurrentLowInputPower             Integer32,
-
     optIfOTSnSinkCurrentHighInputPower            Integer32,
     optIfOTSnSinkCurrentLowerInputPowerThreshold  Integer32,
     optIfOTSnSinkCurrentUpperInputPowerThreshold  Integer32,
@@ -659,7 +646,6 @@ optIfOTSnSinkCurrentHighInputPower OBJECT-TYPE
   ::= { optIfOTSnSinkCurrentEntry 4 }
 
 optIfOTSnSinkCurrentLowerInputPowerThreshold OBJECT-TYPE
-
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-write
@@ -708,7 +694,6 @@ optIfOTSnSinkCurrentHighOutputPower OBJECT-TYPE
   DESCRIPTION
     "The highest optical power monitored at the output during the
      current 15-minute interval."
-
   ::= { optIfOTSnSinkCurrentEntry 9 }
 
 optIfOTSnSinkCurrentLowerOutputPowerThreshold OBJECT-TYPE
@@ -756,7 +741,6 @@ optIfOTSnSinkIntervalEntry OBJECT-TYPE
      historical interval."
   INDEX  { ifIndex, optIfOTSnSinkIntervalNumber }
   ::= { optIfOTSnSinkIntervalTable 1 }
-
 OptIfOTSnSinkIntervalEntry ::=
   SEQUENCE {
     optIfOTSnSinkIntervalNumber           OptIfIntervalNumber,
@@ -805,7 +789,6 @@ optIfOTSnSinkIntervalLowInputPower OBJECT-TYPE
     "The lowest optical power monitored at the input during the
      interval."
   ::= { optIfOTSnSinkIntervalEntry 4 }
-
 optIfOTSnSinkIntervalHighInputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -854,7 +837,6 @@ optIfOTSnSinkCurDayTable OBJECT-TYPE
   SYNTAX  SEQUENCE OF OptIfOTSnSinkCurDayEntry
   MAX-ACCESS  not-accessible
   STATUS  current
-
   DESCRIPTION
     "A table of OTSn sink performance monitoring information for
      the current 24-hour interval."
@@ -903,7 +885,6 @@ optIfOTSnSinkCurDayHighInputPower OBJECT-TYPE
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-only
   STATUS  current
-
   DESCRIPTION
     "The highest optical power monitored at the input during the
      current 24-hour interval."
@@ -952,7 +933,6 @@ optIfOTSnSinkPrevDayEntry OBJECT-TYPE
      24-hour interval."
   INDEX  { ifIndex }
   ::= { optIfOTSnSinkPrevDayTable 1 }
-
 OptIfOTSnSinkPrevDayEntry ::=
   SEQUENCE {
     optIfOTSnSinkPrevDaySuspectedFlag    TruthValue,
@@ -1001,7 +981,6 @@ optIfOTSnSinkPrevDayHighInputPower OBJECT-TYPE
     "The highest optical power monitored at the input during the
      previous 24-hour interval."
   ::= { optIfOTSnSinkPrevDayEntry 4 }
-
 optIfOTSnSinkPrevDayLastOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -1050,7 +1029,6 @@ optIfOTSnSrcCurrentEntry OBJECT-TYPE
   MAX-ACCESS  not-accessible
   STATUS  current
   DESCRIPTION
-
     "A conceptual row that contains OTSn source performance
      monitoring information of an interface for the current
      15-minute interval."
@@ -1099,7 +1077,6 @@ optIfOTSnSrcCurrentLowOutputPower OBJECT-TYPE
     "The lowest optical power monitored at the output during the
      current 15-minute interval."
   ::= { optIfOTSnSrcCurrentEntry 3 }
-
 optIfOTSnSrcCurrentHighOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -1148,7 +1125,6 @@ optIfOTSnSrcCurrentLowInputPower OBJECT-TYPE
   STATUS  current
 
   DESCRIPTION
-
     "The lowest optical power monitored at the input during the
      current 15-minute interval."
   ::= { optIfOTSnSrcCurrentEntry 8 }
@@ -1197,7 +1173,6 @@ optIfOTSnSrcIntervalTable OBJECT-TYPE
     "A table of historical OTSn source performance monitoring
      information."
   ::= { optIfOTSn 7 }
-
 optIfOTSnSrcIntervalEntry OBJECT-TYPE
   SYNTAX  OptIfOTSnSrcIntervalEntry
   MAX-ACCESS  not-accessible
@@ -1246,7 +1221,6 @@ optIfOTSnSrcIntervalLastOutputPower OBJECT-TYPE
     "The last optical power monitored at the output during the
      interval."
   ::= { optIfOTSnSrcIntervalEntry 3 }
-
 optIfOTSnSrcIntervalLowOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -1295,7 +1269,6 @@ optIfOTSnSrcIntervalHighInputPower OBJECT-TYPE
   DESCRIPTION
     "The highest optical power monitored at the input during the
      interval."
-
   ::= { optIfOTSnSrcIntervalEntry 8 }
 
 
@@ -1344,7 +1317,6 @@ optIfOTSnSrcCurDayLowOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-only
-
   STATUS  current
   DESCRIPTION
     "The lowest optical power monitored at the output during the
@@ -1393,7 +1365,6 @@ optIfOTSnSrcPrevDayTable OBJECT-TYPE
     "A table of OTSn source performance monitoring information for
      the previous 24-hour interval."
   ::= { optIfOTSn 9 }
-
 optIfOTSnSrcPrevDayEntry OBJECT-TYPE
   SYNTAX  OptIfOTSnSrcPrevDayEntry
   MAX-ACCESS  not-accessible
@@ -1442,7 +1413,6 @@ optIfOTSnSrcPrevDayLowOutputPower OBJECT-TYPE
   DESCRIPTION
     "The lowest optical power monitored at the output during the
      previous 24-hour interval."
-
   ::= { optIfOTSnSrcPrevDayEntry 3 }
 
 optIfOTSnSrcPrevDayHighOutputPower OBJECT-TYPE
@@ -1491,7 +1461,6 @@ optIfOTSnSrcPrevDayHighInputPower OBJECT-TYPE
 -- information for OMS layers.
 
 -- OMSn config table
-
 optIfOMSnConfigTable OBJECT-TYPE
   SYNTAX  SEQUENCE OF OptIfOMSnConfigEntry
   MAX-ACCESS  not-accessible
@@ -1540,7 +1509,6 @@ optIfOMSnCurrentStatus OBJECT-TYPE
     "Indicates the defect condition of the entity, if any.
      This object is applicable only to full capability
      systems whose interface type is IaDI and for which
-
      optIfOMSnDirectionality has the value sink(1) or
      bidirectional(3)."
   ::= { optIfOMSnConfigEntry 2 }
@@ -1589,7 +1557,6 @@ optIfOMSnSinkCurrentSuspectedFlag OBJECT-TYPE
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
-
     "If true, the data in this entry may be unreliable."
   ::= { optIfOMSnSinkCurrentEntry 1 }
 
@@ -1638,7 +1605,6 @@ optIfOMSnSinkCurrentUpperInputPowerThreshold OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-write
-
   STATUS  current
   DESCRIPTION
     "The upper limit threshold on aggregated input power.  If
@@ -1687,7 +1653,6 @@ optIfOMSnSinkCurrentLowerOutputPowerThreshold OBJECT-TYPE
   ::= { optIfOMSnSinkCurrentEntry 10 }
 
 optIfOMSnSinkCurrentUpperOutputPowerThreshold OBJECT-TYPE
-
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-write
@@ -1736,7 +1701,6 @@ OptIfOMSnSinkIntervalEntry ::=
 
 optIfOMSnSinkIntervalNumber OBJECT-TYPE
   SYNTAX  OptIfIntervalNumber
-
   MAX-ACCESS  not-accessible
   STATUS  current
   DESCRIPTION
@@ -1785,7 +1749,6 @@ optIfOMSnSinkIntervalLastOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-only
-
   STATUS  current
   DESCRIPTION
     "The last optical power at the output
@@ -1834,7 +1797,6 @@ optIfOMSnSinkCurDayEntry OBJECT-TYPE
      monitoring information of an interface for the current
      24-hour interval."
   INDEX  { ifIndex }
-
   ::= { optIfOMSnSinkCurDayTable 1 }
 
 OptIfOMSnSinkCurDayEntry ::=
@@ -1883,7 +1845,6 @@ optIfOMSnSinkCurDayLowOutputPower OBJECT-TYPE
     "The lowest optical power at the output
      during the current 24-hour interval."
   ::= { optIfOMSnSinkCurDayEntry 4 }
-
 optIfOMSnSinkCurDayHighOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -1932,7 +1893,6 @@ OptIfOMSnSinkPrevDayEntry ::=
 optIfOMSnSinkPrevDaySuspectedFlag OBJECT-TYPE
   SYNTAX  TruthValue
   MAX-ACCESS  read-only
-
   STATUS  current
   DESCRIPTION
     "If true, the data in this entry may be unreliable."
@@ -1981,7 +1941,6 @@ optIfOMSnSinkPrevDayLastOutputPower OBJECT-TYPE
 optIfOMSnSinkPrevDayLowOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
@@ -2030,7 +1989,6 @@ OptIfOMSnSrcCurrentEntry ::=
     optIfOMSnSrcCurrentLowOutputPower             Integer32,
     optIfOMSnSrcCurrentHighOutputPower            Integer32,
     optIfOMSnSrcCurrentLowerOutputPowerThreshold  Integer32,
-
     optIfOMSnSrcCurrentUpperOutputPowerThreshold  Integer32,
     optIfOMSnSrcCurrentAggregatedInputPower       Integer32,
     optIfOMSnSrcCurrentLowAggregatedInputPower    Integer32,
@@ -2079,7 +2037,6 @@ optIfOMSnSrcCurrentHighOutputPower OBJECT-TYPE
 optIfOMSnSrcCurrentLowerOutputPowerThreshold OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-write
   STATUS  current
   DESCRIPTION
@@ -2127,7 +2084,6 @@ optIfOMSnSrcCurrentHighAggregatedInputPower OBJECT-TYPE
     "The highest aggregated optical power at the input
      during the current 15-minute interval."
   ::= { optIfOMSnSrcCurrentEntry 9 }
-
 optIfOMSnSrcCurrentLowerInputPowerThreshold OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -2176,7 +2132,6 @@ optIfOMSnSrcIntervalEntry OBJECT-TYPE
   ::= { optIfOMSnSrcIntervalTable 1 }
 
 OptIfOMSnSrcIntervalEntry ::=
-
   SEQUENCE {
     optIfOMSnSrcIntervalNumber                    OptIfIntervalNumber,
     optIfOMSnSrcIntervalSuspectedFlag             TruthValue,
@@ -2225,7 +2180,6 @@ optIfOMSnSrcIntervalLowOutputPower OBJECT-TYPE
   ::= { optIfOMSnSrcIntervalEntry 4 }
 
 optIfOMSnSrcIntervalHighOutputPower OBJECT-TYPE
-
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-only
@@ -2274,7 +2228,6 @@ optIfOMSnSrcCurDayTable OBJECT-TYPE
   MAX-ACCESS  not-accessible
   STATUS  current
   DESCRIPTION
-
     "A table of OMSn source performance monitoring information for
      the current 24-hour interval."
   ::= { optIfOMSn 8 }
@@ -2323,7 +2276,6 @@ optIfOMSnSrcCurDayHighOutputPower OBJECT-TYPE
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
-
     "The highest optical power monitored at the output during the
      current 24-hour interval."
   ::= { optIfOMSnSrcCurDayEntry 3 }
@@ -2371,7 +2323,6 @@ optIfOMSnSrcPrevDayEntry OBJECT-TYPE
      24-hour interval."
   INDEX  { ifIndex }
   ::= { optIfOMSnSrcPrevDayTable 1 }
-
 OptIfOMSnSrcPrevDayEntry ::=
   SEQUENCE {
     optIfOMSnSrcPrevDaySuspectedFlag             TruthValue,
@@ -2420,7 +2371,6 @@ optIfOMSnSrcPrevDayHighOutputPower OBJECT-TYPE
     "The highest optical power monitored at the output during the
      previous 24-hour interval."
   ::= { optIfOMSnSrcPrevDayEntry 4 }
-
 optIfOMSnSrcPrevDayLastAggregatedInputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -2469,7 +2419,6 @@ optIfOChGroupConfigEntry OBJECT-TYPE
   SYNTAX  OptIfOChGroupConfigEntry
   MAX-ACCESS  not-accessible
   STATUS  current
-
   DESCRIPTION
     "A conceptual row that contains OChGroup configuration
      information of an interface."
@@ -2518,7 +2467,6 @@ OptIfOChGroupSinkCurrentEntry ::=
     optIfOChGroupSinkCurrentSuspectedFlag              TruthValue,
     optIfOChGroupSinkCurrentAggregatedInputPower       Integer32,
     optIfOChGroupSinkCurrentLowAggregatedInputPower    Integer32,
-
     optIfOChGroupSinkCurrentHighAggregatedInputPower   Integer32,
     optIfOChGroupSinkCurrentLowerInputPowerThreshold   Integer32,
     optIfOChGroupSinkCurrentUpperInputPowerThreshold   Integer32,
@@ -2566,7 +2514,6 @@ optIfOChGroupSinkCurrentHighAggregatedInputPower OBJECT-TYPE
     "The highest aggregated optical power of all the DWDM input
      channels in the OChGroup during the current 15-minute interval."
   ::= { optIfOChGroupSinkCurrentEntry 4 }
-
 optIfOChGroupSinkCurrentLowerInputPowerThreshold OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -2615,7 +2562,6 @@ optIfOChGroupSinkCurrentHighOutputPower OBJECT-TYPE
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
-
     "The highest optical power monitored at the output
      in the OChGroup during the current 15-minute interval."
   ::= { optIfOChGroupSinkCurrentEntry 9 }
@@ -2664,7 +2610,6 @@ optIfOChGroupSinkIntervalEntry OBJECT-TYPE
      monitoring information of an interface during a particular
      historical interval."
   INDEX  { ifIndex, optIfOChGroupSinkIntervalNumber }
-
   ::= { optIfOChGroupSinkIntervalTable 1 }
 
 OptIfOChGroupSinkIntervalEntry ::=
@@ -2713,7 +2658,6 @@ optIfOChGroupSinkIntervalLowAggregatedInputPower OBJECT-TYPE
   DESCRIPTION
     "The lowest aggregated optical power of all the DWDM input
      channels in the OChGroup during the interval."
-
   ::= { optIfOChGroupSinkIntervalEntry 4 }
 
 optIfOChGroupSinkIntervalHighAggregatedInputPower OBJECT-TYPE
@@ -2762,7 +2706,6 @@ optIfOChGroupSinkIntervalHighOutputPower OBJECT-TYPE
 
 optIfOChGroupSinkCurDayTable OBJECT-TYPE
   SYNTAX  SEQUENCE OF OptIfOChGroupSinkCurDayEntry
-
   MAX-ACCESS  not-accessible
   STATUS  current
   DESCRIPTION
@@ -2811,7 +2754,6 @@ optIfOChGroupSinkCurDayLowAggregatedInputPower OBJECT-TYPE
 optIfOChGroupSinkCurDayHighAggregatedInputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
@@ -2860,7 +2802,6 @@ optIfOChGroupSinkPrevDayEntry OBJECT-TYPE
     "A conceptual row that contains OChGroup sink performance
      monitoring information of an interface for the previous
      24-hour interval."
-
   INDEX  { ifIndex }
   ::= { optIfOChGroupSinkPrevDayTable 1 }
 
@@ -2909,7 +2850,6 @@ optIfOChGroupSinkPrevDayHighAggregatedInputPower OBJECT-TYPE
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
-
     "The highest aggregated optical power of all the DWDM input
      channels in the OChGroup during the previous 24-hour interval."
   ::= { optIfOChGroupSinkPrevDayEntry 4 }
@@ -2958,7 +2898,6 @@ optIfOChGroupSrcCurrentTable OBJECT-TYPE
   ::= { optIfOChGroup 6 }
 
 optIfOChGroupSrcCurrentEntry OBJECT-TYPE
-
   SYNTAX  OptIfOChGroupSrcCurrentEntry
   MAX-ACCESS  not-accessible
   STATUS  current
@@ -3007,7 +2946,6 @@ optIfOChGroupSrcCurrentLowOutputPower OBJECT-TYPE
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
-
     "The lowest optical power monitored at the output during the
      current 15-minute interval."
   ::= { optIfOChGroupSrcCurrentEntry 3 }
@@ -3056,7 +2994,6 @@ optIfOChGroupSrcCurrentAggregatedInputPower OBJECT-TYPE
 optIfOChGroupSrcCurrentLowAggregatedInputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
@@ -3105,7 +3042,6 @@ optIfOChGroupSrcIntervalTable OBJECT-TYPE
   MAX-ACCESS  not-accessible
   STATUS  current
   DESCRIPTION
-
     "A table of historical OChGroup source performance monitoring
      information."
   ::= { optIfOChGroup 7 }
@@ -3154,7 +3090,6 @@ optIfOChGroupSrcIntervalLastOutputPower OBJECT-TYPE
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-only
   STATUS  current
-
   DESCRIPTION
     "The last optical power monitored at the output during the
      interval."
@@ -3203,7 +3138,6 @@ optIfOChGroupSrcIntervalLowAggregatedInputPower OBJECT-TYPE
 optIfOChGroupSrcIntervalHighAggregatedInputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
@@ -3251,7 +3185,6 @@ optIfOChGroupSrcCurDaySuspectedFlag OBJECT-TYPE
   DESCRIPTION
     "If true, the data in this entry may be unreliable."
   ::= { optIfOChGroupSrcCurDayEntry 1 }
-
 optIfOChGroupSrcCurDayLowOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
@@ -3300,7 +3233,6 @@ optIfOChGroupSrcPrevDayTable OBJECT-TYPE
   SYNTAX  SEQUENCE OF OptIfOChGroupSrcPrevDayEntry
   MAX-ACCESS  not-accessible
   STATUS  current
-
   DESCRIPTION
     "A table of OChGroup source performance monitoring information for
      the previous 24-hour interval."
@@ -3349,7 +3281,6 @@ optIfOChGroupSrcPrevDayLastOutputPower OBJECT-TYPE
 optIfOChGroupSrcPrevDayLowOutputPower OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
@@ -3398,7 +3329,6 @@ optIfOChGroupSrcPrevDayHighAggregatedInputPower OBJECT-TYPE
   ::= { optIfOChGroupSrcPrevDayEntry 7 }
 
 -- the optIfOCh group
-
 -- This group handles the configuration and
 -- performance monitoring information for OCh layers.
 
@@ -3447,7 +3377,6 @@ optIfOChCurrentStatus OBJECT-TYPE
     }
   MAX-ACCESS  read-only
   STATUS  current
-
   DESCRIPTION
     "Indicates the defect condition of the entity, if any.
      This object is applicable when optIfOChDirectionality
@@ -3496,7 +3425,6 @@ optIfOChSinkCurrentSuspectedFlag OBJECT-TYPE
   MAX-ACCESS  read-only
   STATUS  current
   DESCRIPTION
-
     "If true, the data in this entry may be unreliable."
   ::= { optIfOChSinkCurrentEntry 1 }
 
@@ -3545,7 +3473,6 @@ optIfOChSinkCurrentUpperInputPowerThreshold OBJECT-TYPE
   UNITS  "0.1 dbm"
   MAX-ACCESS  read-write
   STATUS  current
-
   DESCRIPTION
     "The upper limit threshold on input power.  If
      optIfOChSinkCurrentInputPower reaches or exceeds this value,
@@ -3594,7 +3521,6 @@ optIfOChSinkIntervalNumber OBJECT-TYPE
   ::= { optIfOChSinkIntervalEntry 1 }
 
 optIfOChSinkIntervalSuspectedFlag OBJECT-TYPE
-
   SYNTAX  TruthValue
   MAX-ACCESS  read-only
   STATUS  current
@@ -3643,7 +3569,6 @@ optIfOChSinkCurDayTable OBJECT-TYPE
   DESCRIPTION
     "A table of OCh sink performance monitoring information for
      the current 24-hour interval."
-
   ::= { optIfOCh 4 }
 
 optIfOChSinkCurDayEntry OBJECT-TYPE
@@ -3691,7 +3616,6 @@ optIfOChSinkCurDayHighInputPower OBJECT-TYPE
     "The highest optical power monitored at the input during the
      current 24-hour interval."
   ::= { optIfOChSinkCurDayEntry 3 }
-
 -- OCh sink previous day table
 -- Contains data for the previous 24-hour performance
 -- monitoring interval.
@@ -3740,7 +3664,6 @@ optIfOChSinkPrevDayLastInputPower OBJECT-TYPE
   DESCRIPTION
     "The last optical power monitored at the input during the
      previous 24-hour interval."
-
   ::= { optIfOChSinkPrevDayEntry 2 }
 
 optIfOChSinkPrevDayLowInputPower OBJECT-TYPE
@@ -3789,7 +3712,6 @@ optIfOChSrcCurrentEntry OBJECT-TYPE
 
 OptIfOChSrcCurrentEntry ::=
   SEQUENCE {
-
     optIfOChSrcCurrentSuspectedFlag              TruthValue,
     optIfOChSrcCurrentOutputPower                Integer32,
     optIfOChSrcCurrentLowOutputPower             Integer32,
@@ -3838,7 +3760,6 @@ optIfOChSrcCurrentHighOutputPower OBJECT-TYPE
 optIfOChSrcCurrentLowerOutputPowerThreshold OBJECT-TYPE
   SYNTAX  Integer32
   UNITS  "0.1 dbm"
-
   MAX-ACCESS  read-write
   STATUS  current
   DESCRIPTION
@@ -3887,7 +3808,6 @@ OptIfOChSrcIntervalEntry ::=
     optIfOChSrcIntervalNumber           OptIfIntervalNumber,
     optIfOChSrcIntervalSuspectedFlag    TruthValue,
     optIfOChSrcIntervalLastOutputPower  Integer32,
-
     optIfOChSrcIntervalLowOutputPower   Integer32,
     optIfOChSrcIntervalHighOutputPower  Integer32
     }
@@ -3936,7 +3856,6 @@ optIfOChSrcIntervalHighOutputPower OBJECT-TYPE
   DESCRIPTION
     "The highest optical power monitored at the output during the
      interval."
-
   ::= { optIfOChSrcIntervalEntry 5 }
 
 -- OCh source current day table
@@ -3985,7 +3904,6 @@ optIfOChSrcCurDayLowOutputPower OBJECT-TYPE
   STATUS  current
   DESCRIPTION
     "The lowest optical power monitored at the output during the
-
      current 24-hour interval."
   ::= { optIfOChSrcCurDayEntry 2 }
 
@@ -4034,7 +3952,6 @@ OptIfOChSrcPrevDayEntry ::=
 optIfOChSrcPrevDaySuspectedFlag OBJECT-TYPE
   SYNTAX  TruthValue
   MAX-ACCESS  read-only
-
   STATUS  current
   DESCRIPTION
     "If true, the data in this entry may be unreliable."
@@ -4083,7 +4000,6 @@ optIfOTUkConfigTable OBJECT-TYPE
   DESCRIPTION
     "A table of OTUk configuration information."
   ::= { optIfOTUk 1 }
-
 optIfOTUkConfigEntry OBJECT-TYPE
   SYNTAX  OptIfOTUkConfigEntry
   MAX-ACCESS  not-accessible
@@ -4132,7 +4048,6 @@ optIfOTUkTraceIdentifierTransmitted OBJECT-TYPE
   SYNTAX  OptIfTxTI
   MAX-ACCESS  read-write
   STATUS  current
-
   DESCRIPTION
     "The trace identifier transmitted.
      This object is applicable when optIfOTUkDirectionality
@@ -4181,7 +4096,6 @@ optIfOTUkTraceIdentifierAccepted OBJECT-TYPE
   DESCRIPTION
     "The actual trace identifier accepted.
      This object is only applicable to the sink function, i.e.,
-
      only when optIfOTUkDirectionality has the value sink(1)
      or bidirectional(3).  It must not be instantiated in rows
      where optIfOTUkDirectionality has the value source(2).
@@ -4230,7 +4144,6 @@ optIfOTUkDEGThr OBJECT-TYPE
     "Indicates the threshold level for declaring a performance
      monitoring (PM) Second to be bad.  A PM Second is declared bad if
      the percentage of detected errored blocks in that second is
-
      greater than or equal to optIfOTUkDEGThr.
      This object is only applicable to the sink function, i.e.,
      only when optIfOTUkDirectionality has the value sink(1)
@@ -4279,7 +4192,6 @@ optIfOTUkSourceAdaptActive OBJECT-TYPE
      This object is only applicable to the source function, i.e.,
      only when optIfOTUkDirectionality has the value source(2)
      or bidirectional(3).  It must not be instantiated in rows
-
      where optIfOTUkDirectionality has the value sink(1).
      The default value of this object is false(2)."
   ::= { optIfOTUkConfigEntry 12 }
@@ -4328,7 +4240,6 @@ optIfGCC0ConfigTable OBJECT-TYPE
   DESCRIPTION
     "A table of GCC0 configuration information."
   ::= { optIfOTUk 2 }
-
 optIfGCC0ConfigEntry OBJECT-TYPE
   SYNTAX  OptIfGCC0ConfigEntry
   MAX-ACCESS  not-accessible
@@ -4377,7 +4288,6 @@ optIfGCC0Application OBJECT-TYPE
 
      The value of this object may not be changed when
      optIfGCC0RowStatus has the value active(1)."
-
   ::= { optIfGCC0ConfigEntry 2 }
 
 optIfGCC0RowStatus OBJECT-TYPE
@@ -4426,7 +4336,6 @@ OptIfODUkConfigEntry ::=
     optIfODUkPositionSeqCurrentSize      Unsigned32,
     optIfODUkTtpPresent                  TruthValue
     }
-
 optIfODUkDirectionality OBJECT-TYPE
   SYNTAX  OptIfDirectionality
   MAX-ACCESS  read-only
@@ -4475,7 +4384,6 @@ optIfODUkPositionSeqCurrentSize OBJECT-TYPE
      it means that one or more TCM function and/or GCC12
      access have been created in the ODUk interface.  In this
      case, there will be as many rows in the
-
      optIfODUkPositionSeqTable as the value of
      optIfODUkPositionSeqCurrentSize  corresponding to this
      ODUk interface, one row for each TCM function or GCC12
@@ -4524,7 +4432,6 @@ optIfODUkTtpConfigEntry OBJECT-TYPE
   MAX-ACCESS  not-accessible
   STATUS  current
   DESCRIPTION
-
     "A conceptual row that contains ODUk TTP configuration
      information of an interface."
   INDEX  { ifIndex }
@@ -4573,7 +4480,6 @@ optIfODUkTtpDAPIExpected OBJECT-TYPE
      This object has no effect when optIfODUkTtpTIMDetMode has
      the value off(1)."
   ::= { optIfODUkTtpConfigEntry 2 }
-
 optIfODUkTtpSAPIExpected OBJECT-TYPE
   SYNTAX  OptIfExSAPI
   MAX-ACCESS  read-write
@@ -4622,7 +4528,6 @@ optIfODUkTtpTIMActEnabled OBJECT-TYPE
   SYNTAX  TruthValue
   MAX-ACCESS  read-write
   STATUS  current
-
   DESCRIPTION
     "Indicates whether the Trace Identifier Mismatch (TIM)
      Consequent Action function is enabled.
@@ -4671,7 +4576,6 @@ optIfODUkTtpDEGM OBJECT-TYPE
 optIfODUkTtpCurrentStatus OBJECT-TYPE
   SYNTAX  BITS {
     oci(0),
-
     lck(1),
     tim(2),
     deg(3),
@@ -4720,7 +4624,6 @@ OptIfODUkPositionSeqEntry ::=
   SEQUENCE {
     optIfODUkPositionSeqIndex            Unsigned32,
     optIfODUkPositionSeqPosition         Unsigned32,
-
     optIfODUkPositionSeqPointer          RowPointer
     }
 
@@ -4769,7 +4672,6 @@ optIfODUkNimConfigTable OBJECT-TYPE
   ::= { optIfODUk 4 }
 
 optIfODUkNimConfigEntry OBJECT-TYPE
-
   SYNTAX  OptIfODUkNimConfigEntry
   MAX-ACCESS  not-accessible
   STATUS  current
@@ -4818,7 +4720,6 @@ optIfODUkNimDirectionality OBJECT-TYPE
      path signal of the ODUk CTP.
 
      The value source(2) means monitoring at the source direction
-
      path signal of the ODUk CTP.  Monitoring the source direction
      of an ODUk CTP is necessary in those cases where the ODUk CTP
      is at an SNCP (Subnetwork Connection Protection) end (e.g., see
@@ -4867,7 +4768,6 @@ optIfODUkNimTIMDetMode OBJECT-TYPE
   DESCRIPTION
     "Indicates the mode of the Trace Identifier Mismatch (TIM)
      Detection function."
-
   ::= { optIfODUkNimConfigEntry 5 }
 
 optIfODUkNimTIMActEnabled OBJECT-TYPE
@@ -4916,7 +4816,6 @@ optIfODUkNimCurrentStatus OBJECT-TYPE
     "Indicates the defect condition of the entity, if
      any.  The value of this object is unspecified if
      optIfODUkNimRowStatus has any value other than
-
      active(1)."
   ::= { optIfODUkNimConfigEntry 9 }
 
@@ -4965,7 +4864,6 @@ optIfGCC12ConfigEntry OBJECT-TYPE
      restarts."
   INDEX  { ifIndex, optIfGCC12Codirectional, optIfGCC12GCCAccess }
   ::= { optIfGCC12ConfigTable 1 }
-
 OptIfGCC12ConfigEntry ::=
   SEQUENCE {
     optIfGCC12Codirectional      TruthValue,
@@ -5014,7 +4912,6 @@ optIfGCC12GCCPassThrough OBJECT-TYPE
   STATUS  current
   DESCRIPTION
     "Controls whether the selected GCC overhead bytes are passed
-
      through or modified.  The value true(1) means that the selected
      GCC overhead bytes are passed through unmodified from the ODUk
      CTP input to the ODUk CTP output.  The value false(2) means that
@@ -5063,7 +4960,6 @@ optIfGCC12RowStatus OBJECT-TYPE
 -- for the ODUkT layers.
 
 -- ODUkT config table
-
 optIfODUkTConfigTable OBJECT-TYPE
   SYNTAX  SEQUENCE OF OptIfODUkTConfigEntry
   MAX-ACCESS  not-accessible
@@ -5111,7 +5007,6 @@ OptIfODUkTConfigEntry ::=
     optIfODUkTCurrentStatus               BITS,
     optIfODUkTRowStatus                   RowStatus
     }
-
 optIfODUkTTcmField OBJECT-TYPE
   SYNTAX  Unsigned32 (1..6)
   MAX-ACCESS  not-accessible
@@ -5160,7 +5055,6 @@ optIfODUkTTraceIdentifierTransmitted OBJECT-TYPE
 
 optIfODUkTDAPIExpected OBJECT-TYPE
   SYNTAX  OptIfExDAPI
-
   MAX-ACCESS  read-create
   STATUS  current
   DESCRIPTION
@@ -5209,7 +5103,6 @@ optIfODUkTTraceIdentifierAccepted OBJECT-TYPE
      The value of this object is unspecified when
      optIfODUkTCurrentStatus indicates a near-end defect
      (i.e., oci(0), lck(1), ssf(5)) that prevents extraction
-
      of the trace message."
   ::= { optIfODUkTConfigEntry 6 }
 
@@ -5258,7 +5151,6 @@ optIfODUkTDEGThr OBJECT-TYPE
     "Indicates the threshold level for declaring a performance
      monitoring (PM) Second to be bad.  A PM Second is declared bad if
      the percentage of detected errored blocks in that second is
-
      greater than or equal to optIfODUkTDEGThr.
      This object is applicable only to the following three cases.
        (i) optIfODUkDirectionality has the value bidirectional(3), or
@@ -5307,7 +5199,6 @@ optIfODUkTSinkMode OBJECT-TYPE
      performed but consequent actions for AIS, Trail
      Server Failure (TSF), Trail Server Degraded (TSD) shall _not_ be
      initiated in case of defects.
-
      This object is applicable only when the value of
      optIfODUkTtpPresent is false(2) and also either one of the
      following three cases holds:
@@ -5356,7 +5247,6 @@ optIfODUkTSourceLockSignalAdminState OBJECT-TYPE
      When a Tandem Connection endpoint is set to admin state
      locked, it inserts the ODUk-LCK signal in the source
      direction.
-
      This object is applicable only when either one of the
      following three cases holds:
        (i) optIfODUkDirectionality has the value bidirectional(3), or
@@ -5405,7 +5295,6 @@ optIfODUkTRowStatus OBJECT-TYPE
      Successful addition/removal of TCM will result in updating the
      optIfODUkTcmFieldsInUse and optIfODUkPositionSeqCurrentSize
      variables and the optIfODUkPositionSeqTable table of the
-
      associated ODUk entry in the optIfODUkConfigTable."
   ::= { optIfODUkTConfigEntry 15 }
 
@@ -5454,7 +5343,6 @@ OptIfODUkTNimConfigEntry ::=
     optIfODUkTNimCurrentStatus               BITS,
     optIfODUkTNimRowStatus                   RowStatus
     }
-
 optIfODUkTNimTcmField OBJECT-TYPE
   SYNTAX  Unsigned32 (1..6)
   MAX-ACCESS  not-accessible
@@ -5503,7 +5391,6 @@ optIfODUkTNimSAPIExpected OBJECT-TYPE
     "The SAPI expected by the receiver.
      This object has no effect if optIfODUkTNimTIMDetMode has
      the value off(1) or dapi(2)."
-
   ::= { optIfODUkTNimConfigEntry 4 }
 
 optIfODUkTNimTraceIdentifierAccepted OBJECT-TYPE
@@ -5552,7 +5439,6 @@ optIfODUkTNimDEGM OBJECT-TYPE
   SYNTAX  OptIfDEGM
   MAX-ACCESS  read-create
   STATUS  current
-
   DESCRIPTION
     "Indicates the threshold level for declaring a Degraded Signal
      defect (dDEG).  A dDEG shall be declared if optIfODUkTNimDEGM
@@ -5601,7 +5487,6 @@ optIfOTMnGroup OBJECT-GROUP
   OBJECTS  {
     optIfOTMnOrder,
     optIfOTMnReduced,
-
     optIfOTMnBitRates,
     optIfOTMnInterfaceType,
     optIfOTMnTcmMax,
@@ -5650,7 +5535,6 @@ optIfOTSnAPRStatusGroup OBJECT-GROUP
     optIfOTSnAprStatus
     }
   STATUS  current
-
   DESCRIPTION
     "A collection of objects applicable to
      OTSn interfaces that support Automatic
@@ -5699,7 +5583,6 @@ optIfOTSnSinkPreOtnPMGroup OBJECT-GROUP
     optIfOTSnSinkCurrentSuspectedFlag,
     optIfOTSnSinkCurrentInputPower,
     optIfOTSnSinkCurrentLowInputPower,
-
     optIfOTSnSinkCurrentHighInputPower,
     optIfOTSnSinkCurrentOutputPower,
     optIfOTSnSinkCurrentLowOutputPower,
@@ -5748,7 +5631,6 @@ optIfOTSnSinkPreOtnPMThresholdGroup OBJECT-GROUP
 optIfOTSnSourcePreOtnPMGroup OBJECT-GROUP
   OBJECTS  {
     optIfOTSnSrcCurrentSuspectedFlag,
-
     optIfOTSnSrcCurrentOutputPower,
     optIfOTSnSrcCurrentLowOutputPower,
     optIfOTSnSrcCurrentHighOutputPower,
@@ -5797,7 +5679,6 @@ optIfOTSnSourcePreOtnPMThresholdGroup OBJECT-GROUP
   ::= { optIfGroups 12 }
 
 optIfOMSnCommonGroup OBJECT-GROUP
-
   OBJECTS  {
     optIfOMSnDirectionality
     }
@@ -5846,7 +5727,6 @@ optIfOMSnSinkPreOtnPMGroup OBJECT-GROUP
     optIfOMSnSinkPrevDayLastOutputPower,
     optIfOMSnSinkPrevDayLowOutputPower,
     optIfOMSnSinkPrevDayHighOutputPower
-
     }
   STATUS  current
   DESCRIPTION
@@ -5895,7 +5775,6 @@ optIfOMSnSourcePreOtnPMGroup OBJECT-GROUP
     optIfOMSnSrcPrevDayLowOutputPower,
     optIfOMSnSrcPrevDayHighOutputPower,
     optIfOMSnSrcPrevDayLastAggregatedInputPower,
-
     optIfOMSnSrcPrevDayLowAggregatedInputPower,
     optIfOMSnSrcPrevDayHighAggregatedInputPower
     }
@@ -5944,7 +5823,6 @@ optIfOChGroupSinkPreOtnPMGroup OBJECT-GROUP
     optIfOChGroupSinkIntervalLowAggregatedInputPower,
     optIfOChGroupSinkIntervalHighAggregatedInputPower,
     optIfOChGroupSinkIntervalLastOutputPower,
-
     optIfOChGroupSinkIntervalLowOutputPower,
     optIfOChGroupSinkIntervalHighOutputPower,
     optIfOChGroupSinkCurDaySuspectedFlag,
@@ -5993,7 +5871,6 @@ optIfOChGroupSourcePreOtnPMGroup OBJECT-GROUP
     optIfOChGroupSrcIntervalSuspectedFlag,
     optIfOChGroupSrcIntervalLastOutputPower,
     optIfOChGroupSrcIntervalLowOutputPower,
-
     optIfOChGroupSrcIntervalHighOutputPower,
     optIfOChGroupSrcIntervalLastAggregatedInputPower,
     optIfOChGroupSrcIntervalLowAggregatedInputPower,
@@ -6041,7 +5918,6 @@ optIfOChCommonGroup OBJECT-GROUP
     "A collection of configuration objects
      applicable to all OCh interfaces."
   ::= { optIfGroups 24 }
-
 optIfOChSinkGroupBasic OBJECT-GROUP
   OBJECTS  {
     optIfOChCurrentStatus
@@ -6089,7 +5965,6 @@ optIfOChSinkPreOtnPMThresholdGroup OBJECT-GROUP
      threshold objects applicable to OCh interfaces
      that support sink functions."
   ::= { optIfGroups 27 }
-
 optIfOChSourcePreOtnPMGroup OBJECT-GROUP
   OBJECTS  {
     optIfOChSrcCurrentSuspectedFlag,
@@ -6137,7 +6012,6 @@ optIfOTUkCommonGroup OBJECT-GROUP
     "A collection of configuration objects
      applicable to all OTUk interfaces."
   ::= { optIfGroups 30 }
-
 optIfOTUkSourceGroup OBJECT-GROUP
   OBJECTS  {
     optIfOTUkTraceIdentifierTransmitted,
@@ -6186,7 +6060,6 @@ optIfODUkGroup OBJECT-GROUP
     optIfODUkBitRateK,
     optIfODUkTcmFieldsInUse,
     optIfODUkPositionSeqCurrentSize,
-
     optIfODUkPositionSeqPosition,
     optIfODUkPositionSeqPointer,
     optIfODUkTtpPresent
@@ -6235,7 +6108,6 @@ optIfODUkNimGroup OBJECT-GROUP
     optIfODUkNimTIMActEnabled,
     optIfODUkNimDEGThr,
     optIfODUkNimDEGM,
-
     optIfODUkNimCurrentStatus,
     optIfODUkNimRowStatus
     }
@@ -6284,7 +6156,6 @@ optIfODUkTSinkGroup OBJECT-GROUP
     optIfODUkTTraceIdentifierAccepted,
     optIfODUkTTIMDetMode,
     optIfODUkTTIMActEnabled,
-
     optIfODUkTDEGThr,
     optIfODUkTDEGM,
     optIfODUkTCurrentStatus
@@ -6333,7 +6204,6 @@ optIfOtnConfigCompl MODULE-COMPLIANCE
   DESCRIPTION
     "Implementation requirements for the OTN configuration
      functions defined in this MIB module."
-
   MODULE -- this module
 
     MANDATORY-GROUPS  {
@@ -6382,7 +6252,6 @@ optIfOtnConfigCompl MODULE-COMPLIANCE
 
     GROUP  optIfOMSnCommonGroup
     DESCRIPTION
-
       "This group is mandatory for interfaces of ifType
        opticalTransport(196) that support access to the OMS
        overhead information within the OTN Supervisory Channel."
@@ -6431,7 +6300,6 @@ optIfOtnConfigCompl MODULE-COMPLIANCE
       "This group is mandatory for interfaces of ifType
        opticalChannel(195) that support OTUk layer functions
        and for which the corresponding instance of
-
        optIfOTUkDirectionality has the value sink(1) or
        bidirectional(3)."
 
@@ -6480,7 +6348,6 @@ optIfOtnConfigCompl MODULE-COMPLIANCE
       "This group is mandatory for interfaces of ifType
        opticalChannel(195) that support GCC12 access functions.
        It may be implemented only if the optIfODUkGroup
-
        is also implemented."
 
     GROUP  optIfODUkTCommonGroup
@@ -6529,7 +6396,6 @@ optIfOtnConfigCompl MODULE-COMPLIANCE
              optIfODUkTCodirectional has the value false(2).
        It may be implemented only if the optIfODUkGroup and
        optIfODUkTSinkGroup are also implemented."
-
     GROUP  optIfODUkTNimGroup
     DESCRIPTION
       "This group is mandatory for interfaces of ifType
@@ -6578,7 +6444,6 @@ optIfPreOtnPMCompl MODULE-COMPLIANCE
        the value source(2) or bidirectional(3))."
 
     GROUP  optIfOTSnSourcePreOtnPMThresholdGroup
-
     DESCRIPTION
       "This group is mandatory if and only if TCA notifications
        are implemented.  If the objects of this group are instantiated
@@ -6627,7 +6492,6 @@ optIfPreOtnPMCompl MODULE-COMPLIANCE
        implementing this group "
 
     GROUP  optIfOChGroupSinkPreOtnPMGroup
-
     DESCRIPTION
       "This group is optional.  It may be implemented by systems
        with the necessary instrumentation on interfaces of ifType
@@ -6676,7 +6540,6 @@ optIfPreOtnPMCompl MODULE-COMPLIANCE
     GROUP  optIfOChSinkPreOtnPMThresholdGroup
     DESCRIPTION
       "This group is mandatory if and only if TCA notifications
-
        are implemented.  If the objects of this group are instantiated
        then the implementation must also provide, in an
        enterprise MIB, suitable TCA notification definitions and

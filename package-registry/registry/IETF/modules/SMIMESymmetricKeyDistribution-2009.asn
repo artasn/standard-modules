@@ -37,7 +37,6 @@ AttributeCertificate
 FROM PKIXAttributeCertificate-2009
     { iso(1) identified-organization(3) dod(6) internet(1) security(5)
     mechanisms(5) pkix(7) id-mod(0) id-mod-attribute-cert-02(47) }
-
 CMC-CONTROL, EXTENDED-FAILURE-INFO
 FROM EnrollmentMessageSyntax
     { iso(1) identified-organization(3) dod(6) internet(1) security(5)
@@ -86,7 +85,6 @@ GLOwnerInfo ::= SEQUENCE {
 }
 
 GLAdministration ::= INTEGER {
-
     unmanaged  (0),
     managed    (1),
     closed     (2)
@@ -135,7 +133,6 @@ skd-glAddMember CMC-CONTROL ::=
 
 id-skd-glAddMember OBJECT IDENTIFIER ::= { id-skd 3}
 GLAddMember ::= SEQUENCE {
-
     glName    GeneralName,
     glMember  GLMember
 }
@@ -184,7 +181,6 @@ GLRekey ::= SEQUENCE {
 
 GLNewKeyAttributes ::= SEQUENCE {
     rekeyControlledByGLO       [0] BOOLEAN OPTIONAL,
-
     recipientsNotMutuallyAware [1] BOOLEAN OPTIONAL,
     duration                   [2] INTEGER OPTIONAL,
     generationCounter          [3] INTEGER OPTIONAL,
@@ -232,7 +228,6 @@ Date ::= SEQUENCE {
     start GeneralizedTime,
     end   GeneralizedTime OPTIONAL
 }
-
 -- This defines the GLA Query Request control attribute.
 
 skd-glaQueryRequest CMC-CONTROL ::=
@@ -281,7 +276,6 @@ skd-AlgRequest SKD-QUERY ::= {
 
 id-cmc-gla-skdAlgRequest OBJECT IDENTIFIER ::= { id-cmc-glaRR 1 }
 SKDAlgRequest ::= NULL
-
 -- This defines the Algorithm Response
 
 skd-AlgResponse SKD-RESPONSE ::= {
@@ -330,7 +324,6 @@ GLKey ::= SEQUENCE {
     glkNotBefore  GeneralizedTime,
     glkNotAfter   GeneralizedTime
 }
-
 -- This defines the CMC error types
 
 skd-ExtendedFailures EXTENDED-FAILURE-INFO ::= {

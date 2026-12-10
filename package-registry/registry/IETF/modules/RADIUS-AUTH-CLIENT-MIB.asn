@@ -18,7 +18,6 @@ radiusAuthClientMIB MODULE-IDENTITY
                 Microsoft
                 One Microsoft Way
                 Redmond, WA  98052
-
                 US
                 Phone: +1 425 936 6605
                 EMail: bernarda@microsoft.com"
@@ -67,7 +66,6 @@ radiusAuthClientInvalidServerAddresses OBJECT-TYPE
 
 radiusAuthClientIdentifier OBJECT-TYPE
       SYNTAX SnmpAdminString
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -116,7 +114,6 @@ RadiusAuthServerEntry ::= SEQUENCE {
 
 radiusAuthServerIndex OBJECT-TYPE
       SYNTAX     Integer32 (1..2147483647)
-
       MAX-ACCESS not-accessible
       STATUS     deprecated
       DESCRIPTION
@@ -165,7 +162,6 @@ radiusAuthClientRoundTripTime  OBJECT-TYPE
 -- Successfully received
 --
 -- AccessRequests + PendingRequests + ClientTimeouts =
-
 -- Successfully received
 --
 --
@@ -213,7 +209,6 @@ radiusAuthClientAccessRejects OBJECT-TYPE
              (valid or invalid) received from this server."
       REFERENCE "RFC 2865 section 4.3"
       ::= { radiusAuthServerEntry  8 }
-
 radiusAuthClientAccessChallenges OBJECT-TYPE
       SYNTAX Counter32
       UNITS "packets"
@@ -262,7 +257,6 @@ radiusAuthClientPendingRequests OBJECT-TYPE
             "The number of RADIUS Access-Request packets
              destined for this server that have not yet timed out
              or received a response.  This variable is incremented
-
              when an Access-Request is sent and decremented due to
              receipt of an Access-Accept, Access-Reject,
              Access-Challenge, timeout, or retransmission."
@@ -311,7 +305,6 @@ radiusAuthClientPacketsDropped OBJECT-TYPE
 
 radiusAuthServerExtTable OBJECT-TYPE
       SYNTAX     SEQUENCE OF RadiusAuthServerExtEntry
-
       MAX-ACCESS not-accessible
       STATUS     current
       DESCRIPTION
@@ -359,7 +352,6 @@ radiusAuthServerExtIndex OBJECT-TYPE
              Authentication server with which this client
              communicates."
       ::= { radiusAuthServerExtEntry 1 }
-
 radiusAuthServerInetAddressType OBJECT-TYPE
       SYNTAX     InetAddressType
       MAX-ACCESS read-only
@@ -408,7 +400,6 @@ radiusAuthClientExtRoundTripTime  OBJECT-TYPE
 --
 -- TotalIncomingPackets - MalformedResponses -
 -- BadAuthenticators - UnknownTypes - PacketsDropped =
-
 -- Successfully received
 --
 -- AccessRequests + PendingRequests + ClientTimeouts =
@@ -457,7 +448,6 @@ radiusAuthClientExtAccessAccepts OBJECT-TYPE
              This counter may experience a discontinuity when
              the RADIUS Client module within the managed entity
              is reinitialized, as indicated by the current value
-
              of radiusAuthClientCounterDiscontinuity."
       REFERENCE "RFC 2865 section 4.2"
       ::= { radiusAuthServerExtEntry 8 }
@@ -506,7 +496,6 @@ radiusAuthClientExtMalformedAccessResponses OBJECT-TYPE
             "The number of malformed RADIUS Access-Response
              packets received from this server.
              Malformed packets include packets with
-
              an invalid length.  Bad authenticators or
              Message Authenticator attributes or unknown types
              are not included as malformed access responses.
@@ -555,7 +544,6 @@ radiusAuthClientExtTimeouts OBJECT-TYPE
      STATUS current
      DESCRIPTION
             "The number of authentication timeouts to this server.
-
              After a timeout, the client may retry to the same
              server, send to a different server, or
              give up.  A retry to the same server is counted as a
@@ -604,7 +592,6 @@ radiusAuthClientCounterDiscontinuity OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
             "The number of centiseconds since the last discontinuity
              in the RADIUS Client counters.  A discontinuity may
              be the result of a reinitialization of the RADIUS
@@ -653,7 +640,6 @@ radiusAuthClientExtMIBCompliance MODULE-COMPLIANCE
      OBJECT radiusAuthServerInetAddressType
      SYNTAX InetAddressType { ipv4(1), ipv6(2) }
      DESCRIPTION
-
            "An implementation is only required to support
             IPv4 and globally unique IPv6 addresses."
 
@@ -702,7 +688,6 @@ radiusAuthClientExtMIBGroup OBJECT-GROUP
                radiusAuthClientExtAccessRequests,
                radiusAuthClientExtAccessRetransmissions,
                radiusAuthClientExtAccessAccepts,
-
                radiusAuthClientExtAccessRejects,
                radiusAuthClientExtAccessChallenges,
                radiusAuthClientExtMalformedAccessResponses,

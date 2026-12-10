@@ -10,7 +10,6 @@ IMPORTS
        FROM SNMPv2-CONF                       -- [RFC2580]
   InetAddressType, InetAddress, InetPortNumber
        FROM INET-ADDRESS-MIB;                 -- [RFC3291]
-
 sctpMIB MODULE-IDENTITY
   LAST-UPDATED "200409020000Z"       -- 2nd September 2004
   ORGANIZATION "IETF SIGTRAN Working Group"
@@ -59,7 +58,6 @@ sctpMIB MODULE-IDENTITY
   DESCRIPTION " Initial version, published as RFC 3873"
 
   ::= {  mib-2 104 }
-
 -- the SCTP base variables group
 
 sctpObjects OBJECT IDENTIFIER ::= { sctpMIB 1 }
@@ -100,7 +98,6 @@ sctpActiveEstabs OBJECT-TYPE
        diagram."
 
   ::= { sctpStats  2 }
-
 sctpPassiveEstabs OBJECT-TYPE
   SYNTAX         Counter32
   MAX-ACCESS     read-only
@@ -147,7 +144,6 @@ sctpShutdowns OBJECT-TYPE
        diagram."
 
   ::= { sctpStats  5 }
-
 -- OTHER LAYER STATISTICS
 
 sctpOutOfBlues OBJECT-TYPE
@@ -193,7 +189,6 @@ sctpOutCtrlChunks OBJECT-TYPE
        information, i.e., DATA chunks."
 
   ::= { sctpStats  8 }
-
 sctpOutOrderChunks OBJECT-TYPE
   SYNTAX         Counter64
   MAX-ACCESS     read-only
@@ -240,7 +235,6 @@ sctpInOrderChunks OBJECT-TYPE
   DESCRIPTION
        "The number of SCTP ordered data chunks received (no duplicate
        chunks included)."
-
   REFERENCE
        "Section 3.3.1 in RFC2960 defines the ordered data chunk."
 
@@ -285,7 +279,6 @@ sctpReasmUsrMsgs OBJECT-TYPE
        reassembly process."
 
   ::= { sctpStats  15 }
-
 sctpOutSCTPPacks OBJECT-TYPE
   SYNTAX         Counter64
   MAX-ACCESS     read-only
@@ -334,7 +327,6 @@ sctpRtoAlgorithm OBJECT-TYPE
                       other(1),      -- Other new one. Future use
                       vanj(2)        -- Van Jacobson's algorithm
                  }
-
   MAX-ACCESS     read-only
   STATUS         current
   DESCRIPTION
@@ -381,7 +373,6 @@ sctpRtoMax OBJECT-TYPE
 
        A retransmission time value of zero means immediate re-
        transmission.
-
        The value of this object has to be greater than or equal to
        stcpRtoMin's value."
   DEFVAL {60000} -- milliseconds
@@ -430,7 +421,6 @@ sctpValCookieLife OBJECT-TYPE
   DEFVAL {60000} -- milliseconds
 
   ::= { sctpParams 6 }
-
 sctpMaxInitRetr OBJECT-TYPE
   SYNTAX         Unsigned32
   MAX-ACCESS     read-only
@@ -476,7 +466,6 @@ sctpAssocEntry OBJECT-TYPE
   INDEX          { sctpAssocId }
 
   ::= { sctpAssocTable 1 }
-
 SctpAssocEntry ::= SEQUENCE {
   sctpAssocId                        Unsigned32,
   sctpAssocRemHostName               OCTET STRING,
@@ -525,7 +514,6 @@ sctpAssocRemHostName OBJECT-TYPE
        meaningless. In such cases the object MUST contain a zero-
        length string value. Otherwise, it contains the remote host
        name received at init time."
-
   ::= { sctpAssocEntry 2 }
 
 
@@ -572,7 +560,6 @@ sctpAssocRemPrimAddr OBJECT-TYPE
        established(4) state."
 
   ::= { sctpAssocEntry 6 }
-
 sctpAssocHeartBeatInterval OBJECT-TYPE
   SYNTAX         Unsigned32
   UNITS          "milliseconds"
@@ -619,7 +606,6 @@ sctpAssocState OBJECT-TYPE
        sent from the managed node to the other SCTP endpoint as a
        result of setting the deleteTCB(9) value. The ABORT chunk
        implies an ungraceful association shutdown."
-
   REFERENCE
 
        "Section 4 in RFC2960 covers the SCTP Association state
@@ -668,7 +654,6 @@ sctpAssocMaxRetr OBJECT-TYPE
        primitives. This value has to be smaller than the addition of
        all the maximum number for all the paths
        (sctpAssocRemAddrMaxPathRtx).
-
        A value of zero value means no retransmissions."
   DEFVAL {10} -- number of attempts
 
@@ -717,7 +702,6 @@ sctpAssocT1expireds OBJECT-TYPE
 sctpAssocT2expireds OBJECT-TYPE
   SYNTAX         Counter32
   MAX-ACCESS     read-only
-
   STATUS         current
   DESCRIPTION
        "The T2 timer determines how long to wait for an
@@ -765,7 +749,6 @@ sctpAssocStartTime OBJECT-TYPE
        value of this object will be zero:
        - before the association enters the established(4)
          state, or
-
        - if the established(4) state was entered prior to
          the last re-initialization of the local network management
          subsystem."
@@ -814,7 +797,6 @@ sctpAssocLocalAddrEntry OBJECT-TYPE
   DESCRIPTION
        "Local information about the available addresses. There will
        be an entry for every local IP address defined for this
-
        association.
        Implementors need to be aware that if the size of
        sctpAssocLocalAddr exceeds 114 octets then OIDs of column
@@ -855,7 +837,6 @@ sctpAssocLocalAddr OBJECT-TYPE
        value of sctpAssocLocalAddrType."
 
   ::= { sctpAssocLocalAddrEntry 2 }
-
 sctpAssocLocalAddrStartTime OBJECT-TYPE
   SYNTAX         TimeStamp
   MAX-ACCESS     read-only
@@ -900,7 +881,6 @@ sctpAssocRemAddrEntry OBJECT-TYPE
             sctpAssocRemAddr }
 
   ::= { sctpAssocRemAddrTable 1 }
-
 SctpAssocRemAddrEntry ::= SEQUENCE {
   sctpAssocRemAddrType               InetAddressType,
   sctpAssocRemAddr                   InetAddress,
@@ -946,7 +926,6 @@ sctpAssocRemAddrActive OBJECT-TYPE
        When the object is set to 'true' (1), the remote IP address is
        understood as Active. Active means that the threshold of no
        answers received from this IP address has not been reached.
-
        When the object is set to 'false' (2), the remote IP address
        is understood as Inactive. Inactive means that either no
        heartbeat or any other message was received from this address,
@@ -994,7 +973,6 @@ sctpAssocRemAddrMaxPathRtx OBJECT-TYPE
        "Maximum number of DATA chunks retransmissions allowed to a
        remote IP address before it is considered inactive, as defined
        in RFC2960."
-
   REFERENCE
        "Section 8.2, 8.3 and 14 in RFC2960."
   DEFVAL {5} -- number of attempts
@@ -1043,7 +1021,6 @@ sctpLookupLocalPortTable OBJECT-TYPE
   STATUS         current
   DESCRIPTION
        "With the use of this table, a list of associations which are
-
        using the specified local port can be retrieved."
 
   ::= { sctpObjects  6 }
@@ -1088,7 +1065,6 @@ sctpLookupRemPortTable OBJECT-TYPE
   SYNTAX         SEQUENCE OF SctpLookupRemPortEntry
   MAX-ACCESS     not-accessible
   STATUS         current
-
   DESCRIPTION
        "With the use of this table, a list of associations which are
        using the specified remote port can be got"
@@ -1136,7 +1112,6 @@ sctpLookupRemHostNameTable OBJECT-TYPE
   DESCRIPTION
        "With the use of this table, a list of associations with that
        particular host can be retrieved."
-
   ::= { sctpObjects  8 }
 
 
@@ -1177,7 +1152,6 @@ sctpLookupRemHostNameStartTime OBJECT-TYPE
        object from the main table."
 
   ::= { sctpLookupRemHostNameEntry 1 }
-
 -- BY REMOTE PRIMARY IP ADDRESS
 
 sctpLookupRemPrimIPAddrTable OBJECT-TYPE
@@ -1222,7 +1196,6 @@ sctpLookupRemPrimIPAddrStartTime OBJECT-TYPE
   SYNTAX         TimeStamp
   MAX-ACCESS     read-only
   STATUS         current
-
   DESCRIPTION
        "The value of SysUpTime at the time that this row was created.
 
@@ -1268,7 +1241,6 @@ SctpLookupRemIPAddrEntry::= SEQUENCE {
 
   sctpLookupRemIPAddrStartTime            TimeStamp
   }
-
 sctpLookupRemIPAddrStartTime OBJECT-TYPE
   SYNTAX         TimeStamp
   MAX-ACCESS     read-only
@@ -1313,7 +1285,6 @@ sctpLayerParamsGroup OBJECT-GROUP
        parameters."
 
   ::= { sctpMibGroups 1 }
-
 sctpStatsGroup OBJECT-GROUP
   OBJECTS   { sctpCurrEstab,
               sctpActiveEstabs,
@@ -1362,7 +1333,6 @@ sctpPerAssocParamsGroup OBJECT-GROUP
               sctpAssocPrimProcess,
               sctpAssocStartTime,
               sctpAssocDiscontinuityTime,
-
               sctpAssocLocalAddrStartTime,
               sctpAssocRemAddrActive,
               sctpAssocRemAddrHBActive,
@@ -1407,7 +1377,6 @@ sctpInverseGroup OBJECT-GROUP
        "Objects used in the inverse lookup tables."
 
   ::= { sctpMibGroups 5 }
-
 -- 4.1.2 Compliance Statements
 
 --
@@ -1456,7 +1425,6 @@ sctpMibCompliance MODULE-COMPLIANCE
        "  -- closes DESCRIPTION clause of MODULE-COMPLIANCE
 
   MODULE  -- this module
-
        MANDATORY-GROUPS    {  sctpLayerParamsGroup,
                               sctpPerAssocParamsGroup,
                               sctpStatsGroup,

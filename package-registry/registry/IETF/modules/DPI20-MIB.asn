@@ -18,7 +18,6 @@ DPI20-MIB DEFINITIONS ::= BEGIN
 --                            Watsonweg 2
 --                            1423 ND Uithoorn
 --                            The Netherlands
-
 --                 Tel:       +31 2975 53316
 --                 Fax:       +31 2975 62468
 --                 E-mail:    wijnen@vnet.ibm.com"

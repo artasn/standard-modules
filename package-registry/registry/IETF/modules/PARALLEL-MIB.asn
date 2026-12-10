@@ -24,7 +24,6 @@ para MODULE-IDENTITY
                 Tel: 508-952-4816
                 Fax: 508-952-4887
              E-mail: rlstewart@eng.xyplex.com"
-
      DESCRIPTION
             "The MIB module for Parallel-printer-like hardware devices."
     ::= { transmission 34 }
@@ -73,7 +72,6 @@ ParaPortEntry ::=
         paraPortOutSigNumber
             Integer32
     }
-
 paraPortIndex OBJECT-TYPE
     SYNTAX InterfaceIndex
     MAX-ACCESS read-only
@@ -119,7 +117,6 @@ paraPortOutSigNumber OBJECT-TYPE
         table contains entries only for those signals the
         software can assert and that are useful to observe."
     ::= { paraPortEntry 4 }
-
 -- Parallel-printer-like Input Signal Table
 
 paraInSigTable OBJECT-TYPE
@@ -168,7 +165,6 @@ paraInSigName OBJECT-TYPE
     DESCRIPTION
         "Identification of a hardware signal."
     ::= { paraInSigEntry 2 }
-
 paraInSigState OBJECT-TYPE
     SYNTAX INTEGER { none(1), on(2), off(3) }
     MAX-ACCESS read-only
@@ -217,7 +213,6 @@ ParaOutSigEntry ::=
         paraOutSigChanges
             Counter32
     }
-
 paraOutSigPortIndex OBJECT-TYPE
     SYNTAX InterfaceIndex
     MAX-ACCESS read-only
@@ -260,7 +255,6 @@ paraConformance OBJECT IDENTIFIER ::= { para 5 }
 
 paraGroups      OBJECT IDENTIFIER ::= { paraConformance 1 }
 paraCompliances OBJECT IDENTIFIER ::= { paraConformance 2 }
-
 -- compliance statements
 
 paraCompliance MODULE-COMPLIANCE

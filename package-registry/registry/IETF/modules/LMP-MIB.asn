@@ -10,7 +10,6 @@ IMPORTS
 
    TEXTUAL-CONVENTION, TruthValue, RowStatus, StorageType,
    TimeStamp
-
       FROM SNMPv2-TC               -- RFC 2579
 
    InterfaceIndexOrZero, ifIndex
@@ -59,7 +58,6 @@ lmpMIB MODULE-IDENTITY
         - Fixes textual descriptions of TruthValue settings such that
           True is always 1 and False is always 2.
         - Adds punctuation to REFERENCE clauses.
-
         This revision published as RFC 4631"
    REVISION
        "200601110000Z"  -- 11 January 2006
@@ -108,7 +106,6 @@ lmpAdminStatus OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "The desired operational status of LMP on the node.
-
         Implementations should save the value of this object in
         persistent memory so that it survives restarts or reboot."
 
@@ -157,7 +154,6 @@ LmpNbrEntry ::= SEQUENCE {
 
 lmpNbrNodeId OBJECT-TYPE
    SYNTAX        LmpNodeId
-
    MAX-ACCESS    not-accessible
    STATUS        current
    DESCRIPTION
@@ -206,7 +202,6 @@ lmpNbrRetransmitDelta OBJECT-TYPE
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
-
        "This object governs the speed with which the sender increases
         the retransmission interval, as explained in Section 10 of the
         Link Management Protocol specification, which is based on
@@ -255,7 +250,6 @@ lmpNbrStorageType OBJECT-TYPE
        "The storage type for this conceptual row in the
         lmpNbrTable.  Conceptual rows having the value
         'permanent' need not allow write-access to any
-
         columnar object in the row."
    DEFVAL        { nonVolatile }
    ::= { lmpNbrEntry 8 }
@@ -304,7 +298,6 @@ lmpCcHelloIntervalDefaultMax OBJECT-TYPE
 lmpCcHelloDeadIntervalDefault OBJECT-TYPE
    SYNTAX        LmpInterval
    MAX-ACCESS    read-write
-
    STATUS        current
    DESCRIPTION
        "This object specifies the default HelloDeadInterval parameter
@@ -352,7 +345,6 @@ lmpControlChannelTable OBJECT-TYPE
    DESCRIPTION
        "This table specifies LMP control channel information."
    ::= { lmpObjects 10 }
-
 lmpControlChannelEntry OBJECT-TYPE
    SYNTAX        LmpControlChannelEntry
    MAX-ACCESS    not-accessible
@@ -401,7 +393,6 @@ lmpCcId OBJECT-TYPE
 
 lmpCcUnderlyingIfIndex OBJECT-TYPE
    SYNTAX        InterfaceIndexOrZero
-
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
@@ -450,7 +441,6 @@ lmpCcRemoteId OBJECT-TYPE
    MAX-ACCESS    read-only
    STATUS        current
    DESCRIPTION
-
        "This value represents the remote control channel identifier
         (32-bit number).  It is determined during the negotiation
         phase.  A value of zero means that the remote control channel
@@ -499,7 +489,6 @@ lmpCcSetupRole OBJECT-TYPE
 lmpCcAuthentication OBJECT-TYPE
    SYNTAX        TruthValue
    MAX-ACCESS    read-create
-
    STATUS        current
    DESCRIPTION
        "This object indicates whether the control channel must use
@@ -548,7 +537,6 @@ lmpCcHelloIntervalNegotiated OBJECT-TYPE
    ::= { lmpControlChannelEntry 13 }
 
 lmpCcHelloDeadInterval OBJECT-TYPE
-
    SYNTAX        LmpInterval
    MAX-ACCESS    read-create
    STATUS        current
@@ -597,7 +585,6 @@ lmpCcLastChange OBJECT-TYPE
         entered prior to the last re-initialization of the local
         network management subsystem, then this object contains a
         zero value."
-
    ::= { lmpControlChannelEntry 18 }
 
 lmpCcAdminStatus OBJECT-TYPE
@@ -646,7 +633,6 @@ lmpCcStorageType OBJECT-TYPE
         columnar object in the row."
 
    DEFVAL        { nonVolatile }
-
    ::= { lmpControlChannelEntry 22 }
 
 -- End of lmpControlChannelTable
@@ -695,7 +681,6 @@ LmpControlChannelPerfEntry ::= SEQUENCE {
   lmpCcBeginVerifySent             Counter32,
   lmpCcBeginVerifyRetransmit       Counter32,
   lmpCcBeginVerifyAckReceived      Counter32,
-
   lmpCcBeginVerifyAckSent          Counter32,
   lmpCcBeginVerifyNackReceived     Counter32,
   lmpCcBeginVerifyNackSent         Counter32,
@@ -744,7 +729,6 @@ lmpCcInOctets OBJECT-TYPE
 lmpCcInDiscards OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "The number of inbound packets that were chosen to be
@@ -793,7 +777,6 @@ lmpCcOutErrors OBJECT-TYPE
     ::= { lmpControlChannelPerfEntry 6 }
 
 lmpCcConfigReceived OBJECT-TYPE
-
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
@@ -842,7 +825,6 @@ lmpCcConfigNackReceived OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "This object counts the number of ConfigNack messages that have
         been received on this control channel."
@@ -891,7 +873,6 @@ lmpCcBeginVerifySent OBJECT-TYPE
    DESCRIPTION
        "This object counts the number of BeginVerify messages that have
         been sent on this control channel."
-
    ::= { lmpControlChannelPerfEntry 17 }
 
 lmpCcBeginVerifyRetransmit OBJECT-TYPE
@@ -940,7 +921,6 @@ lmpCcBeginVerifyNackSent OBJECT-TYPE
    ::= { lmpControlChannelPerfEntry 22 }
 
 lmpCcEndVerifyReceived OBJECT-TYPE
-
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
@@ -989,7 +969,6 @@ lmpCcTestStatusSuccessReceived OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "This object counts the number of TestStatusSuccess messages
         that have been received on this control channel."
@@ -1038,7 +1017,6 @@ lmpCcTestStatusFailureRetransmit OBJECT-TYPE
    DESCRIPTION
        "This object counts the number of TestStatusFailure messages
         that have been retransmitted over this control channel."
-
    ::= { lmpControlChannelPerfEntry 33 }
 
 lmpCcTestStatusAckReceived OBJECT-TYPE
@@ -1087,7 +1065,6 @@ lmpCcLinkSummaryRetransmit OBJECT-TYPE
    ::= { lmpControlChannelPerfEntry 38 }
 
 lmpCcLinkSummaryAckReceived OBJECT-TYPE
-
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
@@ -1136,7 +1113,6 @@ lmpCcChannelStatusSent OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
    STATUS        current
-
    DESCRIPTION
        "This object counts the number of ChannelStatus messages
         that have been sent on this control channel."
@@ -1185,7 +1161,6 @@ lmpCcChannelStatusReqSent OBJECT-TYPE
    DESCRIPTION
        "This object counts the number of ChannelStatusRequest messages
         that have been sent on this control channel."
-
    ::= { lmpControlChannelPerfEntry 49 }
 
 lmpCcChannelStatusReqRetransmit OBJECT-TYPE
@@ -1233,7 +1208,6 @@ lmpCcCounterDiscontinuityTime OBJECT-TYPE
 -- End of lmpControlChannelPerfTable
 
 -- LMP TE Link Table
-
 lmpTeLinkTable OBJECT-TYPE
    SYNTAX        SEQUENCE OF LmpTeLinkEntry
    MAX-ACCESS    not-accessible
@@ -1282,7 +1256,6 @@ lmpTeLinkNbrRemoteNodeId OBJECT-TYPE
    DESCRIPTION
        "This is the Node ID of the TE link remote node.  This value
         may be learned during the control channel parameter negotiation
-
         phase (in the Config message).  Node ID is an address whose
         type must be IPv4."
    ::= { lmpTeLinkEntry 1 }
@@ -1331,7 +1304,6 @@ lmpTeLinkOperStatus OBJECT-TYPE
        "The actual operational status of this TE link.  The status
         is set to testing when the TE link is performing link
         verification.  A degraded state indicates that there is
-
         no active control channel between the pair of nodes that
         form the endpoints of the TE link, but that at least one
         data-bearing link on the TE link is allocated."
@@ -1380,7 +1352,6 @@ lmpGlobalLinkVerificationInterval OBJECT-TYPE
         Implementations should save the value of this object in
         persistent memory so that it survives restarts or reboot."
    ::= { lmpObjects 13 }
-
 -- LMP Link Verification Table
 
 lmpLinkVerificationTable OBJECT-TYPE
@@ -1429,7 +1400,6 @@ lmpLinkVerifyInterval OBJECT-TYPE
 lmpLinkVerifyDeadInterval OBJECT-TYPE
    SYNTAX        LmpInterval
    MAX-ACCESS    read-create
-
    STATUS        current
    DESCRIPTION
        "This object specifies the VerifyDeadInterval parameter used
@@ -1477,7 +1447,6 @@ lmpLinkVerifyAllLinks OBJECT-TYPE
         only the new ports or component links that have been added to
         this TE link are verified."
    ::= { lmpLinkVerificationEntry 4 }
-
 lmpLinkVerifyTransmissionRate OBJECT-TYPE
    SYNTAX        Unsigned32
    UNITS         "bytes per second"
@@ -1526,7 +1495,6 @@ lmpLinkVerifyStorageType OBJECT-TYPE
        "The storage type for this conceptual row in the
         lmpLinkVerificationTable.  Conceptual rows having the value
         'permanent' need not allow write-access to any
-
         columnar object in the row."
    DEFVAL        { nonVolatile }
    ::= { lmpLinkVerificationEntry 8 }
@@ -1575,7 +1543,6 @@ LmpTeLinkPerfEntry ::= SEQUENCE {
   lmpTeTestStatusSuccessSent       Counter32,
   lmpTeTestStatusSuccessRetransmit Counter32,
   lmpTeTestStatusFailureReceived   Counter32,
-
   lmpTeTestStatusFailureSent       Counter32,
   lmpTeTestStatusFailureRetransmit Counter32,
   lmpTeTestStatusAckReceived       Counter32,
@@ -1624,7 +1591,6 @@ lmpTeBeginVerifyReceived OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "This object counts the number of BeginVerify messages that have
-
         been received for this TE link."
    ::= { lmpTeLinkPerfEntry 3 }
 
@@ -1672,7 +1638,6 @@ lmpTeBeginVerifyNackReceived OBJECT-TYPE
        "This object counts the number of BeginVerifyNack messages that
         have been received for this TE link."
    ::= { lmpTeLinkPerfEntry 8 }
-
 lmpTeBeginVerifyNackSent OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
@@ -1721,7 +1686,6 @@ lmpTeEndVerifyAckReceived OBJECT-TYPE
 lmpTeEndVerifyAckSent OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
-
    STATUS        current
    DESCRIPTION
        "This object counts the number of EndVerifyAck messages that
@@ -1770,7 +1734,6 @@ lmpTeTestStatusFailureSent OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "This object counts the number of TestStatusFailure messages
-
         that have been sent for this TE link."
    ::= { lmpTeLinkPerfEntry 19 }
 
@@ -1818,7 +1781,6 @@ lmpTeLinkSummarySent OBJECT-TYPE
        "This object counts the number of LinkSummary messages that
         have been sent for this TE link."
    ::= { lmpTeLinkPerfEntry 24 }
-
 lmpTeLinkSummaryRetransmit OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
@@ -1867,7 +1829,6 @@ lmpTeLinkSummaryNackSent OBJECT-TYPE
 lmpTeChannelStatusReceived OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
-
    STATUS        current
    DESCRIPTION
        "This object counts the number of ChannelStatus messages that
@@ -1916,7 +1877,6 @@ lmpTeChannelStatusReqReceived OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "This object counts the number of ChannelStatusRequest messages
-
         that have been received for this TE link."
    ::= { lmpTeLinkPerfEntry 35 }
 
@@ -1965,7 +1925,6 @@ lmpTeCounterDiscontinuityTime OBJECT-TYPE
          one or more of this TE link's counters suffered a
          discontinuity.  The relevant counters are the specific
          instances associated with this TE link of any Counter32
-
          object contained in the lmpTeLinkPerfTable.  If
          no such discontinuities have occurred since the last re-
          initialization of the local management subsystem, then this
@@ -2014,7 +1973,6 @@ LmpDataLinkEntry ::= SEQUENCE {
   lmpDataLinkPassiveOperStatus  INTEGER,
   lmpDataLinkRowStatus          RowStatus,
   lmpDataLinkStorageType        StorageType
-
 }
 
 lmpDataLinkType OBJECT-TYPE
@@ -2063,7 +2021,6 @@ lmpDataLinkRemoteIpAddress OBJECT-TYPE
    SYNTAX        InetAddress
    MAX-ACCESS    read-create
    STATUS        current
-
    DESCRIPTION
        "The remote Internet address for numbered data-bearing links.
         The type of this address is determined by the
@@ -2112,7 +2069,6 @@ lmpDataLinkActiveOperStatus OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "The actual operational status of this data-bearing link
-
         (active FSM)."
    REFERENCE
        "Link Management Protocol, RFC 4204."
@@ -2161,7 +2117,6 @@ lmpDataLinkStorageType OBJECT-TYPE
 
 
 -- LMP Data Link Performance Table
-
 lmpDataLinkPerfTable OBJECT-TYPE
    SYNTAX        SEQUENCE OF LmpDataLinkPerfEntry
    MAX-ACCESS    not-accessible
@@ -2210,7 +2165,6 @@ lmpDataLinkTestSent OBJECT-TYPE
        "This object counts the number of Test messages that have
         been sent on this data-bearing link."
    ::= { lmpDataLinkPerfEntry 2 }
-
 lmpDataLinkActiveTestSuccess OBJECT-TYPE
    SYNTAX        Counter32
    MAX-ACCESS    read-only
@@ -2259,7 +2213,6 @@ lmpDataLinkDiscontinuityTime OBJECT-TYPE
          a discontinuity.  The relevant counters are the specific
          instances associated with this data-bearing link of any
          Counter32 object contained in the lmpDataLinkPerfTable.  If
-
          no such discontinuities have occurred since the last re-
          initialization of the local management subsystem, then this
          object contains a zero value."
@@ -2308,7 +2261,6 @@ lmpNotificationMaxRate OBJECT-TYPE
         This variable indicates the maximum number of
         notifications issued per minute.  If events occur
         more rapidly, the implementation may simply fail to
-
         emit these notifications during that period or may
         queue them until an appropriate time.  A value of 0
         means that no throttling is applied and events may be
@@ -2356,7 +2308,6 @@ lmpCcUpDownNotificationsEnabled OBJECT-TYPE
         persistent memory so that it survives restarts or reboot."
    DEFVAL        { false }
    ::= { lmpObjects 21 }
-
 lmpTeLinkNotificationsEnabled OBJECT-TYPE
    SYNTAX        TruthValue
    MAX-ACCESS    read-write
@@ -2405,7 +2356,6 @@ lmpTeLinkPropertyMismatch NOTIFICATION-TYPE
         no more than once per verification interval
         (lmpGlobalLinkVerificationInterval)."
    ::= { lmpNotifications 1 }
-
 lmpDataLinkPropertyMismatch NOTIFICATION-TYPE
    OBJECTS       { lmpDataLinkType, lmpDataLinkRemoteIfId }
    STATUS        current
@@ -2453,7 +2403,6 @@ lmpControlChannelUp NOTIFICATION-TYPE
         notification should not be sent unless
         lmpCcUpDownNotificationsEnabled is true(1)."
    ::= { lmpNotifications 4 }
-
 lmpControlChannelDown NOTIFICATION-TYPE
    OBJECTS       { lmpCcAdminStatus, lmpCcOperStatus }
    STATUS        current
@@ -2501,7 +2450,6 @@ lmpDataLinkVerificationFailure NOTIFICATION-TYPE
    ::= { lmpNotifications 8 }
 
 -- End of notifications
-
 -- Module compliance
 
 lmpCompliances
@@ -2550,7 +2498,6 @@ lmpModuleFullCompliance MODULE-COMPLIANCE
       -- lmpNbrTable
 
       OBJECT      lmpNbrRowStatus
-
       SYNTAX      RowStatus { active(1), notInService(2) }
       WRITE-SYNTAX RowStatus { active(1), notInService(2),
                                createAndGo(4), destroy(6) }
@@ -2599,7 +2546,6 @@ lmpModuleFullCompliance MODULE-COMPLIANCE
       DESCRIPTION
           "Support for notReady(3) and createAndWait(5) is
            not required."
-
       -- lmpDataLinkTable
 
       OBJECT      lmpDataLinkActiveOperStatus
@@ -2648,7 +2594,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
            lmpCcIsIf must at least be read-only, returning false(2)."
 
       GROUP lmpCcIsInterfaceGroup
-
       DESCRIPTION
           "This group is mandatory for devices that support
            control channels that are interfaces, in addition to
@@ -2697,7 +2642,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
           "Write access is not required."
 
       OBJECT      lmpCcHelloDeadIntervalDefaultMin
-
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
@@ -2746,7 +2690,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
       OBJECT      lmpCcUnderlyingIfIndex
       MIN-ACCESS  read-only
       DESCRIPTION
-
           "Write access is not required."
 
       OBJECT      lmpCcIsIf
@@ -2795,7 +2738,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
       OBJECT      lmpCcHelloDeadIntervalMin
       MIN-ACCESS  read-only
       DESCRIPTION
-
           "Write access is not required."
 
       OBJECT      lmpCcHelloDeadIntervalMax
@@ -2844,7 +2786,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required if the link verification
-
            procedure is enabled."
 
       OBJECT      lmpTeLinkVerification
@@ -2893,7 +2834,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
 
       OBJECT      lmpLinkVerifyRowStatus
       SYNTAX      RowStatus { active(1) }
-
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required, and active(1) is the
@@ -2941,7 +2881,6 @@ lmpModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
-
       OBJECT      lmpDataLinkActiveOperStatus
       SYNTAX      INTEGER { upAlloc(1), upFree(2), down(3) }
       DESCRIPTION
@@ -2990,7 +2929,6 @@ lmpControlChannelGroup OBJECT-GROUP
              lmpNbrRetryLimit,
              lmpNbrRetransmitDelta,
              lmpNbrAdminStatus,
-
              lmpNbrOperStatus,
              lmpNbrRowStatus,
              lmpNbrStorageType,
@@ -3039,7 +2977,6 @@ lmpCcIsNotInterfaceGroup OBJECT-GROUP
              lmpCcAdminStatus
            }
    STATUS  current
-
    DESCRIPTION
           "Objects that can be used to configure control channels
            that are not interfaces."
@@ -3088,7 +3025,6 @@ lmpPerfGroup OBJECT-GROUP
              lmpCcHelloReceived,
              lmpCcHelloSent,
              lmpCcBeginVerifyReceived,
-
              lmpCcBeginVerifySent,
              lmpCcBeginVerifyRetransmit,
              lmpCcBeginVerifyAckReceived,
@@ -3137,7 +3073,6 @@ lmpPerfGroup OBJECT-GROUP
              lmpTeBeginVerifyNackSent,
              lmpTeEndVerifyReceived,
              lmpTeEndVerifySent,
-
              lmpTeEndVerifyRetransmit,
              lmpTeEndVerifyAckReceived,
              lmpTeEndVerifyAckSent,
@@ -3186,7 +3121,6 @@ lmpTeLinkGroup OBJECT-GROUP
              lmpTeLinkVerification,
              lmpTeLinkFaultManagement,
              lmpTeLinkDwdm,
-
              lmpTeLinkOperStatus,
              lmpTeLinkRowStatus,
              lmpTeLinkStorageType,

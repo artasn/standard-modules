@@ -39,7 +39,6 @@ TokenAB ::= SEQUENCE {
   -- believes it knows the identity of the server.
   -- The signature operation shall be done on a
   -- DER-encoded value of type TBSDataAB.
-
 TBSDataAB ::= SEQUENCE {
      randomA RandomNumber,
      randomB RandomNumber,
@@ -87,5 +86,4 @@ CertData ::= CHOICE {
 }
 
 RandomNumber ::= OCTET STRING (SIZE(8..MAX))
-
 END

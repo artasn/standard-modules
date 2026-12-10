@@ -28,7 +28,6 @@ char    OBJECT IDENTIFIER ::= { mib-2 19 }
 -- of a MIB object in this agent's implemented MIB.  By
 -- convention, it is the first object in the conceptual row
 -- for the instance.
-
 -- the generic Character group
 
 -- Implementation of this group is mandatory for all
@@ -77,7 +76,6 @@ CharPortEntry ::=
         charPortReset
             INTEGER,
         charPortAdminStatus
-
             INTEGER,
         charPortOperStatus
             INTEGER,
@@ -126,7 +124,6 @@ charPortName OBJECT-TYPE
     DESCRIPTION
         "An administratively assigned name for the port,
         typically with some local significance."
-
     ::= { charPortEntry 2 }
 
 charPortType OBJECT-TYPE
@@ -175,7 +172,6 @@ charPortAdminStatus OBJECT-TYPE
     ACCESS read-write
     STATUS mandatory
     DESCRIPTION
-
         "The port's desired state, independent of flow
         control.  'enabled' indicates that the port is
         allowed to pass characters and form new sessions.
@@ -224,7 +220,6 @@ charPortInFlowType OBJECT-TYPE
     DESCRIPTION
         "The port's type of input flow control.  'none'
         indicates no flow control at this level or below.
-
         'xonXoff' indicates software flow control by
         recognizing XON and XOFF characters.  'hardware'
         indicates flow control delegated to the lower level,
@@ -273,7 +268,6 @@ charPortOutFlowState OBJECT-TYPE
         "The current operational state of output flow
         control on the port.  'none' indicates not
         applicable.  'unknown' indicates this level does not
-
         know.  'stop' indicates flow not allowed.  'go'
         indicates flow allowed."
     ::= { charPortEntry 12 }
@@ -322,7 +316,6 @@ charPortSessionMaximum OBJECT-TYPE
     SYNTAX INTEGER
     ACCESS read-write
     STATUS mandatory
-
     DESCRIPTION
         "The maximum number of concurrent sessions allowed
         on the port.  A value of -1 indicates no maximum.
@@ -369,7 +362,6 @@ charSessEntry OBJECT-TYPE
         session."
     INDEX { charSessPortIndex, charSessIndex }
     ::= { charSessTable 1 }
-
 CharSessEntry ::=
     SEQUENCE {
         charSessPortIndex
@@ -417,7 +409,6 @@ charSessIndex OBJECT-TYPE
         with any meaning convenient to the agent
         implementation."
     ::= { charSessEntry 2 }
-
 charSessKill OBJECT-TYPE
     SYNTAX INTEGER { ready(1), execute(2) }
     ACCESS read-write
@@ -464,7 +455,6 @@ protocolRlogin OBJECT IDENTIFIER ::= {wellKnownProtocols 3}
 protocolLat    OBJECT IDENTIFIER ::= {wellKnownProtocols 4}
 protocolX29    OBJECT IDENTIFIER ::= {wellKnownProtocols 5}
 protocolVtp    OBJECT IDENTIFIER ::= {wellKnownProtocols 6}
-
 charSessOperOrigin OBJECT-TYPE
     SYNTAX INTEGER { unknown(1), network(2), local(3) }
     ACCESS read-only
@@ -513,7 +503,6 @@ charSessStartTime OBJECT-TYPE
     STATUS mandatory
     DESCRIPTION
         "The value of sysUpTime in MIB-2 when the session
-
         entered connecting state."
     ::= { charSessEntry 10 }
 

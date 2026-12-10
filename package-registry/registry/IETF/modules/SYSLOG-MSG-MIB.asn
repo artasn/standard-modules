@@ -8,7 +8,6 @@ IMPORTS
     OBJECT-GROUP, NOTIFICATION-GROUP, MODULE-COMPLIANCE
         FROM SNMPv2-CONF
     SyslogFacility, SyslogSeverity
-
         FROM SYSLOG-TC-MIB;
 
 syslogMsgMib MODULE-IDENTITY
@@ -57,7 +56,6 @@ syslogMsgMib MODULE-IDENTITY
     DESCRIPTION
         "Initial version issued as part of RFC 5676."
     ::= { mib-2 192 }
-
 -- textual convention definitions
 
 SyslogTimeStamp ::= TEXTUAL-CONVENTION
@@ -105,7 +103,6 @@ SyslogParamValueString ::= TEXTUAL-CONVENTION
        "The value of a SYSLOG SD-PARAM is represented using the
         ISO/IEC IS 10646-1 character set, encoded as an octet string
         using the UTF-8 transformation format described in RFC 3629.
-
         Since additional code points are added by amendments to the
         10646 standard from time to time, implementations must be
         prepared to encounter any code point from 0x00000000 to
@@ -154,7 +151,6 @@ syslogMsgTableMaxSize OBJECT-TYPE
     ::= { syslogMsgControl 1 }
 
 syslogMsgEnableNotifications OBJECT-TYPE
-
     SYNTAX      TruthValue
     MAX-ACCESS  read-write
     STATUS      current
@@ -203,7 +199,6 @@ syslogMsgIndex OBJECT-TYPE
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
        "A monotonically increasing number used to identify entries in
         the syslogMsgTable.  When syslogMsgIndex reaches the maximum
@@ -252,7 +247,6 @@ syslogMsgTimeStamp OBJECT-TYPE
     SYNTAX      SyslogTimeStamp
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
        "The timestamp of the SYSLOG message.  A zero-length
         string is returned if the timestamp is unknown."
@@ -301,7 +295,6 @@ syslogMsgProcID OBJECT-TYPE
 
 syslogMsgMsgID OBJECT-TYPE
     SYNTAX      DisplayString (SIZE (0..32))
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -350,7 +343,6 @@ syslogMsgSDTable OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
        "A table containing structured data elements of SYSLOG
         messages."
     ::= { syslogMsgObjects 3 }
@@ -399,7 +391,6 @@ syslogMsgSDID OBJECT-TYPE
         US-ASCII code points."
     REFERENCE
        "RFC 5424: The Syslog Protocol (Section 6.3.2)"
-
     ::= { syslogMsgSDEntry 2 }
 
 syslogMsgSDParamName OBJECT-TYPE
@@ -448,7 +439,6 @@ syslogMsgNotification NOTIFICATION-TYPE
     ::= { syslogMsgNotifications 1 }
 
 -- conformance statements
-
 syslogMsgGroups      OBJECT IDENTIFIER ::= { syslogMsgConformance 1 }
 syslogMsgCompliances OBJECT IDENTIFIER ::= { syslogMsgConformance 2 }
 
@@ -497,7 +487,6 @@ syslogMsgNotificationCompliance MODULE-COMPLIANCE
         details."
     MODULE      -- this module
     MANDATORY-GROUPS {
-
         syslogMsgGroup,
         syslogMsgSDGroup,
         syslogMsgNotificationGroup
@@ -546,7 +535,6 @@ syslogMsgNotificationCompliance MODULE-COMPLIANCE
     MIN-ACCESS  accessible-for-notify
     DESCRIPTION
        "Read access is not required."
-
     ::= { syslogMsgCompliances 3 }
 
 syslogMsgNotificationGroup NOTIFICATION-GROUP
@@ -595,7 +583,6 @@ syslogMsgControlGroup OBJECT-GROUP
     OBJECTS {
         syslogMsgTableMaxSize,
         syslogMsgEnableNotifications
-
     }
     STATUS      current
     DESCRIPTION

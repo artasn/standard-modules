@@ -41,7 +41,6 @@ SMUX-PDUs ::=
 OpenPDU ::=
     CHOICE {
        simple
-
            SimpleOpen
     }
 
@@ -90,7 +89,6 @@ RReqPDU ::=
                 INTEGER (-1..2147483647),
 
             operation
-
                 INTEGER {
                     delete(0),    -- remove registration
                     readOnly(1),  -- add registration, objects are RO

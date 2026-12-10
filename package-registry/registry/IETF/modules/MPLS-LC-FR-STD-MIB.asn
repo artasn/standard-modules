@@ -35,7 +35,6 @@ mplsLcFrStdMIB MODULE-IDENTITY
         Copyright (C) The Internet Society (2006).  This
         version of this MIB module is part of RFC 4368; see
         the RFC itself for full legal notices."
-
    -- Revision history.
    REVISION
         "200601120000Z"  -- 12 January 2006
@@ -84,7 +83,6 @@ MplsLcFrStdInterfaceConfEntry ::= SEQUENCE {
    mplsLcFrStdCtrlMinDlci              DLCI,
    mplsLcFrStdCtrlMaxDlci              DLCI,
    mplsLcFrStdInterfaceConfRowStatus   RowStatus,
-
    mplsLcFrStdInterfaceConfStorageType StorageType
 }
 
@@ -133,7 +131,6 @@ mplsLcFrStdInterfaceConfRowStatus OBJECT-TYPE
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
-
        "This object is used to create and
         delete entries in this table.  When configuring
         entries in this table, the corresponding ifEntry and
@@ -182,7 +179,6 @@ mplsLcFrStdModuleFullCompliance MODULE-COMPLIANCE
         full support for MPLS-LC-FR-STD-MIB.  Such
         devices can be monitored and also be configured
         using this MIB module."
-
    MODULE -- this module
       MANDATORY-GROUPS {
          mplsLcFrStdIfGroup
@@ -231,7 +227,6 @@ mplsLcFrStdModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
-
       OBJECT      mplsLcFrStdCtrlMaxDlci
       MIN-ACCESS  read-only
       DESCRIPTION

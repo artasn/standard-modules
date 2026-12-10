@@ -39,7 +39,6 @@ NCName ::= UTF8String (CONSTRAINED BY
 
 Name ::= UTF8String (CONSTRAINED BY
                { -- conforms to the Name production of XML -- })
-
 QName ::= SEQUENCE {
     namespace-name  AnyURI OPTIONAL,
     local-name      NCName

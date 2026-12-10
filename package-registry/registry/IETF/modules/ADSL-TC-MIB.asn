@@ -30,7 +30,6 @@ CONTACT-INFO
     Tel: +1 650-858-8500
     Fax: +1 650-858-8085
     E-Mail: faye@coppermountain.com
-
     IETF ADSL MIB Working Group (adsl@xlist.agcs.com)
     "
     DESCRIPTION
@@ -79,7 +78,6 @@ CONTACT-INFO
             not exist (for example, a noSuchName error for
             SNMPv1 and a noSuchInstance for SNMPv2 GET
             operation)."
-
          SYNTAX  Gauge32
 
     AdslPerfPrevDayCount ::= TEXTUAL-CONVENTION

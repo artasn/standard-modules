@@ -41,7 +41,6 @@ CertTemplate ::= SEQUENCE {
     issuer       [3] Name                  OPTIONAL,
     validity     [4] OptionalValidity      OPTIONAL,
     subject      [5] Name                  OPTIONAL,
-
     publicKey    [6] SubjectPublicKeyInfo  OPTIONAL,
     issuerUID    [7] UniqueIdentifier      OPTIONAL,
     subjectUID   [8] UniqueIdentifier      OPTIONAL,
@@ -90,7 +89,6 @@ POPOSigningKeyInput ::= SEQUENCE {
         -- used if no authenticated GeneralName currently exists for
         -- the sender; publicKeyMAC contains a password-based MAC
         -- on the DER-encoded value of publicKey
-
     publicKey           SubjectPublicKeyInfo }  -- from CertTemplate
 
 PKMACValue ::= SEQUENCE {
@@ -139,7 +137,6 @@ id-pkix  OBJECT IDENTIFIER  ::= { iso(1) identified-organization(3)
 dod(6) internet(1) security(5) mechanisms(5) 7 }
 
 -- arc for Internet X.509 PKI protocols and their components
-
 id-pkip  OBJECT IDENTIFIER ::= { id-pkix 5 }
 
 -- Registration Controls in CRMF
@@ -188,7 +185,6 @@ PKIArchiveOptions ::= CHOICE {
     archiveRemGenPrivKey [2] BOOLEAN }
     -- set to TRUE if sender wishes receiver to archive the private
     -- key of a key pair which the receiver generates in response to
-
     -- this request; set to FALSE if no archival is desired.
 
 EncryptedKey ::= CHOICE {
@@ -237,7 +233,6 @@ id-regInfo-utf8Pairs    OBJECT IDENTIFIER ::= { id-regInfo 1 }
 UTF8Pairs ::= UTF8String
 
 id-regInfo-certReq       OBJECT IDENTIFIER ::= { id-regInfo 2 }
-
 --with syntax
 CertReq ::= CertRequest
 

@@ -42,7 +42,6 @@ IMPORTS
         FROM XER-EncodingInstructionNotation
             { iso(1) identified-organization(3) dod(6)
               internet(1) private(4) enterprise(1)
-
               xmled(21472) asnx(1) module(0) xer-ei-notation(3) }
     ;
 
@@ -91,7 +90,6 @@ Assignment ::= [NO-INSERTIONS] CHOICE {
     namedValueSet   ValueSetTypeAssignment,
     namedClass      ObjectClassAssignment,
     namedObject     ObjectAssignment,
-
     namedObjectSet  ObjectSetAssignment,
     component       [GROUP] TopLevelNamedType
 }
@@ -140,7 +138,6 @@ ObjectAssignment ::= SEQUENCE {
 }
 
 ObjectReference ::= ValueReference
-
 ObjectSetAssignment ::= SEQUENCE {
     annotation   Annotation OPTIONAL,
     name         [ATTRIBUTE] ObjectSetReference,
@@ -187,7 +184,6 @@ Element ::= GenericNamedType
         definition (WITH COMPONENTS { ...,
             local (WITH COMPONENTS { ...,
                 versionIndicator ABSENT }) }) })
-
 InvisibleNamedType ::= GenericNamedType
     (WITH COMPONENTS { ...,
         definition (WITH COMPONENTS { ...,
@@ -235,7 +231,6 @@ Type ::= [NO-INSERTIONS] CHOICE {
     typeRef  [NAME AS "type"] [ATTRIBUTE] QName,
     type     ElementFormType
 }
-
 ElementFormType ::= [HOLLOW-INSERTIONS] SEQUENCE {
     annotation  Annotation OPTIONAL,
     explicit    [ATTRIBUTE] BOOLEAN OPTIONAL,
@@ -284,7 +279,6 @@ ExpandedType ::= SEQUENCE {
 }
 
 ReferencedModule ::= SEQUENCE {
-
     name            [ATTRIBUTE] ModuleReference OPTIONAL,
     identifier      [ATTRIBUTE] DefinitiveIdentifier OPTIONAL,
     schemaIdentity  [ATTRIBUTE] AnyURI OPTIONAL
@@ -333,7 +327,6 @@ Tag ::= SEQUENCE {
 TaggedType ::= SEQUENCE {
     COMPONENTS OF Tag,
     type  [GROUP] Type
-
 }
 
 TagClass ::= ENUMERATED { universal, application, private }
@@ -381,7 +374,6 @@ FieldName ::= [SINGULAR-INSERTIONS] CHOICE {
 }
 
 PrimitiveFieldNames ::= UTF8String
-
 InformationFromObjects ::= [HOLLOW-INSERTIONS] SEQUENCE {
     referencedObjects  [GROUP] ReferencedObjects,
     fieldName          [GROUP] FieldName
@@ -429,7 +421,6 @@ ExtensionAddition ::= [NO-INSERTIONS] CHOICE {
     extensionGroup  ExtensionAdditionGroup,
     componentType   [GROUP] ComponentType
 }
-
 ExtensionAdditionGroup ::= [HOLLOW-INSERTIONS] SEQUENCE {
     version         [ATTRIBUTE] VersionNumber OPTIONAL,
     componentTypes  [GROUP] ComponentTypeList
@@ -478,7 +469,6 @@ ChoiceType ::= ChoiceOrUnionType
             additions (WITH COMPONENT (WITH COMPONENTS { ...,
                 extensionGroup (WITH COMPONENTS { ...,
                     alternatives (WITH COMPONENT
-
                         (INCLUDES ChoiceNamedType)) }),
                 component (INCLUDES ChoiceNamedType) })) }) })
 
@@ -527,7 +517,6 @@ ListType ::= SequenceOfOrListType
                       group     ABSENT }) })
 
 ConstrainedType ::= [HOLLOW-INSERTIONS] SEQUENCE {
-
     type        [GROUP] Type,
     constraint  [GROUP] Constraint
 }
@@ -576,7 +565,6 @@ UserDefinedConstraintParameter ::= [SINGULAR-INSERTIONS] CHOICE {
 }
 
 TableConstraint ::= SEQUENCE {
-
     objectSet          [GROUP] ObjectSet,
     componentRelation  [GROUP] AtNotations OPTIONAL
 }
@@ -625,7 +613,6 @@ ElementFormNotationalValue ::= [HOLLOW-INSERTIONS] SEQUENCE {
 Reference ::= SEQUENCE {
     ref      [ATTRIBUTE] QName,
     context  [ATTRIBUTE] AnyURI OPTIONAL
-
 }
 
 ExpandedValue ::= SEQUENCE {
@@ -674,7 +661,6 @@ ElementSetSpecs ::= [HOLLOW-INSERTIONS] SEQUENCE {
 
 ValueElementSetSpec ::= ElementSetSpec
 (WITH COMPONENTS { ...,
-
     object        ABSENT,
     objectSet     ABSENT,
     union         (WITH COMPONENT (INCLUDES ValueElementSetSpec)),
@@ -723,7 +709,6 @@ EndValue ::= [HOLLOW-INSERTIONS] SEQUENCE {
 }
 
 MultipleTypeConstraints ::= [HOLLOW-INSERTIONS] SEQUENCE {
-
     partial          [ATTRIBUTE] BOOLEAN DEFAULT FALSE,
     typeConstraints  [GROUP] TypeConstraints
 }
@@ -772,7 +757,6 @@ ElementFormObjectClass ::= [HOLLOW-INSERTIONS] SEQUENCE {
 ExpandedObjectClass ::= SEQUENCE {
     name         [ATTRIBUTE] NCName OPTIONAL,
     module       ReferencedModule OPTIONAL,
-
     objectClass  [GROUP] ObjectClass
 }
 
@@ -821,7 +805,6 @@ OptionalField ::= SEQUENCE {
    WITH COMPONENTS { ...,
       field (WITH COMPONENTS { objectField PRESENT }),
       default (WITH COMPONENTS { ...,
-
           type ABSENT,
           value ABSENT,
           valueSet ABSENT,
@@ -870,7 +853,6 @@ ObjectField ::= SEQUENCE {
     annotation   Annotation OPTIONAL,
     name         [ATTRIBUTE] ObjectFieldReference,
     objectClass  [GROUP] DefinedObjectClass
-
 }
 
 ObjectFieldReference ::= ObjectReference
@@ -918,7 +900,6 @@ Setting ::= CHOICE {
     object     [GROUP] Object,
     objectSet  [GROUP] ObjectSet
 }
-
 ObjectSet ::= [NO-INSERTIONS] CHOICE {
     objectSetRef  [NAME AS "objectSet"] [ATTRIBUTE] QName,
     objectSet     ElementFormObjectSet
@@ -967,7 +948,6 @@ ObjectElementSetSpec ::= ElementSetSpec
         except          (INCLUDES ObjectElementSetSpec) }) })
 
 EncodingControlSections ::= SEQUENCE SIZE (1..MAX) OF
-
     section [GROUP] EncodingControlSection
 
 EncodingControlSection ::= [SINGULAR-INSERTIONS] CHOICE {

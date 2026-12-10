@@ -40,7 +40,6 @@ ContentInfo
 id-ct OBJECT IDENTIFIER ::= { iso(1) member-body(2)
           us(840) rsadsi(113549) pkcs(1) pkcs9(9)
           id-smime(16) 1 }
-
 id-ct-scvp-certValRequest OBJECT IDENTIFIER ::= { id-ct 10 }
 
 CVRequest ::= SEQUENCE {
@@ -88,7 +87,6 @@ SCVPCertID ::= SEQUENCE {
     certHash        OCTET STRING,
     issuerSerial    SCVPIssuerSerial,
     hashAlgorithm   AlgorithmIdentifier DEFAULT { algorithm sha-1 } }
-
 SCVPIssuerSerial ::= SEQUENCE {
      issuer         GeneralNames,
      serialNumber   CertificateSerialNumber
@@ -137,7 +135,6 @@ ResponseFlags ::= SEQUENCE {
   responseValidationPolByRef [1] BOOLEAN DEFAULT TRUE,
   protectResponse            [2] BOOLEAN DEFAULT TRUE,
   cachedResponse             [3] BOOLEAN DEFAULT TRUE }
-
 CertBundle ::= SEQUENCE SIZE (1..MAX) OF Certificate
 
 RevocationInfos ::= SEQUENCE SIZE (1..MAX) OF RevocationInfo
@@ -186,7 +183,6 @@ CVStatusCode ::= ENUMERATED {
     abortUnrecognizedItems            (22),
     unrecognizedSigKey                (23),
     badSignatureOrMAC                 (24),
-
     unableToDecode                    (25),
     notAuthorized                     (26),
     unsupportedChecks                 (27),
@@ -232,7 +228,6 @@ CertReply ::= SEQUENCE {
                                OBJECT IDENTIFIER OPTIONAL,
   nextUpdate             [1] GeneralizedTime OPTIONAL,
   certReplyExtensions    [2] Extensions OPTIONAL }
-
 ReplyStatus ::= ENUMERATED {
   success                    (0),
   malformedPKC               (1),
@@ -281,7 +276,6 @@ ValPolResponse ::= SEQUENCE {
   maxCVRequestVersion              INTEGER,
   maxVPRequestVersion              INTEGER,
   serverConfigurationID            INTEGER,
-
   thisUpdate                       GeneralizedTime,
   nextUpdate                       GeneralizedTime OPTIONAL,
   supportedChecks                  CertChecks,
@@ -329,7 +323,6 @@ id-stc-build-status-checked-aa-path
                              OBJECT IDENTIFIER ::= { id-stc 6 }
 id-stc-status-check-ac-and-build-status-checked-aa-path
                              OBJECT IDENTIFIER ::= { id-stc 7 }
-
 -- SCVP WantBack Identifiers
 
 id-swb OBJECT IDENTIFIER ::= { iso(1) identified-organization(3)
@@ -375,7 +368,6 @@ id-bvae-invalidCertPolicy    OBJECT IDENTIFIER ::= { id-bvae 11 }
 -- SCVP Name Validation Algorithm Identifier
 
 id-svp-nameValAlg OBJECT IDENTIFIER ::= { id-svp 2 }
-
 -- SCVP Name Validation Algorithm DN comparison algorithm
 
 id-nva-dnCompAlg   OBJECT IDENTIFIER ::= { id-svp 4 }

@@ -17,7 +17,6 @@ IMPORTS
        FROM SNMPv2-CONF
    MODULE-IDENTITY, OBJECT-TYPE, NOTIFICATION-TYPE, mib-2,
    Integer32, Unsigned32, Counter32, Gauge32, TimeTicks
-
        FROM SNMPv2-SMI
    InetAddressType, InetAddress
        FROM INET-ADDRESS-MIB;
@@ -64,7 +63,6 @@ capwapBaseMIB MODULE-IDENTITY
     DESCRIPTION
         "Copyright (c) 2010 IETF Trust and the persons identified as
          authors of the code. All rights reserved.
-
          Redistribution and use in source and binary forms, with or
          without modification, is permitted pursuant to, and subject
          to the license terms contained in, the Simplified BSD License
@@ -113,7 +111,6 @@ CapwapBaseRadioIdTC ::= TEXTUAL-CONVENTION
     DESCRIPTION
         "Represents the unique identifier of a radio on a WTP."
     SYNTAX      Unsigned32 (1..31)
-
 CapwapBaseTunnelModeTC ::= TEXTUAL-CONVENTION
     STATUS      current
     DESCRIPTION
@@ -162,7 +159,6 @@ CapwapBaseChannelTypeTC::= TEXTUAL-CONVENTION
                   data(1),
                   control(2)
                 }
-
 CapwapBaseAuthenMethodTC ::= TEXTUAL-CONVENTION
     STATUS      current
     DESCRIPTION
@@ -210,7 +206,6 @@ capwapBaseWtpSessions OBJECT-TYPE
     REFERENCE
         "Section 4.6.1 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseAc 1 }
-
 capwapBaseWtpSessionsLimit  OBJECT-TYPE
     SYNTAX      Unsigned32 (0..65535)
     MAX-ACCESS  read-write
@@ -259,7 +254,6 @@ capwapBaseDataChannelDTLSPolicyOptions  OBJECT-TYPE
          the CAPWAP data channel.
          The AC MAY support more than one option, represented by the bit
          field below:
-
            other(0) - Other method, for example, vendor specific
            clear(1) - Clear text
            dtls(2)  - DTLS"
@@ -307,7 +301,6 @@ capwapBaseAcNameListEntry  OBJECT-TYPE
         "A set of objects that configures the AC name list."
     INDEX { capwapBaseAcNameListId }
     ::= { capwapBaseAcNameListTable 1 }
-
 CapwapBaseAcNameListEntry ::= SEQUENCE {
       capwapBaseAcNameListId          Unsigned32,
       capwapBaseAcNameListName        LongUtf8String,
@@ -356,7 +349,6 @@ capwapBaseAcNameListRowStatus OBJECT-TYPE
          The value of capwapBaseAcNameListName and
          capwapBaseAcNameListPriority can be changed when this
          object is in state 'active' or in 'notInService'.
-
          The capwapBaseAcNameListRowStatus may be changed to 'active'
          if all the managed objects in the conceptual row with
          MAX-ACCESS read-create have been assigned valid values."
@@ -405,7 +397,6 @@ capwapBaseMacAclId OBJECT-TYPE
     DESCRIPTION
         "Represents the unique identifier of an ACL."
     ::= { capwapBaseMacAclEntry 1 }
-
 capwapBaseMacAclStationId OBJECT-TYPE
     SYNTAX      CapwapBaseStationIdTC
     MAX-ACCESS  read-create
@@ -454,7 +445,6 @@ capwapBaseWtpProfileTable OBJECT-TYPE
          the values of parameters in the corresponding WTP profile,
          then the WTP could get the new configuration through the
          CAPWAP control channel.
-
          Values of all read-create objects in this table are
          persistent at restart/reboot."
     ::= { capwapBaseWtps 1 }
@@ -503,7 +493,6 @@ capwapBaseWtpProfileName  OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "Represents the name of a WTP profile."
     ::= { capwapBaseWtpProfileEntry 2 }
 
@@ -552,7 +541,6 @@ capwapBaseWtpProfileWtpName  OBJECT-TYPE
         "Represents the name of the WTP."
     REFERENCE
         "Section 4.6.45 of CAPWAP Protocol Specification, RFC 5415."
-
     ::= { capwapBaseWtpProfileEntry 5 }
 
 capwapBaseWtpProfileWtpLocation  OBJECT-TYPE
@@ -601,7 +589,6 @@ capwapBaseWtpProfileWtpStaticIpAddress OBJECT-TYPE
          it represents the static IP address to be assigned to the WTP.
          The format of this IP address is determined by the
          corresponding instance of object
-
          capwapBaseWtpProfileWtpStaticIpType."
     REFERENCE
         "Section 4.6.48 of CAPWAP Protocol Specification, RFC 5415."
@@ -650,7 +637,6 @@ capwapBaseWtpProfileWtpFallbackEnable OBJECT-TYPE
            enabled(1)  - The fallback mode is enabled
            disabled(2) - The fallback mode is disabled"
     REFERENCE
-
         "Section 4.6.42 of CAPWAP Protocol Specification, RFC 5415."
     DEFVAL { enabled }
      ::= { capwapBaseWtpProfileEntry 12 }
@@ -699,7 +685,6 @@ capwapBaseWtpProfileWtpReportInterval OBJECT-TYPE
     UNITS       "second"
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "Represents the interval for WTP to send the Decryption Error
          report."
@@ -748,7 +733,6 @@ capwapBaseWtpProfileRowStatus OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This object is used to create, modify, and/or delete a row
-
          in this table.
          The value of capwapBaseWtpProfileName,
          capwapBaseWtpProfileWtpName and capwapBaseWtpProfileWtpLocation
@@ -797,7 +781,6 @@ capwapBaseWtpStateTable OBJECT-TYPE
     ::= { capwapBaseWtps 2 }
 
 capwapBaseWtpStateEntry  OBJECT-TYPE
-
     SYNTAX      CapwapBaseWtpStateEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -846,7 +829,6 @@ capwapBaseWtpStateWtpIpAddress OBJECT-TYPE
     DESCRIPTION
         "Represents the IP address of a WTP that corresponds to
          the IP address in the IP packet header.
-
          The format of this IP address is determined by
          the corresponding instance of object
          capwapBaseWtpStateWtpIpAddressType."
@@ -895,7 +877,6 @@ capwapBaseWtpStateWtpBaseMacAddress  OBJECT-TYPE
     REFERENCE
         "Section 4.6.40 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseWtpStateEntry 6 }
-
 capwapBaseWtpState  OBJECT-TYPE
     SYNTAX      INTEGER {
                   dtls(1),
@@ -944,7 +925,6 @@ capwapBaseWtpStateWtpUpTime  OBJECT-TYPE
     ::= { capwapBaseWtpStateEntry 8 }
 
 capwapBaseWtpStateWtpCurrWtpProfileId OBJECT-TYPE
-
     SYNTAX      CapwapBaseWtpProfileIdTC
     MAX-ACCESS  read-only
     STATUS      current
@@ -993,7 +973,6 @@ CapwapBaseWtpEntry ::= SEQUENCE {
 capwapBaseWtpCurrId OBJECT-TYPE
     SYNTAX      CapwapBaseWtpIdTC
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "Represents the unique identifier of a WTP in running state."
@@ -1042,7 +1021,6 @@ capwapBaseWtpMacTypeOptions  OBJECT-TYPE
         "Represents the MAC mode of operation supported by the WTP."
     REFERENCE
         "Section 4.6.44 of CAPWAP Protocol Specification, RFC 5415."
-
     ::= { capwapBaseWtpEntry 5 }
 
 capwapBaseWtpDiscoveryType OBJECT-TYPE
@@ -1091,7 +1069,6 @@ capwapBaseWtpRadioNumLimit OBJECT-TYPE
     ::= { capwapBaseWtpEntry 8 }
 
 capwapBaseWtpRetransmitCount OBJECT-TYPE
-
     SYNTAX      Counter32
     UNITS       "retransmissions"
     MAX-ACCESS  read-only
@@ -1139,7 +1116,6 @@ capwapBaseWirelessBindingEntry  OBJECT-TYPE
       capwapBaseWirelessBindingRadioId
     }
     ::= { capwapBaseWirelessBindingTable 1 }
-
 CapwapBaseWirelessBindingEntry ::= SEQUENCE {
       capwapBaseWirelessBindingRadioId              CapwapBaseRadioIdTC,
       capwapBaseWirelessBindingVirtualRadioIfIndex  InterfaceIndex,
@@ -1188,7 +1164,6 @@ capwapBaseWirelessBindingType OBJECT-TYPE
                   epc(3)
                 }
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "Represents the wireless binding type for the radio.
@@ -1236,7 +1211,6 @@ CapwapBaseStationEntry ::= SEQUENCE {
       capwapBaseStationAddedTime     DateAndTime,
       capwapBaseStationVlanName      SnmpAdminString
     }
-
 capwapBaseStationId OBJECT-TYPE
     SYNTAX      CapwapBaseStationIdTC
     MAX-ACCESS  not-accessible
@@ -1285,7 +1259,6 @@ capwapBaseStationVlanName OBJECT-TYPE
     DESCRIPTION
         "Represents VLAN name to which the station is associated."
     REFERENCE
-
         "Section 4.6.8 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseStationEntry 5 }
 
@@ -1334,7 +1307,6 @@ capwapBaseWtpEventsStatsRebootCount OBJECT-TYPE
     DESCRIPTION
         "Represents the number of reboots that have occurred due to a
          WTP crash.
-
          Note that the CAPWAP field [RFC5415] modeled by this counter
          takes the value 65535 to indicate that the information is not
          available on the WTP.  This MIB object does not follow this
@@ -1383,7 +1355,6 @@ capwapBaseWtpEventsStatsSwFailureCount OBJECT-TYPE
         "Represents the number of times that a CAPWAP protocol
          connection with an AC has failed due to software-related
          reasons."
-
     REFERENCE
         "Section 4.6.47 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseWtpEventsStatsEntry 4 }
@@ -1432,7 +1403,6 @@ capwapBaseWtpEventsStatsLastFailureType OBJECT-TYPE
                   hwFailure(4),
                   otherFailure(5),
                   unknown(255)
-
                 }
     MAX-ACCESS  read-only
     STATUS      current
@@ -1481,7 +1451,6 @@ capwapBaseRadioEventsStatsTable  OBJECT-TYPE
 
 capwapBaseRadioEventsStatsEntry  OBJECT-TYPE
     SYNTAX      CapwapBaseRadioEventsStatsEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -1530,7 +1499,6 @@ capwapBaseRadioEventsStatsResetCount OBJECT-TYPE
     ::= { capwapBaseRadioEventsStatsEntry 2 }
 
 capwapBaseRadioEventsStatsSwFailureCount OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -1579,7 +1547,6 @@ capwapBaseRadioEventsStatsConfigUpdateCount OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
         "Represents the number of times that the radio configuration has
          been updated."
     REFERENCE
@@ -1628,7 +1595,6 @@ capwapBaseRadioEventsStatsDecryptErrorCount OBJECT-TYPE
         "Represents the number of decryption errors that have occurred
          on the WTP.  Note that this field is only valid in cases where
          the WTP provides encryption/decryption services."
-
     REFERENCE
         "Section 4.6.46 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseRadioEventsStatsEntry 11 }
@@ -1677,7 +1643,6 @@ capwapBaseAcMaxRetransmit OBJECT-TYPE
          CAPWAP packet before the link layer considers the peer dead.
          The value of the object is persistent at restart/reboot."
     REFERENCE
-
         "Section 4.8.7 of CAPWAP Protocol Specification, RFC 5415."
     DEFVAL { 5 }
     ::= { capwapBaseParameters 1 }
@@ -1726,7 +1691,6 @@ capwapBaseAcDTLSSessionDeleteTimer OBJECT-TYPE
          The value of the object is persistent at restart/reboot."
     REFERENCE
         "Section 4.7.6 of CAPWAP Protocol Specification, RFC 5415."
-
     DEFVAL { 5 }
     ::= { capwapBaseParameters 4 }
 
@@ -1775,7 +1739,6 @@ capwapBaseAcSilentInterval OBJECT-TYPE
 
 capwapBaseAcWaitDTLSTimer OBJECT-TYPE
     SYNTAX      Unsigned32 (30..4294967295)
-
     UNITS       "second"
     MAX-ACCESS  read-write
     STATUS      current
@@ -1824,7 +1787,6 @@ capwapBaseAcEcnSupport OBJECT-TYPE
          that rule."
     REFERENCE
         "Section 4.6.25 of CAPWAP Protocol Specification, RFC 5415."
-
     ::= { capwapBaseParameters 10 }
 
 -- End of CAPWAP Base Parameters Group
@@ -1873,7 +1835,6 @@ capwapBaseChannelUp NOTIFICATION-TYPE
     ::= { capwapBaseNotifications 1 }
 
 capwapBaseChannelDown NOTIFICATION-TYPE
-
     OBJECTS     {
                   capwapBaseNtfWtpId,
                   capwapBaseNtfChannelType,
@@ -1922,7 +1883,6 @@ capwapBaseImageUpgradeFailure NOTIFICATION-TYPE
         "This notification is generated when a WTP fails to update
          the firmware image."
     REFERENCE
-
         "Section 4.6.35 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseNotifications 5 }
 
@@ -1970,7 +1930,6 @@ capwapBaseAuthenFailure NOTIFICATION-TYPE
     ::= { capwapBaseNotifications 8 }
 
 -- Objects used only in notifications
-
 -- Notification Objects
 capwapBaseNotifyVarObjects OBJECT IDENTIFIER
     ::= { capwapBaseObjects 5 }
@@ -2019,7 +1978,6 @@ capwapBaseNtfChannelDownReason OBJECT-TYPE
                   acRebootWtp(3),
                   dtlsError(4),
                   maxRetransmit(5)
-
                 }
     MAX-ACCESS  accessible-for-notify
     STATUS      current
@@ -2068,7 +2026,6 @@ capwapBaseNtfAuthenFailureReason OBJECT-TYPE
            invalidCert(2)       - Certification is not valid
            reassemblyFailure(3) - Fragment reassembly failure
            decapFailure(4)      - Decapsulation error
-
            encapFailure(5)      - Encapsulation error
            timeout(6)           - WaitDTLS timer timeout
            unknown(8)           - Unknown reason"
@@ -2117,7 +2074,6 @@ capwapBaseNtfRadioStatusCause OBJECT-TYPE
          object takes zero as starting value; this MIB object
          follows that rule."
     REFERENCE
-
         "Section 4.6.34 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseNotifyVarObjects 9 }
 
@@ -2166,7 +2122,6 @@ capwapBaseNtfImageFailureReason  OBJECT-TYPE
     REFERENCE
         "Section 4.6.35 of CAPWAP Protocol Specification, RFC 5415."
     ::= { capwapBaseNotifyVarObjects 11 }
-
 capwapBaseNtfConfigMsgErrorType  OBJECT-TYPE
     SYNTAX      INTEGER {
                   unknownElement(1),
@@ -2214,7 +2169,6 @@ capwapBaseChannelUpDownNotifyEnable  OBJECT-TYPE
          The value of the object is persistent at restart/reboot."
     DEFVAL { false }
     ::= { capwapBaseNotifyControlObjects 1 }
-
 capwapBaseDecryptErrorNotifyEnable OBJECT-TYPE
     SYNTAX      TruthValue
     MAX-ACCESS  read-write
@@ -2263,7 +2217,6 @@ capwapBaseConfigMsgErrorNotifyEnable OBJECT-TYPE
          error should be generated.
          A value of true(1) means that the notification is enabled.
          A value of false(2) means that the notification is disabled.
-
          The value of the object is persistent at restart/reboot."
     DEFVAL { false }
     ::= { capwapBaseNotifyControlObjects 5 }
@@ -2312,7 +2265,6 @@ capwapBaseCompliance MODULE-COMPLIANCE
     MANDATORY-GROUPS {
        ifGeneralInformationGroup
     }
-
     MODULE -- this module
      MANDATORY-GROUPS {
        capwapBaseAcNodeGroup,
@@ -2361,7 +2313,6 @@ capwapBaseCompliance MODULE-COMPLIANCE
 
      GROUP capwapBaseNotificationsGroup
      DESCRIPTION
-
           "The capwapBaseNotificationsGroup group is optional."
 
      GROUP capwapBaseNotifyVarsGroup
@@ -2410,7 +2361,6 @@ capwapBaseAcNameListGroup  OBJECT-GROUP
       capwapBaseAcNameListRowStatus
     }
     STATUS  current
-
     DESCRIPTION
         "A collection of objects that is used to configure
          the AC name list."
@@ -2459,7 +2409,6 @@ capwapBaseWtpProfileGroup2    OBJECT-GROUP
     }
     STATUS  current
     DESCRIPTION
-
         "A collection of optional objects that is used to
          configure the WTP profile."
     ::= { capwapBaseGroups 6 }
@@ -2508,7 +2457,6 @@ capwapBaseWtpGroup2   OBJECT-GROUP
     ::= { capwapBaseGroups 9 }
 
 capwapBaseRadioGroup    OBJECT-GROUP
-
     OBJECTS {
       capwapBaseWirelessBindingVirtualRadioIfIndex,
       capwapBaseWirelessBindingType
@@ -2557,7 +2505,6 @@ capwapBaseRadioEventsStatsGroup    OBJECT-GROUP
       capwapBaseRadioEventsStatsSwFailureCount,
       capwapBaseRadioEventsStatsHwFailureCount,
       capwapBaseRadioEventsStatsOtherFailureCount,
-
       capwapBaseRadioEventsStatsUnknownFailureCount,
       capwapBaseRadioEventsStatsConfigUpdateCount,
       capwapBaseRadioEventsStatsChannelChangeCount,
@@ -2606,7 +2553,6 @@ capwapBaseNotificationsGroup    NOTIFICATION-GROUP
       capwapBaseChannelUp,
       capwapBaseChannelDown,
       capwapBaseDecryptErrorReport,
-
       capwapBaseJoinFailure,
       capwapBaseImageUpgradeFailure,
       capwapBaseConfigMsgError,

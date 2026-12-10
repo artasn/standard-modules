@@ -40,7 +40,6 @@
                      1240 East Arques Avenue
                      Sunnyvale, CA 94085
                      USA
-
                      Email: ulrich@herberg.name
                      URI: http://www.herberg.name/
 
@@ -88,7 +87,6 @@
           published as RFC 7184."
 
         ::= { mib-2 219 }
-
 --
 -- TEXTUAL CONVENTIONS
 --
@@ -137,7 +135,6 @@ Olsrv2TimeValueCompressedForm32TC ::= TEXTUAL-CONVENTION
        defines the syntax of the time objects defined in terms of
        an integer number of milliseconds, consistent with the
        definitions of the 8-bit exponent-mantissa compressed form
-
        defined in Section 5 of RFC 5497.  Time values with this
        representation are defined in terms of a constant C, which
        is represented in terms of seconds.  The constant C
@@ -186,7 +183,6 @@ Olsrv2StatusTC ::= TEXTUAL-CONVENTION
    STATUS      current
    DESCRIPTION
       "Controls the operation of the OLSRv2
-
        protocol on the device or a specific interface.
        For example, for an interface, 'enabled' indicates
        that OLSRv2 is permitted to operate,
@@ -235,7 +231,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
       SYNTAX      Olsrv2StatusTC
       MAX-ACCESS  read-write
       STATUS      current
-
       DESCRIPTION
          "The configured status of the OLSRv2 process
           on this device.  'enabled(1)' means that
@@ -284,7 +279,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
           The olsrv2InterfaceTable contains a single object: the
           olsrv2InterfaceAdminStatus object.  This
           object is set by network management, or by
-
           other means, e.g., CLI.
 
           A conceptual row in this table exists if and only
@@ -333,7 +327,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
    Olsrv2InterfaceEntry ::=
       SEQUENCE {
          olsrv2InterfaceAdminStatus
-
             Olsrv2StatusTC
       }
 
@@ -381,7 +374,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
        DESCRIPTION
           "The router's originator address.  An address that
            is unique (within the MANET) to this router.
-
            This object is persistent, and when written,
            the entity SHOULD save the change to
            non-volatile storage."
@@ -430,7 +422,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
 
    olsrv2TcInterval  OBJECT-TYPE
       SYNTAX      Olsrv2TimeValueCompressedForm32TC
-
       UNITS       "milliseconds"
       MAX-ACCESS  read-write
       STATUS      current
@@ -479,7 +470,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
          Guidance for setting this object may be found
          in Section 5 of the OLSRv2 specification (RFC 7181),
          which indicates that:
-
              o olsrv2TcInterval >= olsrv2TcMinInterval
 
          The OLSRv2 protocol may choose to represent this
@@ -527,7 +517,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
          minimum value in the TLV with
          Type = VALIDITY_TIME included in all
          TC messages sent by this router.
-
          Guidance for setting this object may be found
          in Section 5 of the OLSRv2 specification (RFC 7181),
          which indicates that:
@@ -576,7 +565,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
               olsrv2AHoldTime SHOULD be
               significantly greater than olsrv2TcInterval;
               a value >= 3 x olsrv2TcInterval is
-
               RECOMMENDED.
 
          This object is persistent, and when written,
@@ -625,7 +613,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
                taking into account any message forwarding
                jitter as well as propagation, queuing,
                and processing delays.
-
           This object is persistent, and when written,
           the entity SHOULD save the change to
           non-volatile storage."
@@ -674,7 +661,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
 
    olsrv2FHoldTime  OBJECT-TYPE
       SYNTAX      Unsigned32
-
       UNITS       "milliseconds"
       MAX-ACCESS  read-write
       STATUS      current
@@ -723,7 +709,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
           generated TC messages sent by this router.
 
           For constraints on these parameters, see RFC 5148.
-
           This object is persistent, and when written,
           the entity SHOULD save the change to
           non-volatile storage."
@@ -771,7 +756,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
           messages forwarded by this router.
 
           For constraints on these parameters, see RFC 5148.
-
           This object is persistent, and when written,
           the entity SHOULD save the change to
           non-volatile storage."
@@ -820,7 +804,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
    --
 
    olsrv2WillRouting  OBJECT-TYPE
-
       SYNTAX      WillingnessTC
       MAX-ACCESS  read-write
       STATUS      current
@@ -869,7 +852,6 @@ olsrv2ConfigurationGroup OBJECT IDENTIFIER ::= {olsrv2MIBObjects 1}
           and U. Herberg, April 2014."
       DEFVAL { 7 }
    ::= { olsrv2ConfigurationGroup 18 }
-
    olsrv2LinkMetricType  OBJECT-TYPE
       SYNTAX      IANAolsrv2LinkMetricTypeTC
       MAX-ACCESS  read-write
@@ -918,7 +900,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    --
 
    olsrv2IibLinkSetTable OBJECT-TYPE
-
       SYNTAX       SEQUENCE OF Olsrv2IibLinkSetEntry
       MAX-ACCESS   not-accessible
       STATUS       current
@@ -967,7 +948,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       SYNTAX      Olsrv2MetricValueCompressedFormTC
       MAX-ACCESS  read-only
       STATUS      current
-
       DESCRIPTION
          "olsrv2IibLinkSetInMetricValue is the metric of the link
           from the OLSRv2 interface with addresses
@@ -1016,7 +996,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    --
    -- 2-Hop Set; from RFC 6130, extended by OLSRv2 by the
    -- following fields: N2_in_metric, N2_out_metric
-
    --
 
    olsrv2Iib2HopSetTable OBJECT-TYPE
@@ -1065,7 +1044,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       }
 
    olsrv2Iib2HopSetInMetricValue  OBJECT-TYPE
-
       SYNTAX      Olsrv2MetricValueCompressedFormTC
       MAX-ACCESS  read-only
       STATUS      current
@@ -1114,7 +1092,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           The N2_neighbor_iface_addr_list is defined by
           the nhdpDiscIfIndex, which is an index of the
           nhdpIibLinkSetTable, which this table augments."
-
       REFERENCE
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
@@ -1163,7 +1140,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           (O_orig_addr (olsrv2LibOrigSetIpAddrType
            and olsrv2LibOrigSetIpAddr),
            O_time (olsrv2LibOrigSetExpireTime))."
-
       REFERENCE
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
@@ -1212,7 +1188,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    ::= { olsrv2LibOrigSetEntry 2 }
 
    olsrv2LibOrigSetExpireTime  OBJECT-TYPE
-
       SYNTAX      TimeStamp
       UNITS      "centiseconds"
       MAX-ACCESS  read-only
@@ -1261,7 +1236,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       SYNTAX      Olsrv2LibLocAttNetSetEntry
       MAX-ACCESS  not-accessible
       STATUS      current
-
       DESCRIPTION
          "The entries include the Local Attached
           Network Tuples:
@@ -1310,7 +1284,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    ::= { olsrv2LibLocAttNetSetTable 1 }
 
    Olsrv2LibLocAttNetSetEntry ::=
-
       SEQUENCE {
          olsrv2LibLocAttNetSetIpAddrType
             InetAddressType,
@@ -1359,7 +1332,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       MAX-ACCESS  not-accessible
       STATUS      current
       DESCRIPTION
-
          "Indicates the number of leading one bits that form the
           mask to be logically ANDed with the destination address
           before being compared to the value in the
@@ -1408,7 +1380,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    --
 
    --
-
    -- Neighbor Set - as defined in RFC 6130,
    -- extended by OLSRv2 by the addition of the following
    -- elements to each Neighbor Tuple:
@@ -1457,7 +1428,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
               N_mpr_selector (olsrv2NibNeighborSetNMprSelector)
               N_advertised (olsrv2NibNeighborSetNAdvertised)
            defined here as extensions."
-
        REFERENCE
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
@@ -1506,7 +1476,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    ::= { olsrv2NibNeighborSetEntry 1 }
 
    olsrv2NibNeighborSetNOrigIpAddr  OBJECT-TYPE
-
       SYNTAX      InetAddress (SIZE(4|16))
       MAX-ACCESS  read-only
       STATUS      current
@@ -1555,7 +1524,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       REFERENCE
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
-
           and U. Herberg, April 2014."
    ::= { olsrv2NibNeighborSetEntry 4 }
 
@@ -1604,7 +1572,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
    ::= { olsrv2NibNeighborSetEntry 7 }
-
    olsrv2NibNeighborSetNRoutingMpr  OBJECT-TYPE
       SYNTAX      TruthValue
       MAX-ACCESS  read-only
@@ -1653,7 +1620,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
-
    ::= { olsrv2NibNeighborSetEntry 10 }
 
    olsrv2NibNeighborSetTableAnsn OBJECT-TYPE
@@ -1701,7 +1667,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       DESCRIPTION
          "A router's Advertised Neighbor Set Table entry
           consists of Advertising Remote Router Tuples:
-
           (AR_orig_addr (olsrv2TibAdRemoteRouterSetIpAddrType,
                          olsrv2TibAdRemoteRouterSetIpAddr),
            AR_seq_number (olsrv2TibAdRemoteRouterSetMaxSeqNo),
@@ -1750,7 +1715,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
    ::= { olsrv2TibAdRemoteRouterSetEntry 1 }
-
    olsrv2TibAdRemoteRouterSetIpAddr  OBJECT-TYPE
       SYNTAX      InetAddress (SIZE(4|16))
       MAX-ACCESS  not-accessible
@@ -1799,7 +1763,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
 
           When sequence numbers S1 and S2 differ by MAXVALUE/2,
           their ordering cannot be determined.  In this case,
-
           which should not occur, either ordering may be
           assumed.
 
@@ -1848,7 +1811,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       SYNTAX      Olsrv2TibRouterTopologySetEntry
       MAX-ACCESS  not-accessible
       STATUS      current
-
       DESCRIPTION
          "It consists of Router Topology Tuples:
 
@@ -1897,7 +1859,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
 
    olsrv2TibRouterTopologySetFromOrigIpAddrType  OBJECT-TYPE
       SYNTAX      InetAddressType { ipv4(1) , ipv6(2) }
-
       MAX-ACCESS  not-accessible
       STATUS      current
       DESCRIPTION
@@ -1946,7 +1907,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       SYNTAX      InetAddress (SIZE(4|16))
       MAX-ACCESS  not-accessible
       STATUS      current
-
       DESCRIPTION
          "This is the originator address of a router that can be
           reached by the router with originator address
@@ -1995,7 +1955,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
              o  S2 > S1 AND S2 - S1 > MAXVALUE/2
 
           When sequence numbers S1 and S2 differ by MAXVALUE/2,
-
           their ordering cannot be determined.  In this case,
           which should not occur, either ordering may be
           assumed.
@@ -2044,7 +2003,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
 
    --
    -- Routable Address Topology Set
-
    --
 
    olsrv2TibRoutableAddressTopologySetTable OBJECT-TYPE
@@ -2093,7 +2051,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
               olsrv2TibRoutableAddressTopologySetDestIpAddrType,
               olsrv2TibRoutableAddressTopologySetDestIpAddr }
    ::= { olsrv2TibRoutableAddressTopologySetTable 1 }
-
     Olsrv2TibRoutableAddressTopologySetEntry ::=
        SEQUENCE {
           olsrv2TibRoutableAddressTopologySetFromOrigIpAddrType
@@ -2142,7 +2099,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
    ::= { olsrv2TibRoutableAddressTopologySetEntry 2 }
-
    olsrv2TibRoutableAddressTopologySetDestIpAddrType  OBJECT-TYPE
       SYNTAX      InetAddressType { ipv4(1) , ipv6(2) }
       MAX-ACCESS  not-accessible
@@ -2191,7 +2147,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           (olsrv2TibRoutableAddressTopologySetFromOrigIpAddrType
            olsrv2TibRoutableAddressTopologySetFromOrigIpAddr)."
       REFERENCE
-
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
@@ -2240,7 +2195,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    olsrv2TibAttNetworksSetTable OBJECT-TYPE
       SYNTAX       SEQUENCE OF Olsrv2TibAttNetworksSetEntry
       MAX-ACCESS   not-accessible
-
       STATUS       current
       DESCRIPTION
          "A router's Attached Network Set records information
@@ -2289,7 +2243,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
    ::= { olsrv2TibAttNetworksSetTable 1 }
 
    Olsrv2TibAttNetworksSetEntry ::=
-
       SEQUENCE {
          olsrv2TibAttNetworksSetOrigIpAddrType
             InetAddressType,
@@ -2338,7 +2291,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           network with address AN_net_addr.  The
           AN_net_addr is defined by the tuple
              (olsrv2TibAttNetworksSetNetIpAddrType,
-
               olsrv2TibAttNetworksSetNetIpAddr,
               olsrv2TibAttNetworksSetNetIpAddrPrefixLen)."
       REFERENCE
@@ -2387,7 +2339,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       MAX-ACCESS  not-accessible
       STATUS      current
       DESCRIPTION
-
          "Indicates the number of leading one bits that form the
           mask to be logically ANDed with the destination address
           before being compared to the value in the
@@ -2435,7 +2386,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
              o  S1 > S2 AND S1 - S2 < MAXVALUE/2 OR
 
              o  S2 > S1 AND S2 - S1 > MAXVALUE/2
-
           When sequence numbers S1 and S2 differ by MAXVALUE/2,
           their ordering cannot be determined.  In this case,
           which should not occur, either ordering may be
@@ -2484,7 +2434,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
-
    ::= { olsrv2TibAttNetworksSetEntry 9 }
 
    olsrv2TibAttNetworksSetExpireTime  OBJECT-TYPE
@@ -2533,7 +2482,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       REFERENCE
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
-
           and U. Herberg, April 2014."
       INDEX { olsrv2TibRoutingSetDestIpAddrType,
               olsrv2TibRoutingSetDestIpAddr,
@@ -2582,7 +2530,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
       SYNTAX      InetAddress (SIZE(4|16))
       MAX-ACCESS  not-accessible
       STATUS      current
-
       DESCRIPTION
          "This is the address of the destination,
           either the address of an interface of
@@ -2630,7 +2577,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
    ::= { olsrv2TibRoutingSetEntry 4 }
-
    olsrv2TibRoutingSetNextIfIpAddr  OBJECT-TYPE
       SYNTAX      InetAddress (SIZE(4|16))
       MAX-ACCESS  read-only
@@ -2679,7 +2625,6 @@ olsrv2StateGroup  OBJECT IDENTIFIER ::= { olsrv2MIBObjects 2 }
 
    olsrv2TibRoutingSetDist  OBJECT-TYPE
       SYNTAX      Unsigned32 (0..255)
-
       UNITS       "hops"
       MAX-ACCESS  read-only
       STATUS      current
@@ -2728,7 +2673,6 @@ olsrv2PerformanceObjGrp  OBJECT IDENTIFIER ::= {olsrv2MIBObjects 3}
       SYNTAX      SEQUENCE OF Olsrv2InterfacePerfEntry
       MAX-ACCESS  not-accessible
       STATUS      current
-
       DESCRIPTION
          "This table summarizes performance objects that are
           measured per each active local OLSRv2 interface.
@@ -2777,7 +2721,6 @@ olsrv2PerformanceObjGrp  OBJECT IDENTIFIER ::= {olsrv2MIBObjects 3}
       MAX-ACCESS  read-only
       STATUS      current
       DESCRIPTION
-
          "A counter is incremented each time a TC
           message has been transmitted on that interface."
    ::= { olsrv2InterfacePerfEntry 1 }
@@ -2826,7 +2769,6 @@ olsrv2PerformanceObjGrp  OBJECT IDENTIFIER ::= {olsrv2MIBObjects 3}
          "RFC 7181 - The Optimized Link State Routing Protocol
           Version 2, Clausen, T., Dearlove, C., Jacquet, P.,
           and U. Herberg, April 2014."
-
    ::= { olsrv2InterfacePerfEntry 4 }
 
    olsrv2IfTcMessageTriggeredXmits  OBJECT-TYPE
@@ -2875,7 +2817,6 @@ olsrv2PerformanceObjGrp  OBJECT IDENTIFIER ::= {olsrv2MIBObjects 3}
    --
 
    olsrv2RoutingSetRecalculationCount  OBJECT-TYPE
-
       SYNTAX      Counter32
       UNITS       "recalculations"
       MAX-ACCESS  read-only
@@ -2924,7 +2865,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
        }
        STATUS      current
        DESCRIPTION
-
           "olsrv2RouterStatusChange is a notification generated
            when the OLSRv2 router changes it status.
            The router status is maintained in the
@@ -2973,7 +2913,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
           Routing Set recalculations have occurred in a short time.
           This notification SHOULD be generated no more than once
           per olsrv2RoutingSetRecalculationCountWindow.
-
           The network administrator SHOULD select
           appropriate values for 'significant number of
           Routing Set recalculations' and 'short time' through
@@ -3022,7 +2961,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
           threshold within the previous
           olsrv2RoutingSetRecalculationCountWindow,
           then the olsrv2RoutingSetRecalculationCountChange
-
           notification is to be generated.
 
           It is RECOMMENDED that the value of this
@@ -3071,7 +3009,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
           notification is to be generated.
 
           It is RECOMMENDED that the value of this
-
           threshold be set to at least 20 and higher
           in dense topologies with frequent expected
           topology changes."
@@ -3120,7 +3057,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
    ::= { olsrv2NotificationsStates 1 }
 
    olsrv2PreviousOrigIpAddr  OBJECT-TYPE
-
       SYNTAX      InetAddress (SIZE(4|16))
       MAX-ACCESS  read-only
       STATUS      current
@@ -3169,7 +3105,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
                          olsrv2PerfObjectsGroup,
                          olsrv2NotificationsObjectsGroup,
                          olsrv2NotificationsGroup }
-
    ::= { olsrv2Compliances 2 }
 
    --
@@ -3218,7 +3153,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
          olsrv2NibNeighborSetNOrigIpAddrType,
          olsrv2NibNeighborSetNOrigIpAddr,
          olsrv2NibNeighborSetNInMetricValue,
-
          olsrv2NibNeighborSetNOutMetricValue,
          olsrv2NibNeighborSetNWillFlooding,
          olsrv2NibNeighborSetNWillRouting,
@@ -3267,7 +3201,6 @@ olsrv2NotificationsStates  OBJECT IDENTIFIER ::=
       STATUS      current
       DESCRIPTION
          "Objects to support monitoring of OLSRv2 performance."
-
    ::= { olsrv2MIBGroups 3 }
 
    olsrv2NotificationsObjectsGroup OBJECT-GROUP

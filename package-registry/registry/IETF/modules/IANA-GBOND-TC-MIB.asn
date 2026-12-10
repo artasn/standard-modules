@@ -40,7 +40,6 @@ IANA-GBOND-TC-MIB DEFINITIONS ::= BEGIN
       [G.998.1] refers to:
         ITU-T Recommendation G.998.1: 'ATM-based multi-pair bonding',
         January 2005.
-
       [G.998.2] refers to:
         ITU-T Recommendation G.998.2: 'Ethernet-based multi-pair
         bonding', January 2005.
@@ -87,7 +86,6 @@ IANA-GBOND-TC-MIB DEFINITIONS ::= BEGIN
        does not support any kind of bonding, or when a single-BCE
        G.998.2 GBS supports bonding (frame fragmentation/reassembly)
        bypass."
-
      SYNTAX      BITS {
        none(0),
        g9981(1),

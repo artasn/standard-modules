@@ -18,7 +18,6 @@ IMPORTS
 ds1 MODULE-IDENTITY
     LAST-UPDATED "200703050000Z"
     ORGANIZATION "IETF AToM MIB Working Group"
-
     CONTACT-INFO
       "WG charter:
        http://www.ietf.org/html.charters/atommib-charter.html
@@ -66,7 +65,6 @@ ds1 MODULE-IDENTITY
          dsx1LineBuildOut, to better express transceiver
          mode and LineBuildOut for T1.
      (5) Reference was added to Circuit Identifier object.
-
      (6) Align the DESCRIPTION clauses of few statistic
          objects with the near-end definition, with the far-end
          definition, and with RFC 3593.
@@ -115,7 +113,6 @@ ds1 MODULE-IDENTITY
           same time.
      (18) An object indicating which channel to use within a
           parent object (i.e., DS3) has been added.
-
      (19) An object has been added to indicate whether or
           not this DS1/E1 is channelized.
      (20) Line coding type of B6ZS has been added for DS2."
@@ -164,7 +161,6 @@ Dsx1ConfigEntry ::=
            dsx1LineType                     INTEGER,
            dsx1LineCoding                   INTEGER,
            dsx1SendCode                     INTEGER,
-
            dsx1CircuitIdentifier            DisplayString,
            dsx1LoopbackConfig               INTEGER,
            dsx1LineStatus                   INTEGER,
@@ -213,7 +209,6 @@ dsx1IfIndex OBJECT-TYPE
      STATUS  deprecated
      DESCRIPTION
             "This value for this object is equal to the value
-
             of ifIndex from the Interfaces table (RFC 2863)."
      ::= { dsx1ConfigEntry 2 }
 
@@ -262,7 +257,6 @@ dsx1LineType OBJECT-TYPE
                dsx1E2(11),
                dsx1E1Q50(12),
                dsx1E1Q50CRC(13),
-
                dsx1J1ESF(14),
                dsx1J1Unframed(16)
                                }
@@ -311,7 +305,6 @@ dsx1LineType OBJECT-TYPE
              digital hierarchy - formats specification,
              ANSI T1.107- 1988.
         ITU-T G.703: Physical/Electrical Characteristics
-
              of Hierarchical Digital Interfaces, November
              2001.
         ITU-T G.704: Synchronous frame structures used at
@@ -360,7 +353,6 @@ dsx1LineCoding OBJECT-TYPE
 
             dsx1AMI refers to a mode wherein no Zero Code
             Suppression is present and the line encoding does
-
             not solve the problem directly.  In this
             application, the higher layer must provide data
             that meets or exceeds the pulse density
@@ -408,7 +400,6 @@ dsx1SendCode OBJECT-TYPE
       dsx1SendQRS
            sending a Quasi-Random Signal (QRS) test
            pattern
-
       dsx1Send511Pattern
            sending a 511-bit fixed test pattern
 
@@ -457,7 +448,6 @@ dsx1LoopbackConfig OBJECT-TYPE
             shall always return this as its value.
 
       dsx1PayloadLoop
-
             the received signal at this interface is looped
             through the device.  Typically, the received signal
             is looped back for retransmission after it has
@@ -506,7 +496,6 @@ dsx1LineStatus OBJECT-TYPE
 
       1     dsx1NoAlarm           No alarm present
       2     dsx1RcvFarEndLOF      Far end LOF (a.k.a.
-
                                   Yellow Alarm)
       4     dsx1XmtFarEndLOF      Near end sending LOF
                                   indication
@@ -555,7 +544,6 @@ dsx1SignalMode OBJECT-TYPE
        Signaling is in use on either channel 16 of
        an E1 link or channel 24 of a DS1."
      ::= { dsx1ConfigEntry 11 }
-
 dsx1TransmitClockSource OBJECT-TYPE
      SYNTAX  INTEGER {
                 loopTiming(1),
@@ -603,7 +591,6 @@ dsx1Fdl OBJECT-TYPE
 
         'dsx1AnsiT1403' refers to the FDL exchange
        recommended by ANSI.
-
         'dsx1Att54016' refers to ESF FDL exchanges.
 
         'dsx1FdlNone' indicates that the device does
@@ -652,7 +639,6 @@ dsx1LineStatusChangeTrapEnable  OBJECT-TYPE
                     enabled(1),
                     disabled(2)
                  }
-
      MAX-ACCESS  read-write
      STATUS      current
      DESCRIPTION
@@ -701,7 +687,6 @@ dsx1Channelization  OBJECT-TYPE
      SYNTAX      INTEGER {
                     disabled(1),
                     enabledDs0(2),
-
                     enabledDs1(3)
                  }
      MAX-ACCESS  read-write
@@ -750,7 +735,6 @@ dsx1LineBuildOut  OBJECT-TYPE
             "Attenuation setting for T1 framer in long haul
             (CSU) mode.  The optional values are -7.5dB,
             -15dB, -22.5dB, and 0dB."
-
      ::= { dsx1ConfigEntry 22 }
 
 dsx1LineImpedance   OBJECT-TYPE
@@ -799,7 +783,6 @@ Dsx1CurrentEntry ::=
          dsx1CurrentSEFSs            PerfCurrentCount,
          dsx1CurrentUASs             PerfCurrentCount,
          dsx1CurrentCSSs             PerfCurrentCount,
-
          dsx1CurrentPCVs             PerfCurrentCount,
          dsx1CurrentLESs             PerfCurrentCount,
          dsx1CurrentBESs             PerfCurrentCount,
@@ -848,7 +831,6 @@ dsx1CurrentUASs OBJECT-TYPE
      SYNTAX  PerfCurrentCount
      MAX-ACCESS  read-only
      STATUS  current
-
      DESCRIPTION
             "The number of Unavailable Seconds."
      ::= { dsx1CurrentEntry 5 }
@@ -897,7 +879,6 @@ dsx1CurrentLCVs OBJECT-TYPE
      SYNTAX PerfCurrentCount
      MAX-ACCESS read-only
      STATUS current
-
      DESCRIPTION
             "The number of Line Coding Violations (LCVs)."
      ::= { dsx1CurrentEntry 11 }
@@ -946,7 +927,6 @@ Dsx1IntervalEntry ::=
 
 dsx1IntervalIndex OBJECT-TYPE
      SYNTAX  InterfaceIndex
-
      MAX-ACCESS  read-only  -- read-only since originally an
                             -- SMIv1 index
      STATUS  current
@@ -995,7 +975,6 @@ dsx1IntervalSEFSs OBJECT-TYPE
      ::= { dsx1IntervalEntry 5 }
 
 dsx1IntervalUASs OBJECT-TYPE
-
      SYNTAX  PerfIntervalCount
      MAX-ACCESS  read-only
      STATUS  current
@@ -1044,7 +1023,6 @@ dsx1IntervalDMs OBJECT-TYPE
      DESCRIPTION
             "The number of Degraded Minutes."
      ::= { dsx1IntervalEntry 11 }
-
 dsx1IntervalLCVs OBJECT-TYPE
      SYNTAX PerfIntervalCount
      MAX-ACCESS read-only
@@ -1093,7 +1071,6 @@ Dsx1TotalEntry ::=
          dsx1TotalPCVs                 PerfTotalCount,
          dsx1TotalLESs                 PerfTotalCount,
          dsx1TotalBESs                 PerfTotalCount,
-
          dsx1TotalDMs                  PerfTotalCount,
          dsx1TotalLCVs                 PerfTotalCount
 }
@@ -1142,7 +1119,6 @@ dsx1TotalSEFSs OBJECT-TYPE
             24-hour interval.  Invalid 15-minute intervals
             count as 0."
      ::= { dsx1TotalEntry 4 }
-
 dsx1TotalUASs OBJECT-TYPE
      SYNTAX  PerfTotalCount
      MAX-ACCESS  read-only
@@ -1191,7 +1167,6 @@ dsx1TotalBESs OBJECT-TYPE
      STATUS current
      DESCRIPTION
             "The number of Bursty Errored Seconds (BESs)
-
             encountered by a DS1 interface in the previous
             24-hour interval.  Invalid 15-minute intervals count
             as 0."
@@ -1240,7 +1215,6 @@ dsx1ChanMappingEntry OBJECT-TYPE
      STATUS  current
      DESCRIPTION
             "An entry in the DS1 Channel Mapping table.  There
-
             is an entry in this table corresponding to each
             DS1 ifEntry within any interface that is
             channelized to the individual DS1 ifEntry level.
@@ -1289,7 +1263,6 @@ dsx1FarEndCurrentTable OBJECT-TYPE
             "The DS1 Far End Current table contains various
             statistics being collected for the current
             15-minute interval.  The statistics are collected
-
             from the far-end messages on the Facilities Data
             Link.  The definitions are the same as described
             for the near-end information."
@@ -1338,7 +1311,6 @@ dsx1FarEndTimeElapsed OBJECT-TYPE
      SYNTAX  INTEGER (0..899)
      MAX-ACCESS  read-only
      STATUS  current
-
      DESCRIPTION
             "The number of seconds that have elapsed since the
             beginning of the far-end current error-measurement
@@ -1387,7 +1359,6 @@ dsx1FarEndCurrentSEFSs OBJECT-TYPE
      STATUS  current
      DESCRIPTION
             "The number of Far End Severely Errored Framing
-
             Seconds."
      ::= { dsx1FarEndCurrentEntry 6 }
 
@@ -1436,7 +1407,6 @@ dsx1FarEndCurrentDMs OBJECT-TYPE
      MAX-ACCESS read-only
      STATUS deprecated
      DESCRIPTION
-
             "The number of Far End Degraded Minutes."
      ::= { dsx1FarEndCurrentEntry 12 }
 
@@ -1485,7 +1455,6 @@ Dsx1FarEndIntervalEntry ::=
          dsx1FarEndIntervalNumber      INTEGER,
          dsx1FarEndIntervalESs         PerfIntervalCount,
          dsx1FarEndIntervalSESs        PerfIntervalCount,
-
          dsx1FarEndIntervalSEFSs       PerfIntervalCount,
          dsx1FarEndIntervalUASs        PerfIntervalCount,
          dsx1FarEndIntervalCSSs        PerfIntervalCount,
@@ -1534,7 +1503,6 @@ dsx1FarEndIntervalSESs OBJECT-TYPE
      MAX-ACCESS  read-only
      STATUS  current
      DESCRIPTION
-
             "The number of Far End Severely Errored Seconds."
      ::= { dsx1FarEndIntervalEntry 4 }
 
@@ -1583,7 +1551,6 @@ dsx1FarEndIntervalBESs OBJECT-TYPE
      SYNTAX PerfIntervalCount
      MAX-ACCESS read-only
      STATUS current
-
      DESCRIPTION
             "The number of Far End Bursty Errored Seconds."
      ::= { dsx1FarEndIntervalEntry 10 }
@@ -1632,7 +1599,6 @@ Dsx1FarEndTotalEntry ::=
          dsx1FarEndTotalESs            PerfTotalCount,
          dsx1FarEndTotalSESs           PerfTotalCount,
          dsx1FarEndTotalSEFSs          PerfTotalCount,
-
          dsx1FarEndTotalUASs           PerfTotalCount,
          dsx1FarEndTotalCSSs           PerfTotalCount,
          dsx1FarEndTotalLESs           PerfTotalCount,
@@ -1681,7 +1647,6 @@ dsx1FarEndTotalSEFSs OBJECT-TYPE
      MAX-ACCESS  read-only
      STATUS  current
      DESCRIPTION
-
             "The number of Far End Severely Errored Framing
             Seconds encountered by a DS1 interface in the
             previous 24-hour interval.  Invalid 15-minute
@@ -1730,7 +1695,6 @@ dsx1FarEndTotalPCVs OBJECT-TYPE
             encountered by a DS1 interface in the previous
             24-hour interval.  Invalid 15-minute intervals
             count as 0."
-
      ::= { dsx1FarEndTotalEntry 8 }
 
 dsx1FarEndTotalBESs OBJECT-TYPE
@@ -1779,7 +1743,6 @@ dsx1FracTable OBJECT-TYPE
             For example, consider an application managing a
             North American ISDN Primary Rate link whose
             division is a 384-kbit/s H1 _B_ Channel for video,
-
             a second H1 for data to a primary routing peer,
             and 12 64-kbit/s H0 _B_ Channels.  Consider that
             some subset of the H0 channels is used for voice
@@ -1828,7 +1791,6 @@ dsx1FracEntry OBJECT-TYPE
         "An entry in the DS1 Fractional table."
     INDEX   { dsx1FracIndex, dsx1FracNumber }
     ::= { dsx1FracTable 1 }
-
 Dsx1FracEntry ::=
     SEQUENCE {
         dsx1FracIndex        INTEGER,
@@ -1876,7 +1838,6 @@ dsx1FracIfIndex OBJECT-TYPE
    ::= { dsx1FracEntry 3 }
 
  -- DS1 TRAPS
-
 ds1Traps OBJECT IDENTIFIER ::= { ds1 15 }
 
 dsx1LineStatusChange NOTIFICATION-TYPE
@@ -1925,7 +1886,6 @@ ds1Compliance MODULE-COMPLIANCE
         DESCRIPTION
             "Implementation of this group is mandatory for all
             systems that attach to a DS2 interface."
-
         GROUP       ds1TransStatsGroup
         DESCRIPTION
             "This group is the set of statistics appropriate
@@ -1974,7 +1934,6 @@ ds1Compliance MODULE-COMPLIANCE
         OBJECT dsx1LoopbackConfig
         MIN-ACCESS read-only
         DESCRIPTION
-
             "The ability to set loopbacks is not required."
 
         OBJECT dsx1SignalMode
@@ -2023,7 +1982,6 @@ ds1MibT1PriCompliance MODULE-COMPLIANCE
         OBJECT dsx1LineType
             SYNTAX INTEGER {
                 dsx1ESF(2)   -- Intl Spec would be G704(2)
-
                              -- or I.431(4)
             }
             MIN-ACCESS read-only
@@ -2072,7 +2030,6 @@ ds1MibT1PriCompliance MODULE-COMPLIANCE
             MIN-ACCESS read-only
             DESCRIPTION
                 "The ability to set the channelization
-
                  is not required."
     ::= { ds1Compliances 2 }
 
@@ -2121,7 +2078,6 @@ ds1MibE1PriCompliance MODULE-COMPLIANCE
                  clock on ISDN Primary Rate interfaces."
 
         OBJECT dsx1Fdl
-
             MIN-ACCESS read-only
             DESCRIPTION
                 "Facilities Data Link usage on E1 ISDN
@@ -2170,7 +2126,6 @@ ds1Ds2Compliance MODULE-COMPLIANCE
              DESCRIPTION
                  "The ability to set the channelization is not
                  required."
-
     ::= { ds1Compliances 4 }
 
 ds1NCompliance MODULE-COMPLIANCE
@@ -2219,7 +2174,6 @@ ds1NCompliance MODULE-COMPLIANCE
             Implementation of this group is mandatory for
             systems that support the channelization of DS3s
             into DS1s."
-
         OBJECT dsx1LineType
         MIN-ACCESS read-only
         DESCRIPTION
@@ -2268,7 +2222,6 @@ ds1NCompliance MODULE-COMPLIANCE
 
         OBJECT dsx1Channelization
         MIN-ACCESS read-only
-
         DESCRIPTION
             "The ability to set the channelization is not
             required."
@@ -2317,7 +2270,6 @@ ds1MibT1PriNCompliance MODULE-COMPLIANCE
             SYNTAX INTEGER {
                 none(1), -- if there is no signaling channel
                 messageOriented(4)
-
             }
             MIN-ACCESS read-only
             DESCRIPTION
@@ -2366,7 +2318,6 @@ ds1MibE1PriNCompliance MODULE-COMPLIANCE
     DESCRIPTION
             "Compliance statement for using this MIB for ISDN
             Primary Rate interfaces on E1 lines."
-
     MODULE
         MANDATORY-GROUPS { ds1NearEndConfigurationGroup,
                            ds1NearEndStatisticsGroup }
@@ -2415,7 +2366,6 @@ ds1MibE1PriNCompliance MODULE-COMPLIANCE
                  Note: There is an 'M-Channel' in E1,
                        using National Bit Sa4 (G704,
                        Table 5A).  It is used to implement
-
                        management features between ET
                        and NT.  This is different from
                        FDL in T1, which is used to carry
@@ -2464,7 +2414,6 @@ ds1J1Compliance MODULE-COMPLIANCE
          DESCRIPTION
              "Implementation of this group is optional for all
              systems that attach to a DS1 interface.  If it is
-
              implemented, then ds1NearEndOptionalConfigGroup
              should also be implemented."
 
@@ -2513,7 +2462,6 @@ ds1J1Compliance MODULE-COMPLIANCE
 
         OBJECT dsx1LoopbackConfig
         MIN-ACCESS read-only
-
         DESCRIPTION
             "The ability to set loopbacks is not required."
 
@@ -2562,7 +2510,6 @@ ds1J1Compliance MODULE-COMPLIANCE
         MIN-ACCESS read-only
         DESCRIPTION
             "The ability to set line impedance is not
-
             required."
     ::= { ds1Compliances 8 }
 
@@ -2611,7 +2558,6 @@ ds1NMibT1PriNCompliance MODULE-COMPLIANCE
             DESCRIPTION
                 "The transmit clock is derived from
                  received clock on ISDN Primary Rate
-
                  interfaces."
 
         OBJECT dsx1Fdl
@@ -2660,7 +2606,6 @@ ds1NMibE1PriNCompliance MODULE-COMPLIANCE
                  interfaces."
 
         OBJECT dsx1LineCoding
-
             SYNTAX INTEGER {
                 dsx1HDB3(3)
             }
@@ -2709,7 +2654,6 @@ ds1NMibE1PriNCompliance MODULE-COMPLIANCE
         OBJECT dsx1Channelization
             MIN-ACCESS read-only
             DESCRIPTION
-
                 "The ability to set the channelization is not
                  required."
 
@@ -2757,7 +2701,6 @@ ds1NearEndConfigGroup  OBJECT-GROUP
             "A collection of objects providing configuration
             information applicable to all DS1 interfaces."
     ::= { ds1Groups 1 }
-
 ds1NearEndStatisticsGroup OBJECT-GROUP
     OBJECTS { dsx1CurrentIndex,
               dsx1CurrentESs,
@@ -2806,7 +2749,6 @@ ds1FarEndGroup  OBJECT-GROUP
               dsx1FarEndValidIntervals,
               dsx1FarEndCurrentESs,
               dsx1FarEndCurrentSESs,
-
               dsx1FarEndCurrentSEFSs,
               dsx1FarEndCurrentUASs,
               dsx1FarEndCurrentCSSs,
@@ -2855,7 +2797,6 @@ ds1DeprecatedGroup OBJECT-GROUP
     ::= { ds1Groups 4 }
 
 ds1NearEndOptionalConfigGroup OBJECT-GROUP
-
     OBJECTS { dsx1LineStatusLastChange,
               dsx1LineStatusChangeTrapEnable }
 
@@ -2904,7 +2845,6 @@ ds1NearEndOptionalTrapGroup NOTIFICATION-GROUP
     NOTIFICATIONS { dsx1LineStatusChange }
     STATUS    current
     DESCRIPTION
-
             "A collection of notifications that may be
             implemented on DS1 and DS2 interfaces."
     ::= { ds1Groups 8 }
@@ -2953,7 +2893,6 @@ ds1NearEndCfgGroup  OBJECT-GROUP
               dsx1CircuitIdentifier,
               dsx1LoopbackConfig,
               dsx1LineStatus,
-
               dsx1SignalMode,
               dsx1TransmitClockSource,
               dsx1Fdl,
@@ -3002,7 +2941,6 @@ ds1NearEndStatGroup OBJECT-GROUP
               dsx1TotalCSSs,
               dsx1TotalPCVs,
               dsx1TotalLESs,
-
               dsx1TotalBESs,
               dsx1TotalLCVs }
     STATUS  current

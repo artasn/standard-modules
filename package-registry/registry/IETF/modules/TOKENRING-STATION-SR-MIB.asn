@@ -24,7 +24,6 @@ dot5SrMIB MODULE-IDENTITY
             "The MIB module for managing source routes in
             end-stations on IEEE 802.5 Token Ring networks."
     ::= { mib-2 42 }
-
 dot5SrMIBObjects OBJECT IDENTIFIER ::= { dot5SrMIB 1 }
 
 SourceRoute ::= TEXTUAL-CONVENTION
@@ -73,7 +72,6 @@ dot5SrRouteEntry  OBJECT-TYPE
     ::= { dot5SrRouteTable 1 }
 
 Dot5SrRouteEntry ::= SEQUENCE {
-
     dot5SrRouteDestination   MacAddress,
     dot5SrRouteControl       OCTET STRING,
     dot5SrRouteDescr         SourceRoute,
@@ -121,7 +119,6 @@ dot5SrRouteStatus  OBJECT-TYPE
              of dot5SrRouteControl and dot5SrRouteDescr can be
              modified while the row's status is 'active."
     ::= { dot5SrRouteEntry 5 }
-
 -- conformance information
 
 dot5SrConformance OBJECT IDENTIFIER ::= { dot5SrMIB 2 }
@@ -170,7 +167,6 @@ dot5SrRouteGroup  OBJECT-GROUP
                 dot5SrRouteStatus
               }
     STATUS    current
-
     DESCRIPTION
         "A collection of objects providing for the management of
         source routes in stations on IEEE 802.5 source-routing

@@ -23,7 +23,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
       "This MIB module defines dot3MauType OBJECT-IDENTITIES and
       IANAifMauListBits, IANAifMauMediaAvailable,
       IANAifMauAutoNegCapBits, and IANAifJackType
-
       TEXTUAL-CONVENTIONs, specifying enumerated values of the
       ifMauTypeListBits, ifMauMediaAvailable / rpMauMediaAvailable,
       ifMauAutoNegCapabilityBits / ifMauAutoNegCapAdvertisedBits /
@@ -71,7 +70,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
     DESCRIPTION
       "This data type is used as the syntax of the ifMauTypeListBits
       object in the (updated) definition of MAU-MIB's ifMauTable.
-
       The most recent version of this textual convention is available
       in the online version of this MIB module on the IANA web site.
 
@@ -120,7 +118,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
 
            b10GbaseX(31),      -- 10GBASE-X
            b10GbaseLX4(32),    -- 10GBASE-LX4
-
            b10GbaseR(33),      -- 10GBASE-R
            b10GbaseER(34),     -- 10GBASE-ER
            b10GbaseLR(35),     -- 10GBASE-LR
@@ -169,7 +166,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
                                the other end of the link, 10BASE-FB
                                only
         remoteJabber(7)      - remote fault, due to jabber
-
         remoteLinkLoss(8)    - remote fault, due to link loss
         remoteTest(9)        - remote fault, due to test
         offline(10)          - offline, Clause 37 Auto-Negotiation
@@ -218,7 +214,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
       Any MAU that implements management of [IEEE802.3] Clause
       28 Auto-Negotiation, will map remote fault indication to
       remoteFault(5).
-
       Any MAU that implements management of Clause 37
       Auto-Negotiation, will map the received RF1 and RF2 bits as
       follows: Offline maps to offline(10), Link_Failure maps to
@@ -267,7 +262,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
       be identified through the use of the Clause 45 MDIO Interface.
       Where multiple reasons for the Local Fault state can be
       identified, only the highest precedence error SHOULD be
-
       reported.  This precedence in descending order is as follows:
 
         pxsLinkFault
@@ -316,7 +310,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
            wisFrameLoss(13),
            wisSignalLoss(14),
            pcsLinkFault(15),
-
            excessiveBER(16),
            dxsLinkFault(17),
            pxsLinkFault(18),
@@ -365,7 +358,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
 
   IANAifJackType ::= TEXTUAL-CONVENTION
     STATUS       current
-
     DESCRIPTION
       "Common enumeration values for repeater and interface MAU
       jack types.  This data type is used as the syntax of the
@@ -414,7 +406,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
       }
 
   -- OBJECT IDENTITIES for MAU types
-
   --  (see rpMauType and ifMauType of MAU-MIB for usage)
   -- The following definitions has been moved from RFC 3636 and
   -- no longer appear in its revision.
@@ -462,7 +453,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
     DESCRIPTION "passive fiber MAU"
     REFERENCE   "[IEEE802.3], Section 16"
     ::= { dot3MauType 6 }
-
   dot3MauType10BaseFB OBJECT-IDENTITY
     STATUS      current
     DESCRIPTION "sync fiber MAU"
@@ -511,7 +501,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
   dot3MauType10BaseFLFD OBJECT-IDENTITY
     STATUS      current
     DESCRIPTION "async fiber MAU, full duplex mode"
-
     REFERENCE   "[IEEE802.3], Section 18"
     ::= { dot3MauType 13 }
 
@@ -560,7 +549,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
   ------ new since RFC 2239:
   dot3MauType1000BaseXHD OBJECT-IDENTITY
     STATUS      current
-
     DESCRIPTION "PCS/PMA, unknown PMD, half duplex mode"
     REFERENCE   "[IEEE802.3], Section 36"
     ::= { dot3MauType 21 }
@@ -609,7 +597,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
   dot3MauType1000BaseCXFD OBJECT-IDENTITY
     STATUS      current
     DESCRIPTION "Copper over 150-Ohm balanced cable, full
-
                 duplex mode"
     REFERENCE   "[IEEE802.3], Section 39"
     ::= { dot3MauType 28 }
@@ -658,7 +645,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
     ::= { dot3MauType 35 }
 
   dot3MauType10GigBaseSR OBJECT-IDENTITY
-
     STATUS      current
     DESCRIPTION "R fiber over 850 nm optics"
     REFERENCE   "[IEEE802.3], Section 52"
@@ -706,7 +692,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
     DESCRIPTION "Voice grade UTP copper, up to 750m, optional PAF"
     REFERENCE   "[IEEE802.3], Sections 61 and 62"
     ::= { dot3MauType 43 }
-
   dot3MauType100BaseBX10D OBJECT-IDENTITY
     STATUS      current
     DESCRIPTION "One single-mode fiber OLT, long wavelength, 10km"
@@ -754,7 +739,6 @@ IANA-MAU-MIB DEFINITIONS ::= BEGIN
     DESCRIPTION "One single-mode fiber EPON ONU, 10km"
     REFERENCE   "[IEEE802.3], Section 60"
     ::= { dot3MauType 51 }
-
   dot3MauType1000BasePX20D OBJECT-IDENTITY
     STATUS      current
     DESCRIPTION "One single-mode fiber EPON OLT, 20km"

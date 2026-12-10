@@ -38,7 +38,6 @@ IMPORTS
 
       FROM PKIX1Explicit88
       {iso(1) identified-organization(3) dod(6) internet(1)
-
       security(5) mechanisms(5) pkix(7) id-mod(0)
       id-pkix1-explicit(18)}
 
@@ -85,7 +84,6 @@ id-etsi-es-IDUP-Mechanism-v1 OBJECT IDENTIFIER ::=
 { itu-t(0) identified-organization(4) etsi(0)
 electronic-signature-standard (1733) part1 (1) idupMechanism (4)
 etsiESv1(1) }
-
 -- Basic ES Attributes Defined in the present document
 -- ===================================================
 
@@ -134,7 +132,6 @@ smime(16) id-aa(2) 15 }
       sigPolicyHash         SigPolicyHash,
       sigPolicyQualifiers   SEQUENCE SIZE (1..MAX) OF
                                  SigPolicyQualifierInfo OPTIONAL
-
    }
 
    SignaturePolicyImplied ::= NULL
@@ -183,7 +180,6 @@ smime(16) id-aa(2) 15 }
    id-spq-ets-unotice OBJECT IDENTIFIER ::= { iso(1)
    member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs9(9)
    smime(16) id-spq(5) 2 }
-
    SPUserNotice ::= SEQUENCE {
         noticeRef        NoticeReference OPTIONAL,
         explicitText     DisplayText OPTIONAL}
@@ -231,7 +227,6 @@ us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) cti(6) 2}
 id-cti-ets-proofOfDelivery OBJECT IDENTIFIER ::= { iso(1)
 member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16)
 cti(6) 3}
-
 id-cti-ets-proofOfSender OBJECT IDENTIFIER ::= { iso(1) member-body(2)
 us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) cti(6) 4}
 
@@ -279,7 +274,6 @@ id-aa-ets-contentTimestamp OBJECT IDENTIFIER ::=
 { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
 smime(16) id-aa(2) 20}
    ContentTimestamp ::= TimeStampToken
-
 -- Signature Timestamp
 
 id-aa-signatureTimeStampToken OBJECT IDENTIFIER ::=
@@ -328,7 +322,6 @@ us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) id-aa(2) 22}
 
    OcspResponsesID ::=  SEQUENCE {
        ocspIdentifier              OcspIdentifier,
-
        ocspRepHash                 OtherHash    OPTIONAL
    }
 
@@ -377,7 +370,6 @@ smime(16) id-aa(2) 24}
 
   OTHER-REVOCATION-VAL ::= CLASS {
       &Type,
-
       &id   OBJECT IDENTIFIER UNIQUE }
    WITH SYNTAX {
       WITH SYNTAX &Type ID &id }

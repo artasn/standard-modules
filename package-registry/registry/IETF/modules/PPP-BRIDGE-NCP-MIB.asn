@@ -27,7 +27,6 @@ IMPORTS
 --   pppBridgeRemoteToLocalLanId
 --
 -- These values are not available until after the PPP Option
-
 -- negotiation has completed, which is indicated by the link
 -- reaching the open state (i.e. pppBridgeOperStatus is set to
 -- opened).
@@ -76,7 +75,6 @@ PppBridgeEntry ::= SEQUENCE {
 pppBridgeOperStatus   OBJECT-TYPE
      SYNTAX    INTEGER {opened(1), not-opened(2)}
      ACCESS    read-only
-
      STATUS    mandatory
      DESCRIPTION
                "The operational status of the Bridge network
@@ -122,7 +120,6 @@ pppBridgeRemoteToLocalTinygramCompression   OBJECT-TYPE
                "Section 6.7, Tinygram Compression Option, of
                RFC1220"
      ::= { pppBridgeEntry 3 }
-
 pppBridgeLocalToRemoteLanId   OBJECT-TYPE
      SYNTAX    INTEGER { false(1), true(2) }
      ACCESS    read-only
@@ -171,7 +168,6 @@ pppBridgeConfigTable   OBJECT-TYPE
      STATUS    mandatory
      DESCRIPTION
                "Table containing the parameters and statistics
-
                for the local PPP entity that are related to
                the operation of Bridging over the PPP."
      ::= { pppBridge 2 }
@@ -220,7 +216,6 @@ pppBridgeConfigAdminStatus   OBJECT-TYPE
 
 pppBridgeConfigTinygram   OBJECT-TYPE
      SYNTAX    INTEGER { false(1), true(2) }
-
      ACCESS    read-write
      STATUS    mandatory
      DESCRIPTION
@@ -269,7 +264,6 @@ pppBridgeConfigLineId   OBJECT-TYPE
                Option, of RFC1220"
      DEFVAL    { false }
      ::= { pppBridgeConfigEntry 4 }
-
 pppBridgeConfigLanId   OBJECT-TYPE
      SYNTAX    INTEGER { false(1), true(2) }
      ACCESS    read-write
@@ -318,7 +312,6 @@ PppBridgeMediaEntry ::= SEQUENCE {
           INTEGER,
      pppBridgeMediaRemoteStatus
           INTEGER
-
 }
 
 pppBridgeMediaMacType   OBJECT-TYPE
@@ -367,7 +360,6 @@ pppBridgeMediaRemoteStatus   OBJECT-TYPE
                Entity believes that the remote PPP Bridging
                Entity will accept packets of the protocol type
                identified in pppBridgeMediaMacType on the PPP
-
                link identified by ifIndex or not."
      REFERENCE
                "Section 6.6, MAC Type Support Selection, of
@@ -416,7 +408,6 @@ pppBridgeMediaConfigMacType   OBJECT-TYPE
                "The MAC type for which this entry in the
                pppBridgeMediaConfigTable is providing status
                information. Valid values for this object are
-
                defined in Section 6.6 MAC Type Support
                Selection of RFC1220 (Bridging Point-to-Point
                Protocol)."

@@ -34,7 +34,6 @@ IMPORTS
         pkcs-9(9) smime(16) modules(0)
         id-mod-cms-ecc-alg-2009-02(46) }
   ;
-
 --
 -- Object Identifiers
 --
@@ -81,7 +80,6 @@ kaa-dhSinglePass-stdDH-hkdf-sha512-scheme KEY-AGREE ::= {
   PARAMS TYPE KeyWrapAlgorithm ARE required
   UKM -- TYPE unencoded data -- ARE preferredPresent
   SMIME-CAPS cap-kaa-dhSinglePass-stdDH-hkdf-sha512-scheme }
-
 --
 -- Extend the S/MIME CAPS in [CMSECC]
 --

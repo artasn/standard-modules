@@ -44,7 +44,6 @@ SMimeCaps SMIME-CAPS ::= {
 
 --
 -- Public key object for PSS signatures
-
 --
 
 pk-rsaSSA-PSS PUBLIC-KEY ::= {
@@ -93,7 +92,6 @@ sha256WithRSAEncryption  OBJECT IDENTIFIER  ::=  { pkcs-1 11 }
 
 sa-sha384WithRSAEncryption SIGNATURE-ALGORITHM ::= {
     IDENTIFIER sha384WithRSAEncryption
-
     PARAMS TYPE NULL ARE required
     HASHES { mda-sha384 }
     PUBLIC-KEYS { pk-rsa }
@@ -141,7 +139,6 @@ pkcs-1  OBJECT IDENTIFIER  ::=
 
 -- When rsaEncryption is used in an AlgorithmIdentifier, the
 -- parameters MUST be present and MUST be NULL.
-
 -- rsaEncryption  OBJECT IDENTIFIER  ::=  { pkcs-1 1 }
 
 -- When id-RSAES-OAEP is used in an AlgorithmIdentifier,
@@ -190,7 +187,6 @@ id-sha256  OBJECT IDENTIFIER  ::=
 
 mda-sha256 DIGEST-ALGORITHM ::= {
     IDENTIFIER id-sha256
-
     PARAMS TYPE NULL ARE preferredAbsent
 }
 id-sha384  OBJECT IDENTIFIER  ::=
@@ -239,7 +235,6 @@ sha1Identifier HashAlgorithm ::= {
     algorithm id-sha1,
     parameters NULL : NULL
 }
-
 --
 --  We have a default algorithm - create the value here
 --
@@ -288,7 +283,6 @@ pSpecifiedEmpty PSourceAlgorithm ::=  {
 -- AlgorithmIdentifier parameters for id-RSASSA-PSS.
 -- Note that the tags in this Sequence are explicit.
 -- Note: The hash algorithm in hashAlgorithm and in
-
 -- maskGenAlgorithm should be the same.
 
 RSASSA-PSS-params  ::=  SEQUENCE  {

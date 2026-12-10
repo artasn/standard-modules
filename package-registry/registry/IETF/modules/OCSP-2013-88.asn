@@ -37,7 +37,6 @@ Signature ::= SEQUENCE {
    certs               [0] EXPLICIT SEQUENCE OF Certificate OPTIONAL }
 
 Version ::= INTEGER { v1(0) }
-
 Request ::= SEQUENCE {
    reqCert                     CertID,
    singleRequestExtensions [0] EXPLICIT Extensions OPTIONAL }
@@ -82,7 +81,6 @@ ResponseData ::= SEQUENCE {
 ResponderID ::= CHOICE {
    byName              [1] Name,
    byKey               [2] KeyHash }
-
 KeyHash ::= OCTET STRING -- SHA-1 hash of responder's public key
                          -- (i.e., the SHA-1 hash of the value of the
                          -- BIT STRING subjectPublicKey [excluding
@@ -125,7 +123,6 @@ PreferredSignatureAlgorithms ::= SEQUENCE OF PreferredSignatureAlgorithm
 PreferredSignatureAlgorithm ::= SEQUENCE {
    sigIdentifier   AlgorithmIdentifier,
    certIdentifier  AlgorithmIdentifier OPTIONAL }
-
 -- Object Identifiers
 
 id-kp-OCSPSigning            OBJECT IDENTIFIER ::= { id-kp 9 }

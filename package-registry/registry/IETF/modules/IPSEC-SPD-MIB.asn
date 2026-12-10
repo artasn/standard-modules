@@ -9,7 +9,6 @@ IMPORTS
     TimeStamp, StorageType, VariablePointer
                                         FROM SNMPv2-TC
                                         -- [RFC2579]
-
     MODULE-COMPLIANCE, OBJECT-GROUP, NOTIFICATION-GROUP
                                         FROM SNMPv2-CONF
                                         -- [RFC2580]
@@ -58,7 +57,6 @@ spdMIB MODULE-IDENTITY
                   Robert Story
                   Revelstone Software
                   PO Box 1812
-
                   Tucker, GA 30085
                   Phone: +1 770 617 3722
                   Email: rstory@ipsp.revelstone.com
@@ -107,7 +105,6 @@ SpdBooleanOperator ::= TEXTUAL-CONVENTION
     DESCRIPTION
         "The SpdBooleanOperator operator is used to specify
          whether sub-components in a decision-making process are
-
          ANDed or ORed together to decide if the resulting
          expression is true or false."
     SYNTAX      INTEGER { or(1), and(2) }
@@ -156,7 +153,6 @@ SpdTimePeriod ::= TEXTUAL-CONVENTION
          RFC 3629.
 
          It uses the format suggested in RFC 3060.  An octet string
-
          represents a start date and time and an end date and time.
          For example:
 
@@ -205,7 +201,6 @@ spdIngressPolicyGroupName OBJECT-TYPE
     SYNTAX      SnmpAdminString (SIZE(0..32))
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
         "This object indicates the global system policy group that
         is to be applied on ingress packets (i.e., arriving at an
@@ -253,7 +248,6 @@ spdEndpointToGroupTable OBJECT-TYPE
          (interface).  A policy group assigned to an endpoint is then
          used to control access to the network traffic passing
          through that endpoint.
-
          If an endpoint has been configured with a policy group and
          no rule within that policy group matches that packet, the
          default action in this case SHALL be to drop the packet.
@@ -302,7 +296,6 @@ spdEndGroupInterface OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "This value matches the IF-MIB's ifTable's ifIndex column
          and indicates the interface associated with a given
          endpoint.  This object can be used to uniquely identify an
@@ -351,7 +344,6 @@ spdEndGroupStorageType OBJECT-TYPE
 spdEndGroupRowStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
         "This object indicates the conceptual status of this row.
@@ -400,7 +392,6 @@ spdGroupContentsEntry OBJECT-TYPE
          sub-component is either a rule or another group as
          indicated by spdGroupContComponentType and referenced by
          spdGroupContComponentName."
-
     INDEX   { spdGroupContName, spdGroupContPriority }
     ::= { spdGroupContentsTable 1 }
 
@@ -449,7 +440,6 @@ spdGroupContFilter OBJECT-TYPE
          classify groups of rules, or subgroups, together in order to
          achieve a greater degree of control and optimization over
          the execution order of the items within the group.  If the
-
          filter evaluates to false, the rule or subgroup will be
          skipped and the next rule or subgroup will be evaluated
          instead.  This value can be used to indicate a scalar or
@@ -498,7 +488,6 @@ spdGroupContComponentType OBJECT-TYPE
         "Indicates whether the spdGroupContComponentName object
          is the name of another group defined within the
          spdGroupContentsTable or is the name of a rule defined
-
          within the spdRuleDefinitionTable."
     DEFVAL { rule }
     ::= { spdGroupContentsEntry 4 }
@@ -547,7 +536,6 @@ spdGroupContRowStatus OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This object indicates the conceptual status of this row.
-
          The value of this object has no effect on whether other
          objects in this conceptual row can be modified.
 
@@ -596,7 +584,6 @@ spdRuleDefinitionEntry OBJECT-TYPE
 
 SpdRuleDefinitionEntry ::= SEQUENCE {
     spdRuleDefName                          SnmpAdminString,
-
     spdRuleDefDescription                   SnmpAdminString,
     spdRuleDefFilter                        VariablePointer,
     spdRuleDefFilterNegated                 TruthValue,
@@ -645,7 +632,6 @@ spdRuleDefFilter OBJECT-TYPE
          for other filter tables or scalars as well:
 
                 diffServMultiFieldClfrTable
-
                 spdIpOffsetFilterTable
                 spdTimeFilterTable
                 spdCompoundFilterTable
@@ -694,7 +680,6 @@ spdRuleDefAction OBJECT-TYPE
 
          If this object is set to a pointer to a row in an
          unsupported (or unknown) table, an inconsistentValue
-
          error MUST be returned.
 
          If this object is set to point to a non-existent row in an
@@ -743,7 +728,6 @@ spdRuleDefStorageType OBJECT-TYPE
          storage type of readOnly or permanent.
 
          For a storage type of permanent, none of the columns have
-
          to be writable."
     DEFVAL { nonVolatile }
     ::= { spdRuleDefinitionEntry 8 }
@@ -792,7 +776,6 @@ spdCompoundFilterEntry OBJECT-TYPE
          spdCompFiltLogicType is AND and all of the sub-filters
          associated with it, as defined in the spdSubfiltersTable,
          are all true themselves (after applying any required
-
          negation, as defined by the ficFilterIsNegated object).
 
          spdCompFiltLogicType is OR and at least one of the
@@ -840,7 +823,6 @@ spdCompFiltLogicType OBJECT-TYPE
          compound filter are functionally ANDed or ORed together."
     DEFVAL { and }
     ::= { spdCompoundFilterEntry 3 }
-
 spdCompFiltLastChanged OBJECT-TYPE
     SYNTAX      TimeStamp
     MAX-ACCESS  read-only
@@ -889,7 +871,6 @@ spdCompFiltRowStatus OBJECT-TYPE
 --
 
 spdSubfiltersTable OBJECT-TYPE
-
     SYNTAX      SEQUENCE OF SpdSubfiltersEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -938,7 +919,6 @@ spdSubFiltSubfilter OBJECT-TYPE
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "The OID of the contained filter.  The value of this
          object is a VariablePointer that references the filter to
          be included in this compound filter.
@@ -986,7 +966,6 @@ spdSubFiltLastChanged OBJECT-TYPE
         "The value of sysUpTime when this row was last modified
          or created either through SNMP SETs or by some other
          external means.
-
          If this row has not been modified since the last
          re-initialization of the network management subsystem, this
          object SHOULD have a zero value."
@@ -1034,7 +1013,6 @@ spdSubFiltRowStatus OBJECT-TYPE
          something other than active MUST result in an
          inconsistentValue error."
     ::= { spdSubfiltersEntry 6 }
-
 --
 -- Static Filters
 --
@@ -1082,7 +1060,6 @@ spdIpOffsetFilterEntry OBJECT-TYPE
         "A definition of a particular filter."
     INDEX       {  spdIpOffFiltName }
     ::= { spdIpOffsetFilterTable 1 }
-
 SpdIpOffsetFilterEntry ::= SEQUENCE {
     spdIpOffFiltName                         SnmpAdminString,
     spdIpOffFiltOffset                       Unsigned32,
@@ -1131,7 +1108,6 @@ spdIpOffFiltType OBJECT-TYPE
 
          equal:
            - Tests if the OCTET STRING, 'spdIpOffFiltValue', matches
-
              a value in the packet starting at the given offset in
              the packet and comparing the entire OCTET STRING of
              'spdIpOffFiltValue'.  Any values compared this way are
@@ -1180,7 +1156,6 @@ spdIpOffFiltType OBJECT-TYPE
     ::= { spdIpOffsetFilterEntry 3 }
 
 spdIpOffFiltValue OBJECT-TYPE
-
     SYNTAX      OCTET STRING (SIZE(1..1024))
     MAX-ACCESS  read-create
     STATUS      current
@@ -1229,7 +1204,6 @@ spdIpOffFiltRowStatus OBJECT-TYPE
          objects in this conceptual row can be modified.
 
          If active, this object MUST remain active if it is
-
          referenced by an active row in another table.  An attempt
          to set it to anything other than active while it is
          referenced by an active row in another table MUST result in
@@ -1277,7 +1251,6 @@ SpdTimeFilterEntry ::= SEQUENCE {
     spdTimeFiltStorageType          StorageType,
     spdTimeFiltRowStatus            RowStatus
 }
-
 spdTimeFiltName OBJECT-TYPE
     SYNTAX      SnmpAdminString (SIZE(1..32))
     MAX-ACCESS  not-accessible
@@ -1326,7 +1299,6 @@ spdTimeFiltDayOfMonthMask OBJECT-TYPE
          31 bits identify the day of the month, counting from the
          beginning of the month.  The following 31 bits (bits 32-62)
          indicate the day of the month, counting from the end of the
-
          month.  For months with fewer than 31 days, the bits that
          correspond to the non-existent days of that month are
          ignored (e.g., for non-leap year Februarys, bits 29-31 and
@@ -1375,7 +1347,6 @@ spdTimeFiltTimeOfDayMask OBJECT-TYPE
 
 spdTimeFiltLastChanged OBJECT-TYPE
     SYNTAX      TimeStamp
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -1423,7 +1394,6 @@ spdTimeFiltRowStatus OBJECT-TYPE
 --
 -- IPSO protection authority filtering
 --
-
 spdIpsoHeaderFilterTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF SpdIpsoHeaderFilterEntry
     MAX-ACCESS  not-accessible
@@ -1472,7 +1442,6 @@ spdIpsoHeadFiltType OBJECT-TYPE
         "This object indicates which of the IPSO header field a
          packet is filtered on for this row.  If this object is set
          to classification(0), the spdIpsoHeadFiltClassification
-
          object indicates how the packet is filtered.  If this object
          is set to protectionAuthority(1), the
          spdIpsoHeadFiltProtectionAuth object indicates how the
@@ -1521,7 +1490,6 @@ spdIpsoHeadFiltLastChanged OBJECT-TYPE
          If this row has not been modified since the last
          re-initialization of the network management subsystem, this
          object SHOULD have a zero value."
-
     ::= { spdIpsoHeaderFilterEntry 5 }
 
 spdIpsoHeadFiltStorageType OBJECT-TYPE
@@ -1570,7 +1538,6 @@ spdIpsoHeadFiltRowStatus OBJECT-TYPE
 --
 
 spdCompoundActionTable OBJECT-TYPE
-
     SYNTAX      SEQUENCE OF SpdCompoundActionEntry
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -1619,7 +1586,6 @@ spdCompActExecutionStrategy OBJECT-TYPE
         "This object indicates how the sub-actions are executed
          based on the success of the actions as they finish
          executing.
-
          doAll           - run each sub-action regardless of the
                            exit status of the previous action.
                            This parent action is always
@@ -1668,7 +1634,6 @@ spdCompActStorageType OBJECT-TYPE
          For a storage type of permanent, none of the columns have
          to be writable."
     DEFVAL { nonVolatile }
-
     ::= { spdCompoundActionEntry 4 }
 
 spdCompActRowStatus OBJECT-TYPE
@@ -1717,7 +1682,6 @@ spdSubactionsEntry OBJECT-TYPE
 SpdSubactionsEntry ::= SEQUENCE {
     spdSubActPriority                          Integer32,
     spdSubActSubActionName                     VariablePointer,
-
     spdSubActLastChanged                       TimeStamp,
     spdSubActStorageType                       StorageType,
     spdSubActRowStatus                         RowStatus
@@ -1766,7 +1730,6 @@ spdSubActSubActionName OBJECT-TYPE
     ::= { spdSubactionsEntry 2 }
 
 spdSubActLastChanged OBJECT-TYPE
-
     SYNTAX      TimeStamp
     MAX-ACCESS  read-only
     STATUS      current
@@ -1815,7 +1778,6 @@ spdSubActRowStatus OBJECT-TYPE
 
          II. Or, at least one other active row in this table has a
              matching spdCompActName."
-
     ::= { spdSubactionsEntry 5 }
 
 --
@@ -1863,7 +1825,6 @@ spdAcceptActionLog OBJECT-TYPE
         "This scalar indicates that a packet MUST be accepted
          (pass-through) and SHOULD have action/packet logging."
     ::= { spdStaticActions 4 }
-
 --
 --
 -- Notification objects information
@@ -1912,7 +1873,6 @@ spdIPSourceType OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "Contains the source address type of the packet that
-
          triggered the notification."
     ::= { spdNotificationVariables 4 }
 
@@ -1961,7 +1921,6 @@ spdPacketDirection OBJECT-TYPE
 spdPacketPart OBJECT-TYPE
     SYNTAX      OCTET STRING (SIZE (0..65535))
     MAX-ACCESS  accessible-for-notify
-
     STATUS      current
     DESCRIPTION
         "spdPacketPart is the front part of the full IP packet that
@@ -2010,7 +1969,6 @@ spdActionNotification NOTIFICATION-TYPE
          one notification sent per minute for any action
          notifications that do not have any other configuration
          controlling their send rate.
-
          Note that compound actions with multiple executed
          sub-actions may result in multiple notifications being sent
          from a single rule execution."
@@ -2059,7 +2017,6 @@ spdPacketNotification NOTIFICATION-TYPE
 --
 --
 -- Conformance information
-
 --
 --
 
@@ -2108,7 +2065,6 @@ spdRuleFilterFullCompliance MODULE-COMPLIANCE
             "This group is mandatory for IPsec Policy
              implementations that support IP Offset filters.  In
              general, this SHOULD be supported by a compliant IPsec
-
              Policy implementation."
 
         GROUP spdTimeFilterGroup
@@ -2157,7 +2113,6 @@ spdRuleFilterFullCompliance MODULE-COMPLIANCE
 
         OBJECT      spdSubFiltLastChanged
         MIN-ACCESS  not-accessible
-
         DESCRIPTION
              "This object not required for compliance."
 
@@ -2206,7 +2161,6 @@ spdLoggingCompliance MODULE-COMPLIANCE
     ::= { spdCompliances 2 }
 
 --
-
 -- ReadOnly Compliances
 --
 spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
@@ -2255,7 +2209,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
         GROUP spdIpsoHeaderFilterGroup
         DESCRIPTION
             "This group is mandatory for IPsec Policy
-
              implementations that support IPSO Header filters."
 
         GROUP  spdCompoundActionGroup
@@ -2304,7 +2257,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
         OBJECT       spdCompFiltStorageType
         MIN-ACCESS   read-only
         DESCRIPTION
-
             "Write access is not required."
 
         OBJECT       spdEgressPolicyGroupName
@@ -2353,7 +2305,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
         OBJECT       spdGroupContRowStatus
         MIN-ACCESS   read-only
         DESCRIPTION
-
             "Write access is not required."
 
         OBJECT       spdGroupContStorageType
@@ -2402,7 +2353,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
 
         OBJECT       spdIpsoHeadFiltLastChanged
         DESCRIPTION
-
             "This object is not required for compliance."
 
         OBJECT       spdIpsoHeadFiltProtectionAuth
@@ -2451,7 +2401,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
             "Write access is not required."
 
         OBJECT       spdRuleDefLastChanged
-
         DESCRIPTION
             "This object is not required for compliance."
 
@@ -2500,7 +2449,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
 
         OBJECT       spdSubFiltSubfilter
         MIN-ACCESS   read-only
-
         DESCRIPTION
             "Write access is not required."
 
@@ -2549,7 +2497,6 @@ spdRuleFilterReadOnlyCompliance MODULE-COMPLIANCE
             "Write access is not required."
 
     ::= { spdCompliances 3 }
-
 --
 --
 -- Compliance Groups Definitions
@@ -2598,7 +2545,6 @@ spdRuleDefinitionGroup OBJECT-GROUP
         spdRuleDefDescription, spdRuleDefFilter,
         spdRuleDefFilterNegated, spdRuleDefAction,
         spdRuleDefAdminStatus, spdRuleDefLastChanged,
-
         spdRuleDefStorageType, spdRuleDefRowStatus
     }
     STATUS current
@@ -2647,7 +2593,6 @@ spdTimeFilterGroup OBJECT-GROUP
         spdTimeFiltPeriod,
         spdTimeFiltMonthOfYearMask, spdTimeFiltDayOfMonthMask,
         spdTimeFiltDayOfWeekMask, spdTimeFiltTimeOfDayMask,
-
         spdTimeFiltLastChanged,
         spdTimeFiltStorageType, spdTimeFiltRowStatus
     }
@@ -2696,7 +2641,6 @@ spdCompoundActionGroup OBJECT-GROUP
     STATUS current
     DESCRIPTION
         "The IPsec Policy Compound Action Table and Actions In
-
          Compound Action Table Group."
     ::= { spdGroups 11 }
 

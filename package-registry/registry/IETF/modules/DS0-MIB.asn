@@ -21,7 +21,6 @@ ds0 MODULE-IDENTITY
                Kanata, Ontario, Canada K2K 2E6
 
                Tel: +1 613 591 3600
-
                Fax: +1 613 599 3619
 
        E-mail: davef@newbridge.com"
@@ -70,7 +69,6 @@ Dsx0ConfigEntry ::=
         dsx0CircuitIdentifier       DisplayString,
         dsx0IdleCode                INTEGER,
         dsx0SeizedCode              INTEGER,
-
         dsx0ReceivedCode            INTEGER,
         dsx0TransmitCodesEnable     TruthValue,
         dsx0Ds0BundleMappedIfIndex  InterfaceIndexOrZero
@@ -119,7 +117,6 @@ dsx0IdleCode OBJECT-TYPE
                   2     C bit
                   4     B bit
                   8     A bit"
-
     ::= { dsx0ConfigEntry 4 }
 
 dsx0SeizedCode OBJECT-TYPE
@@ -168,7 +165,6 @@ dsx0Ds0BundleMappedIfIndex OBJECT-TYPE
      DESCRIPTION
             "This object indicates the ifIndex value assigned
             by the agent for the ds0Bundle(82) ifEntry to
-
             which the given ds0(81) ifEntry may belong.
 
             If the given ds0(81) ifEntry does not belong to
@@ -217,7 +213,6 @@ dsx0ChanMappingEntry OBJECT-TYPE
             with a single table lookup, rather than by walking
             the ifStackTable to find the various constituent
             ds0 ifTable entries, and testing various
-
             dsx0ConfigTable entries to check for the entry
             with the applicable DS0 channel number."
      INDEX   { ifIndex, dsx0Ds0ChannelNumber }
@@ -266,7 +261,6 @@ ds0Compliance MODULE-COMPLIANCE
         OBJECT dsx0CircuitIdentifier
         MIN-ACCESS read-only
         DESCRIPTION
-
             "The ability to set the circuit identifier is not
             required."
 

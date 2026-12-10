@@ -15,7 +15,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         MODULE-COMPLIANCE, OBJECT-GROUP,
         NOTIFICATION-GROUP
             FROM SNMPv2-CONF                -- RFC2580
-
         ifIndex
             FROM IF-MIB                     -- RFC2863
         InetAddressType, InetAddress
@@ -64,7 +63,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         DISPLAY-HINT "d"
         STATUS       current
         DESCRIPTION
-
             "The value of the Virtual Router Identifier noted as
             (VRID) in RFC 5798.  This, along with interface index
             (ifIndex) and IP version, serves to uniquely identify
@@ -113,7 +111,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
              A row must be created with vrrpv3OperationsStatus
              set to initialize(1) and cannot transition to
              backup(2) or master(3) until
-
              vrrpv3OperationsRowStatus is transitioned to
              active(1).
 
@@ -161,7 +158,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS   not-accessible
         STATUS       current
         DESCRIPTION
-
             "This object contains the Virtual Router Identifier
              (VRID)."
         REFERENCE "RFC 4001"
@@ -209,7 +205,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
             vrrpv3OperationsMasterIpAddr', should the virtual
             router transition from backup state to master."
         ::= { vrrpv3OperationsEntry 4 }
-
     vrrpv3OperationsVirtualMacAddr OBJECT-TYPE
         SYNTAX       MacAddress
         MAX-ACCESS   read-only
@@ -258,7 +253,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
 
           A priority of '0', although not settable, is sent by
           the master router to indicate that this router has
-
           ceased to participate in VRRP, and a backup virtual
           router should transition to become a new master.
 
@@ -306,7 +300,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS   read-create
         STATUS       current
         DESCRIPTION
-
           "Controls whether a higher priority virtual router will
           preempt a lower priority master."
         REFERENCE "RFC 5798, Section 6.1"
@@ -355,7 +348,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
            corresponding instance of the
            'vrrpv3OperationsRowStatus' column will be read as
            notReady(3).
-
            In particular, a newly created row cannot be made
            active(1) until (minimally) the corresponding instance
            of vrrpv3OperationsInetAddrType, vrrpv3OperationsVrId,
@@ -404,7 +396,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
            associated with a virtual router.  The number of rows
            for a given IP version, VrID, and ifIndex will equal
            the number of IP addresses associated (e.g., backed up)
-
            by the virtual router (equivalent to
            'vrrpv3OperationsIpAddrCount').
 
@@ -453,7 +444,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
           "The row status variable, used according to
           installation and removal conventions for conceptual
-
           rows.  To create a row in this table, a manager sets
           this object to either createAndGo(4) or
           createAndWait(5).  Setting this object to active(1)
@@ -501,7 +491,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
 
             Discontinuities in the value of this counter can occur
             at re-initialization of the management system, and at
-
             other times as indicated by the value of
             vrrpv3GlobalStatisticsDiscontinuityTime."
 
@@ -550,7 +539,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
             "Table of virtual router statistics."
         ::= { vrrpv3Statistics 5 }
-
     vrrpv3StatisticsEntry OBJECT-TYPE
         SYNTAX       Vrrpv3StatisticsEntry
         MAX-ACCESS   not-accessible
@@ -598,7 +586,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
             "The total number of times that this virtual router's
             state has transitioned to master state.
-
             Discontinuities in the value of this counter can occur
             at re-initialization of the management system, and at
             other times as indicated by the value of
@@ -646,7 +633,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
             "The total number of VRRP advertisement packets
             received for which the advertisement interval is
-
             different from the vrrpv3OperationsAdvInterval
             configured on this virtual router.
 
@@ -695,7 +681,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS   read-only
         STATUS       current
         DESCRIPTION
-
             "The total number of VRRP packets received by the
             virtual router with a priority of '0'.
 
@@ -743,7 +728,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
             "The total number of packets received for which the
             address list does not match the locally configured
             list for the virtual router.
-
             Discontinuities in the value of this counter can occur
             at re-initialization of the management system, and at
             other times as indicated by the value of
@@ -792,7 +776,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
 
 --   Notification Definitions
 --   Notifications may be controlled using SNMP-NOTIFICATION-MIB
-
     vrrpv3NewMaster NOTIFICATION-TYPE
         OBJECTS      {
                        vrrpv3OperationsMasterIpAddr,
@@ -841,7 +824,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
     vrrpv3ReadOnlyCompliance MODULE-COMPLIANCE
         STATUS current
         DESCRIPTION
-
            "When this MIB module is implemented without support
            for read-create (i.e., in read-only mode), then such
            an implementation can claim read-only compliance.
@@ -890,7 +872,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
 
     vrrpv3OperationsGroup   OBJECT-GROUP
         OBJECTS  {
-
             vrrpv3OperationsVirtualMacAddr,
             vrrpv3OperationsStatus,
             vrrpv3OperationsPriority,
@@ -939,7 +920,6 @@ VRRPV3-MIB DEFINITIONS ::= BEGIN
             }
         STATUS current
         DESCRIPTION
-
            "Objects providing information about counter
             discontinuities."
         ::= { vrrpv3Groups 3 }

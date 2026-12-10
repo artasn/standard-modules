@@ -44,7 +44,6 @@ FROM PKIXAlgs-2009
     { iso(1) identified-organization(3) dod(6)
     internet(1) security(5) mechanisms(5) pkix(7) id-mod(0)
     id-mod-pkix1-algorithms2008-02(56) } ;
-
 -- arc for Internet X.509 PKI protocols and their components
 
 id-pkip  OBJECT IDENTIFIER ::= { id-pkix 5 }
@@ -92,7 +91,6 @@ OptionalValidity ::= SEQUENCE {
 
 Controls  ::= SEQUENCE SIZE(1..MAX) OF SingleAttribute
                   {{RegControlSet}}
-
 ProofOfPossession ::= CHOICE {
     raVerified        [0] NULL,
     -- used if the RA has already verified that the requester is in
@@ -140,7 +138,6 @@ PKMACValue ::= SEQUENCE {
 
 id-PasswordBasedMac OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     usa(840) nt(113533) nsn(7) algorithms(66) 13 }
-
 Password-MACAlgorithms MAC-ALGORITHM ::= {
     {IDENTIFIER id-PasswordBasedMac
      PARAMS TYPE PBMParameter ARE required
@@ -189,7 +186,6 @@ POPOPrivKey ::= CHOICE {
     -- certReq parameter in CertReqMsg, which MUST include both
     -- subject and publicKey) based on a key derived from the end
     -- entity's private DH key and the CA's public DH key);
-
 SubsequentMessage ::= INTEGER {
     encrCert (0),
     -- requests that resulting certificate be encrypted for the
@@ -238,7 +234,6 @@ id-regCtrl OBJECT IDENTIFIER ::= { id-pkip 1 }
 
 RegControlSet ATTRIBUTE ::= {
     regCtrl-regToken | regCtrl-authenticator |
-
     regCtrl-pkiPublicationInfo | regCtrl-pkiArchiveOptions |
     regCtrl-oldCertID | regCtrl-protocolEncrKey, ... }
 
@@ -287,7 +282,6 @@ SinglePubInfo ::= SEQUENCE {
     pubMethod    INTEGER {
         dontCare    (0),
         x500        (1),
-
         web         (2),
         ldap        (3) },
     pubLocation  GeneralName OPTIONAL }
@@ -336,7 +330,6 @@ EncryptedValue ::= SEQUENCE {
     -- a brief description or identifier of the encValue content
     -- (may be meaningful only to the sending entity, and used only
     -- if EncryptedValue might be re-examined by the sending entity
-
     -- in the future)
     encValue       BIT STRING }
     -- the encrypted value itself
@@ -385,7 +378,6 @@ ProtocolEncrKey ::= SubjectPublicKeyInfo
 id-regInfo OBJECT IDENTIFIER ::= { id-pkip 2 }
 
 RegInfoSet ATTRIBUTE ::=
-
     { regInfo-utf8Pairs | regInfo-certReq }
 
 --

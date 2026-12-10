@@ -30,7 +30,6 @@ PKIXAttributeCertificate {iso(1) identified-organization(3) dod(6)
    id-ce-targetInformation      OBJECT IDENTIFIER ::= { id-ce 55 }
 
    id-aca                       OBJECT IDENTIFIER ::= { id-pkix 10 }
-
    id-aca-authenticationInfo    OBJECT IDENTIFIER ::= { id-aca 1 }
    id-aca-accessIdentity        OBJECT IDENTIFIER ::= { id-aca 2 }
    id-aca-chargingIdentity      OBJECT IDENTIFIER ::= { id-aca 3 }
@@ -76,7 +75,6 @@ PKIXAttributeCertificate {iso(1) identified-organization(3) dod(6)
                           -- used to directly authenticate the
                           -- holder, for example, an executable
           }
-
           ObjectDigestInfo    ::= SEQUENCE {
                 digestedObjectType  ENUMERATED {
                      publicKey            (0),
@@ -122,7 +120,6 @@ PKIXAttributeCertificate {iso(1) identified-organization(3) dod(6)
                 targetGroup    [1] GeneralName,
                 targetCert     [2] TargetCert
           }
-
           TargetCert  ::= SEQUENCE {
                 targetCertificate  IssuerSerial,
                 targetName         GeneralName OPTIONAL,
@@ -169,7 +166,6 @@ PKIXAttributeCertificate {iso(1) identified-organization(3) dod(6)
                 type      [0]  IMPLICIT OBJECT IDENTIFIER,
                 value     [1]  ANY DEFINED BY type
           }
-
           AAControls ::= SEQUENCE {
                 pathLenConstraint INTEGER (0..MAX) OPTIONAL,
                 permittedAttrs    [0] AttrSpec OPTIONAL,

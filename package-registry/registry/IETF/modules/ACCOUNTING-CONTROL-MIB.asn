@@ -44,7 +44,6 @@ DataCollectionSubtree ::= TEXTUAL-CONVENTION
             values to be collected as accounting data for a connection.
             The subtree specifies a single OBJECT IDENTIFIER value such
             that each object in the set is named by the subtree value
-
             appended with a single additional sub-identifier."
     SYNTAX       OBJECT IDENTIFIER
 
@@ -92,7 +91,6 @@ FileIndex ::= TEXTUAL-CONVENTION
 
 
 -- The Accounting Information Selection table
-
 acctngSelectionTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF AcctngSelectionEntry
     MAX-ACCESS  not-accessible
@@ -140,7 +138,6 @@ acctngSelectionIndex OBJECT-TYPE
             long as that entry exists, including across restarts and
             power outages."
     ::= { acctngSelectionEntry 1 }
-
 acctngSelectionSubtree OBJECT-TYPE
     SYNTAX      DataCollectionSubtree
     MAX-ACCESS  read-create
@@ -189,7 +186,6 @@ acctngSelectionType OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "Indicates the types of connections for which the
-
             information selected by this entry are to be collected."
     DEFVAL      { { svcIncoming, svcOutgoing,
                     svpIncoming, svpOutgoing } }
@@ -238,7 +234,6 @@ acctngFileTable OBJECT-TYPE
 acctngFileEntry OBJECT-TYPE
     SYNTAX      AcctngFileEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "An entry identifying a file into which accounting
@@ -287,7 +282,6 @@ acctngFileName OBJECT-TYPE
 
             An agent will respond with an error (e.g., 'wrongValue') to
             a management set operation which attempts to modify the
-
             value of this object to the same value as already held by
             another instance of acctngFileName.  An agent will also
             respond with an error (e.g., 'wrongValue') if the new value
@@ -336,7 +330,6 @@ acctngFileCommand OBJECT-TYPE
                     collectNow(4)
                 }
     MAX-ACCESS  read-create
-
     STATUS      current
     DESCRIPTION
             "A control object for the collection of accounting data.
@@ -385,7 +378,6 @@ acctngFileCurrentSize OBJECT-TYPE
     SYNTAX      Integer32 (0..2147483647)
     UNITS       "bytes"
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
             "The current size of the file into which data is currently
@@ -434,7 +426,6 @@ acctngFileCollectFailedAttempts OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "An indication of whether connection data is to be collected
-
             for failed connection attempts when the value of the
             corresponding instance of acctngFileCollectMode includes
             'onRelease'.  The individual values have the following
@@ -483,7 +474,6 @@ acctngFileMinAge OBJECT-TYPE
             collected and stored in the file for each connection having
             a type matching acctngSelectionType and whose age at that
             time is greater than the value of acctngFileMinAge
-
             associated with the file.  This value may be modified at any
             time."
     DEFVAL     { 3600 }
@@ -532,7 +522,6 @@ acctngOperStatus OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
             "A status object to indicate the operational state of the
             collection of accounting records across all interfaces.
 
@@ -581,7 +570,6 @@ acctngAgentMode OBJECT-TYPE
                       instructs it to swap to a new file.
 
                'swapOnFull' - the agent terminates collection into the
-
                       current file as and when that file becomes full."
     ::= { acctngInterfaceControl 4 }
 
@@ -630,7 +618,6 @@ acctngControlTrapThreshold OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "A percentage of the maximum file size at which a 'nearly-
-
             full' trap is generated.  The value of 0 indicates that no
             'nearly-full' trap is to be generated."
     ::= { acctngTrapControl 1 }
@@ -679,7 +666,6 @@ acctngFileFull NOTIFICATION-TYPE
             of the transition from not-full to full.  If acctngAgentMode
             has the value 'swapOnCommand', it is also generated
             periodically thereafter until such time as collection of
-
             data is no longer inhibited by the file full condition."
     ::= { acctngNotifyPrefix 2 }
 
@@ -728,7 +714,6 @@ acctngCompliance MODULE-COMPLIANCE
 
         OBJECT      acctngFileCollectMode
         SYNTAX      BITS { onRelease(0) }
-
         MIN-ACCESS  read-only
         DESCRIPTION "The minimal requirement is for collection on
                     connection release."
@@ -777,7 +762,6 @@ acctngNotificationsGroup NOTIFICATION-GROUP
     NOTIFICATIONS { acctngFileNearlyFull, acctngFileFull }
     STATUS        current
     DESCRIPTION
-
             "The notifications of events relating to controlling the
             collection of accounting data."
     ::= { acctngGroups 2 }

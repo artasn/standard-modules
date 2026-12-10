@@ -10,7 +10,6 @@ ORAddress ::= SEQUENCE {
    built-in-standard-attributes BuiltInStandardAttributes,
    built-in-domain-defined-attributes
                    BuiltInDomainDefinedAttributes OPTIONAL,
-
    -- see also teletex-domain-defined-attributes
    extension-attributes ExtensionAttributes OPTIONAL }
 
@@ -59,7 +58,6 @@ OrganizationName ::= PrintableString
   -- see also teletex-organization-name
 
 NumericUserIdentifier ::= NumericString
-
                             (SIZE (1..ub-numeric-user-id-length))
 
 PersonalName ::= SET {
@@ -108,7 +106,6 @@ ExtensionAttribute ::=  SEQUENCE {
         &id({SupportedExtensionAttributes}),
    extension-attribute-value [1] EXTENSION-ATTRIBUTE.
         &Type({SupportedExtensionAttributes}
-
             {@extension-attribute-type})}
 
 SupportedExtensionAttributes EXTENSION-ATTRIBUTE ::= {
@@ -156,7 +153,6 @@ TeletexOrganizationalUnitName ::= TeletexString
 
 ea-pDSName EXTENSION-ATTRIBUTE ::= {PrintableString
     (SIZE (1..ub-pds-name-length)) IDENTIFIED BY 7 }
-
 ea-physicalDeliveryCountryName EXTENSION-ATTRIBUTE ::= { CHOICE {
      x121-dcc-code NumericString (SIZE
         (ub-country-name-numeric-length)),
@@ -205,7 +201,6 @@ ea-posteRestanteAddress EXTENSION-ATTRIBUTE ::=
     {PDSParameter IDENTIFIED BY 19 }
 
 ea-uniquePostalName EXTENSION-ATTRIBUTE ::=
-
     { PDSParameter IDENTIFIED BY 20 }
 
 ea-localPostalAttributes EXTENSION-ATTRIBUTE ::=
@@ -254,7 +249,6 @@ TeletexDomainDefinedAttribute ::= SEQUENCE {
         (SIZE (1..ub-domain-defined-attribute-type-length)),
     value TeletexString
         (SIZE (1..ub-domain-defined-attribute-value-length)) }
-
 --  specifications of Upper Bounds MUST be regarded as mandatory
 --  from Annex B of ITU-T X.411 Reference Definition of MTS Parameter
 --  Upper Bounds

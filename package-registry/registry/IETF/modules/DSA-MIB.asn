@@ -16,7 +16,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
            LAST-UPDATED "9311250000Z"
            ORGANIZATION "IETF Mail and Directory Management Working
                          Group"
-
            CONTACT-INFO
              "        Glenn Mansfield
 
@@ -65,7 +64,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
                 Counter32,
             dsaBindSecurityErrors
                 Counter32,
-
  -- In-coming operations
 
             dsaInOps
@@ -114,7 +112,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
               " Number of anonymous  binds to this DSA from DUAs
                 since application start."
             ::= {dsaOpsEntry 1}
-
         dsaUnauthBinds OBJECT-TYPE
             SYNTAX Counter32
             MAX-ACCESS read-only
@@ -163,7 +160,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
             REFERENCE
               " CCITT Blue Book Fascicle VIII.8 - Rec. X.511, 1988:
                 Section 12.7.2"
-
             ::= {dsaOpsEntry 5}
 
         dsaInOps OBJECT-TYPE
@@ -211,7 +207,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
               " CCITT Blue Book Fascicle VIII.8 - Rec. X.511, 1988:
                 Section 11.1."
             ::= {dsaOpsEntry 9}
-
         dsaRemoveEntryOps OBJECT-TYPE
             SYNTAX Counter32
             MAX-ACCESS read-only
@@ -259,7 +254,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
               " CCITT Blue Book Fascicle VIII.8 - Rec. X.511, 1988:
                 Section 10.1."
             ::= {dsaOpsEntry 13}
-
         dsaSearchOps OBJECT-TYPE
             SYNTAX Counter32
             MAX-ACCESS read-only
@@ -308,7 +302,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
               " CCITT Blue Book Fascicle VIII.8 - Rec. X.511, 1988:
                 Section 12.6."
             ::= {dsaOpsEntry 17}
-
         dsaChainings OBJECT-TYPE
             SYNTAX Counter32
             MAX-ACCESS read-only
@@ -357,7 +350,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
             STATUS current
             DESCRIPTION
               " The table holding information related to the
-
                 entry statistics and cache performance of the DSAs."
             ::= {dsaMIB 2}
 
@@ -406,7 +398,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
             MAX-ACCESS read-only
             STATUS current
             DESCRIPTION
-
               " Number of entries cached (non-systematic copies) in
                 the DSA. This will include the entries that are
                 cached partially. The negative cache is not counted."
@@ -455,7 +446,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
           dsaIntEntry OBJECT-TYPE
                   SYNTAX  DsaIntEntry
                   MAX-ACCESS  not-accessible
-
                   STATUS  current
                   DESCRIPTION
                     " Entry containing interaction details of a DSA
@@ -504,7 +494,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
 
         dsaTimeOfCreation  OBJECT-TYPE
             SYNTAX TimeStamp
-
             MAX-ACCESS read-only
             STATUS current
             DESCRIPTION
@@ -553,7 +542,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
         dsaFailures  OBJECT-TYPE
             SYNTAX Counter32
             MAX-ACCESS read-only
-
             STATUS current
             DESCRIPTION
               " Cumulative failures since the creation of
@@ -601,7 +589,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
 
             MODULE  -- this module
                 MANDATORY-GROUPS { dsaOpsGroup,dsaEntryGroup }
-
             ::= { dsaCompliances 2 }
 
         dsaIntCompliance MODULE-COMPLIANCE
@@ -650,7 +637,6 @@ DSA-MIB DEFINITIONS ::= BEGIN
               dsaTimeOfLastSuccess,dsaFailuresSinceLastSuccess,dsaFailures,
               dsaSuccesses}
             STATUS  current
-
             DESCRIPTION
                     " A collection of objects for monitoring the DSA's
                       interaction with peer DSAs."

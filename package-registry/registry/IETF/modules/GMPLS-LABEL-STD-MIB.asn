@@ -38,7 +38,6 @@ gmplsLabelStdMIB MODULE-IDENTITY
     "Copyright (C) The IETF Trust (2007).  This version of
      this MIB module is part of RFC 4803; see the RFC itself for
      full legal notices.
-
      This MIB module contains managed object definitions for labels
      within GMPLS systems as defined in
      Generalized Multi-Protocol Label Switching (GMPLS) Signaling
@@ -87,7 +86,6 @@ gmplsLabelTable OBJECT-TYPE
      that cannot be encoded within 32 bits.  It is, nevertheless, also
      capable of holding 32-bit labels or regular MPLS Labels if
      desired.
-
      Each entry in this table represents an individual GMPLS Label
      value.  The representation of Labels in tables in other MIB
      modules may be achieved by a referrence to an entry in this
@@ -136,7 +134,6 @@ gmplsLabelEntry OBJECT-TYPE
      pointers to an entry in this table SHOULD dictate the storage
      type of the rows in this table where the row in the other table
      is more persistent."
-
   INDEX {
     gmplsLabelInterface,
     gmplsLabelIndex,
@@ -185,7 +182,6 @@ gmplsLabelIndex OBJECT-TYPE
      of the label, and this may result in the use of the value zero
      since it represents a valid label value.  Such implementation
      should be aware of the implications of sparsely populated
-
      tables.
 
      A management application may read the gmplsLabelIndexNext
@@ -234,7 +230,6 @@ gmplsLabelType OBJECT-TYPE
 
 gmplsLabelMplsLabel OBJECT-TYPE
   SYNTAX         MplsLabel
-
   MAX-ACCESS     read-create
   STATUS         current
   DESCRIPTION
@@ -283,7 +278,6 @@ gmplsLabelFreeform OBJECT-TYPE
      gmplsFreeformLabel(3).  This object cannot be modified
      if gmplsLabelRowStatus is active(1)."
   REFERENCE
-
     "1. Generalized Multi-Protocol Label Switching (GMPLS) Signaling
         Functional Description, RFC 3471, section 3.2."
   DEFVAL { '00'h }
@@ -332,7 +326,6 @@ gmplsLabelSdhVcBranch OBJECT-TYPE
      gmplsLabelType is set to gmplsSdhLabel(5).  This
      object cannot be modified if gmplsLabelRowStatus is active(1)."
   REFERENCE
-
     "1. Generalized Multi-Protocol Label Switching (GMPLS) Extensions
         for Synchronous Optical Network (SONET) and Synchronous
         Digital Hierarchy (SDH) Control, RFC 4606, section 3."
@@ -381,7 +374,6 @@ gmplsLabelWavebandId OBJECT-TYPE
     "The waveband identifier component of a Waveband Label.  Only
      valid if gmplsLabelType is set to gmplsWavebandLabel(6).  This
      object cannot be modified if gmplsLabelRowStatus is active(1)."
-
   REFERENCE
     "1. Generalized Multi-Protocol Label Switching (GMPLS) Signaling
         Functional Description, RFC 3471, section 3.3."
@@ -430,7 +422,6 @@ gmplsLabelStorageType OBJECT-TYPE
      Conceptual rows having the value 'permanent' need not
      allow write-access to any columnar objects in the row."
   REFERENCE
-
     "1. Textual Conventions for SMIv2, STD 58, RFC 2579, section 2."
   DEFVAL { volatile }
 ::= { gmplsLabelEntry 16 }
@@ -478,7 +469,6 @@ gmplsLabelRowStatus OBJECT-TYPE
 
 gmplsLabelGroups
   OBJECT IDENTIFIER ::= { gmplsLabelConformance 1 }
-
 gmplsLabelCompliances
   OBJECT IDENTIFIER ::= { gmplsLabelConformance 2 }
 
@@ -527,7 +517,6 @@ gmplsLabelModuleReadOnlyCompliance MODULE-COMPLIANCE
 
   GROUP gmplsLabelWavebandGroup
   DESCRIPTION
-
     "This group extends gmplsLabelTableGroup for implementations that
      support Waveband Labels.  It is optional for implementations that
      do not support Waveband Labels."
@@ -575,7 +564,6 @@ gmplsLabelModuleReadOnlyCompliance MODULE-COMPLIANCE
   MIN-ACCESS  read-only
   DESCRIPTION
     "Write access is not required."
-
   OBJECT      gmplsLabelWavebandId
   MIN-ACCESS  read-only
   DESCRIPTION
@@ -623,7 +611,6 @@ gmplsLabelModuleFullCompliance MODULE-COMPLIANCE
   }
 
 ::= { gmplsLabelCompliances 2 }
-
 gmplsLabelTableGroup OBJECT-GROUP
   OBJECTS {
     gmplsLabelIndexNext,
@@ -672,7 +659,6 @@ gmplsLabelFreeformGroup OBJECT-GROUP
   DESCRIPTION
     "Object needed to implement Freeform Labels."
 ::= { gmplsLabelGroups 4 }
-
 gmplsLabelSonetSdhGroup OBJECT-GROUP
   OBJECTS {
     gmplsLabelSonetSdhSignalIndex,

@@ -31,7 +31,6 @@ BEGIN
   KeyUsageValues OBJECT IDENTIFIER ::= {
       id-kp-eapOverPPP | id-kp-eapOverLAN
   }
-
   id-kp-eapOverPPP  OBJECT IDENTIFIER  ::=  { id-kp 13 }
 
   id-kp-eapOverLAN  OBJECT IDENTIFIER  ::=  { id-kp 14 }

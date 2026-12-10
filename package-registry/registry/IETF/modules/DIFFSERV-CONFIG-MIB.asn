@@ -9,7 +9,6 @@ DIFFSERV-CONFIG-MIB DEFINITIONS ::= BEGIN
 
     MODULE-COMPLIANCE,
     OBJECT-GROUP                  FROM SNMPv2-CONF         -- [RFC2580]
-
     SnmpAdminString               FROM SNMP-FRAMEWORK-MIB; -- [RFC3411]
 
 diffServConfigMib MODULE-IDENTITY
@@ -58,7 +57,6 @@ diffServConfigMIBConformance OBJECT IDENTIFIER ::=
 --
 -- The Differentiated Services configuration objects
 --
-
 diffServConfigTable OBJECT-TYPE
     SYNTAX       SEQUENCE OF DiffServConfigEntry
     MAX-ACCESS   not-accessible
@@ -107,7 +105,6 @@ diffServConfigId OBJECT-TYPE
     ::= { diffServConfigEntry 1 }
 
 diffServConfigDescr OBJECT-TYPE
-
     SYNTAX         SnmpAdminString
     MAX-ACCESS     read-create
     STATUS         current
@@ -155,7 +152,6 @@ diffServConfigStart OBJECT-TYPE
          diffServActionEntry
          diffServAlgDropEntry
          diffServQEntry
-
        A value of zeroDotZero in this attribute indicates no
        further Diffserv treatment is performed on traffic of
        this functional datapath.  This also means that the
@@ -203,7 +199,6 @@ diffServConfigStatus OBJECT-TYPE
 --
 -- MIB Compliance statements.
 --
-
 diffServConfigMIBCompliances
    OBJECT IDENTIFIER ::= { diffServConfigMIBConformance 1 }
 diffServConfigMIBGroups

@@ -22,7 +22,6 @@ IF-CAP-STACK-MIB DEFINITIONS ::= BEGIN
 
       Mailing Lists:
         General Discussion: hubmib@ietf.org
-
         To Subscribe: hubmib-request@ietf.org
         In Body: subscribe your_email_address
 
@@ -70,7 +69,6 @@ IF-CAP-STACK-MIB DEFINITIONS ::= BEGIN
    --
    -- ifCapStackTable group
    --
-
    ifCapStackTable  OBJECT-TYPE
      SYNTAX      SEQUENCE OF IfCapStackEntry
      MAX-ACCESS  not-accessible
@@ -119,7 +117,6 @@ IF-CAP-STACK-MIB DEFINITIONS ::= BEGIN
        ifStackHigherLayer,
        ifStackLowerLayer
      }
-
      ::= { ifCapStackTable 1 }
 
    IfCapStackEntry ::= SEQUENCE {
@@ -168,7 +165,6 @@ IF-CAP-STACK-MIB DEFINITIONS ::= BEGIN
        table, modeled after ifInvStackTable from
        IF-INVERTED-STACK-MIB, is an inverse of the ifCapStackTable
        defined in this MIB module.
-
        In particular, this table contains information on which
        sub-layers MAY run 'underneath' which other sub-layers, where
        each sub-layer corresponds to a conceptual row in the ifTable.
@@ -216,7 +212,6 @@ IF-CAP-STACK-MIB DEFINITIONS ::= BEGIN
         variable ifCapStackStatus.H.L exists, then the variable
         ifInvCapStackStatus.L.H must also exist, and vice versa.  In
         addition, the two variables always have the same value.
-
         The ifInvCapStackStatus object is read-only, as it describes
         a cross-connect capability."
      REFERENCE
@@ -265,7 +260,6 @@ IF-CAP-STACK-MIB DEFINITIONS ::= BEGIN
        }
 
        OBJECT       ifCapStackStatus
-
        SYNTAX       TruthValue { true(1) }
        DESCRIPTION
          "Support for the false(2) value is OPTIONAL for

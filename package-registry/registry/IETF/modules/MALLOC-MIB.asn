@@ -44,7 +44,6 @@ mallocMIB MODULE-IDENTITY
             Copyright (C) The Internet Society (2003).  This version of
             this MIB module is part of RFC 3559; see the RFC itself for
             full legal notices."
-
     -- revision log
 
     REVISION     "200306090000Z" -- June 9, 2003
@@ -93,7 +92,6 @@ mallocScopeTable OBJECT-TYPE
             "The (conceptual) table containing information on multicast
             scopes from which addresses may be allocated.  Entries in
             this table may be dynamically discovered via some other
-
             protocol, such as MZAP, or may be statically configured,
             such as in an isolated network environment.  Each scope is
             associated with a range of multicast addresses, and ranges
@@ -142,7 +140,6 @@ mallocScopeFirstAddress OBJECT-TYPE
             "The first address in the multicast scope range.  The type
             of this address is determined by the value of the
             mallocScopeAddressType object."
-
     ::= { mallocScopeEntry 2 }
 
 mallocScopeLastAddress OBJECT-TYPE
@@ -191,7 +188,6 @@ mallocScopeDivisible OBJECT-TYPE
     DESCRIPTION
             "If false, the server may allocate addresses out of the
             entire range.  If true, the server must not allocate
-
             addresses out of the entire range, but may only allocate
             addresses out of a subrange learned via another method.
             Creating or deleting a scope which is not divisible has the
@@ -240,7 +236,6 @@ mallocScopeStorage OBJECT-TYPE
     SYNTAX     StorageType
     MAX-ACCESS read-create
     STATUS     current
-
     DESCRIPTION
             "The storage type for this conceptual row.  Conceptual rows
             having the value 'permanent' need not allow write-access to
@@ -287,7 +282,6 @@ mallocScopeNameLangName OBJECT-TYPE
     SYNTAX     LanguageTag (SIZE(1..94))
     MAX-ACCESS not-accessible
     STATUS     current
-
     DESCRIPTION
             "The RFC 3066 language tag for the language of the scope
             name."
@@ -336,7 +330,6 @@ mallocScopeNameStorage OBJECT-TYPE
     SYNTAX     StorageType
     MAX-ACCESS read-create
     STATUS     current
-
     DESCRIPTION
             "The storage type for this conceptual row.  Conceptual rows
             having the value 'permanent' need not allow write-access to
@@ -385,7 +378,6 @@ MallocAllocRangeEntry ::= SEQUENCE {
     mallocAllocRangeSource              IANAmallocRangeSource,
     mallocAllocRangeLifetime            Unsigned32,
     mallocAllocRangeMaxLeaseAddrs       Unsigned32,
-
     mallocAllocRangeMaxLeaseTime        Unsigned32,
     mallocAllocRangeNumAllocatedAddrs   Gauge32,
     mallocAllocRangeNumOfferedAddrs     Gauge32,
@@ -434,7 +426,6 @@ mallocAllocRangeSource OBJECT-TYPE
     STATUS     current
     DESCRIPTION
             "The means by which this entry was learned."
-
     ::= { mallocAllocRangeEntry 4 }
 
 mallocAllocRangeLifetime OBJECT-TYPE
@@ -483,7 +474,6 @@ mallocAllocRangeNumAllocatedAddrs OBJECT-TYPE
             "The number of addresses in the range which have been
             allocated.  This value can be used to determine the current
             address space utilization within the scoped range.  This
-
             should match the total number of addresses for this scope
             covered by entries in the mallocAddressTable."
     ::= { mallocAllocRangeEntry 8 }
@@ -532,7 +522,6 @@ mallocAllocRangeAdvertisable OBJECT-TYPE
             created, the default value of this object is true if the
             scope is divisible, and is false otherwise."
     ::= { mallocAllocRangeEntry 12 }
-
 mallocAllocRangeTotalAllocatedAddrs OBJECT-TYPE
     SYNTAX     Gauge32
     MAX-ACCESS read-only
@@ -581,7 +570,6 @@ mallocRequestTable OBJECT-TYPE
             requests, whether allocated or in progress.  This table may
             also be used to determine which clients are responsible for
             high address space utilization within a given scope.
-
             Entries in this table reflect requests dynamically received
             by an address allocation protocol."
     ::= { malloc 5 }
@@ -629,7 +617,6 @@ mallocRequestScopeAddressType OBJECT-TYPE
             address families for which multicast address allocation is
             supported."
     ::= { mallocRequestEntry 2 }
-
 mallocRequestScopeFirstAddress OBJECT-TYPE
     SYNTAX     InetAddress
     MAX-ACCESS read-only
@@ -678,7 +665,6 @@ mallocRequestState OBJECT-TYPE
     SYNTAX     INTEGER {
                    allocated(1),
                    offered(2),   -- tentatively allocated
-
                    waiting(3),   -- waiting for more space
                    trying(4)     -- working on allocating
                }
@@ -725,7 +711,6 @@ mallocRequestServerAddressType OBJECT-TYPE
             "The type of the address of the server to which the request
             was (last) sent."
     ::= { mallocRequestEntry 10 }
-
 mallocRequestServerAddress OBJECT-TYPE
     SYNTAX     InetAddress
     MAX-ACCESS read-only
@@ -772,7 +757,6 @@ mallocAddressEntry OBJECT-TYPE
             mallocAllocRangeTable."
     INDEX      { mallocAddressAddressType, mallocAddressFirstAddress }
     ::= { mallocAddressTable 1 }
-
 MallocAddressEntry ::= SEQUENCE {
     mallocAddressAddressType             InetAddressType,
     mallocAddressFirstAddress            InetAddress,
@@ -821,7 +805,6 @@ mallocAddressRequestId OBJECT-TYPE
 
 --
 -- MADCAP-specific objects
-
 --
 
 madcapConfig OBJECT-IDENTITY
@@ -870,7 +853,6 @@ madcapConfigResponseCacheInterval OBJECT-TYPE
     DESCRIPTION
             "The amount of time the MADCAP server uses to detect
             duplicate messages."
-
     ::= { madcapConfig 4 }
 
 madcapConfigClockSkewAllowance OBJECT-TYPE
@@ -919,7 +901,6 @@ madcapInvalidRequests OBJECT-TYPE
             server, regardless of whether NAKs were sent.  This
             corresponds to the Invalid Request error code in MADCAP."
     ::= { madcapCounters 3 }
-
 madcapExcessiveClockSkews OBJECT-TYPE
     SYNTAX     Counter32
     MAX-ACCESS read-only
@@ -968,7 +949,6 @@ madcapRequests OBJECT-TYPE
             "The number of REQUEST messages received by the MADCAP
             server."
     ::= { madcapCounters 8 }
-
 madcapRenews OBJECT-TYPE
     SYNTAX     Counter32
     MAX-ACCESS read-only
@@ -1016,7 +996,6 @@ mallocServerReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required."
-
         OBJECT      mallocScopeStatus
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1061,7 +1040,6 @@ mallocServerReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required."
-
         OBJECT      mallocAllocRangeStatus
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1106,7 +1084,6 @@ mallocServerReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required."
-
         OBJECT      madcapConfigClockSkewAllowance
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1153,7 +1130,6 @@ mallocClientReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required."
-
         OBJECT      mallocScopeSSM
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1200,7 +1176,6 @@ mallocPrefixCoordinatorReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required."
-
         OBJECT      mallocAllocRangeStatus
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1248,7 +1223,6 @@ mallocClientFullCompliance MODULE-COMPLIANCE
     MODULE  -- this module
     MANDATORY-GROUPS { mallocBasicGroup,
                        mallocClientGroup }
-
     GROUP  mallocClientScopeGroup
     DESCRIPTION
             "This group is mandatory for clients which maintain a list
@@ -1297,7 +1271,6 @@ mallocServerGroup OBJECT-GROUP
                   mallocAllocRangeNumWaitingAddrs,
                   mallocAllocRangeNumTryingAddrs,
                   mallocAllocRangeMaxLeaseAddrs,
-
                   mallocAllocRangeMaxLeaseTime, mallocAllocRangeSource,
                   mallocAllocRangeStatus, mallocAllocRangeStorage,
                   mallocScopeDivisible, mallocScopeSource,
@@ -1344,7 +1317,6 @@ madcapClientGroup OBJECT-GROUP
             "A collection of objects providing management of MADCAP
             clients."
    ::= { mallocGroups 5 }
-
 mallocClientScopeGroup OBJECT-GROUP
     OBJECTS { mallocScopeLastAddress, mallocScopeHopLimit,
               mallocScopeStatus, mallocScopeStorage, mallocScopeSource,

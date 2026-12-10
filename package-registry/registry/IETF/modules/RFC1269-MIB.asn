@@ -27,7 +27,6 @@ bgpVersion OBJECT-TYPE
           string of bits contained within this object.
           The first octet contains bits 0 to 7, the
           second octet contains bits 8 to 15, and so on,
-
           with the most significant bit referring to the
           lowest bit number in the octet (e.g., the MSB
           of the first octet refers to bit 0).  If a bit,
@@ -76,7 +75,6 @@ BgpPeerEntry ::= SEQUENCE {
           INTEGER,
      bgpPeerAdminStatus
           INTEGER,
-
      bgpPeerNegotiatedVersion
           INTEGER,
      bgpPeerLocalAddr
@@ -123,7 +121,6 @@ bgpPeerState OBJECT-TYPE
      DESCRIPTION
           "The bgp peer connection state. "
      ::= { bgpPeerEntry 2 }
-
 bgpPeerAdminStatus OBJECT-TYPE
      SYNTAX INTEGER
      ACCESS read-write
@@ -172,7 +169,6 @@ bgpPeerRemoteAddr OBJECT-TYPE
      ACCESS read-only
      STATUS mandatory
      DESCRIPTION
-
           "The remote IP address of this entry's BGP
           peer."
      ::= { bgpPeerEntry 7 }
@@ -221,7 +217,6 @@ bgpPeerOutUpdates OBJECT-TYPE
 
 bgpPeerInTotalMessages OBJECT-TYPE
      SYNTAX Counter
-
      ACCESS read-only
      STATUS mandatory
      DESCRIPTION
@@ -270,7 +265,6 @@ bgpPathAttrEntry OBJECT-TYPE
      ACCESS not-accessible
      STATUS mandatory
      DESCRIPTION
-
           "Information about a path to a network."
      INDEX
           { bgpPathAttrDestNetwork,
@@ -319,7 +313,6 @@ bgpPathAttrOrigin OBJECT-TYPE
      ACCESS read-only
      STATUS mandatory
      DESCRIPTION
-
           "The ultimate origin of the path information."
      ::= { bgpPathAttrEntry 3 }
 
@@ -367,7 +360,6 @@ bgpEstablished TRAP-TYPE
           "The BGP Established event is generated when
           the BGP FSM enters the ESTABLISHED state. "
      ::= 1
-
 bgpBackwardTransition TRAP-TYPE
      ENTERPRISE { bgp }
      VARIABLES  { bgpPeerRemoteAddr,

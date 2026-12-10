@@ -28,7 +28,6 @@ sipUAMIB MODULE-IDENTITY
              "SIP WG email: sip@ietf.org
 
               Co-editor  Kevin Lingle
-
                          Cisco Systems, Inc.
               postal:    7025 Kit Creek Road
                          P.O. Box 14987
@@ -77,7 +76,6 @@ sipUAMIB MODULE-IDENTITY
 
 -- Top-Level Components of this MIB.
 sipUAMIBObjects        OBJECT IDENTIFIER ::= { sipUAMIB 1 }
-
 sipUAMIBConformance    OBJECT IDENTIFIER ::= { sipUAMIB 2 }
 
 --
@@ -126,7 +124,6 @@ sipUACfgServerIndex OBJECT-TYPE
     STATUS      current
     DESCRIPTION
        "A unique identifier of a server address when multiple addresses
-
         are configured by the SIP entity.  If one address isn't
         reachable, then another can be tried."
     ::= { sipUACfgServerEntry 1 }
@@ -175,7 +172,6 @@ sipUAMIBGroups      OBJECT IDENTIFIER ::= { sipUAMIBConformance 2 }
 --
 sipUACompliance MODULE-COMPLIANCE
     STATUS      current
-
     DESCRIPTION
        "The compliance statement for SIP entities that implement the
         SIP-UA-MIB module."

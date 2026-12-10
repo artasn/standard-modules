@@ -1,7 +1,6 @@
    Steve
 
    --boundary-1--
-
    Example Delivery Report 2:
 
    Received: from cs.ucl.ac.uk by bells.cs.ucl.ac.uk
@@ -50,7 +49,6 @@
    DSN-Gateway: dns;  bells.cs.ucl.ac.uk
    X400-Conversion-Date: Thu, 7 Feb 1991 15:49:12 +0000
    Original-Envelope-Id:
-
      [/PRMD=uk.ac/ADMD=gold 400/C=gb/;<1796.665941626@UK.AC.UCL.CS>]
    X400-Content-Identifier: A useful mess...
 
@@ -66,13 +64,16 @@
    X400-Originally-Specified-Recipient-Number: 1
 
    --boundary-1--
+
+
+5.3.9.  Probe
+
    This is an MTS internal issue.  Any probe shall be serviced by the
    gateway, as there is no equivalent RFC 822 functionality.  The value
    of the reply is dependent on whether the gateway could service an MTS
    Message with the values specified in the probe.  The reply shall make
    use of MTS.SupplementaryInformation to indicate that the probe was
    serviced by the gateway.
-
 Appendix A - Mappings Specific to SMTP
 
    This Appendix is specific to the Simple Mail Transfer  Protocol (RFC
@@ -119,7 +120,6 @@ Appendix A - Mappings Specific to SMTP
       "rfc822", this may be used at the MTS level, to generate an
       element of redirection history, with the redirection date being
       the date of conversion and the reason set to "alias".
-
    ENVID
       If present, this may be used to generate a content correlator.
       This is used rather than the MTS Identifier, as the ENVID is
@@ -165,7 +165,6 @@ Appendix A - Mappings Specific to SMTP
       If MTA.PerMessageTransferFields.per-message-indicators.content-
       return-request is set to FALSE, the parameter RET may be set to
       HDRS, to specify return of headers only.
-
 Appendix B - Mapping with X.400(1984)
 
    This appendix defines modifications to the  mapping for use with
@@ -211,7 +210,6 @@ Appendix B - Mapping with X.400(1984)
    omitted), and will therefore be unusual.  However, some systems
    generate them and rely on them.  Therefore, any null attribute
    shall be enoded using the std-or encoding (e.g., /O=/).
-
    If a non-Teletex Common Name (CN) is present, it shall be
    mapped onto a Domain Defined Attribute "Common".  This is in line
    with RFC 1328 on X.400 1988 to 1984 downgrading [22].
@@ -221,7 +219,6 @@ Appendix B - Mapping with X.400(1984)
    2157 [6], which relies on X.400(88) features.   Downgrading to
    X.400(84) for body parts is defined in RFC 1496 (HARPOON), which
    shall be followed in the context of this appendix [5].
-
 Appendix C - RFC 822 Extensions for X.400 access
 
    This appendix defines a number of optional mappings which may be
@@ -249,7 +246,6 @@ Appendix C - RFC 822 Extensions for X.400 access
 
    Use of NOTARY mechanisms is a preferred meachanism for controlling
    these parameters.
-
 Appendix D - Object Identifier Assignment
 
    The following Object Identifiers shall be used.
@@ -272,7 +268,6 @@ Appendix D - Object Identifier Assignment
 
    This object identifier for id-rfc-822-field-list is different to
    the one assigned in RFC 1327, which was erroneous.
-
 Appendix E - BNF Summary
 
    boolean = "TRUE" / "FALSE"
@@ -320,7 +315,6 @@ Appendix E - BNF Summary
 
 
    encoded-info    = 1#encoded-type
-
    encoded-type    = built-in-eit / object-identifier
 
    built-in-eit    = "Undefined"         ; undefined (0)
@@ -369,7 +363,6 @@ Appendix E - BNF Summary
                    = *( std-char / std-pair )
 
    std-char        = <"{", "}", "*", and any ps-char
-
                                                 except "/" and "=" >
    std-pair        = "$" ps-char
 
@@ -418,7 +411,6 @@ Appendix E - BNF Summary
                 "of" date-time <CRLF> <CRLF>
 
    dr-recipients = *(dr-recipient <CRLF> <CRLF>)
-
    dr-recipient = dr-recip-success / dr-recip-failure
 
    dr-recip-success =
@@ -467,7 +459,6 @@ Appendix E - BNF Summary
                 / "X400-Originally-Specified-Recipient-Number" ":"
                       integer
                 / dr-extensions
-
       dr-extensions = "X400-Discarded-DR-Extensions" ":"
                         1# (object-identifier / labelled-integer)
 
@@ -516,7 +507,6 @@ Appendix E - BNF Summary
       ipn-non-receipt = "Your message to:"
               preferred-recipient <CRLF>
               ipn-reason
-
       ipn-reason = ipn-discarded / ipn-auto-forwarded
 
       ipn-discarded = "was discarded for the following reason:"
@@ -565,7 +555,6 @@ Appendix E - BNF Summary
                              "Company-Confidential"
 
       language        = 2*ALPHA [ "(" language-description ")" ]
-
       language-description = printable-string
 
 
@@ -611,8 +600,10 @@ Appendix E - BNF Summary
           / "Alternate-Recipient" ":" prohibition
           / "Disclose-Recipients" ":"  prohibition
           / "X400-Content-Return" ":" prohibition
-
 Appendix F - Text format for MCGAM distribution
+
+1.  Text Formats
+
    This appendix defines text formats for exchange of four types of
    mapping.
 
@@ -623,6 +614,9 @@ Appendix F - Text format for MCGAM distribution
    3.   Domain Name Space -> OR Address of preferred gateway
 
    4.   OR Address Space -> Domain Name of preferred gateway
+
+2.  Mechanisms to register and to distribute MCGAMs
+
    There is a well known set of MCGAM tables.
 
    The global coordination of the mapping rules is a part of the DANTE
@@ -649,7 +643,7 @@ Appendix F - Text format for MCGAM distribution
 
       fax:   +41 1 268 15 68
       tel:   +41 1 268 15 20
-
+3.  Syntax Definitions
 
    An address syntax is defined, which is compatible with the syntax
    used for 822.domains.  By representing the OR addresses as domains,
@@ -696,10 +690,12 @@ Appendix F - Text format for MCGAM distribution
    address in the address space mapping tables.
 
    a.   Only C, ADMD, PRMD, O, and up to four OUs may be used.
-
    b.   No components shall be omitted from this hierarchy, although
         the hierarchy may terminate at any level.  If the mapping is
         to an omitted component, the "@" syntax is used.
+
+4.  Table Lookups
+
    When determining a match, there are aspects which apply to all
    lookups.  Matches are always case independent. The key for all three
    tables is a domain. The longest possible match shall be obtained.
@@ -710,6 +706,9 @@ Appendix F - Text format for MCGAM distribution
 
       Domain "A.B.C" will not return any matches.  Domain "I.J.K.L"
       will match the entry "J.K.L:.
+
+5.  Domain -> OR Address MCGAM format
+
    The BNF is:
 
       domain-syntax "#" dmn-or-address "#"
@@ -726,6 +725,9 @@ Appendix F - Text format for MCGAM distribution
    A domain is looked up to determine the top levels of an OR Address.
    Components of the domain which are not matched are used to build the
    remainder of the OR address, as described in Section 4.3.4.
+
+6.  OR Address -> Domain MCGAM format
+
    The syntax of this table is:
 
       dmn-or-address "#" domain-syntax "#"
@@ -736,18 +738,22 @@ Appendix F - Text format for MCGAM distribution
       # Mapping table
       #
       PRMD$UK\.AC.ADMD$GOLD 400.C$GB#AC.UK#
-
    The OR Address is used to generate a domain key.  It is important to
    order the components correctly, and to fill in missing components in
    the hierarchy.  Use of this mapping is described in Section 4.3.2.
+
+7.  Domain -> OR Address of Preferred Gateway table
+
    This uses the same format as the domain -> OR address MCGAM table.
    In this case, the restriction to only use C/ADMD/PRMD/O/OU does not
    apply.  Use of this mapping is described in Section 4.3.4. A domain
    cannot appear in this table and in the domain to OR Address table.
+
+8.  OR Addresss -> domain of Preferred Gateway table
+
    This uses the same format as the OR Address -> domain MCGAM table.
    Use of this mapping is described in Section 4.3.5. An OR Address
    cannot appear in this table and in the OR Address to domain table.
-
 Appendix G - Conformance
 
    This appendix defines a number of options, which a conforming gateway
@@ -796,7 +802,6 @@ Appendix G - Conformance
    implementation shall specify which of these it supports.
 
    -    Support for the extension mappings of Appendix C.
-
    -    Support for returning illegal format content in a delivery
         report
 
@@ -805,7 +810,6 @@ Appendix G - Conformance
 
    -    If RFC 987 generated message ids are handled in a backwards
         compatible manner (4.7.3.6)
-
 Appendix H - Change History: RFC 987, 1026, 1138, 1148
 
    RFC 987 was the original document, and contained the key elements of
@@ -827,16 +831,25 @@ Appendix H - Change History: RFC 987, 1026, 1138, 1148
    specification, and those following RFC 987.  Changes on the X.400
    side are minimised, but are more  acceptable, due to the mapping onto
    a new set of services and protocols.
+
+1.  Introduction
+
    The model has shifted from a protocol based mapping to a service
    based mapping.  This has increased the generality of the
    specification, and improved the model.  This change affects the
    entire document.
 
    A restriction on scope has been added.
+
+2.  Service Elements
+
    -    The new service elements of X.400 are dealt with.
 
    -    A clear distinction is made between origination and
         reception
+
+3.  Basic Mappings
+
    -    Add teletex support
 
    -    Add object identifier support
@@ -844,12 +857,18 @@ Appendix H - Change History: RFC 987, 1026, 1138, 1148
    -    Add labelled integer support
 
    -    Make PrintableString <-> ASCII mapping reversible
-
    -    The printable string mapping is aligned to the NBS mapping
         derived from RFC 987.
+
+4.  Addressing
+
    -    Support for new addressing attributes
 
    -    The message ID mapping is changed to not be table driven
+
+5.  Detailed Mappings
+
+
    -    Define extended IPM Header, and use instead of second body
         part for RFC 822 extensions
 
@@ -869,11 +888,16 @@ Appendix H - Change History: RFC 987, 1026, 1138, 1148
 
    -    A new format for X400 Trace representation on the RFC 822
         side
+
+6.  Appendices
+
    -    Move Appendix on restricted 822 mappings to a separate RFC
 
    -    Delete Phonenet and SMTP Appendixes
-
 Appendix I - Change History: RFC 1148 to RFC 1327
+
+1.  General
+
    -    The scope of the document was changed to cover X.400(1984),
         and so obsolete RFC 987.
 
@@ -890,7 +914,13 @@ Appendix I - Change History: RFC 1148 to RFC 1327
    -    Better examples are given
 
    -    Further X.400 upper bounds are handled correctly
+
+2.  Basic Mappings
+
    -    The encoding of object identifier is changed slightly
+
+3.  Addressing
+
    -    A global mapping of domain to preferred gateway is
         introduced.
 
@@ -908,8 +938,10 @@ Appendix I - Change History: RFC 1148 to RFC 1327
 
    +         Where keywords are different, the PDAM keywords are
              alternatives on input.  This is mandatory.
-   -    The format of the Subject: lines is defined.
 
+4.  Detailed Mappings
+
+   -    The format of the Subject: lines is defined.
    -    Illegal use (repetition) of the heading EXTENSION is
         corrected, and a new object identifier assigned.
 
@@ -918,6 +950,9 @@ Appendix I - Change History: RFC 1148 to RFC 1327
 
    -    The handling of redirects is significantly changed, as the
         previous mechanism did not work.
+
+5.  Appendices
+
    -    An SMTP appendix is added, allowing optional use of the VRFY
         command to improve probe information.
 
@@ -934,8 +969,10 @@ Appendix I - Change History: RFC 1148 to RFC 1327
         further X.400 facilities.
 
    -    An appendix on conformance is added.
-
 Appendix J - Change History: RFC 1327 to this Document
+
+1.  General
+
    This update is primarily for stability, and to fold in compatibility
    for MIME and to add support for the new NOTARY delivery status
    notifications.  Other general changes:
@@ -952,7 +989,13 @@ Appendix J - Change History: RFC 1327 to this Document
 
    -    Removal of specification relating to body mapping, which is
         now defined in RFC 2157.
+
+2.  Service Elements
+
    -    Support of Auto-Submitted service
+
+3.  Basic Mappings
+
    -    Comments shall not be used in new headers, to remove parsing
         ambiguity
 
@@ -960,6 +1003,9 @@ Appendix J - Change History: RFC 1327 to this Document
         downgrade, where appropriate.
 
    -    Correct handling of RFC 822 four year dates.
+
+4.  Addressing
+
    -    Replaced the mandatory global address mapping with MCGAMs.
 
    -    Add codes and add a heuristic to align to the standard X.400
@@ -968,7 +1014,6 @@ Appendix J - Change History: RFC 1327 to this Document
    -    Improved text on ordering heuristic
 
    -    Leading "/" interpretation added
-
    -    All bar one of the address mapping heuristics made
         mandatory.
 
@@ -976,6 +1021,9 @@ Appendix J - Change History: RFC 1327 to this Document
         mandatory in all cases
 
    -    Make report request comments optional
+
+5.  Detailed Mappings
+
    -    Comments no longer maps to separate body part
 
    -    Allow Languages to be multi-valued
@@ -990,6 +1038,9 @@ Appendix J - Change History: RFC 1327 to this Document
    -    "Obsoletes:" changed to "Supersedes:".
 
    -    Define correct handling when "Resent-Date:" is present.
+
+6.  Appendices
+
    -    Change "Content-Return" to "X400-Content-Return" in Appendix
         C.
 
@@ -1001,7 +1052,6 @@ Appendix J - Change History: RFC 1327 to this Document
          G.
 
    -    Added Appendix L, with ASN. Summary.
-
 Appendix L - ASN.1 Summary
 
    MIXER Definitions { iso org(3) dod(6) internet(1) mail(7)
@@ -1048,7 +1098,6 @@ Appendix L - ASN.1 Summary
    1155
 
    mail OBJECT IDENTIFIER ::= { internet 7 }  -- IANA assigned
-
    mixer OBJECT IDENTIFIER ::= { mail mixer(1) } -- inherited from RFC
    1495
    mixer-core OBJECT IDENTIFIER ::= { mixer core(3) }

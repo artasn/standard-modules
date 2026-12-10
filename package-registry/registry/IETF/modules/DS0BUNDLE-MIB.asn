@@ -44,7 +44,6 @@ ds0Bundle MODULE-IDENTITY
 --    DS0 Bundle Table
 
 --  The DS0 Bundle Table
-
 dsx0BundleNextIndex OBJECT-TYPE
     SYNTAX  TestAndIncr
     MAX-ACCESS  read-write
@@ -93,7 +92,6 @@ dsx0BundleEntry OBJECT-TYPE
     SYNTAX  Dsx0BundleEntry
     MAX-ACCESS  not-accessible
     STATUS  current
-
     DESCRIPTION
             "There is a row in entry in this table for each
             ds0Bundle interface."
@@ -142,7 +140,6 @@ dsx0BundleCircuitIdentifier OBJECT-TYPE
 dsx0BundleRowStatus OBJECT-TYPE
     SYNTAX  RowStatus
     MAX-ACCESS  read-create
-
     STATUS  current
     DESCRIPTION
             "This object is used to create and delete rows in
@@ -191,7 +188,6 @@ dsx0BondMode OBJECT-TYPE
                 mode0(3),
                 mode1(4),
                 mode2(5),
-
                 mode3(6)
     }
     MAX-ACCESS  read-create
@@ -238,7 +234,6 @@ dsx0BondRowStatus OBJECT-TYPE
             table, modify existing rows, and to delete
             existing rows."
     ::= { dsx0BondingEntry 3 }
-
 -- conformance information
 
 ds0BundleConformance OBJECT IDENTIFIER ::= { ds0Bundle 4 }
@@ -287,7 +282,6 @@ ds0BundleCompliance MODULE-COMPLIANCE
         MIN-ACCESS  read-only
         DESCRIPTION
             "The agent is not required to support a SET
-
             operation to this object."
 
                 ::= { ds0BundleCompliances 1 }

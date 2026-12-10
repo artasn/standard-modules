@@ -39,7 +39,6 @@ ATTRIBUTE ::= CLASS {
     [COUNTS [MIN &minCount] [MAX &maxCount]]
     IDENTIFIED BY &id
 }
-
 -- Specification of MATCHING-RULE information object class
 --
 
@@ -88,7 +87,6 @@ SingleAttribute{ATTRIBUTE:AttrSet} ::= SEQUENCE {
 }
 
 --  EXTENSION
-
 --
 --  This class definition is used to describe the association of
 --      object identifier and ASN.1 type structure for extensions
@@ -137,7 +135,6 @@ Extensions{EXTENSION:ExtensionSet} ::=
 
 Extension{EXTENSION:ExtensionSet} ::= SEQUENCE {
     extnID      EXTENSION.&id({ExtensionSet}),
-
     critical    BOOLEAN
 --                     (EXTENSION.&Critical({ExtensionSet}{@extnID}))
                      DEFAULT FALSE,

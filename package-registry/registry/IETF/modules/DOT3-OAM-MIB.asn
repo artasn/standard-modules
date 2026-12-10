@@ -17,7 +17,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      -- from [RFC2863]
    MODULE-COMPLIANCE, OBJECT-GROUP, NOTIFICATION-GROUP
      FROM SNMPv2-CONF;
-
      -- from [RFC2580]
 
    dot3OamMIB MODULE-IDENTITY
@@ -65,7 +64,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        data unit.
 
        The following reference is used throughout this MIB module:
-
          [802.3ah] refers to:
            IEEE Std 802.3ah-2004: 'Draft amendment to -
            Information technology - Telecommunications and
@@ -114,7 +112,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
 
    --
    -- Sections of the Ethernet OAM MIB
-
    --
       dot3OamNotifications OBJECT IDENTIFIER ::= { dot3OamMIB 0 }
       dot3OamObjects       OBJECT IDENTIFIER ::= { dot3OamMIB 1 }
@@ -163,7 +160,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        "
      INDEX       { ifIndex }
      ::= { dot3OamTable 1 }
-
    Dot3OamEntry ::=
      SEQUENCE {
        dot3OamAdminState                  INTEGER,
@@ -212,7 +208,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "At initialization and failure conditions, two OAM entities on
-
        the same full-duplex Ethernet link begin a discovery phase to
        determine what OAM capabilities may be used on that link.  The
        progress of this initialization is controlled by the OA
@@ -261,7 +256,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        states fall within the state SEND_LOCAL_REMOTE_OK of the
        Discovery state diagram [802.3ah, Figure 57-5], with the
        difference being whether the remote OAM client has rejected
-
        the peering or has just not yet decided.  This is indicated
        via the remote flags field in the OAMPDU (reflected in the
        aOAMRemoteFlagsField of 30.3.6.1.11).
@@ -310,7 +304,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        dot3OamOperStatus was already operational(9).
        "
      REFERENCE   "[802.3ah], 30.3.6.1.3"
-
      ::= { dot3OamEntry 3 }
 
    dot3OamMaxOamPduSize OBJECT-TYPE
@@ -359,7 +352,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        configuration field of Information OAMPDUs.
 
        Setting 'unidirectionalSupport(0)' indicates that the OA
-
        entity supports the transmission of OAMPDUs on links that are
        operating in unidirectional mode (traffic flowing in one
        direction only).  Setting 'loopbackSupport(1)' indicates that
@@ -408,7 +400,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        passiveWait(3), activeSendLocal(4), or nonOperHalfDuplex(10).
        "
      INDEX       { ifIndex }
-
      ::= { dot3OamPeerTable 1 }
 
    Dot3OamPeerEntry ::=
@@ -457,7 +448,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        The semantics of the Vendor Information field is proprietary
        and specific to the vendor (identified by the
        dot3OamPeerVendorOui).  This information could, for example,
-
        be used to identify a specific product or product family.
        This value is initialized to zero before any Local
        Information TLV is received.
@@ -505,7 +495,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        "
      REFERENCE   "[802.3ah], 30.3.6.1.9."
      ::= { dot3OamPeerEntry 5 }
-
    dot3OamPeerConfigRevision OBJECT-TYPE
      SYNTAX      Unsigned32(0..65535)
      MAX-ACCESS  read-only
@@ -554,7 +543,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        configuration field of the Local Information TLV of the most
        recently received Information OAMPDU with a Local Information
        TLV.  All zeros are returned if no Local Information TLV has
-
        yet been received.
        "
      REFERENCE   "[802.3ah], REFERENCE 30.3.6.1.7."
@@ -603,7 +591,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      ::= { dot3OamLoopbackTable 1 }
 
    Dot3OamLoopbackEntry ::=
-
      SEQUENCE {
        dot3OamLoopbackStatus             INTEGER,
        dot3OamLoopbackIgnoreRx           INTEGER
@@ -652,7 +639,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        case, the local OAM entity has yet to receive any
        acknowledgment that the remote OAM entity has received its
        loopback command request.
-
        If the local OAM client knows that the remote OAM entity is in
        loopback mode (via the remote state information as described
        in [802.3ah, 57.2.11.1, 30.3.6.1.15]), the status is
@@ -700,7 +686,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      REFERENCE   "[802.3ah], REFERENCE 57.2.11, 30.3.61.14,
        30.3.6.1.15"
      ::= { dot3OamLoopbackEntry 2 }
-
    -- ***************************************************************
    --
    -- Ethernet OAM Statistics group
@@ -749,7 +734,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
                dot3OamVariableRequestTx            Counter32,
                dot3OamVariableRequestRx            Counter32,
                dot3OamVariableResponseTx           Counter32,
-
                dot3OamVariableResponseRx           Counter32,
                dot3OamOrgSpecificTx                Counter32,
                dot3OamOrgSpecificRx                Counter32,
@@ -798,7 +782,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        "A count of the number of unique Event OAMPDUs transmitted on
        this interface.  Event Notifications may be sent in duplicate
        to increase the probability of successfully being received,
-
        given the possibility that a frame may be lost in transit.
        Duplicate Event Notification transmissions are counted by
        dot3OamDuplicateEventNotificationTx.
@@ -847,7 +830,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A count of the number of duplicate Event OAMPDUs transmitted
-
        on this interface.  Event Notification OAMPDUs may be sent in
        duplicate to increase the probability of successfully being
        received, given the possibility that a frame may be lost in
@@ -896,7 +878,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A count of the number of Loopback Control OAMPDUs transmitted
-
        on this interface.
 
        Discontinuities of this counter can occur at re-initialization
@@ -945,7 +926,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A count of the number of Variable Request OAMPDUs received on
-
        this interface.
 
        Discontinuities of this counter can occur at re-initialization
@@ -994,7 +974,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A count of the number of Organization Specific OAMPDUs
-
        transmitted on this interface.
 
        Discontinuities of this counter can occur at re-initialization
@@ -1043,7 +1022,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A count of the number of OAMPDUs received on this interface
-
        with an unsupported op-code.
 
        Discontinuities of this counter can occur at re-initialization
@@ -1092,7 +1070,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        "Ethernet OAM includes the ability to generate and receive
        Event Notification OAMPDUs to indicate various link problems.
        This table contains the mechanisms to enable Event
-
        Notifications and configure the thresholds to generate the
        standard Ethernet OAM events.  There is one entry in the table
        for every entry in dot3OamTable that supports OAM events
@@ -1141,7 +1118,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        "
      INDEX       { ifIndex }
      ::= { dot3OamEventConfigTable 1 }
-
    Dot3OamEventConfigEntry ::=
      SEQUENCE {
                dot3OamErrSymPeriodWindowHi        Unsigned32,
@@ -1190,7 +1166,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
    dot3OamErrSymPeriodWindowLo OBJECT-TYPE
      SYNTAX      Unsigned32
      UNITS       "symbols"
-
      MAX-ACCESS  read-write
      STATUS      current
      DESCRIPTION
@@ -1239,7 +1214,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
 
        The default value for dot3OamErrSymPeriodThreshold is one
        symbol errors.  If the threshold value is zero, then an Event
-
        Notification OAMPDU is sent periodically (at the end of every
        window).  This can be used as an asynchronous notification to
        the peer OAM entity of the statistics related to this
@@ -1288,7 +1262,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "If true, the OAM entity should send an Event Notification
        OAMPDU when an Errored Symbol Period Event occurs.
-
        By default, this object should have the value true for
        Ethernet-like interfaces that support OAM.  If the OAM layer
        does not support Event Notifications (as indicated via the
@@ -1336,7 +1309,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        crossed in this window.
        "
      REFERENCE   "[802.3ah], 30.3.6.1.38"
-
      ::= { dot3OamEventConfigEntry 7 }
 
    dot3OamErrFramePeriodEvNotifEnable OBJECT-TYPE
@@ -1385,7 +1357,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        sent periodically (at the end of every window).  This can be
        used as an asynchronous notification to the peer OAM entity of
        the statistics related to this threshold crossing alarm.
-
        If dot3OamErrFrameThreshold frame errors occur within a window
        of dot3OamErrFrameWindow (in tenths of seconds), an Event
        Notification OAMPDU should be generated with an Errored Frame
@@ -1433,7 +1404,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
 
    dot3OamErrFrameSecsSummaryThreshold OBJECT-TYPE
      SYNTAX      Integer32 (1..900)
-
      UNITS       "errored frame seconds"
      MAX-ACCESS  read-write
      STATUS      current
@@ -1482,7 +1452,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        dying gasp via the OAMPDU flags field to its peer OAM entity
        when a dying gasp event occurs.  The exact definition of a
        dying gasp event is implementation dependent.  If the system
-
        does not support dying gasp capability, setting this object
        has no effect, and reading the object should always result in
        'false'.
@@ -1531,7 +1500,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        detected events, which may result in locally generated
        OAMPDUs, and remotely detected events, which are detected by
        the OAM peer entity and signaled to the local entity via
-
        Ethernet OAM.  Ethernet OAM events can be signaled by Event
        Notification OAMPDUs or by the flags field in any OAMPDU.
 
@@ -1580,7 +1548,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        dot3OamEventLogWindowHi             Unsigned32,
        dot3OamEventLogWindowLo             Unsigned32,
        dot3OamEventLogThresholdHi          Unsigned32,
-
        dot3OamEventLogThresholdLo          Unsigned32,
        dot3OamEventLogValue                CounterBasedGauge64,
        dot3OamEventLogRunningTotal         CounterBasedGauge64,
@@ -1629,7 +1596,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
 
    dot3OamEventLogType      OBJECT-TYPE
      SYNTAX      Unsigned32
-
      MAX-ACCESS  read-only
      STATUS      current
      DESCRIPTION
@@ -1677,7 +1643,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        value was measured for the threshold crossing event (for
        example, 5, when 11 occurrences happened in 5 seconds while
        the threshold was 10).  The two objects are combined as:
-
        dot3OamEventLogWindow = ((2^32) * dot3OamEventLogWindowHi)
                                        + dot3OamEventLogWindowLo
 
@@ -1726,7 +1691,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        Otherwise, this value is returned as all F's (2^32 -1) and
        adds no useful information.
        "
-
      REFERENCE   "[802.3ah], 30.3.6.1.37 and 57.5.3.2."
      ::= { dot3OamEventLogEntry 8 }
 
@@ -1775,7 +1739,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        "Each Event Notification TLV contains a running total of the
        number of times an event has occurred, as well as the number
        of times an Event Notification for the event has been
-
        transmitted.  For non-threshold crossing events, the number of
        events (dot3OamLogRunningTotal) and the number of resultant
        Event Notifications (dot3OamLogEventTotal) should be
@@ -1824,7 +1787,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
    dot3OamThresholdEvent NOTIFICATION-TYPE
      OBJECTS { dot3OamEventLogTimestamp,
                dot3OamEventLogOui,
-
                dot3OamEventLogType,
                dot3OamEventLogLocation,
                dot3OamEventLogWindowHi,
@@ -1873,7 +1835,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        event.
 
        This notification should not be sent more than once per
-
        second.
 
        The OAM entity can be derived from extracting the ifIndex from
@@ -1922,7 +1883,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        implementations that support event functionality. "
 
      GROUP       dot3OamErrFrameEventGroup
-
      DESCRIPTION
        "This group is mandatory for all IEEE 802.3 OA
        implementations that support event functionality. "
@@ -1971,7 +1931,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
 
   dot3OamPeerGroup OBJECT-GROUP
      OBJECTS     {   dot3OamPeerMacAddress,
-
                      dot3OamPeerVendorOui,
                      dot3OamPeerVendorInfo,
                      dot3OamPeerMode,
@@ -2020,7 +1979,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      STATUS      current
      DESCRIPTION
        "A collection of objects for controlling the OAM remote
-
        loopback function.  "
      ::= { dot3OamGroups 4 }
 
@@ -2069,7 +2027,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
        Each [802.3ah] defined Event Notification TLV has its own
        conformance group because each event can be implemented
        independently of any other.  "
-
      ::= { dot3OamGroups 7 }
 
   dot3OamErrFrameSecsSummaryEventGroup OBJECT-GROUP
@@ -2118,7 +2075,6 @@ DOT3-OAM-MIB DEFINITIONS ::= BEGIN
      ::= { dot3OamGroups 10 }
 
   dot3OamNotificationGroup NOTIFICATION-GROUP
-
     NOTIFICATIONS {
                 dot3OamThresholdEvent,
                 dot3OamNonThresholdEvent

@@ -16,7 +16,6 @@ BEGIN
         id-CryptoPro-algorithms, id-CryptoPro-encrypts,
         ALGORITHM-IDENTIFIER,
         cryptographic-Gost-Useful-Definitions
-
         FROM Cryptographic-Gost-Useful-Definitions
             { iso(1) member-body(2) ru(643) rans(2)
               cryptopro(2) other(1) modules(1)
@@ -65,7 +64,6 @@ BEGIN
             id-Gost28147-89-CryptoPro-A-ParamSet |
             id-Gost28147-89-CryptoPro-B-ParamSet |
             id-Gost28147-89-CryptoPro-C-ParamSet |
-
             id-Gost28147-89-CryptoPro-D-ParamSet |
             id-Gost28147-89-CryptoPro-Oscar-1-1-ParamSet |
             id-Gost28147-89-CryptoPro-Oscar-1-0-ParamSet |

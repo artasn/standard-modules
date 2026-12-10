@@ -25,7 +25,6 @@ char MODULE-IDENTITY
 
                 Tel: 508-952-4816
                 Fax: 508-952-4887
-
              E-mail: rlstewart@eng.xyplex.com"
     DESCRIPTION
             "The MIB module for character stream devices."
@@ -73,7 +72,6 @@ charPortTable OBJECT-TYPE
         "A list of port entries.  The number of entries is
         given by the value of charNumber."
     ::= { char 2 }
-
 charPortEntry OBJECT-TYPE
     SYNTAX CharPortEntry
     MAX-ACCESS not-accessible
@@ -122,7 +120,6 @@ CharPortEntry ::=
         charPortSessionIndex
             INTEGER,
         charPortInFlowTypes
-
             OCTET STRING,
         charPortOutFlowTypes
             OCTET STRING,
@@ -171,7 +168,6 @@ charPortHardware OBJECT-TYPE
         object refers to a MIB sub-tree defining objects
         specific to RS-232.  If an agent is not configured
         to have such values, the agent returns the object
-
         identifier:
 
             nullHardware OBJECT IDENTIFIER ::= { 0 0 }
@@ -220,7 +216,6 @@ charPortOperStatus OBJECT-TYPE
     STATUS current
     DESCRIPTION
         "The port's actual, operational state, independent
-
         of flow control.  'up' indicates able to function
         normally.  'down' indicates inability to function
         for administrative or operational reasons.
@@ -268,7 +263,6 @@ charPortInFlowType OBJECT-TYPE
         ports.  Although not architecturally pure, they are
         included here for simplicity's sake."
     ::= { charPortEntry 9 }
-
 -- charPortOutFlowType is deprecated in favor of
 -- charPortOutFlowTypes
 
@@ -317,7 +311,6 @@ charPortOutFlowState OBJECT-TYPE
 charPortInCharacters OBJECT-TYPE
     SYNTAX Counter32
     MAX-ACCESS read-only
-
     STATUS current
     DESCRIPTION
         "Total number of characters detected as input from
@@ -365,7 +358,6 @@ charPortSessionMaximum OBJECT-TYPE
         Setting the maximum to less than the current number
         of sessions has unspecified results."
     ::= { charPortEntry 16 }
-
 charPortSessionNumber OBJECT-TYPE
     SYNTAX Gauge32
     MAX-ACCESS read-only
@@ -414,7 +406,6 @@ charPortOutFlowTypes OBJECT-TYPE
         "The port's types of output flow control at the
         software level.  Hardware-level flow control is
         independently controlled by the appropriate
-
         hardware-level MIB.
 
         A value of zero indicates no flow control.
@@ -463,7 +454,6 @@ CharSessEntry ::=
         charSessPortIndex
             PortIndex,
         charSessIndex
-
             INTEGER,
         charSessKill
             INTEGER,
@@ -512,7 +502,6 @@ charSessKill OBJECT-TYPE
     MAX-ACCESS read-write
     STATUS current
     DESCRIPTION
-
         "A control to terminate the session.  In response to
         a get-request or get-next-request, the agent always
         returns 'ready' as the value.  Setting the value to
@@ -561,7 +550,6 @@ charSessOperOrigin OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS current
     DESCRIPTION
-
         "The session's source of establishment."
     ::= { charSessEntry 6 }
 
@@ -607,7 +595,6 @@ charSessStartTime OBJECT-TYPE
         "The value of sysUpTime in MIB-2 when the session
         entered connecting state."
     ::= { charSessEntry 10 }
-
 -- conformance information
 
 charConformance OBJECT IDENTIFIER ::= { char 5 }

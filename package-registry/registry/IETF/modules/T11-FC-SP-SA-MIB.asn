@@ -10,7 +10,6 @@ IMPORTS
     NOTIFICATION-GROUP
                           FROM SNMPv2-CONF             -- [RFC2580]
     InterfaceIndex,
-
     InterfaceIndexOrZero  FROM IF-MIB                  -- [RFC2863]
     fcmInstanceIndex,
     FcAddressIdOrZero     FROM FC-MGMT-MIB             -- [RFC4044]
@@ -59,7 +58,6 @@ t11FcSpSaMIB  MODULE-IDENTITY
              and t11FcSpSaTransTable, specifying the proposals for an
              FC-SP entity acting as an SA_Initiator to present to the
              SA_Responder during the negotiation of Security
-
              Associations.  The same information is also used by an
              FC-SP entity acting as an SA_Responder to decide what to
              accept during the negotiation of Security Associations.
@@ -108,7 +106,6 @@ t11FcSpSaBase           OBJECT IDENTIFIER ::= { t11FcSpSaMIBObjects 1 }
 t11FcSpSaConfig         OBJECT IDENTIFIER ::= { t11FcSpSaMIBObjects 2 }
 t11FcSpSaActive         OBJECT IDENTIFIER ::= { t11FcSpSaMIBObjects 3 }
 t11FcSpSaControl        OBJECT IDENTIFIER ::= { t11FcSpSaMIBObjects 4 }
-
 --
 --  Base-level Per-Fabric Information
 --
@@ -157,7 +154,6 @@ T11FcSpSaIfEntry ::= SEQUENCE {
     t11FcSpSaIfInUnprotUnmtchDrops Counter64,
              -- aggregates of per-SA transient counters
     t11FcSpSaIfInDetReplays        Counter64,
-
     t11FcSpSaIfInUnprotMtchDrops   Counter64,
     t11FcSpSaIfInBadXforms         Counter64,
     t11FcSpSaIfInGoodXforms        Counter64,
@@ -205,7 +201,6 @@ t11FcSpSaIfEspHeaderCapab OBJECT-TYPE
               Fibre Channel - Security Protocols (FC-SP),
               February 2007, Appendix A.3.1, tables A.23, A.25."
     ::= { t11FcSpSaIfEntry 3 }
-
 t11FcSpSaIfCTAuthCapab OBJECT-TYPE
     SYNTAX       T11FcSpTransforms
     MAX-ACCESS   read-only
@@ -254,7 +249,6 @@ t11FcSpSaIfStorageType OBJECT-TYPE
     SYNTAX       StorageType
     MAX-ACCESS   read-write
     STATUS       current
-
     DESCRIPTION
            "This object specifies the memory realization of
            information related to FC-SP Security Associations
@@ -303,7 +297,6 @@ t11FcSpSaIfReplayWindowSize OBJECT-TYPE
            conceptually similar to the corresponding mechanism in
            IPsec ESP."
     REFERENCE
-
            "- IP Encapsulating Security Payload (ESP),
               RFC 4303, December 2005, section 3.4.3."
     ::= { t11FcSpSaIfEntry 9 }
@@ -352,7 +345,6 @@ t11FcSpSaIfOutDrops OBJECT-TYPE
     ::= { t11FcSpSaIfEntry 12 }
 
 t11FcSpSaIfOutBypasses        OBJECT-TYPE
-
     SYNTAX       Counter64
     MAX-ACCESS   read-only
     STATUS       current
@@ -401,7 +393,6 @@ t11FcSpSaIfInUnprotUnmtchDrops OBJECT-TYPE
            "The number of frames received on this interface that
            were dropped because they were unprotected and did not
            match any Traffic Selector active at that time.
-
            This counter has no discontinuities other than those
            that all Counter64's have when sysUpTime=0."
     ::= { t11FcSpSaIfEntry 16 }
@@ -449,7 +440,6 @@ t11FcSpSaIfInBadXforms OBJECT-TYPE
            This counter has no discontinuities other than those
            that all Counter64's have when sysUpTime=0."
     ::= { t11FcSpSaIfEntry 19 }
-
 t11FcSpSaIfInGoodXforms OBJECT-TYPE
     SYNTAX       Counter64
     MAX-ACCESS   read-only
@@ -498,7 +488,6 @@ t11FcSpSaPropTable OBJECT-TYPE
     ::= { t11FcSpSaConfig 1 }
 
 t11FcSpSaPropEntry OBJECT-TYPE
-
     SYNTAX       T11FcSpSaPropEntry
     MAX-ACCESS   not-accessible
     STATUS       current
@@ -547,7 +536,6 @@ t11FcSpSaPropSecurityProt OBJECT-TYPE
            "The Security Protocol identifier for this proposal, i.e.,
            whether the proposal is for traffic to be protected using
            ESP_Header or CT_Authentication."
-
     REFERENCE
            "- ANSI INCITS 426-2007, T11/Project 1570-D,
               Fibre Channel - Security Protocols (FC-SP),
@@ -596,7 +584,6 @@ t11FcSpSaPropAcceptAlgorithm OBJECT-TYPE
            "The algorithm by which an SA_Responder in an SA negotiation
            decides on which Traffic Selectors to specify in a response
            to an IKE_Create_Child_SA request.  This algorithm is used
-
            when the Traffic Selectors specified by an SA_Initiator in
            an IKE_Create_Child_SA request overlap with this proposal's
            list of Traffic Selectors:
@@ -644,7 +631,6 @@ t11FcSpSaPropRowStatus OBJECT-TYPE
            tables, respectively.  A row in this table is
            deleted if the active rows it points to are deleted."
     ::= { t11FcSpSaPropEntry 7 }
-
 --
 --  Traffic Selector Proposals
 --
@@ -692,7 +678,6 @@ t11FcSpSaTSelPropEntry OBJECT-TYPE
     INDEX  { fcmInstanceIndex, t11FcSpSaIfIndex,
              t11FcSpSaTSelPropListIndex, t11FcSpSaTSelPropPrecedence }
     ::= { t11FcSpSaTSelPropTable 1 }
-
 T11FcSpSaTSelPropEntry ::= SEQUENCE {
     t11FcSpSaTSelPropListIndex    Unsigned32,
     t11FcSpSaTSelPropPrecedence   T11FcSpPrecedence,
@@ -741,7 +726,6 @@ t11FcSpSaTSelPropDirection OBJECT-TYPE
            "An indication of whether this Traffic Selector is
            to be proposed for ingress or egress traffic."
     DEFVAL   { egress }
-
     ::= { t11FcSpSaTSelPropEntry 3 }
 
 t11FcSpSaTSelPropStartSrcAddr OBJECT-TYPE
@@ -790,7 +774,6 @@ t11FcSpSaTSelPropStartDstAddr OBJECT-TYPE
     ::= { t11FcSpSaTSelPropEntry 6 }
 
 t11FcSpSaTSelPropEndDstAddr OBJECT-TYPE
-
     SYNTAX       FcAddressIdOrZero (SIZE (3))
     MAX-ACCESS   read-create
     STATUS       current
@@ -839,7 +822,6 @@ t11FcSpSaTSelPropStartType OBJECT-TYPE
     SYNTAX       T11FcSpType
     MAX-ACCESS   read-create
     STATUS       current
-
     DESCRIPTION
            "The numerically smallest of a range of possible 'type'
            values of frames that will match with this Traffic
@@ -887,7 +869,6 @@ t11FcSpSaTSelPropRowStatus OBJECT-TYPE
            "The status of this row.  Values of object instances
            within the row can be modified at any time."
     ::= { t11FcSpSaTSelPropEntry 13 }
-
 --
 --  Transform Proposals
 --
@@ -936,7 +917,6 @@ t11FcSpSaTransEntry OBJECT-TYPE
            the instance of t11FcSpSaTransStorageType in that row."
     INDEX  { fcmInstanceIndex, t11FcSpSaIfIndex,
              t11FcSpSaTransListIndex, t11FcSpSaTransIndex }
-
     ::= { t11FcSpSaTransTable 1 }
 
 T11FcSpSaTransEntry ::= SEQUENCE {
@@ -985,7 +965,6 @@ t11FcSpSaTransSecurityProt OBJECT-TYPE
     ::= { t11FcSpSaTransEntry 3 }
 
 t11FcSpSaTransEncryptAlg OBJECT-TYPE
-
     SYNTAX       AutonomousType
     MAX-ACCESS   read-create
     STATUS       current
@@ -1034,7 +1013,6 @@ t11FcSpSaTransStorageType OBJECT-TYPE
            the information in this row.
 
            Even if an instance of this object has the value
-
            'permanent(4)', none of the information in its row
            needs to be writable."
     ::= { t11FcSpSaTransEntry 7 }
@@ -1083,7 +1061,6 @@ t11FcSpSaTSelDrByEntry OBJECT-TYPE
            that is unprotected by FC-SP, or to all egress
            traffic on one or more interfaces (identified by
            t11FcSpSaIfIndex) to a particular Fabric (identified
-
            by t11FcSpSaIfFabricIndex), and managed as part of the Fibre
            Channel management instance identified by fcmInstanceIndex.
 
@@ -1132,7 +1109,6 @@ t11FcSpSaTSelDrByPrecedence OBJECT-TYPE
            matching Traffic Selector having the numerically smallest
            precedence value."
     ::= { t11FcSpSaTSelDrByEntry 2 }
-
 t11FcSpSaTSelDrByAction OBJECT-TYPE
     SYNTAX       INTEGER { drop(1), bypass(2) }
     MAX-ACCESS   read-create
@@ -1181,7 +1157,6 @@ t11FcSpSaTSelDrByEndDstAddr OBJECT-TYPE
     MAX-ACCESS   read-create
     STATUS       current
     DESCRIPTION
-
            "The numerically largest 24-bit value of a destination
            address (D_ID) of a frame that will match with this
            Traffic Selector."
@@ -1230,7 +1205,6 @@ t11FcSpSaTSelDrByEndType OBJECT-TYPE
            values of frames that will match with this Traffic
            Selector."
     DEFVAL   { 'FFFF'h }
-
     ::= { t11FcSpSaTSelDrByEntry 11 }
 
 t11FcSpSaTSelDrByMatches OBJECT-TYPE
@@ -1279,7 +1253,6 @@ t11FcSpSaPairEntry OBJECT-TYPE
            t11FcSpSaIfFabricIndex), managed as part of the Fibre
            Channel management instance identified by
            fcmInstanceIndex."
-
     INDEX  { fcmInstanceIndex, t11FcSpSaPairIfIndex,
              t11FcSpSaIfFabricIndex, t11FcSpSaPairInboundSpi }
     ::= { t11FcSpSaPairTable 1 }
@@ -1328,7 +1301,6 @@ t11FcSpSaPairSecurityProt OBJECT-TYPE
     ::= { t11FcSpSaPairEntry 3 }
 
 t11FcSpSaPairTransListIndex OBJECT-TYPE
-
     SYNTAX       Unsigned32 (1..4294967295)
     MAX-ACCESS   read-only
     STATUS       current
@@ -1377,7 +1349,6 @@ t11FcSpSaPairTerminate OBJECT-TYPE
     DESCRIPTION
            "Setting this object to 'terminate' is a request
            to terminate this pair of Security Associations.
-
            When read, the value of this object is always 'noop'.
            Setting this object to 'noop' has no effect."
     ::= { t11FcSpSaPairEntry 8 }
@@ -1426,7 +1397,6 @@ t11FcSpSaPairInBadXforms OBJECT-TYPE
 t11FcSpSaPairInGoodXforms OBJECT-TYPE
     SYNTAX       Counter64
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
            "The number of received frames for which the transforms
@@ -1475,7 +1445,6 @@ t11FcSpSaTSelNegInEntry OBJECT-TYPE
 T11FcSpSaTSelNegInEntry ::= SEQUENCE {
     t11FcSpSaTSelNegInIndex         Unsigned32,
     t11FcSpSaTSelNegInInboundSpi    T11FcSpiIndex,
-
     t11FcSpSaTSelNegInStartSrcAddr  FcAddressIdOrZero,
     t11FcSpSaTSelNegInEndSrcAddr    FcAddressIdOrZero,
     t11FcSpSaTSelNegInStartDstAddr  FcAddressIdOrZero,
@@ -1524,7 +1493,6 @@ t11FcSpSaTSelNegInEndSrcAddr  OBJECT-TYPE
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
-
            "The numerically largest 24-bit value of a source address
            (S_ID) of a frame that will match with this Traffic
            Selector."
@@ -1573,7 +1541,6 @@ t11FcSpSaTSelNegInEndRCtl OBJECT-TYPE
 t11FcSpSaTSelNegInStartType OBJECT-TYPE
     SYNTAX       T11FcSpType
     MAX-ACCESS   read-only
-
     STATUS       current
     DESCRIPTION
            "The numerically smallest of a range of possible 'type'
@@ -1622,7 +1589,6 @@ t11FcSpSaTSelNegOutTable OBJECT-TYPE
               Fibre Channel - Security Protocols (FC-SP),
               February 2007, sections 4.6, 4.7, and 6.4.5.
             - Use of IKEv2 in FC-SP, RFC 4595,
-
               July 2006, section 4.4."
     ::= { t11FcSpSaActive 3 }
 
@@ -1671,7 +1637,6 @@ t11FcSpSaTSelNegOutInboundSpi OBJECT-TYPE
     SYNTAX       T11FcSpiIndex
     MAX-ACCESS   read-only
     STATUS       current
-
     DESCRIPTION
            "The SPI of the ingress SA of the SA pair for which this
            Traffic Selector is in use on the egress SA.
@@ -1719,7 +1684,6 @@ t11FcSpSaTSelNegOutEndDstAddr OBJECT-TYPE
            address (D_ID) of a frame that will match with this
            Traffic Selector."
     ::= { t11FcSpSaTSelNegOutEntry 6 }
-
 t11FcSpSaTSelNegOutStartRCtl OBJECT-TYPE
     SYNTAX       T11FcRoutingControl
     MAX-ACCESS   read-only
@@ -1768,7 +1732,6 @@ t11FcSpSaTSelSpiTable OBJECT-TYPE
     SYNTAX       SEQUENCE OF T11FcSpSaTSelSpiEntry
     MAX-ACCESS   not-accessible
     STATUS       current
-
     DESCRIPTION
            "A table identifying the Traffic Selectors in use on
            particular Security Associations, INDEX-ed by their
@@ -1817,7 +1780,6 @@ t11FcSpSaTSelSpiTrafSelIndex OBJECT-TYPE
     ::= { t11FcSpSaTSelSpiEntry 2 }
 
 t11FcSpSaTSelSpiDirection OBJECT-TYPE
-
     SYNTAX       T11FcSaDirection
     MAX-ACCESS   read-only
     STATUS       current
@@ -1866,7 +1828,6 @@ t11FcSpSaControlEntry OBJECT-TYPE
     STATUS       current
     DESCRIPTION
            "Each entry identifies information for the one or more
-
            interfaces (identified by t11FcSpSaIfIndex) to a
            particular Fabric (identified by t11FcSpSaIfFabricIndex),
            and managed as part of the Fibre Channel management
@@ -1915,7 +1876,6 @@ t11FcSpSaControlInboundSpi OBJECT-TYPE
            "The SPI value of the ingress Security Association on
            which was received the last frame for which a
            t11FcSpSaNotifyAuthFailure was generated.
-
            If no t11FcSpSaNotifyAuthFailure notifications have
            been generated, the value of this object is zero."
     ::= { t11FcSpSaControlEntry 2 }
@@ -1964,7 +1924,6 @@ t11FcSpSaControlFrame OBJECT-TYPE
     ::= { t11FcSpSaControlEntry 5 }
 
 t11FcSpSaControlElapsed OBJECT-TYPE
-
     SYNTAX       TimeTicks
     MAX-ACCESS   read-only
     STATUS       current
@@ -2013,7 +1972,6 @@ t11FcSpSaControlWindow OBJECT-TYPE
            window, that time window is immediately terminated, i.e.,
            the next Authentication failure on the relevant Fabric
            after the modification will cause a new time window to
-
            begin with the new length."
     DEFVAL   { 300 }
     ::= { t11FcSpSaControlEntry 8 }
@@ -2062,7 +2020,6 @@ t11FcSpSaControlLifeExcdSpi OBJECT-TYPE
 
 t11FcSpSaControlLifeExcdDir OBJECT-TYPE
     SYNTAX       T11FcSaDirection
-
     MAX-ACCESS   read-only
     STATUS       current
     DESCRIPTION
@@ -2110,7 +2067,6 @@ t11FcSpSaNotifyAuthFailure NOTIFICATION-TYPE
            a time window.  Subsequent occurrences of an Authentication
            Failure on the same Fabric within the same time window
            are counted but suppressed.
-
            The value of t11FcSpSaControlElapsed contains (a lower bound
            on) the elapsed time since the last generation of this
            notification for the same Fabric.  The value of
@@ -2159,7 +2115,6 @@ t11FcSpSaMIBCompliance MODULE-COMPLIANCE
             }
 
        -- The following is an auxiliary (listed in an INDEX clause)
-
        -- object for which the SMIv2 does not allow an OBJECT clause
        -- to be specified, but for which this MIB has the following
        -- compliance requirement:
@@ -2208,7 +2163,6 @@ t11FcSpSaMIBCompliance MODULE-COMPLIANCE
         DESCRIPTION  "Write access is not required."
 
         OBJECT       t11FcSpSaPropAcceptAlgorithm
-
         MIN-ACCESS   read-only
         DESCRIPTION  "Write access is not required."
 
@@ -2257,7 +2211,6 @@ t11FcSpSaMIBCompliance MODULE-COMPLIANCE
         DESCRIPTION  "Write access is not required."
 
         OBJECT       t11FcSpSaTransSecurityProt
-
         MIN-ACCESS   read-only
         DESCRIPTION  "Write access is not required."
 
@@ -2306,7 +2259,6 @@ t11FcSpSaMIBCompliance MODULE-COMPLIANCE
         DESCRIPTION  "Write access is not required."
 
         OBJECT       t11FcSpSaTSelDrByStartType
-
         MIN-ACCESS   read-only
         DESCRIPTION  "Write access is not required."
 
@@ -2355,7 +2307,6 @@ t11FcSpSaCapabilityGroup OBJECT-GROUP
     ::= { t11FcSpSaMIBGroups 1 }
 
 t11FcSpSaParamStatusGroup OBJECT-GROUP
-
     OBJECTS  { t11FcSpSaIfStorageType,
                t11FcSpSaIfReplayPrevention,
                t11FcSpSaIfReplayWindowSize,
@@ -2404,7 +2355,6 @@ t11FcSpSaProposalGroup OBJECT-GROUP
                t11FcSpSaTSelPropEndType,
                t11FcSpSaTSelPropStorageType,
                t11FcSpSaTSelPropRowStatus
-
              }
     STATUS   current
     DESCRIPTION
@@ -2453,7 +2403,6 @@ t11FcSpSaActiveGroup OBJECT-GROUP
                t11FcSpSaTSelNegInInboundSpi,
                t11FcSpSaTSelNegInStartSrcAddr,
                t11FcSpSaTSelNegInEndSrcAddr,
-
                t11FcSpSaTSelNegInStartDstAddr,
                t11FcSpSaTSelNegInEndDstAddr,
                t11FcSpSaTSelNegInStartRCtl,
@@ -2500,7 +2449,6 @@ t11FcSpSaNotifInfoGroup OBJECT-GROUP
            related to notifications of events concerning
            FC-SP Security Associations."
     ::= { t11FcSpSaMIBGroups 7 }
-
 t11FcSpSaNotificationGroup NOTIFICATION-GROUP
     NOTIFICATIONS  { t11FcSpSaNotifyAuthFailure,
                      t11FcSpSaNotifyLifeExceeded

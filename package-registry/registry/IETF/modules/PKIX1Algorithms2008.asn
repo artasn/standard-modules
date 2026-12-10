@@ -44,7 +44,6 @@ id-sha1 OBJECT IDENTIFIER ::= {
 
 -- SHA-224
 -- Parameters are preferred absent
-
 -- id-sha224 OBJECT IDENTIFIER ::= {
 --   joint-iso-itu-t(2) country(16) us(840) organization(1) gov(101)
 --   csor(3) nistalgorithm(4) hashalgs(2) 4 }
@@ -89,7 +88,6 @@ id-dsa OBJECT IDENTIFIER ::= {
   iso(1) member-body(2) us(840) x9-57(10040) x9algorithm(4) 1 }
 
 DSAPublicKey ::= INTEGER --  public key, y
-
 DSS-Parms ::= SEQUENCE {
   p  INTEGER,
   q  INTEGER,
@@ -138,7 +136,6 @@ ECPoint ::= OCTET STRING
 ECParameters ::= CHOICE {
   namedCurve         OBJECT IDENTIFIER
   -- implicitCurve   NULL
-
   -- specifiedCurve  SpecifiedECDomain
 }
   -- implicitCurve and specifiedCurve MUST NOT be used in PKIX.
@@ -187,7 +184,6 @@ md5WithRSAEncryption OBJECT IDENTIFIER ::= {
 
 sha1WithRSAEncryption OBJECT IDENTIFIER ::= {
   iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-1(1) 5 }
-
 -- DSA with SHA-1
 -- Parameters are ABSENT
 
@@ -234,7 +230,6 @@ ecdsa-with-SHA256 OBJECT IDENTIFIER ::= {
 ecdsa-with-SHA384 OBJECT IDENTIFIER ::= {
   iso(1) member-body(2) us(840) ansi-X9-62(10045) signatures(4)
   ecdsa-with-SHA2(3) 3 }
-
 -- ECDSA with SHA-512
 -- Parameters are ABSENT
 
@@ -281,7 +276,6 @@ secp192r1 OBJECT IDENTIFIER ::= {
 
 sect163k1 OBJECT IDENTIFIER ::= {
   iso(1) identified-organization(3) certicom(132) curve(0) 1 }
-
 sect163r2 OBJECT IDENTIFIER ::= {
   iso(1) identified-organization(3) certicom(132) curve(0) 15 }
 

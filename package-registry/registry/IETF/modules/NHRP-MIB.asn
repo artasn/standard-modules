@@ -28,7 +28,6 @@ nhrpMIB MODULE-IDENTITY
 
          James V. Luciani (luciani@baynetworks.com)
          Bay Networks"
-
     DESCRIPTION
         "This MIB contains managed object definitions for the Next
         Hop Resolution Procol, NHRP, as defined in RFC 2332 [17]."
@@ -74,7 +73,6 @@ nhrpMIB MODULE-IDENTITY
          nhrpClientTable and the nhrpServerTable.
          The value of this variable is a currently unused value
          for nhrpClientIndex and nhrpServerIndex.
-
          The value returned when reading this variable must be
          unique for the NHC's and NHS's indices associated with
          this row. Subsequent attempts to read this variable
@@ -123,7 +121,6 @@ nhrpCacheEntry OBJECT-TYPE
         When created based by NHRP protocol operations
         this entry is largely based on contents contained in
         the Client Information Entry (CIE).
-
         Zero or more Client Information Entries (CIEs) may be
         included in the NHRP Packet. For a complete description
         of the CIE, refer to Section 5.2.0.1 of
@@ -172,7 +169,6 @@ nhrpCacheInternetworkAddr OBJECT-TYPE
     SYNTAX      NhrpGenAddr
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "The value of the internetwork address of the
         destination."
@@ -219,7 +215,6 @@ nhrpCacheNbmaAddrType OBJECT-TYPE
         the values of nhrpCacheNbmaAddr and
         nhrpCacheNbmaSubaddr."
     ::= { nhrpCacheEntry 6 }
-
 nhrpCacheNbmaAddr OBJECT-TYPE
     SYNTAX      NhrpGenAddr
     MAX-ACCESS  read-create
@@ -265,7 +260,6 @@ nhrpCacheType OBJECT-TYPE
         'resolveAuthoritative(3)'    In a client, added based on
                                      receiving an Authoritative
                                      NHRP Resolution Reply.
-
         'resolveNonauthoritative(4)' In a client, added based on
                                      receiving a Nonauthoritative
                                      NHRP Resolution Reply.
@@ -313,7 +307,6 @@ nhrpCacheState OBJECT-TYPE
             'incomplete(1)' The client has sent a NHRP Resolution
                             Request but has not yet received the
                             NHRP Resolution Reply.
-
             'ackReply(2)'   For a client or server, this is a
                             cached valid mapping.
 
@@ -359,7 +352,6 @@ nhrpCacheHoldingTime OBJECT-TYPE
         If the value of 'nhrpCacheHoldingTimeValid is
         false(2) then this object is undefined."
     ::= { nhrpCacheEntry 12 }
-
 nhrpCacheNegotiatedMtu OBJECT-TYPE
     SYNTAX      Integer32 (0..65535)
     MAX-ACCESS  read-only
@@ -405,7 +397,6 @@ nhrpCacheStorageType OBJECT-TYPE
         object is 'other(1)'."
     DEFVAL      { nonVolatile }
     ::= { nhrpCacheEntry 15 }
-
 nhrpCacheRowStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
@@ -453,7 +444,6 @@ nhrpPurgeIndex  OBJECT-TYPE
         "An index for this entry that has local significance
         within the scope of this table."
     ::= { nhrpPurgeReqEntry 1 }
-
 nhrpPurgeCacheIdentifier OBJECT-TYPE
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  read-create
@@ -502,7 +492,6 @@ nhrpPurgeRowStatus OBJECT-TYPE
         "An object that allows entries in this table to be
         created and deleted using the RowStatus convention."
     ::= { nhrpPurgeReqEntry 6 }
-
 --****************************************************************
 -- NHRP Client Objects
 --****************************************************************
@@ -548,7 +537,6 @@ NhrpClientEntry ::= SEQUENCE {
     nhrpClientStorageType                StorageType,
     nhrpClientRowStatus                  RowStatus
 }
-
 nhrpClientIndex OBJECT-TYPE
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  not-accessible
@@ -596,7 +584,6 @@ nhrpClientNbmaAddr OBJECT-TYPE
     SYNTAX      NhrpGenAddr
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "The NBMA subnetwork address of this client."
     ::= { nhrpClientEntry 5 }
@@ -645,7 +632,6 @@ nhrpClientResolutionRequestRetries OBJECT-TYPE
         A value of 65535 means retry forever."
     DEFVAL      { 3 }
     ::= { nhrpClientEntry 9 }
-
 nhrpClientPurgeRequestRetries OBJECT-TYPE
     SYNTAX      Integer32 (0..65535)
     MAX-ACCESS  read-create
@@ -694,7 +680,6 @@ nhrpClientRequestID OBJECT-TYPE
         Specification, RFC 2332 [17], the Request ID must
         be kept in non-volatile storage, so that if an NHC
         crashes and  re-initializes, it will use a different
-
         Request ID during the registration process
         when reregistering with the same NHS."
     REFERENCE
@@ -742,7 +727,6 @@ nhrpClientRegistrationEntry OBJECT-TYPE
     SYNTAX      NhrpClientRegistrationEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "An NHC needs to maintain registration request information
         between the NHC and the NHS.  An entry in this table
@@ -791,7 +775,6 @@ nhrpClientRegState  OBJECT-TYPE
                     registering(2),
                     ackRegisterReply(3),
                     nakRegisterReply(4)
-
                 }
     MAX-ACCESS  read-only
     STATUS      current
@@ -838,7 +821,6 @@ nhrpClientNhsTable OBJECT-TYPE
         (client). By default, the agent will add an entry to this
         table that corresponds to the client's default router."
     ::= { nhrpClientObjects 3 }
-
 nhrpClientNhsEntry OBJECT-TYPE
     SYNTAX      NhrpClientNhsEntry
     MAX-ACCESS  not-accessible
@@ -885,7 +867,6 @@ nhrpClientNhsInternetworkAddr OBJECT-TYPE
     DESCRIPTION
         "The value of the destination internetwork layer
         address of the NHRP server represented by this
-
         entry.  If this value is not known, this will be
         a zero-length OCTET STRING."
     ::= { nhrpClientNhsEntry 3 }
@@ -933,7 +914,6 @@ nhrpClientNhsRowStatus OBJECT-TYPE
     SYNTAX      RowStatus
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "An object that allows entries in this table to be
         created and deleted using the RowStatus convention."
@@ -982,7 +962,6 @@ NhrpClientStatEntry ::= SEQUENCE {
     nhrpClientStatTxErrorIndication               Counter32,
     nhrpClientStatRxErrUnrecognizedExtension      Counter32,
     nhrpClientStatRxErrLoopDetected               Counter32,
-
     nhrpClientStatRxErrProtoAddrUnreachable       Counter32,
     nhrpClientStatRxErrProtoError                 Counter32,
     nhrpClientStatRxErrSduSizeExceeded            Counter32,
@@ -1030,7 +1009,6 @@ nhrpClientStatRxResolveReplyNakProhibited OBJECT-TYPE
         "The number of NAKed NHRP Resolution Replies received
         by this client that contained the code indicating
         'Administratively Prohibited'.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, at
         NHRP Client re-initialization and at
@@ -1076,7 +1054,6 @@ nhrpClientStatRxResolveReplyNakNotUnique OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of NAKed NHRP Resolution Replies received
         by this client that contained the code indicating
@@ -1123,7 +1100,6 @@ nhrpClientStatRxRegisterNakProhibited OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of NAKed NHRP Registration Replies received
         by this client that contained the code indicating
@@ -1172,7 +1148,6 @@ nhrpClientStatRxPurgeReq OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of NHRP Purge Requests received by this
         client.
@@ -1221,7 +1196,6 @@ nhrpClientStatTxPurgeReply OBJECT-TYPE
     DESCRIPTION
         "The number of NHRP Purge Replies transmitted by this
         client.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, at
         NHRP Client re-initialization and at
@@ -1268,7 +1242,6 @@ nhrpClientStatRxErrLoopDetected OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of NHRP Error Indication packets received
         by this client with the error code 'NHRP Loop Detected'.
@@ -1316,7 +1289,6 @@ nhrpClientStatRxErrProtoError OBJECT-TYPE
     REFERENCE
         "Section 5.2.7 NHRP Error Indication, RFC 2332 [17]."
     ::= { nhrpClientStatEntry 20 }
-
 nhrpClientStatRxErrSduSizeExceeded OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -1361,7 +1333,6 @@ nhrpClientStatRxErrAuthenticationFailure OBJECT-TYPE
         "The number of NHRP Error Indication packets received
         by this client with the error code 'Authentication
         Failure'.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, at
         NHRP Client re-initialization and at
@@ -1404,7 +1375,6 @@ nhrpClientStatDiscontinuityTime OBJECT-TYPE
     REFERENCE
         "RFC 2233 [18]."
     ::= { nhrpClientStatEntry 25 }
-
 --****************************************************************
 -- NHRP Server Objects
 --****************************************************************
@@ -1452,7 +1422,6 @@ nhrpServerIndex OBJECT-TYPE
         "An identifier for the server that is unique within the
         scope of this agent."
     ::= { nhrpServerEntry 1 }
-
 nhrpServerInternetworkAddrType OBJECT-TYPE
     SYNTAX      AddressFamilyNumbers
     MAX-ACCESS  read-create
@@ -1500,7 +1469,6 @@ nhrpServerNbmaSubaddr OBJECT-TYPE
         For NBMA address families without a subaddress
         concept, this will be a zero-length OCTET STRING."
     ::= { nhrpServerEntry 6 }
-
 nhrpServerStorageType OBJECT-TYPE
     SYNTAX      StorageType
     MAX-ACCESS  read-create
@@ -1548,7 +1516,6 @@ nhrpServerCacheEntry OBJECT-TYPE
     SYNTAX      NhrpServerCacheEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "Additional information kept by a NHS for a relevant
         Next Hop Resolution Cache entry."
@@ -1595,7 +1562,6 @@ nhrpServerNhcTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF NhrpServerNhcEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
         "A table of NHCs that are available for use by this NHS
         (Server)."
@@ -1642,7 +1608,6 @@ nhrpServerNhcPrefixLength OBJECT-TYPE
         layer prefix associated with the
         nhrpServerNhcInternetworkAddr."
     ::= { nhrpServerNhcEntry 2 }
-
 nhrpServerNhcInternetworkAddrType OBJECT-TYPE
     SYNTAX      AddressFamilyNumbers
     MAX-ACCESS  read-create
@@ -1690,7 +1655,6 @@ nhrpServerNhcNbmaSubaddr OBJECT-TYPE
     SYNTAX      NhrpGenAddr
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "The NBMA subaddress of the NHC. For NMBA address familes
         that do not have the concept of subaddress, this will
@@ -1737,7 +1701,6 @@ nhrpServerStatEntry OBJECT-TYPE
         by a transit NHS."
     INDEX       { nhrpServerIndex }
     ::= { nhrpServerStatTable 1 }
-
 NhrpServerStatEntry ::= SEQUENCE {
     nhrpServerStatRxResolveReq                    Counter32,
     nhrpServerStatTxResolveReplyAck               Counter32,
@@ -1786,7 +1749,6 @@ NhrpServerStatEntry ::= SEQUENCE {
     nhrpServerStatFwPurgeReply                    Counter32,
     nhrpServerStatFwErrorIndication               Counter32,
     nhrpServerStatDiscontinuityTime               TimeStamp
-
 }
 
 nhrpServerStatRxResolveReq OBJECT-TYPE
@@ -1834,7 +1796,6 @@ nhrpServerStatTxResolveReplyNakProhibited OBJECT-TYPE
         other times as indicated by the value of
         nhrpServerStatDiscontinuityTime."
     ::= { nhrpServerStatEntry 3 }
-
 nhrpServerStatTxResolveReplyNakInsufResources OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -1883,7 +1844,6 @@ nhrpServerStatTxResolveReplyNakNotUnique OBJECT-TYPE
         other times as indicated by the value of
         nhrpServerStatDiscontinuityTime."
     ::= { nhrpServerStatEntry 6 }
-
 nhrpServerStatRxRegisterReq OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -1929,7 +1889,6 @@ nhrpServerStatTxRegisterNakProhibited OBJECT-TYPE
         other times as indicated by the value of
         nhrpServerStatDiscontinuityTime."
     ::= { nhrpServerStatEntry 9 }
-
 nhrpServerStatTxRegisterNakInsufResources OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -1977,7 +1936,6 @@ nhrpServerStatRxPurgeReq OBJECT-TYPE
         other times as indicated by the value of
         nhrpServerStatDiscontinuityTime."
     ::= { nhrpServerStatEntry 12 }
-
 nhrpServerStatTxPurgeReq OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -2026,7 +1984,6 @@ nhrpServerStatTxPurgeReply OBJECT-TYPE
 nhrpServerStatRxErrUnrecognizedExtension OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
         "The number of NHRP Error Indication packets received
@@ -2075,7 +2032,6 @@ nhrpServerStatRxErrProtoAddrUnreachable OBJECT-TYPE
         NHRP Server re-initialization and at
         other times as indicated by the value of
         nhrpServerStatDiscontinuityTime."
-
     REFERENCE
         "Section 5.2.7 NHRP Error Indication, RFC 2332 [17]."
     ::= { nhrpServerStatEntry 18 }
@@ -2120,7 +2076,6 @@ nhrpServerStatRxErrInvalidExtension OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of NHRP Error Indication packets received
         by this server with the error code 'Invalid Extension'.
@@ -2169,7 +2124,6 @@ nhrpServerStatRxErrAuthenticationFailure OBJECT-TYPE
     REFERENCE
         "Section 5.2.7 NHRP Error Indication, RFC 2332 [17]."
     ::= { nhrpServerStatEntry 23 }
-
 nhrpServerStatRxErrHopCountExceeded OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -2215,7 +2169,6 @@ nhrpServerStatTxErrLoopDetected OBJECT-TYPE
         "The number of NHRP Error Indication packets
         transmitted by this server with the error code
         'NHRP Loop Detected'.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, at
         NHRP Server re-initialization and at
@@ -2260,7 +2213,6 @@ nhrpServerStatTxErrProtoError OBJECT-TYPE
     REFERENCE
         "Section 5.2.7 NHRP Error Indication, RFC 2332 [17]."
     ::= { nhrpServerStatEntry 28 }
-
 nhrpServerStatTxErrSduSizeExceeded OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -2306,7 +2258,6 @@ nhrpServerStatTxErrAuthenticationFailure OBJECT-TYPE
         "The number of NHRP Error Indication packets
         transmitted by this server with the error code
         'Authentication Failure'.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, at
         NHRP Server re-initialization and at
@@ -2353,7 +2304,6 @@ nhrpServerStatFwResolveReply OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The number of NHRP Resolution Replies forwarded
         by this server acting as a transit NHS.
@@ -2401,7 +2351,6 @@ nhrpServerStatFwPurgeReq OBJECT-TYPE
     DESCRIPTION
         "The number of NHRP Purge Requests forwarded
         by this server acting as a transit NHS.
-
         Discontinuities in the value of this counter can occur
         at re-initialization of the management system, at
         NHRP Server re-initialization and at
@@ -2448,7 +2397,6 @@ nhrpServerStatDiscontinuityTime OBJECT-TYPE
         which any one or more of this Server's counters
         suffered a discontinuity.  If no such discontinuities
         have occurred since the last re-initialization of the
-
         local management subsystem or the NHRP Server
         re-initialization associated with this entry, then
         this object contains a zero value."
@@ -2497,7 +2445,6 @@ nhrpGeneralGroup OBJECT-GROUP
         nhrpCacheNbmaSubaddr,
         nhrpCacheType,
         nhrpCacheState,
-
         nhrpCacheHoldingTimeValid,
         nhrpCacheHoldingTime,
         nhrpCacheNegotiatedMtu,
@@ -2546,7 +2493,6 @@ nhrpClientGroup OBJECT-GROUP
         nhrpClientStatTxResolveReq,
         nhrpClientStatRxResolveReplyAck,
         nhrpClientStatRxResolveReplyNakProhibited,
-
         nhrpClientStatRxResolveReplyNakInsufResources,
         nhrpClientStatRxResolveReplyNakNoBinding,
         nhrpClientStatRxResolveReplyNakNotUnique,
@@ -2595,7 +2541,6 @@ nhrpServerGroup OBJECT-GROUP
         nhrpServerNhcInUse,
         nhrpServerNhcRowStatus,
         nhrpServerStatRxResolveReq,
-
         nhrpServerStatTxResolveReplyAck,
         nhrpServerStatTxResolveReplyNakProhibited,
         nhrpServerStatTxResolveReplyNakInsufResources,

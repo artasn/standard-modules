@@ -13,7 +13,6 @@ IMPORTS
 
 
 --  AppleTalk MIB
-
         appletalk    OBJECT IDENTIFIER ::= { mib-2 13 }
 
 
@@ -62,7 +61,6 @@ LlapEntry ::= SEQUENCE {
         llapInPkts              Counter,
         llapOutPkts             Counter,
         llapInNoHandlers        Counter,
-
         llapInLengthErrors      Counter,
         llapInBads              Counter,
         llapCollisions          Counter,
@@ -109,7 +107,6 @@ llapInNoHandlers OBJECT-TYPE
             LocalTalk interface for which there was no
             protocol handler."
         ::= { llapEntry 4 }
-
 llapInLengthErrors OBJECT-TYPE
         SYNTAX Counter
         ACCESS read-only
@@ -158,7 +155,6 @@ llapNoDataErrors OBJECT-TYPE
             a data packet, but did not receive any data
             packet."
         ::= { llapEntry 9 }
-
 llapRandomCTSErrors OBJECT-TYPE
         SYNTAX Counter
         ACCESS read-only
@@ -206,7 +202,6 @@ AarpEntry ::= SEQUENCE {
         aarpPhysAddress OCTET STRING,
         aarpNetAddress  DdpAddress
 }
-
 aarpIfIndex OBJECT-TYPE
         SYNTAX INTEGER
         ACCESS read-only
@@ -255,7 +250,6 @@ atportEntry OBJECT-TYPE
             "The description of one of the AppleTalk
             ports on this entity."
         INDEX { atportIndex }
-
         ::= { atportTable 1 }
 
 AtportEntry ::= SEQUENCE {
@@ -304,7 +298,6 @@ atportType OBJECT-TYPE
              ethertalk1(3),
              ethertalk2(4),
              tokentalk(5),
-
              iptalk(6),
              serial-ppp(7),
              serial-nonstandard(8),
@@ -353,7 +346,6 @@ atportNetAddress OBJECT-TYPE
 atportStatus OBJECT-TYPE
         SYNTAX INTEGER {
              operational(1),
-
              unconfigured(2),
              off(3),
              invalid(4)
@@ -402,7 +394,6 @@ atportZoneConfig OBJECT-TYPE
         STATUS mandatory
         DESCRIPTION
             "The configuration status of the zone information
-
             for this port."
         ::= { atportEntry 9 }
 
@@ -450,7 +441,6 @@ ddpOutShorts OBJECT-TYPE
             "The total number of short DDP datagrams which
             were transmitted from this entity."
         ::= { ddp 2 }
-
 ddpOutLongs OBJECT-TYPE
         SYNTAX Counter
         ACCESS read-only
@@ -499,7 +489,6 @@ ddpNoProtocolHandlers OBJECT-TYPE
             this entity that were addressed to an upper
             layer protocol for which no protocol handler
             existed."
-
         ::= { ddp 7 }
 
 ddpOutNoRoutes OBJECT-TYPE
@@ -546,7 +535,6 @@ ddpBroadcastErrors OBJECT-TYPE
             destination and they were addressed to the link
             level broadcast."
         ::= { ddp 11 }
-
 ddpShortDDPErrors OBJECT-TYPE
         SYNTAX Counter
         ACCESS read-only
@@ -595,7 +583,6 @@ rtmpEntry OBJECT-TYPE
         DESCRIPTION
             "The route entry to a particular network range."
         INDEX { rtmpRangeStart }
-
         ::= { rtmpTable 1 }
 
 RtmpEntry ::= SEQUENCE {
@@ -643,7 +630,6 @@ rtmpNextHop OBJECT-TYPE
             is Appletalk, this address takes the same form
             as DdpAddress."
         ::= { rtmpEntry 3 }
-
 rtmpType OBJECT-TYPE
         SYNTAX INTEGER {
                 other(1),
@@ -692,7 +678,6 @@ rtmpState OBJECT-TYPE
 
             Setting this object to the value bad(4) has the
             effect of invalidating the corresponding entry
-
             in the rtmpTable.  That is, it  effectively
             disassociates the mapping identified with said
             entry.  It is an implementation-specific matter
@@ -741,7 +726,6 @@ KipEntry ::= SEQUENCE {
 kipNetStart OBJECT-TYPE
         SYNTAX OCTET STRING (SIZE(2))
         ACCESS read-write
-
         STATUS mandatory
         DESCRIPTION
             "The first AppleTalk network address in the
@@ -790,7 +774,6 @@ kipBCastAddr OBJECT-TYPE
             "The form of the IP address used to broadcast on
             this network."
         ::= { kipEntry 5 }
-
 kipCore OBJECT-TYPE
         SYNTAX INTEGER {
              core(1),
@@ -839,7 +822,6 @@ kipState OBJECT-TYPE
             prepared to receive from agents tabular
             information corresponding to entries not
             currently in use.  Proper interpretation of such
-
             entries requires examination of the relevant
             kipState object."
         ::= { kipEntry 8 }
@@ -887,7 +869,6 @@ ZipEntry ::= SEQUENCE {
         zipZoneNetEnd   OCTET STRING (SIZE(2)),
         zipZoneState    INTEGER
 }
-
 zipZoneName OBJECT-TYPE
         SYNTAX OCTET STRING
         ACCESS read-write
@@ -936,7 +917,6 @@ zipZoneState OBJECT-TYPE
                 invalid(2)
         }
         ACCESS read-write
-
         STATUS mandatory
         DESCRIPTION
             "The state of this zip entry.
@@ -985,7 +965,6 @@ nbpEntry OBJECT-TYPE
         nbpZone         OCTET STRING,
         nbpState        INTEGER
  }
-
 nbpIndex OBJECT-TYPE
         SYNTAX INTEGER
         ACCESS read-only
@@ -1034,7 +1013,6 @@ nbpState OBJECT-TYPE
             "The state of this NBP entry.
 
             Setting this object to the value invalid(2) has
-
             the effect of invalidating the corresponding
             entry in the nbpTable.  That is, it effectively
             disassociates the mapping identified with said

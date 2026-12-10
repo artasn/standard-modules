@@ -35,7 +35,6 @@ vplsGenericMIB MODULE-IDENTITY
         The L2VPN Working Group (email distribution l2vpn@ietf.org,
         http://www.ietf.org/wg/l2vpn/charter)
         "
-
  DESCRIPTION
        "Copyright (c) 2014 IETF Trust and the persons
         identified as authors of the code.  All rights reserved.
@@ -84,7 +83,6 @@ VplsBgpRouteTarget ::= TEXTUAL-CONVENTION
         definition of a Route Target, see RFC 4364."
    REFERENCE
        "RFC 4364"
-
    SYNTAX       OCTET STRING(SIZE (0..256))
 
 VplsBgpRouteTargetType ::= TEXTUAL-CONVENTION
@@ -133,7 +131,6 @@ vplsConfigIndexNext OBJECT-TYPE
    ::= { vplsObjects 1 }
 
    vplsConfigTable OBJECT-TYPE
-
        SYNTAX          SEQUENCE OF VplsConfigEntry
        MAX-ACCESS      not-accessible
        STATUS          current
@@ -182,7 +179,6 @@ vplsConfigIndexNext OBJECT-TYPE
       vplsConfigVpnId                               VPNIdOrZero,
       vplsConfigStorageType                         StorageType,
       vplsConfigSignalingType                       INTEGER
-
        }
 
    vplsConfigIndex  OBJECT-TYPE
@@ -231,7 +227,6 @@ vplsConfigIndexNext OBJECT-TYPE
             "The desired administrative state of the VPLS
              service.  If the administrative status of the
              VPLS service is changed to enabled, then this
-
              service is able to utilize pseudowires to
              perform the tasks of a VPLS service.
              The testing(3) state indicates that no operational
@@ -280,7 +275,6 @@ vplsConfigIndexNext OBJECT-TYPE
        UNITS           "percentage"
        MAX-ACCESS      read-create
        STATUS          current
-
        DESCRIPTION
             "This object specifies the utilization of the
              forwarding database for this VPLS instance at
@@ -329,7 +323,6 @@ vplsConfigIndexNext OBJECT-TYPE
    vplsConfigMtu OBJECT-TYPE
        SYNTAX          Unsigned32 (64..9192)
        MAX-ACCESS      read-create
-
        STATUS          current
        DESCRIPTION
             "The value of this object specifies the MTU of this
@@ -378,7 +371,6 @@ vplsConfigIndexNext OBJECT-TYPE
             If the value of this object is none(3), then it
             indicates a static configuration of PW labels."
        DEFVAL           { none }
-
        ::= { vplsConfigEntry 16 }
 
 -- VPLS Status table
@@ -427,7 +419,6 @@ VplsStatusEntry ::=
      ::= { vplsStatusEntry 1 }
 
  vplsStatusPeerCount OBJECT-TYPE
-
      SYNTAX          Counter32
      MAX-ACCESS      read-only
      STATUS          current
@@ -476,7 +467,6 @@ VplsStatusEntry ::=
 
  VplsPwBindEntry ::=
      SEQUENCE {
-
          vplsPwBindConfigType              INTEGER,
          vplsPwBindType                  INTEGER,
          vplsPwBindRowStatus             RowStatus,
@@ -525,7 +515,6 @@ VplsStatusEntry ::=
            "For creating, modifying, and deleting this row.
 
             All other objects in this row must be set to valid
-
             values before this object can be set to active(1).
 
             None of the read-create objects in the
@@ -574,7 +563,6 @@ vplsBgpADConfigEntry OBJECT-TYPE
 
        All of the read-create objects can be changed when
        vplsBGPADConfigRowStatus is in active(1) state."
-
       INDEX      { vplsConfigIndex }
       ::= { vplsBgpADConfigTable 1 }
 
@@ -623,7 +611,6 @@ vplsBgpADConfigVplsId          OBJECT-TYPE
       DESCRIPTION
       "VplsId is a unique identifier for all Virtual Switch
        Instances (VSIs) belonging to the same VPLS.  It is
-
        advertised as an extended community.
       "
       ::= { vplsBgpADConfigEntry 3 }
@@ -672,7 +659,6 @@ vplsBgpADConfigStorageType OBJECT-TYPE
         DESCRIPTION
         "An entry in this table specifies the value of the
         Route Target being used by BGP.  Depending on the value
-
         of vplsBgpRteTargetType, a Route Target might be
         exported, imported, or both.  Every VPLS that
         uses auto-discovery for finding peer nodes can
@@ -721,7 +707,6 @@ vplsBgpADConfigStorageType OBJECT-TYPE
          Route Targets can be specified to be imported,
          exported, or both.  For a complete definition of a
          Route Target, see RFC 4364."
-
         ::= { vplsBgpRteTargetEntry 2 }
 
   vplsBgpRteTargetRT     OBJECT-TYPE
@@ -770,7 +755,6 @@ vplsBgpADConfigStorageType OBJECT-TYPE
         "If this object is set to true(1), then it enables
          the emission of a vplsStatusChanged
          notification; otherwise, this notification is not
-
          emitted."
         REFERENCE
         "See also RFC 3413 for explanation that
@@ -819,7 +803,6 @@ vplsBgpADConfigStorageType OBJECT-TYPE
           vplsConfigFwdFullLowWatermark
       }
       STATUS          current
-
       DESCRIPTION
            "The vplsFwdFullAlarmRaised notification is
             generated when the utilization of the Forwarding
@@ -868,7 +851,6 @@ vplsModuleFullCompliance MODULE-COMPLIANCE
             vplsGroup,
             vplsPwBindGroup,
             vplsNotificationGroup
-
         }
 
    ::= { vplsCompliances 1 }
@@ -916,7 +898,6 @@ vplsModuleReadOnlyCompliance MODULE-COMPLIANCE
         MIN-ACCESS      read-only
         DESCRIPTION
             "Write access is not required."
-
         OBJECT          vplsConfigMacAging
         MIN-ACCESS      read-only
         DESCRIPTION
@@ -964,7 +945,6 @@ vplsModuleReadOnlyCompliance MODULE-COMPLIANCE
 
 vplsGroups
   OBJECT IDENTIFIER ::= { vplsConformance 2 }
-
 vplsGroup OBJECT-GROUP
     OBJECTS {
         vplsConfigName,
@@ -1013,7 +993,6 @@ vplsPwBindGroup OBJECT-GROUP
          "The group of objects supporting
           management of
           pseudowire (PW) Binding to VPLS."
-
     ::= { vplsGroups 2 }
 
 vplsNotificationGroup NOTIFICATION-GROUP

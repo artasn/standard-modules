@@ -29,7 +29,6 @@ powerAttributesMIB MODULE-IDENTITY
 
              Archive:
              http://www.ietf.org/mail-archive/web/eman
-
           Editors:
 
              Mouli Chandramouli
@@ -73,7 +72,6 @@ powerAttributesMIB MODULE-IDENTITY
              Belgium
              Phone:  +32 2 704 5622
              Email: bclaise@cisco.com"
-
     DESCRIPTION
        "Copyright (c) 2015 IETF Trust and the persons identified as
         authors of the code.  All rights reserved.
@@ -122,7 +120,6 @@ eoACPwrAttributesTable OBJECT-TYPE
     ::= { powerAttributesMIBObjects 1 }
 
 eoACPwrAttributesEntry OBJECT-TYPE
-
     SYNTAX          EoACPwrAttributesEntry
     MAX-ACCESS      not-accessible
     STATUS          current
@@ -171,7 +168,6 @@ eoACPwrAttributesConfiguration OBJECT-TYPE
        systems have a shared neutral voltage, while DEL systems
        do not.  Each phase is offset 120 degrees to each other."
     ::= { eoACPwrAttributesEntry 1 }
-
 eoACPwrAttributesAvgVoltage OBJECT-TYPE
     SYNTAX          Integer32
     UNITS           "0.1 Volt AC"
@@ -220,7 +216,6 @@ eoACPwrAttributesPowerUnitMultiplier OBJECT-TYPE
        eoACPwrAttributesWyeReactivePower, and
        eoACPwrAttributesWyeApparentPower."
     ::= { eoACPwrAttributesEntry 5 }
-
 eoACPwrAttributesPowerAccuracy OBJECT-TYPE
     SYNTAX          Integer32 (0..10000)
     UNITS           "hundredths of percent"
@@ -269,7 +264,6 @@ eoACPwrAttributesTotalApparentPower OBJECT-TYPE
        "A measured value of the voltage and current that
        determines the apparent power.  The apparent power is the
        vector sum of real and reactive power.
-
        Note: watts and volt-amperes are equivalent units and may
        be combined.  IEC 61850-7-4 attribute 'TotVA'."
     ::= { eoACPwrAttributesEntry 9 }
@@ -318,7 +312,6 @@ eoACPwrAttributesDelPhaseTable OBJECT-TYPE
     DESCRIPTION
        "This optional table describes three-phase power attributes
        measurements in a DEL configuration with phase-to-phase
-
        power attributes measurements.  Entities having single
        phase power shall not have any entities.  This is a
        sparse extension of the eoACPwrAttributesTable.
@@ -367,7 +360,6 @@ eoACPwrAttributesDelPhaseIndex OBJECT-TYPE
 
 eoACPwrAttributesDelPhaseToNextPhaseVoltage OBJECT-TYPE
     SYNTAX          Integer32
-
     UNITS           "0.1 Volt AC"
     MAX-ACCESS      read-only
     STATUS          current
@@ -416,7 +408,6 @@ eoACPwrAttributesWyePhaseEntry OBJECT-TYPE
        Each entry describes power attributes of one phase of a
        WYE three-phase power system."
     INDEX { entPhysicalIndex, eoACPwrAttributesWyePhaseIndex }
-
     ::= { eoACPwrAttributesWyePhaseTable 1}
 
 EoACPwrAttributesWyePhaseEntry ::= SEQUENCE {
@@ -465,7 +456,6 @@ eoACPwrAttributesWyeActivePower OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "A measured value of the actual power delivered to or
        consumed by the load with the magnitude indicated
        separately in eoPowerUnitMultiplier.  IEC 61850-7-4
@@ -514,7 +504,6 @@ eoACPwrAttributesWyePowerFactor OBJECT-TYPE
 eoACPwrAttributesWyeThdCurrent OBJECT-TYPE
     SYNTAX          Integer32 (0..10000)
     UNITS           "hundredths of percent"
-
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
@@ -563,7 +552,6 @@ powerAttributesMIBFullCompliance MODULE-COMPLIANCE
                               }
 
     GROUP        powerACPwrAttributesOptionalMIBTableGroup
-
     DESCRIPTION
        "A compliant implementation does not have
        to implement."
@@ -612,7 +600,6 @@ powerACPwrAttributesMIBTableGroup OBJECT-GROUP
     ::= { powerAttributesMIBGroups  2 }
 
 powerACPwrAttributesDelPhaseMIBTableGroup OBJECT-GROUP
-
     OBJECTS         {
                     -- Note that object entPhysicalIndex and
                     -- eoACPwrAttributesDelPhaseIndex are NOT

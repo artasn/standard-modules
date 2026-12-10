@@ -32,7 +32,6 @@ mioxPeer        OBJECT IDENTIFIER ::= { miox 2 }
 
 mioxPleTable    OBJECT-TYPE
         SYNTAX  SEQUENCE OF MioxPleEntry
-
         ACCESS  not-accessible
         STATUS  mandatory
         DESCRIPTION
@@ -81,7 +80,6 @@ MioxPleEntry ::= SEQUENCE {
         mioxPleHoldDownTimer
                 PositiveInteger,
         mioxPleCollisionRetryTimer
-
                 PositiveInteger,
         mioxPleDefaultPeerId
                 InstancePointer
@@ -130,7 +128,6 @@ mioxPleEnAddrToX121LkupFlrs OBJECT-TYPE
                 counter.
 
                 If an address translation fails, it may be
-
                 difficult to determine which PLE entry
                 should count the failure.  In such cases the
                 first likely entry in this table should be
@@ -179,7 +176,6 @@ mioxPleX121ToEnAddrLkupFlrs OBJECT-TYPE
         DESCRIPTION
                 "The number of times the translation from an
                 X.121 address to an Encapsulated Address
-
                 failed to find a corresponding Encapsulated
                 Address.  Addresses successfully recognized
                 by an algorithm do not increment this
@@ -227,7 +223,6 @@ mioxPleQbitFailureRemoteAddress OBJECT-TYPE
                 (last) connection that was closed because of
                 a Q-bit failure."
         ::= { mioxPleEntry 10 }
-
 mioxPleQbitFailureTime OBJECT-TYPE
         SYNTAX  TimeTicks
         ACCESS  read-only
@@ -276,7 +271,6 @@ mioxPleHoldDownTimer    OBJECT-TYPE
                 retried."
         DEFVAL { 0 }
         ::= { mioxPleEntry 14 }
-
 mioxPleCollisionRetryTimer OBJECT-TYPE
         SYNTAX  PositiveInteger
         ACCESS  read-write
@@ -325,7 +319,6 @@ mioxPleDefaultPeerId OBJECT-TYPE
 -- ###########################################################
 --              Peer Table
 -- ###########################################################
-
 -- Systems that implement RFC 1356 must also implement
 -- all objects in this group.
 
@@ -374,7 +367,6 @@ MioxPeerEntry ::= SEQUENCE {
 
 mioxPeerIndex   OBJECT-TYPE
         SYNTAX  PositiveInteger
-
         ACCESS  read-only
         STATUS  mandatory
         DESCRIPTION
@@ -423,7 +415,6 @@ mioxPeerStatus OBJECT-TYPE
                 will create an entry in the underCreation
                 state.  This object can not be set to a
                 value of underCreation directly, entries can
-
                 only be created by setting a value of
                 createRequest.  Entries that exist in other
                 than the invalid state can not be set to
@@ -472,7 +463,6 @@ mioxPeerStatus OBJECT-TYPE
                 stations that fail to get a response to a
                 set request should query to see if a call
                 was in fact placed or cleared before
-
                 retrying the request.  Entries not in the
                 valid state can not be set to makeCall or
                 clearCall.
@@ -521,7 +511,6 @@ mioxPeerConnectSeconds OBJECT-TYPE
                 was active.  This counter will be
                 incremented by one for every second a
                 connection to a peer was open.  If two calls
-
                 are open at the same time, one second of
                 elapsed real time will results in two
                 seconds of connect time."
@@ -570,7 +559,6 @@ mioxPeerX121Address OBJECT-TYPE
         STATUS  mandatory
         DESCRIPTION
                 "The X.25 address of the remote host mapped
-
                 by this table entry.  A zero length string
                 indicates the X.25 address is unspecified
                 for use as the PLE default."
@@ -618,7 +606,6 @@ mioxPeerDescr   OBJECT-TYPE
 -- ###########################################################
 --              Peer Encapsulation Table
 -- ###########################################################
-
 mioxPeerEncTable OBJECT-TYPE
         SYNTAX  SEQUENCE OF MioxPeerEncEntry
         ACCESS  not-accessible
@@ -666,7 +653,6 @@ mioxPeerEncEntry OBJECT-TYPE
                 "Per connection information."
         INDEX { mioxPeerIndex, mioxPeerEncIndex}
         ::= { mioxPeerEncTable 1 }
-
 MioxPeerEncEntry ::= SEQUENCE {
         mioxPeerEncIndex
                 PositiveInteger,

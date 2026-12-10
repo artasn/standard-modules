@@ -44,7 +44,6 @@ SMDSAddress ::= TEXTUAL-CONVENTION
     STATUS       current
     DESCRIPTION
         "The 60-bit SMDS address,
-
          preceded by 4 bits with the following values:
          1100 when representing an individual address
          1110 when representing a group address."
@@ -93,7 +92,6 @@ SipL3Entry  ::= SEQUENCE {
     sipL3ReceivedGAs                  Counter32,
     sipL3UnrecognizedIndividualDAs    Counter32,
     sipL3UnrecognizedGAs              Counter32,
-
     sipL3SentIndividualDAs            Counter32,
     sipL3SentGAs                      Counter32,
     sipL3Errors                       Counter32,
@@ -142,7 +140,6 @@ sipL3UnrecognizedIndividualDAs OBJECT-TYPE
     STATUS      deprecated
     DESCRIPTION
        "The number of SIP Level 3 PDUs received from the
-
        remote system with invalid or unknown individual
        destination addresses (Destination Address
        Screening violations are not included).  See SMDS
@@ -191,7 +188,6 @@ sipL3SentGAs OBJECT-TYPE
 -- Latest occurrences of syntactic error types are logged in
 --    sipL3PDUErrorTable.
 -- Semantic Service errors include:
-
 --    sipL3UnrecognizedIndividualDAs
 --    sipL3UnrecognizedGAs
 --    sipL3InvalidSMDSAddressTypes
@@ -240,7 +236,6 @@ sipL3VersionSupport  OBJECT-TYPE
     STATUS      current
     DESCRIPTION
        "A value which indicates the version(s) of SIP
-
        that this interface supports.  The value is a sum.
        This sum initially takes the value zero.  For each
        version, V, that this interface supports, 2 raised
@@ -289,7 +284,6 @@ SipL2Entry  ::= SEQUENCE {
 sipL2Index  OBJECT-TYPE
     SYNTAX      IfIndex
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
        "The value of this object identifies the SIP
@@ -338,7 +332,6 @@ sipL2HcsOrCRCErrors  OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
        "The number of received SIP Level 2 PDUs that were
        discovered to have either a Header Check Sequence
        error or a Payload CRC violation."
@@ -387,7 +380,6 @@ sipL2BomOrSSMsMIDErrors  OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
        "The number of received SIP Level 2 PDUs that are
        SSMs with a MID not equal to zero or are BOMs with
        MIDs equal to zero."
@@ -436,7 +428,6 @@ SipDS1PLCPEntry  ::= SEQUENCE {
     sipDS1PLCPIndex       IfIndex,
     sipDS1PLCPSEFSs       Counter32,
     sipDS1PLCPAlarmState  INTEGER,
-
     sipDS1PLCPUASs        Counter32
     }
 
@@ -484,7 +475,6 @@ sipDS1PLCPAlarmState OBJECT-TYPE
        present.  See TR-TSV-000773 for a description of
        alarm states."
     ::= { sipDS1PLCPEntry 3 }
-
 sipDS1PLCPUASs OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -533,7 +523,6 @@ sipDS3PLCPIndex  OBJECT-TYPE
        interface for which this entry contains management
        information.  "
     ::= { sipDS3PLCPEntry 1 }
-
 sipDS3PLCPSEFSs OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
@@ -582,7 +571,6 @@ sipDS3PLCPUASs OBJECT-TYPE
 
 -- The SMDS Applications group
 -- Applications that have been identified for this group are:
-
 --          * IP-over-SMDS (details are specified in RFC 1209)
 
 smdsApplications OBJECT IDENTIFIER ::= { sip 4 }
@@ -631,7 +619,6 @@ IpOverSMDSEntry ::=
        }
 
 ipOverSMDSIndex OBJECT-TYPE
-
     SYNTAX      IfIndex
     MAX-ACCESS  read-only
     STATUS      current
@@ -680,7 +667,6 @@ ipOverSMDSARPReq OBJECT-TYPE
 
 
 -- The SMDS Carrier Selection group
-
 -- This group is used as a place holder
 -- for carrier selection objects.
 
@@ -728,7 +714,6 @@ sipL3PDUErrorTable OBJECT-TYPE
        The description of this parameter is the same as
        the description of the Destination Address Field
        Format Error.
-
        - Invalid BAsize Field Value,
 
        An error is considered to have occurred when the
@@ -777,7 +762,6 @@ sipL3PDUErrorTable OBJECT-TYPE
        An error is considered to have occurred when the
        Header Extension PAD is 9 octets in length, or if
        the Header Extension PAD is greater than zero
-
        octets in length and the Header Extension PAD does
        not follow all Header Extension elements or does
        not begin with at least one octet of all zeros.
@@ -826,7 +810,6 @@ sipL3PDUErrorTable OBJECT-TYPE
 sipL3PDUErrorEntry  OBJECT-TYPE
     SYNTAX      SipL3PDUErrorEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
        "An entry in the service disagreement table."
@@ -875,7 +858,6 @@ sipL3PDUErrorType OBJECT-TYPE
 sipL3PDUErrorSA OBJECT-TYPE
     SYNTAX      SMDSAddress
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
        "A rejected SMDS source address."
@@ -924,7 +906,6 @@ sipDxiEntry   OBJECT-TYPE
 SipDxiEntry ::=
    SEQUENCE {
       sipDxiCrc
-
          INTEGER,
       sipDxiOutDiscards
          Counter32,
@@ -973,7 +954,6 @@ sipDxiInErrors   OBJECT-TYPE
          non-integral number of octets, address
          and control field violations, and frame
          size errors."
-
    ::= { sipDxiEntry 3 }
 
 sipDxiInAborts  OBJECT-TYPE
@@ -1021,7 +1001,6 @@ sipDxiHbpNoAcks  OBJECT-TYPE
 -- conformance information
 
 smdsConformance OBJECT IDENTIFIER ::= { sipMIB 2 }
-
 smdsGroups      OBJECT IDENTIFIER ::= { smdsConformance 1 }
 smdsCompliances OBJECT IDENTIFIER ::= { smdsConformance 2 }
 
@@ -1070,7 +1049,6 @@ sipLevel3Stuff    OBJECT-GROUP
     OBJECTS { sipL3Index,
               sipL3VersionSupport, sipL3PDUErrorIndex,
               sipL3PDUErrorType,
-
               sipL3PDUErrorSA, sipL3PDUErrorDA,
               sipL3PDUErrorTimeStamp }
     STATUS  current
@@ -1119,7 +1097,6 @@ sipIPApplicationsStuff    OBJECT-GROUP
             "A collection of objects providing information
             for running IP over SMDS."
     ::= { smdsGroups 5 }
-
 sipDxiStuff     OBJECT-GROUP
     OBJECTS  { sipDxiCrc, sipDxiOutDiscards,
                sipDxiInErrors, sipDxiInAborts,

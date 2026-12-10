@@ -12,7 +12,7 @@ BEGIN
 
 IMPORTS
 
-  -- Imports from RFC 3280 [PROFILE], Appendix A.1
+  -- Imports from RFC 5280 [PROFILE], Appendix A.1
         AlgorithmIdentifier, Certificate, CertificateList,
         CertificateSerialNumber, Name
            FROM PKIX1Explicit88
@@ -41,7 +41,6 @@ ContentInfo ::= SEQUENCE {
   content [0] EXPLICIT ANY DEFINED BY contentType }
 
 ContentType ::= OBJECT IDENTIFIER
-
 SignedData ::= SEQUENCE {
   version CMSVersion,
   digestAlgorithms DigestAlgorithmIdentifiers,
@@ -89,7 +88,6 @@ EnvelopedData ::= SEQUENCE {
   recipientInfos RecipientInfos,
   encryptedContentInfo EncryptedContentInfo,
   unprotectedAttrs [1] IMPLICIT UnprotectedAttributes OPTIONAL }
-
 OriginatorInfo ::= SEQUENCE {
   certs [0] IMPLICIT CertificateSet OPTIONAL,
   crls [1] IMPLICIT RevocationInfoChoices OPTIONAL }
@@ -135,7 +133,6 @@ OriginatorIdentifierOrKey ::= CHOICE {
   issuerAndSerialNumber IssuerAndSerialNumber,
   subjectKeyIdentifier [0] SubjectKeyIdentifier,
   originatorKey [1] OriginatorPublicKey }
-
 OriginatorPublicKey ::= SEQUENCE {
   algorithm AlgorithmIdentifier,
   publicKey BIT STRING }
@@ -184,7 +181,6 @@ DigestedData ::= SEQUENCE {
   digestAlgorithm DigestAlgorithmIdentifier,
   encapContentInfo EncapsulatedContentInfo,
   digest Digest }
-
 Digest ::= OCTET STRING
 
 EncryptedData ::= SEQUENCE {
@@ -230,7 +226,6 @@ RevocationInfoChoice ::= CHOICE {
 OtherRevocationInfoFormat ::= SEQUENCE {
   otherRevInfoFormat OBJECT IDENTIFIER,
   otherRevInfo ANY DEFINED BY otherRevInfoFormat }
-
 CertificateChoices ::= CHOICE {
   certificate Certificate,
   extendedCertificate [0] IMPLICIT ExtendedCertificate,  -- Obsolete
@@ -277,7 +272,6 @@ id-digestedData OBJECT IDENTIFIER ::= { iso(1) member-body(2)
 
 id-encryptedData OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) rsadsi(113549) pkcs(1) pkcs7(7) 6 }
-
 id-ct-authData OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) rsadsi(113549) pkcs(1) pkcs-9(9) smime(16) ct(1) 2 }
 
@@ -307,7 +301,7 @@ id-signingTime OBJECT IDENTIFIER ::= { iso(1) member-body(2)
 id-countersignature OBJECT IDENTIFIER ::= { iso(1) member-body(2)
     us(840) rsadsi(113549) pkcs(1) pkcs9(9) 6 }
 
--- Obsolete Extended Certificate syntax from PKCS#6
+-- Obsolete Extended Certificate syntax from PKCS #6
 
 ExtendedCertificateOrCertificate ::= CHOICE {
   certificate Certificate,

@@ -10,7 +10,6 @@
 
      --  This MIB module uses the extended OBJECT-TYPE macro
      --  as defined in [13].
-
      --  this is the MIB module for the DS3 objects
 
      ds3     OBJECT IDENTIFIER ::= { experimental 15 }
@@ -59,7 +58,6 @@
                INTEGER,
            ds3Loopback
                INTEGER,
-
            ds3SendCode
                INTEGER,
            ds3YellowAlarm
@@ -108,7 +106,6 @@ ds3ValidIntervals OBJECT-TYPE
     DESCRIPTION
             "The number of previous intervals for which valid
             data was collected.  The value will be 96 unless
-
             the CSU device was brought online within the last
             24 hours, in which case the value will be the
             number of complete 15 minute intervals the CSU has
@@ -157,7 +154,6 @@ ds3ZeroCoding OBJECT-TYPE
             to replace sequences of zero bits of a specified
             length."
     ::= { ds3ConfigEntry 6 }
-
 ds3Loopback OBJECT-TYPE
     SYNTAX  INTEGER {
                 ds3NoLoop(1),
@@ -204,7 +200,6 @@ ds3Loopback OBJECT-TYPE
             Note that M23 and ClearChannel interfaces do not
             support the Loopback managed object."
     ::= { ds3ConfigEntry 7 }
-
 ds3SendCode OBJECT-TYPE
     SYNTAX  INTEGER {
                 ds3SendTestMessage(1),
@@ -253,7 +248,6 @@ ds3SendCode OBJECT-TYPE
 
         ds3RedAlarm OBJECT-TYPE
             SYNTAX  INTEGER {
-
                         ds3RedAlarm(1),
                         ds3NoRedAlarm(2)
                     }
@@ -301,7 +295,6 @@ ds3SendCode OBJECT-TYPE
                  "An entry in the DS3 Interval table."
         INDEX   { ds3IntervalIndex, ds3IntervalNumber }
         ::= { ds3IntervalTable 1 }
-
     DS3IntervalEntry ::=
         SEQUENCE {
             ds3IntervalIndex
@@ -348,7 +341,6 @@ ds3SendCode OBJECT-TYPE
                interval (assuming that all 96 intervals are
                valid)."
       ::= { ds3IntervalEntry 2 }
-
   ds3IntervalESs OBJECT-TYPE
       SYNTAX  Counter
       ACCESS  read-only
@@ -397,7 +389,6 @@ ds3IntervalCSSs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The counter associated with the number of
             Controlled Slip Seconds, as defined by [12],
@@ -442,7 +433,6 @@ ds3IntervalCVs OBJECT-TYPE
 
 -- The DS3 current table contains various statistics being
 -- collected for the current 15 minute interval.
-
 ds3CurrentTable OBJECT-TYPE
     SYNTAX  SEQUENCE OF DS3CurrentEntry
     ACCESS  not-accessible
@@ -491,7 +481,6 @@ ds3CurrentIndex OBJECT-TYPE
             the same interface as identified by the same value
             an DS3CSUIndex object instance."
     ::= { ds3CurrentEntry 1 }
-
 ds3CurrentESs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -540,7 +529,6 @@ ds3CurrentCSSs OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The counter associated with the number of
             Controlled Slip Seconds, as defined by [12],
             encountered by a DS3 CSU in the current 15 minute
@@ -589,7 +577,6 @@ ds3TotalTable OBJECT-TYPE
     ACCESS  not-accessible
     STATUS  mandatory
     DESCRIPTION
-
             "The DS3 Total table.  24 hour interval."
     ::= { ds3 4 }
 
@@ -638,7 +625,6 @@ ds3TotalESs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The counter associated with the number of Errored
             Seconds, as defined by [12], encountered by a DS3
@@ -687,7 +673,6 @@ ds3TotalCSSs OBJECT-TYPE
             Controlled Slip Seconds, as defined by [12],
             encountered by a DS3 CSU in the previous 24 hour
             interval.
-
             Note that SYNTRAN interfaces are the only
             interfaces that support the Controlled Slip
             Seconds managed object.  Accordingly, agents

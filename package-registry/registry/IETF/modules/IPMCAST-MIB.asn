@@ -23,7 +23,6 @@ ipMcastMIB MODULE-IDENTITY
     ORGANIZATION "IETF MBONE Deployment (MBONED) Working Group"
     CONTACT-INFO "David McWalter
                   Data Connection Limited
-
                   100 Church Street
                   Enfield, EN2 6BQ
                   UK
@@ -71,7 +70,6 @@ ipMcastMIB MODULE-IDENTITY
                     one multicast routing protocol.  Multicast routing
                     protocols are now per-route, see
                     ipMcastRouteProtocol.
-
                  o  This MIB module includes objects that are not
                     specific to multicast routing.  It allows management
                     of multicast function on systems that do not perform
@@ -120,7 +118,6 @@ ipMcastRouteEntryCount OBJECT-TYPE
 ipMcastDeviceConfigStorageType OBJECT-TYPE
     SYNTAX      StorageType
     MAX-ACCESS  read-write
-
     STATUS      current
     DESCRIPTION
             "The storage type used for the global IP multicast
@@ -169,7 +166,6 @@ IpMcastInterfaceEntry ::= SEQUENCE {
     ipMcastInterfaceRateLimit         Unsigned32,
     ipMcastInterfaceStorageType       StorageType
 }
-
 ipMcastInterfaceIPVersion OBJECT-TYPE
     SYNTAX     InetVersion
     MAX-ACCESS not-accessible
@@ -218,7 +214,6 @@ ipMcastInterfaceRateLimit OBJECT-TYPE
 ipMcastInterfaceStorageType OBJECT-TYPE
     SYNTAX      StorageType
     MAX-ACCESS  read-write
-
     STATUS      current
     DESCRIPTION
             "The storage type for this row.  Rows having the value
@@ -267,7 +262,6 @@ IpMcastSsmRangeEntry ::= SEQUENCE {
     ipMcastSsmRangeRowStatus     RowStatus,
     ipMcastSsmRangeStorageType   StorageType
 }
-
 ipMcastSsmRangeAddressType OBJECT-TYPE
     SYNTAX     InetAddressType
     MAX-ACCESS not-accessible
@@ -316,7 +310,6 @@ ipMcastSsmRangePrefixLength OBJECT-TYPE
     STATUS     current
     DESCRIPTION
             "The length in bits of the mask which, when combined with
-
             ipMcastSsmRangeAddress, gives the group prefix for this SSM
             range.
 
@@ -365,7 +358,6 @@ ipMcastRouteTable OBJECT-TYPE
     DESCRIPTION
             "The (conceptual) table containing multicast routing
             information for IP datagrams sent by particular sources
-
             to the IP multicast groups known to this router."
     ::= { ipMcast 5 }
 
@@ -414,7 +406,6 @@ IpMcastRouteEntry ::= SEQUENCE {
     ipMcastRouteTtlDropPackets        Counter64,
     ipMcastRouteDifferentInIfOctets   Counter64,
     ipMcastRouteDifferentInIfPackets  Counter64,
-
     ipMcastRouteBps                   CounterBasedGauge64
 }
 
@@ -463,7 +454,6 @@ ipMcastRouteGroupPrefixLength OBJECT-TYPE
             information.
 
             The InetAddressType is given by
-
             ipMcastRouteGroupAddressType.  For values 'ipv4' and
             'ipv4z', this object must be in the range 4..32.  For values
             'ipv6' and 'ipv6z', this object must be in the range
@@ -512,7 +502,6 @@ ipMcastRouteSourcePrefixLength OBJECT-TYPE
     MAX-ACCESS not-accessible
     STATUS     current
     DESCRIPTION
-
             "The length in bits of the mask which, when combined with
             the corresponding value of ipMcastRouteSource, identifies
             the sources for which this entry contains multicast routing
@@ -560,7 +549,6 @@ ipMcastRouteInIfIndex OBJECT-TYPE
             on multiple interfaces (for example, in BIDIR-PIM)."
     REFERENCE "RFC 5015"
     ::= { ipMcastRouteEntry 9 }
-
 ipMcastRouteTimeStamp OBJECT-TYPE
     SYNTAX     TimeStamp
     MAX-ACCESS read-only
@@ -609,7 +597,6 @@ ipMcastRouteRtProtocol OBJECT-TYPE
     ::= { ipMcastRouteEntry 13 }
 
 ipMcastRouteRtAddressType OBJECT-TYPE
-
     SYNTAX     InetAddressType
     MAX-ACCESS read-only
     STATUS     current
@@ -658,7 +645,6 @@ ipMcastRouteRtType OBJECT-TYPE
                 multicast (2) -- Multicast route
                }
     MAX-ACCESS read-only
-
     STATUS     current
     DESCRIPTION
             "The reason the given route was placed in the (logical)
@@ -707,7 +693,6 @@ ipMcastRouteTtlDropOctets OBJECT-TYPE
     SYNTAX     Counter64
     MAX-ACCESS read-only
     STATUS     current
-
     DESCRIPTION
             "The number of octets contained in IP datagrams that this
             router has received from these sources and addressed to this
@@ -755,7 +740,6 @@ ipMcastRouteDifferentInIfOctets OBJECT-TYPE
             were dropped because of this failed RPF check.  (RPF paths
             are 'Reverse Path Forwarding' paths; the unicast routes to
             the expected origin of multicast data flows).
-
             Other protocols may drop packets on an incoming interface
             check for different reasons (for example, BIDIR-PIM performs
             a DF check on receipt of packets).  All packets dropped as a
@@ -804,7 +788,6 @@ ipMcastRouteDifferentInIfPackets OBJECT-TYPE
             router on unexpected interfaces, and is not being forwarded.
 
             For guidance, if the rate of increase of this counter
-
             exceeds 1% of the rate of increase of ipMcastRoutePkts, then
             there are multicast routing problems that require
             investigation.
@@ -853,7 +836,6 @@ ipMcastRouteNextHopTable OBJECT-TYPE
 
 ipMcastRouteNextHopEntry OBJECT-TYPE
     SYNTAX     IpMcastRouteNextHopEntry
-
     MAX-ACCESS not-accessible
     STATUS     current
     DESCRIPTION
@@ -902,7 +884,6 @@ ipMcastRouteNextHopGroupAddressType OBJECT-TYPE
     STATUS     current
     DESCRIPTION
             "A value indicating the address family of the address
-
             contained in ipMcastRouteNextHopGroup.  Legal values
             correspond to the subset of address families for which
             multicast forwarding is supported."
@@ -951,7 +932,6 @@ ipMcastRouteNextHopGroupPrefixLength OBJECT-TYPE
     ::= { ipMcastRouteNextHopEntry 3 }
 
 ipMcastRouteNextHopSourceAddressType OBJECT-TYPE
-
     SYNTAX     InetAddressType
     MAX-ACCESS not-accessible
     STATUS     current
@@ -999,7 +979,6 @@ ipMcastRouteNextHopSourcePrefixLength OBJECT-TYPE
             the corresponding value specified in
             ipMcastRouteNextHopSource, identifies the sources for which
             this entry specifies a next-hop on an outgoing interface.
-
             The InetAddressType is given by
             ipMcastRouteNextHopSourceAddressType.  For the value
             'unknown', this object must be zero.  For values 'ipv4' and
@@ -1048,7 +1027,6 @@ ipMcastRouteNextHopState OBJECT-TYPE
             hop represented by this entry is currently being used to
             forward IP datagrams.  The value 'forwarding' indicates it
             is currently being used; the value 'pruned' indicates it is
-
             not."
     ::= { ipMcastRouteNextHopEntry 10 }
 
@@ -1096,7 +1074,6 @@ ipMcastRouteNextHopClosestMemberHops OBJECT-TYPE
             A value of 0 means all multicast datagrams are forwarded out
             the interface.  A value of 256 means that no multicast
             datagrams are forwarded out the interface.
-
             This is an optimization applied by multicast routing
             protocols that explicitly track hop counts to downstream
             listeners.  Multicast protocols that are not aware of hop
@@ -1144,7 +1121,6 @@ ipMcastRouteNextHopPkts OBJECT-TYPE
 --
 --  The IP Multicast Scope Boundary Table
 --
-
 ipMcastBoundaryTable OBJECT-TYPE
     SYNTAX     SEQUENCE OF IpMcastBoundaryEntry
     MAX-ACCESS not-accessible
@@ -1193,7 +1169,6 @@ ipMcastBoundaryIfIndex OBJECT-TYPE
     DESCRIPTION
             "The IfIndex value for the interface to which this boundary
             applies.  Packets with a destination address in the
-
             associated address/mask range will not be forwarded over
             this interface.
 
@@ -1242,7 +1217,6 @@ ipMcastBoundaryAddress OBJECT-TYPE
             in this table.
 
             This address object is only significant up to
-
             ipMcastBoundaryAddressPrefixLength bits.  The remaining
             address bits are set to zero.  This is especially important
             for this index field, which is part of the index of this
@@ -1291,7 +1265,6 @@ ipMcastBoundaryDroppedMcastOctets OBJECT-TYPE
             Discontinuities in this monotonically increasing value
             occur at re-initialization of the management system.
             Discontinuities can also occur as a result of boundary
-
             configuration being removed and replaced, which can be
             detected by observing the value of
             ipMcastBoundaryTimeStamp."
@@ -1340,7 +1313,6 @@ ipMcastBoundaryStorageType OBJECT-TYPE
     ::= { ipMcastBoundaryEntry 9 }
 
 --
-
 --  The IP Multicast Scope Name Table
 --
 
@@ -1389,7 +1361,6 @@ ipMcastScopeNameAddressType OBJECT-TYPE
     STATUS     current
     DESCRIPTION
             "A value indicating the address family of the address
-
             contained in ipMcastScopeNameAddress.  Legal values
             correspond to the subset of address families for which
             multicast forwarding is supported."
@@ -1438,7 +1409,6 @@ ipMcastScopeNameAddressPrefixLength OBJECT-TYPE
             range 4..32.  For values 'ipv6' and 'ipv6z', this object
             must be set to 16."
     ::= { ipMcastScopeNameEntry 3 }
-
 ipMcastScopeNameLanguage OBJECT-TYPE
     SYNTAX     LangTag
     MAX-ACCESS not-accessible
@@ -1486,7 +1456,6 @@ ipMcastScopeNameDefault OBJECT-TYPE
             is available in a desired language."
     DEFVAL { false }
     ::= { ipMcastScopeNameEntry 6 }
-
 ipMcastScopeNameStatus OBJECT-TYPE
     SYNTAX     RowStatus
     MAX-ACCESS read-create
@@ -1534,7 +1503,6 @@ ipMcastLocalListenerEntry OBJECT-TYPE
     DESCRIPTION
             "An entry (conceptual row) identifying a local application
             or service that has joined a multicast group as a listener.
-
             OIDs are limited to 128 sub-identifiers, but this limit
             is not enforced by the syntax of this entry.  In practice,
             this does not present a problem, because IP address types
@@ -1583,7 +1551,6 @@ ipMcastLocalListenerSourceAddressType OBJECT-TYPE
     MAX-ACCESS not-accessible
     STATUS     current
     DESCRIPTION
-
             "A value indicating the address family of the address
             contained in ipMcastLocalListenerSource.
 
@@ -1632,7 +1599,6 @@ ipMcastLocalListenerSourcePrefixLength OBJECT-TYPE
             'unknown', this object must be zero.  For values 'ipv4' and
             'ipv4z', this object must be in the range 4..32.  For values
             'ipv6' and 'ipv6z', this object must be in the range
-
             8..128."
     ::= { ipMcastLocalListenerEntry 5 }
 
@@ -1681,7 +1647,6 @@ ipMcastZoneEntry OBJECT-TYPE
     SYNTAX     IpMcastZoneEntry
     MAX-ACCESS not-accessible
     STATUS     current
-
     DESCRIPTION
             "An entry (conceptual row) describing a scope zone on this
             device."
@@ -1730,7 +1695,6 @@ ipMcastZoneScopeDefaultZoneIndex OBJECT-TYPE
 
 ipMcastZoneScopeAddressType OBJECT-TYPE
     SYNTAX     InetAddressType
-
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
@@ -1778,7 +1742,6 @@ ipMcastZoneScopeAddressPrefixLength OBJECT-TYPE
             range 4..32.  For values 'ipv6' and 'ipv6z', this object
             must be set to 16."
     ::= { ipMcastZoneEntry 5 }
-
 --
 -- Conformance information
 --
@@ -1827,7 +1790,6 @@ ipMcastMIBComplianceHost MODULE-COMPLIANCE
 
     MODULE  -- this module
     MANDATORY-GROUPS { ipMcastMIBLocalListenerGroup,
-
                        ipMcastMIBBasicGroup }
 
       OBJECT     ipMcastEnabled
@@ -1876,7 +1838,6 @@ ipMcastMIBComplianceRouter MODULE-COMPLIANCE
             -- OBJECT     ipMcastSsmRangeAddressType
             -- SYNTAX     InetAddressType {ipv4(1), ipv6(2), ipv4z(3),
             --                             ipv6z(4)}
-
             -- DESCRIPTION
             --     This compliance requires support for ipv4 or ipv6.
             --
@@ -1925,7 +1886,6 @@ ipMcastMIBComplianceRouter MODULE-COMPLIANCE
             --     either ipv4 or ipv6.
             --
             -- OBJECT     ipMcastRouteNextHopSourceAddressType
-
             -- SYNTAX     InetAddressType {unknown(0), ipv4(1), ipv6(2),
             --                              ipv4z(3), ipv6z(4)}
             -- DESCRIPTION
@@ -1974,7 +1934,6 @@ ipMcastMIBComplianceRouter MODULE-COMPLIANCE
 
       OBJECT     ipMcastInterfaceRateLimit
       MIN-ACCESS read-only
-
       DESCRIPTION
           "Write access is not required."
 
@@ -2023,7 +1982,6 @@ ipMcastMIBComplianceRouter MODULE-COMPLIANCE
       DESCRIPTION
           "This group is not mandatory, but SHOULD be supported where
           hardware permits."
-
       GROUP        ipMcastMIBPktsOutGroup
       DESCRIPTION
           "This group is optional."
@@ -2072,7 +2030,6 @@ ipMcastMIBComplianceBorderRouter MODULE-COMPLIANCE
             --
             -- OBJECT     ipMcastSsmRangeAddress
             -- SYNTAX     InetAddress (SIZE (4|8|16|20))
-
             -- DESCRIPTION
             --     This compliance requires support for ipv4 or ipv6.
             --
@@ -2121,7 +2078,6 @@ ipMcastMIBComplianceBorderRouter MODULE-COMPLIANCE
             -- DESCRIPTION
             --     This compliance requires support for unknown and
             --     either ipv4 and ipv4z or ipv6 and ipv6z.
-
             --
             -- OBJECT     ipMcastRouteNextHopSource
             -- SYNTAX     InetAddress (SIZE (0|4|8|16|20))
@@ -2169,7 +2125,6 @@ ipMcastMIBComplianceBorderRouter MODULE-COMPLIANCE
                        ipMcastMIBRouteGroup,
                        ipMcastMIBBoundaryIfGroup,
                        ipMcastMIBScopeNameGroup }
-
       OBJECT     ipMcastEnabled
       MIN-ACCESS read-only
       DESCRIPTION
@@ -2218,7 +2173,6 @@ ipMcastMIBComplianceBorderRouter MODULE-COMPLIANCE
       OBJECT     ipMcastRouteRtAddress
       SYNTAX     InetAddress (SIZE (0|4|8|16|20))
       DESCRIPTION
-
           "This compliance requires support for unknown and either ipv4
           and ipv4z, or ipv6 and ipv6z."
 
@@ -2266,7 +2220,6 @@ ipMcastMIBComplianceBorderRouter MODULE-COMPLIANCE
       SYNTAX     InetAddress (SIZE (4|16))
       DESCRIPTION
           "This compliance requires support for ipv4 or ipv6."
-
     ::= { ipMcastMIBCompliances 3 }
 
 --
@@ -2315,7 +2268,6 @@ ipMcastMIBRouteDiagnosticsGroup OBJECT-GROUP
     OBJECTS { ipMcastRoutePkts,
               ipMcastRouteTtlDropPackets,
               ipMcastRouteDifferentInIfPackets
-
             }
     STATUS  current
     DESCRIPTION
@@ -2364,7 +2316,6 @@ ipMcastMIBRouteProtoGroup OBJECT-GROUP
     OBJECTS { ipMcastRouteProtocol, ipMcastRouteRtProtocol,
               ipMcastRouteRtAddressType, ipMcastRouteRtAddress,
               ipMcastRouteRtPrefixLength, ipMcastRouteRtType,
-
               ipMcastRouteNextHopProtocol }
     STATUS  current
     DESCRIPTION

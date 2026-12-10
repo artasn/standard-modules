@@ -26,7 +26,6 @@ IMPORTS
   ContentInfo FROM CryptographicMessageSyntax {iso(1)
   member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
   smime(16) modules(0) cms(1)}
-
   ESSCertID FROM ExtendedSecurityServices
   { iso(1) member-body(2) us(840) rsadsi(113549)
   pkcs(1) pkcs-9(9) smime(16) modules(0) ess(2) }
@@ -75,7 +74,6 @@ DigestInfo ::= SEQUENCE {
     digestAlgorithm   DigestAlgorithmIdentifier,
     digest            Digest
 }
-
 Digest ::= OCTET STRING
 
 Nonce ::= Integer
@@ -124,7 +122,6 @@ DVCSRequestInformation ::= SEQUENCE  {
 }
 
 ServiceType ::= ENUMERATED { cpd(1), vsd(2), cpkc(3), ccpd(4) }
-
 DVCSRequest ::= SEQUENCE  {
     requestInformation         DVCSRequestInformation,
     data                       Data,

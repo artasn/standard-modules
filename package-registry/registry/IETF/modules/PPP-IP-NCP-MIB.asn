@@ -28,7 +28,6 @@ pppIpTable   OBJECT-TYPE
 
 
 pppIpEntry   OBJECT-TYPE
-
      SYNTAX    PppIpEntry
      ACCESS    not-accessible
      STATUS    mandatory
@@ -77,7 +76,6 @@ pppIpOperStatus   OBJECT-TYPE
                "The operational status of the IP network
                protocol. If the value of this object is up
                then the finite state machine for the IP
-
                network protocol has reached the Opened state."
      ::= { pppIpEntry 1 }
 
@@ -126,7 +124,6 @@ pppIpRemoteMaxSlotId   OBJECT-TYPE
                0. The value of this object is meaningful only
                when the link has reached the open state
                (pppIpOperStatus is opened)."
-
      ::= { pppIpEntry 4 }
 
 
@@ -175,7 +172,6 @@ PppIpConfigEntry ::= SEQUENCE {
      pppIpConfigAdminStatus
           INTEGER,
      pppIpConfigCompression
-
           INTEGER
 }
 

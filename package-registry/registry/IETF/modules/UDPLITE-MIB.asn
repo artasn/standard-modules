@@ -22,7 +22,6 @@ udpliteMIB MODULE-IDENTITY
            "IETF TSV Working Group
             http://www.ietf.org/html.charters/tsvwg-charter.html
             Mailing List: tsvwg@ietf.org
-
             Gerrit Renker, Godred Fairhurst
             Electronics Research Group
             School of Engineering, University of Aberdeen
@@ -68,7 +67,6 @@ udpliteInPartialCov OBJECT-TYPE        -- new in UDP-Lite
             other times as indicated by the value of
             udpliteStatsDiscontinuityTime."
     ::= { udplite 2 }
-
 udpliteNoPorts OBJECT-TYPE             -- as in UDP-MIB
     SYNTAX     Counter32
     MAX-ACCESS read-only
@@ -117,7 +115,6 @@ udpliteOutDatagrams OBJECT-TYPE        -- as in UDP-MIB
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
            "The total number of UDP-Lite datagrams sent from this
             entity.
             Discontinuities in the value of this counter can occur
@@ -166,7 +163,6 @@ udpliteEndpointTable OBJECT-TYPE
                and IPv6 datagrams is represented by a
                udpliteEndpointLocalAddressType of unknown(0) and a
                udpliteEndpointLocalAddress of ''h (a zero-length
-
                octet-string).
 
             2) An application that is willing to accept only IPv4
@@ -215,7 +211,6 @@ udpliteEndpointEntry OBJECT-TYPE
     ::= { udpliteEndpointTable 1 }
 
 UdpLiteEndpointEntry ::= SEQUENCE {
-
         udpliteEndpointLocalAddressType   InetAddressType,
         udpliteEndpointLocalAddress       InetAddress,
         udpliteEndpointLocalPort          InetPortNumber,
@@ -264,7 +259,6 @@ udpliteEndpointLocalAddress OBJECT-TYPE
                appropriate address type.
 
             3. For an application that is listening for data
-
                destined only to a specific IP address, the value
                of this object is the specific IP address for
                which this node is receiving packets, with the
@@ -313,7 +307,6 @@ udpliteEndpointRemoteAddress OBJECT-TYPE
             this value is ''h (a zero-length octet-string).
             Otherwise, it has the type described by
             udpliteEndpointRemoteAddressType and is the address of
-
             the remote system from which datagrams are to be
             accepted (or to which all datagrams will be sent).
 
@@ -362,7 +355,6 @@ udpliteEndpointProcess OBJECT-TYPE
             subsequent reads will consistently return the same
             value.  The implementation may use any algorithm
             satisfying these constraints (e.g., choosing the entity
-
             with the oldest start time).
 
             This identifier is platform-specific.  Wherever possible,
@@ -406,7 +398,6 @@ udpliteEndpointViolCoverage OBJECT-TYPE -- new / optional in UDP-Lite
             other times as indicated by the value of
             udpliteStatsDiscontinuityTime."
     ::= { udpliteEndpointEntry 10 }
-
 udpliteStatsDiscontinuityTime OBJECT-TYPE
     SYNTAX     TimeStamp
     MAX-ACCESS read-only
@@ -455,7 +446,6 @@ udpliteMIBCompliance MODULE-COMPLIANCE
             -- DESCRIPTION
             --     Support for dns(16) is not required.
             -- OBJECT      udpliteEndpointRemoteAddress
-
             -- SYNTAX      InetAddress (SIZE(0|4|8|16|20))
             -- DESCRIPTION
             --     Support is only required for zero-length
@@ -501,7 +491,6 @@ udpliteEndpointGroup OBJECT-GROUP
            "The group of objects providing for the IP version
             independent management of UDP-Lite 'endpoints'."
     ::= { udpliteMIBGroups 3 }
-
 udpliteAppGroup OBJECT-GROUP
     OBJECTS    { udpliteEndpointViolCoverage }
     STATUS     current

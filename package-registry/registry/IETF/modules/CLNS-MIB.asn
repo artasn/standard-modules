@@ -39,7 +39,6 @@ es-is   OBJECT IDENTIFIER ::=   { clns 4 }
 
 -- Implementation of this group is recommended for all
 -- systems which implement the CLNP.
-
 clnpForwarding OBJECT-TYPE
     SYNTAX  INTEGER {
                 is(1),   -- entity is an intermediate system
@@ -86,7 +85,6 @@ clnpInHdrErrors OBJECT-TYPE
             version mismatch, lifetime exceeded, errors
             discovered in processing options, etc."
     ::= { clnp 4 }
-
 clnpInAddrErrors OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -135,7 +133,6 @@ clnpInUnknownULPs OBJECT-TYPE
 
 clnpInDiscards OBJECT-TYPE
     SYNTAX  Counter
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -184,7 +181,6 @@ clnpOutNoRoutes OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The number of CLNP PDUs discarded because no
             route could be found to transmit them to their
             destination.  This counter includes any PDUs
@@ -233,7 +229,6 @@ clnpSegOKs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The number of CLNP PDUs that have been
             successfully segmented at this entity."
@@ -282,7 +277,6 @@ clnpRoutingDiscards OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The number of routing entries which were chosen
             to be discarded even though they are valid.  One
             possible reason for discarding such an entry could
@@ -331,7 +325,6 @@ clnpAdEntAddr OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The CLNP address to which this entry's addressing
-
             information pertains."
     ::= { clnpAddrEntry 1 }
 
@@ -379,7 +372,6 @@ clnpRouteEntry OBJECT-TYPE
             "A route to a particular destination."
     INDEX   { clnpRouteDest }
     ::= { clnpRoutingTable 1 }
-
 ClnpRouteEntry ::=
     SEQUENCE {
         clnpRouteDest
@@ -427,7 +419,6 @@ clnpRouteIfIndex OBJECT-TYPE
             by a particular value of this index is the same as
             identified by the same value of ifIndex."
     ::= { clnpRouteEntry 2 }
-
 clnpRouteMetric1 OBJECT-TYPE
     SYNTAX  INTEGER
     ACCESS  read-write
@@ -475,7 +466,6 @@ clnpRouteMetric4 OBJECT-TYPE
             clnpRouteProto value.  If this metric is not used,
             its value should be set to -1."
     ::= { clnpRouteEntry 6 }
-
 clnpRouteNextHop OBJECT-TYPE
     SYNTAX  ClnpAddress
     ACCESS  read-write
@@ -523,7 +513,6 @@ clnpRouteProto OBJECT-TYPE
                               -- non-protocol information
                               --   e.g., manually
                 local(2),     --   configured entries
-
                               -- set via a network
                 netmgmt(3),   --   management protocol
 
@@ -572,7 +561,6 @@ clnpRouteMetric5 OBJECT-TYPE
 
 clnpRouteInfo OBJECT-TYPE
     SYNTAX  OBJECT IDENTIFIER
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -621,7 +609,6 @@ ClnpNetToMediaEntry ::=
     SEQUENCE {
         clnpNetToMediaIfIndex
             INTEGER,
-
         clnpNetToMediaPhysAddress
             PhysAddress,
         clnpNetToMediaNetAddress
@@ -670,7 +657,6 @@ clnpNetToMediaType OBJECT-TYPE
                 dynamic(3),
                 static(4)
             }
-
     ACCESS  read-write
     STATUS  mandatory
     DESCRIPTION
@@ -719,7 +705,6 @@ clnpMediaToNetTable OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The CLNP Address Translation table used for
-
             mapping from physical addresses to CLNP
             addresses."
     ::= { clnp 24 }
@@ -768,7 +753,6 @@ clnpMediaToNetAddress OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The ClnpAddress corresponding to the media-
-
             dependent `physical' address."
     ::= { clnpMediaToNetEntry 2 }
 
@@ -817,7 +801,6 @@ clnpMediaToNetAge OBJECT-TYPE
             updated or otherwise determined to be correct.
             Note that no semantics of `too old' can be implied
             except through knowledge of the type of entry."
-
     ::= { clnpMediaToNetEntry 5 }
 
 clnpMediaToNetHoldTime OBJECT-TYPE
@@ -866,7 +849,6 @@ clnpInErrUnspecs OBJECT-TYPE
 clnpInErrProcs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "The number of protocol procedure CLNP Error PDUs
@@ -915,7 +897,6 @@ clnpInErrIncomps OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The number of incomplete PDU CLNP Error PDUs
-
             received by this entity."
     ::= { error 9 }
 
@@ -963,7 +944,6 @@ clnpInErrSRSyntaxes OBJECT-TYPE
             "The number of source route syntax CLNP Error PDUs
             received by this entity."
     ::= { error 14 }
-
 clnpInErrSRUnkAddrs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -1012,7 +992,6 @@ clnpInErrUnsOptions OBJECT-TYPE
 
 clnpInErrUnsVersions OBJECT-TYPE
     SYNTAX  Counter
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
@@ -1061,7 +1040,6 @@ clnpOutErrUnspecs OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The number of unspecified CLNP Error PDUs sent by
             this entity."
     ::= { error 25 }
@@ -1110,7 +1088,6 @@ clnpOutErrSegs OBJECT-TYPE
             "The number of segmentation disallowed CLNP Error
             PDUs sent by this entity."
     ::= { error 30 }
-
 clnpOutErrIncomps OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -1159,7 +1136,6 @@ clnpOutErrSRUnspecs OBJECT-TYPE
 clnpOutErrSRSyntaxes OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "The number of source route syntax CLNP Error PDUs
@@ -1208,7 +1184,6 @@ clnpOutErrUnsOptions OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The number of unsupported option CLNP Error PDUs
-
             sent by this entity."
     ::= { error 41 }
 
@@ -1256,7 +1231,6 @@ clnpOutErrInterferences OBJECT-TYPE
             "The number of reassembly interference CLNP Error
             PDUs sent by this entity."
     ::= { error 46 }
-
 -- the ES-IS group
 
 -- Implementation of this group is recommended for all
@@ -1305,7 +1279,6 @@ esisRDUins OBJECT-TYPE
 
 esisRDUouts OBJECT-TYPE
     SYNTAX  Counter
-
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION

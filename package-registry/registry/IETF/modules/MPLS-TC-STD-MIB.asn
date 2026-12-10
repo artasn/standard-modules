@@ -16,7 +16,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
            Group."
        CONTACT-INFO
             "        Thomas D. Nadeau
-
                      Cisco Systems, Inc.
                      tnadeau@cisco.com
 
@@ -65,7 +64,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
 
     MplsAtmVcIdentifier ::= TEXTUAL-CONVENTION
        DISPLAY-HINT "d"
-
        STATUS  current
        DESCRIPTION
           "A Label Switching Router (LSR) that
@@ -114,7 +112,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
 
     MplsBurstSize ::= TEXTUAL-CONVENTION
        DISPLAY-HINT "d"
-
        STATUS      current
        DESCRIPTION
           "The number of octets of MPLS data that the stream
@@ -163,7 +160,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
                    label stack.  It indicates that the label
                    stack must be popped, and the forwarding
                    of the packet must then be based on the
-
                    IPv4 header.
 
                ii. A value of 1 represents the
@@ -212,7 +208,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
                 v. Values 4-15 are reserved.
 
            * The frame relay label can be either 10-bits or
-
              23-bits depending on the DLCI field size and the
              upper 22-bits or upper 9-bits must be zero,
              respectively.
@@ -261,7 +256,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
        STATUS      current
        DESCRIPTION
           "The LDP identifier is a six octet
-
            quantity which is used to identify a
            Label Switching Router (LSR) label space.
 
@@ -310,7 +304,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
            composed of the ingress LSR Router ID (or any of
            its own IPv4 addresses) and a locally unique
            CR-LSP ID to that LSR.  The first two bytes carry
-
            the CR-LSPID, and the remaining 4 bytes carry
            the Router ID.  The LSPID is useful in network
            management, in CR-LSP repair, and in using
@@ -359,7 +352,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
                                     and egresses on the LSR,
                                     then it is
                                     cross-connecting on that
-
                                     LSR."
        SYNTAX INTEGER {
                   unknown(1),
@@ -408,7 +400,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
            different choice."
        SYNTAX  INTEGER {
                  unknown(1),
-
                  other(2),
                  snmp(3),
                  ldp(4),
@@ -457,7 +448,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
                   conservative(1),
                   liberal(2)
               }
-
     MplsTunnelAffinity ::= TEXTUAL-CONVENTION
        STATUS        current
        DESCRIPTION
@@ -506,7 +496,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
            unknown(0)   An unknown address type.  This value
                         MUST be used if the value of the
                         corresponding TeHopAddress object is a
-
                         zero-length string.  It may also be
                         used to indicate a TeHopAddress which
                         is not in one of the formats defined
@@ -555,7 +544,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
            TeHopAddressType/TeHopAddress pairs
            must be changed together if the address
            type changes (e.g., from ipv6(2) to ipv4(1))."
-
        REFERENCE
           "TEXTUAL-CONVENTIONs for Internet Network
            Addresses, RFC3291.
@@ -604,7 +592,6 @@ MPLS-TC-STD-MIB DEFINITIONS ::= BEGIN
            same logical row.
 
            The value of a TeHopAddress object must always be
-
            consistent with the value of the associated
            TeHopAddressType object.  Attempts to set a
            TeHopAddress object to a value which is

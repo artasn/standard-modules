@@ -26,7 +26,6 @@ RSVP-MIB DEFINITIONS ::= BEGIN
                    Santa Barbara, California 93111
            Tel:    +1 805 681 0115
            E-Mail: fred@cisco.com
-
                    John Krawczyk
            Postal: ArrowPoint Communications
                    235 Littleton Road
@@ -75,7 +74,6 @@ RSVP-MIB DEFINITIONS ::= BEGIN
            tion state.  Unrefreshed  Path  or  reservation
            state is removed after a small multiple of this
            period."
-
         SYNTAX   INTEGER (0..'7FFFFFFF'h)
 
 
@@ -124,7 +122,6 @@ RSVP-MIB DEFINITIONS ::= BEGIN
         STATUS      current
         DESCRIPTION
            "The number of this session.  This is for  SNMP
-
            Indexing  purposes  only and has no relation to
            any protocol value."
        ::= { rsvpSessionEntry 1 }
@@ -173,7 +170,6 @@ RSVP-MIB DEFINITIONS ::= BEGIN
            "The IP Protocol used by  this  session.   This
            object may not be changed when the value of the
            RowStatus object is 'active'."
-
        ::= { rsvpSessionEntry 5 }
 
 
@@ -222,7 +218,6 @@ RSVP-MIB DEFINITIONS ::= BEGIN
            "The number of reservation requests this system
            is sending upstream for this session."
        ::= { rsvpSessionEntry 9 }
-
     rsvpBadPackets OBJECT-TYPE
         SYNTAX      Gauge32
         MAX-ACCESS  read-only
@@ -271,7 +266,6 @@ RSVP-MIB DEFINITIONS ::= BEGIN
         SYNTAX      RsvpSenderEntry
         MAX-ACCESS  not-accessible
         STATUS      current
-
         DESCRIPTION
            "Information describing the  state  information
            displayed by a single sender's PATH message."
@@ -320,7 +314,6 @@ RsvpSenderEntry ::=
         rsvpSenderAdspecGuaranteedMinLatency    Integer32,
         rsvpSenderAdspecGuaranteedMtu           INTEGER,
         rsvpSenderAdspecCtrlLoadSvc             TruthValue,
-
         rsvpSenderAdspecCtrlLoadBreak           TruthValue,
         rsvpSenderAdspecCtrlLoadHopCount        INTEGER,
         rsvpSenderAdspecCtrlLoadPathBw          BitRate,
@@ -369,7 +362,6 @@ RsvpSenderEntry ::=
         SYNTAX      OCTET STRING (SIZE(4..16))
         MAX-ACCESS  read-create
         STATUS      current
-
         DESCRIPTION
            "The source address used by this sender in this
            session.   This  object may not be changed when
@@ -418,7 +410,6 @@ RsvpSenderEntry ::=
         SYNTAX      Port
         MAX-ACCESS  read-create
         STATUS      current
-
         DESCRIPTION
            "The UDP or TCP port number used as a  destina-
            tion  port for all senders in this session.  If
@@ -467,7 +458,6 @@ RsvpSenderEntry ::=
            "The address used  by  the  previous  RSVP  hop
            (which may be the original sender)."
        ::= { rsvpSenderEntry 11 }
-
     rsvpSenderHopLih OBJECT-TYPE
         SYNTAX      Integer32
         MAX-ACCESS  read-create
@@ -516,7 +506,6 @@ RsvpSenderEntry ::=
         MAX-ACCESS  read-create
         STATUS      current
         DESCRIPTION
-
            "The Peak Bit Rate of the sender's data stream.
            Traffic  arrival is not expected to exceed this
            rate at any time, apart  from  the  effects  of
@@ -565,7 +554,6 @@ RsvpSenderEntry ::=
         STATUS      current
         DESCRIPTION
            "The interval between refresh messages  as  ad-
-
            vertised by the Previous Hop."
        ::= { rsvpSenderEntry 19 }
 
@@ -614,7 +602,6 @@ RsvpSenderEntry ::=
            "The global break bit general  characterization
            parameter  from  the ADSPEC.  If TRUE, at least
            one non-IS hop was detected in  the  path.   If
-
            FALSE, no non-IS hops were detected."
        ::= { rsvpSenderEntry 23 }
 
@@ -663,7 +650,6 @@ RsvpSenderEntry ::=
 
               the invalid bit was set
               the parameter was not present"
-
        ::= { rsvpSenderEntry 26 }
 
 
@@ -712,7 +698,6 @@ RsvpSenderEntry ::=
 
 
     rsvpSenderAdspecGuaranteedCtot OBJECT-TYPE
-
         SYNTAX      Integer32
         UNITS       "bytes"
         MAX-ACCESS  read-create
@@ -761,7 +746,6 @@ RsvpSenderEntry ::=
         DESCRIPTION
            "If rsvpSenderAdspecGuaranteedSvc is TRUE, this
            is  the  composed value for the guaranteed ser-
-
            vice 'C' parameter  since  the  last  reshaping
            point.   A  return of zero or noSuchValue indi-
            cates one of the following conditions:
@@ -810,7 +794,6 @@ RsvpSenderEntry ::=
               the parameter was not present
 
            If rsvpSenderAdspecGuaranteedSvc is FALSE, this
-
            returns zero or noSuchValue."
        ::= { rsvpSenderEntry 34 }
 
@@ -859,7 +842,6 @@ RsvpSenderEntry ::=
 
     rsvpSenderAdspecGuaranteedMtu OBJECT-TYPE
         SYNTAX      INTEGER (0..65535)
-
         UNITS       "bytes"
         MAX-ACCESS  read-create
         STATUS      current
@@ -906,7 +888,6 @@ RsvpSenderEntry ::=
            If rsvpSenderAdspecCtrlLoadSvc is  FALSE,  this
            returns FALSE or noSuchValue."
        ::= { rsvpSenderEntry 39 }
-
     rsvpSenderAdspecCtrlLoadHopCount OBJECT-TYPE
         SYNTAX      INTEGER (0..65535)
         MAX-ACCESS  read-create
@@ -955,7 +936,6 @@ RsvpSenderEntry ::=
         STATUS      current
         DESCRIPTION
            "If rsvpSenderAdspecCtrlLoadSvc is  TRUE,  this
-
            is the service-specific override of the minimum
            path latency general characterization parameter
            from  the  ADSPEC.  A return of zero or noSuch-
@@ -1004,7 +984,6 @@ RsvpSenderEntry ::=
 
     rsvpSenderTTL OBJECT-TYPE
         SYNTAX      INTEGER (0..255)
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -1052,7 +1031,6 @@ RsvpSenderOutInterfaceEntry ::=
 --      information displayed by receivers regarding their needs with
 --      respect to sessions and senders. It is in essence a list of the
 --      valid RESV messages that the RSVP Router or Host is receiving.
-
     rsvpResvNewIndex OBJECT-TYPE
         SYNTAX      TestAndIncr
         MAX-ACCESS  read-write
@@ -1101,7 +1079,6 @@ RsvpSenderOutInterfaceEntry ::=
             rsvpResvDestAddr                OCTET STRING,
             rsvpResvSenderAddr              OCTET STRING,
             rsvpResvDestAddrLength          INTEGER,
-
             rsvpResvSenderAddrLength        INTEGER,
             rsvpResvProtocol                Protocol,
             rsvpResvDestPort                Port,
@@ -1149,7 +1126,6 @@ RsvpSenderOutInterfaceEntry ::=
            "The type of session (IP4, IP6, IP6  with  flow
            information, etc)."
        ::= { rsvpResvEntry 2 }
-
     rsvpResvDestAddr OBJECT-TYPE
         SYNTAX      OCTET STRING (SIZE(4..16))
         MAX-ACCESS  read-create
@@ -1198,7 +1174,6 @@ RsvpSenderOutInterfaceEntry ::=
            hosts and multicast addresses is 32 bits.  This
            object may not be changed when the value of the
            RowStatus object is 'active'."
-
        ::= { rsvpResvEntry 6 }
 
 
@@ -1245,7 +1220,6 @@ RsvpSenderOutInterfaceEntry ::=
            when  the value of the RowStatus object is 'ac-
            tive'."
        ::= { rsvpResvEntry 9 }
-
     rsvpResvHopAddr OBJECT-TYPE
         SYNTAX      OCTET STRING (SIZE(4..16))
         MAX-ACCESS  read-create
@@ -1294,7 +1268,6 @@ RsvpSenderOutInterfaceEntry ::=
         STATUS      current
         DESCRIPTION
            "The Average Bit  Rate  of  the  sender's  data
-
            stream.   Within  a transmission burst, the ar-
            rival rate may be  as  fast  as  rsvpResvTSpec-
            PeakRate  (if  supported by the service model);
@@ -1343,7 +1316,6 @@ RsvpSenderOutInterfaceEntry ::=
     rsvpResvTSpecMinTU OBJECT-TYPE
         SYNTAX      MessageSize
         MAX-ACCESS  read-create
-
         STATUS      current
         DESCRIPTION
            "The minimum message size for  this  flow.  The
@@ -1392,7 +1364,6 @@ RsvpSenderOutInterfaceEntry ::=
 
 
     rsvpResvInterval OBJECT-TYPE
-
         SYNTAX      RefreshInterval
         MAX-ACCESS  read-create
         STATUS      current
@@ -1441,7 +1412,6 @@ RsvpSenderOutInterfaceEntry ::=
            this reservation request  for  the  purpose  of
            routing the RESV message."
        ::= { rsvpResvEntry 24 }
-
     rsvpResvRSVPHop OBJECT-TYPE
         SYNTAX      TruthValue
         MAX-ACCESS  read-create
@@ -1490,7 +1460,6 @@ RsvpSenderOutInterfaceEntry ::=
 
 
     rsvpResvTTL OBJECT-TYPE
-
         SYNTAX      INTEGER (0..255)
         MAX-ACCESS  read-only
         STATUS      current
@@ -1539,7 +1508,6 @@ RsvpSenderOutInterfaceEntry ::=
         SYNTAX      SEQUENCE OF RsvpResvFwdEntry
         MAX-ACCESS  not-accessible
         STATUS      current
-
         DESCRIPTION
            "Information describing the  state  information
            displayed upstream in RESV messages."
@@ -1588,7 +1556,6 @@ RsvpSenderOutInterfaceEntry ::=
             rsvpResvFwdLastChange           TimeStamp,
             rsvpResvFwdPolicy               OCTET STRING,
             rsvpResvFwdStatus               RowStatus,
-
             rsvpResvFwdTTL                  INTEGER,
             rsvpResvFwdFlowId               INTEGER
         }
@@ -1637,7 +1604,6 @@ RsvpSenderOutInterfaceEntry ::=
            dicates 'all senders'.  This object may not  be
            changed  when the value of the RowStatus object
            is 'active'."
-
        ::= { rsvpResvFwdEntry 4 }
 
 
@@ -1686,7 +1652,6 @@ RsvpSenderOutInterfaceEntry ::=
         DESCRIPTION
            "The UDP or TCP port number used as a  destina-
            tion  port for all senders in this session.  If
-
            the  IP   protocol   in   use,   specified   by
            rsvpResvFwdProtocol,  is  50  (ESP) or 51 (AH),
            this  represents  a  virtual  destination  port
@@ -1735,7 +1700,6 @@ RsvpSenderOutInterfaceEntry ::=
 
 
     rsvpResvFwdInterface OBJECT-TYPE
-
         SYNTAX      InterfaceIndex
         MAX-ACCESS  read-only
         STATUS      current
@@ -1784,7 +1748,6 @@ RsvpSenderOutInterfaceEntry ::=
            "The Peak Bit Rate of the sender's data  stream
            Traffic  arrival is not expected to exceed this
            rate at any time, apart  from  the  effects  of
-
            jitter in the network.  If not specified in the
            TSpec, this returns zero or noSuchValue."
        ::= { rsvpResvFwdEntry 15 }
@@ -1833,7 +1796,6 @@ RsvpSenderOutInterfaceEntry ::=
     rsvpResvFwdRSpecRate OBJECT-TYPE
         SYNTAX      BitRate
         UNITS       "bytes per second"
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -1882,7 +1844,6 @@ RsvpSenderOutInterfaceEntry ::=
 
     rsvpResvFwdShared OBJECT-TYPE
         SYNTAX      TruthValue
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -1931,7 +1892,6 @@ RsvpSenderOutInterfaceEntry ::=
 
 
     rsvpResvFwdPolicy OBJECT-TYPE
-
         SYNTAX      OCTET STRING (SIZE(0..65536))
         MAX-ACCESS  read-only
         STATUS      current
@@ -1978,7 +1938,6 @@ RsvpSenderOutInterfaceEntry ::=
 --      that is shared with other reservation procedures such
 --      as ST-II is in the Integrated Interface Attributes
 --      Database.
-
     rsvpIfTable OBJECT-TYPE
         SYNTAX      SEQUENCE OF RsvpIfEntry
         MAX-ACCESS  not-accessible
@@ -2027,7 +1986,6 @@ RsvpIfEntry ::=
 
     rsvpIfIpNbrs OBJECT-TYPE
         SYNTAX      Gauge32
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -2076,7 +2034,6 @@ RsvpIfEntry ::=
     rsvpIfTTL OBJECT-TYPE
         SYNTAX      INTEGER (0..255)
         MAX-ACCESS  read-create
-
         STATUS      current
         DESCRIPTION
            "The value of SEND_TTL used on  this  interface
@@ -2125,7 +2082,6 @@ RsvpIfEntry ::=
 
 
     rsvpIfUdpRequired OBJECT-TYPE
-
         SYNTAX      TruthValue
         MAX-ACCESS  read-create
         STATUS      current
@@ -2174,7 +2130,6 @@ RsvpIfEntry ::=
 
 RsvpNbrEntry ::=
     SEQUENCE {
-
     rsvpNbrAddress      OCTET STRING,
     rsvpNbrProtocol     RsvpEncapsulation,
     rsvpNbrStatus       RowStatus
@@ -2223,7 +2178,6 @@ RsvpNbrEntry ::=
 
 
     newFlow NOTIFICATION-TYPE
-
         OBJECTS {
                     intSrvFlowStatus, rsvpSessionDestAddr,
                     rsvpResvFwdStatus, rsvpResvStatus, rsvpSenderStatus
@@ -2272,7 +2226,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
            "The compliance statement.  Note that  the  im-
            plementation  of this module requires implemen-
            tation of the Integrated Services MIB as well."
-
        MODULE  -- this module
        MANDATORY-GROUPS {
            rsvpSessionGroup, rsvpSenderGroup, rsvpResvGroup,
@@ -2321,7 +2274,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
       MIN-ACCESS read-only
       DESCRIPTION
        "read-create access is not required.  This  may  be
-
        read-only."
 
     OBJECT       rsvpSenderAddrLength
@@ -2370,7 +2322,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
       MIN-ACCESS read-only
       DESCRIPTION
        "read-create access is not required.  This  may  be
-
        read-only."
 
     OBJECT       rsvpSenderTSpecPeakRate
@@ -2419,7 +2370,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
       MIN-ACCESS read-only
       DESCRIPTION
        "read-create access is not required.  This  may  be
-
        read-only."
 
     OBJECT       rsvpSenderAdspecHopCount
@@ -2468,7 +2418,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
       MIN-ACCESS not-accessible
       DESCRIPTION
        "This may be not-accessible if the system does  not
-
        support Guaranteed Service."
 
     OBJECT       rsvpSenderAdspecGuaranteedCsum
@@ -2517,7 +2466,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
       MIN-ACCESS not-accessible
       DESCRIPTION
        "This may be not-accessible if the system does  not
-
        support Controlled Load."
 
     OBJECT       rsvpSenderAdspecCtrlLoadHopCount
@@ -2566,7 +2514,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
     OBJECT       rsvpResvDestAddr
       MIN-ACCESS read-only
       DESCRIPTION
-
        "read-create access is not required.  This  may  be
        read-only."
 
@@ -2615,7 +2562,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
     OBJECT       rsvpResvHopLih
       MIN-ACCESS read-only
       DESCRIPTION
-
        "read-create access is not required.  This  may  be
        read-only."
 
@@ -2664,7 +2610,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
     OBJECT       rsvpResvRSpecRate
       MIN-ACCESS read-only
       DESCRIPTION
-
        "read-create access is not required.  This  may  be
        read-only."
 
@@ -2713,7 +2658,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
     OBJECT       rsvpResvStatus
       MIN-ACCESS read-only
       DESCRIPTION
-
        "read-create access is not required.  This  may  be
        read-only."
     OBJECT       rsvpResvFlowId
@@ -2762,7 +2706,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
             rsvpSenderRSVPHop, rsvpSenderPolicy,
             rsvpSenderAdspecBreak, rsvpSenderAdspecHopCount,
             rsvpSenderAdspecPathBw, rsvpSenderAdspecMinLatency,
-
             rsvpSenderAdspecMtu, rsvpSenderAdspecGuaranteedSvc,
             rsvpSenderAdspecGuaranteedBreak,
             rsvpSenderAdspecGuaranteedCtot,
@@ -2811,7 +2754,6 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
             rsvpResvFwdDestAddrLength, rsvpResvFwdSenderAddrLength,
             rsvpResvFwdProtocol, rsvpResvFwdDestPort, rsvpResvFwdPort,
             rsvpResvFwdHopAddr, rsvpResvFwdHopLih, rsvpResvFwdInterface,
-
             rsvpResvFwdNewIndex, rsvpResvFwdService,
             rsvpResvFwdTSpecPeakRate, rsvpResvFwdTSpecMinTU,
             rsvpResvFwdTSpecMaxTU, rsvpResvFwdTSpecRate,
@@ -2859,5 +2801,4 @@ rsvpCompliances OBJECT IDENTIFIER ::= { rsvpConformance 2 }
            porting  the  RSVP  Policy Module using an SNMP
            interface to the Policy Manager."
        ::= { rsvpGroups 8 }
-
 END

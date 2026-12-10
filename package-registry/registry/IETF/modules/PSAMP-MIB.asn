@@ -44,7 +44,6 @@ psampMIB MODULE-IDENTITY
           Belgium
           Phone:  +32 2 704 5622
           EMail: bclaise@cisco.com
-
           Juergen Quittek
           NEC Europe Ltd.
           NEC Laboratories Europe
@@ -92,7 +91,6 @@ psampConformance OBJECT IDENTIFIER ::= { psampMIB 2 }
 --==================================================================
 -- Packet selection sampling methods group of objects
 --==================================================================
-
 --==================================================================
 --* Method 1: Systematic count-based Sampling
 --==================================================================
@@ -141,7 +139,6 @@ psampSampCountBasedParamSetEntry OBJECT-TYPE
 PsampSampCountBasedParamSetEntry ::=
     SEQUENCE {
         psampSampCountBasedIndex     Integer32,
-
         psampSampCountBasedInterval  Unsigned32,
         psampSampCountBasedSpace     Unsigned32
     }
@@ -189,7 +186,6 @@ psampSampCountBasedSpace OBJECT-TYPE
 --==================================================================
 --* Method 2: Systematic time-based Sampling
 --==================================================================
-
 -- Reference: RFC 5475 (Section 5.1), RFC 5476 (Section 6.5.2.2),
 --            and RFC 5477 (Section 8.2)
 psampSampTimeBased OBJECT IDENTIFIER
@@ -237,7 +233,6 @@ PsampSampTimeBasedParamSetEntry ::=
         psampSampTimeBasedInterval  Unsigned32,
         psampSampTimeBasedSpace     Unsigned32
     }
-
 psampSampTimeBasedIndex OBJECT-TYPE
     SYNTAX      Integer32 (1..2147483647)
     MAX-ACCESS  not-accessible
@@ -286,7 +281,6 @@ psampSampTimeBasedSpace OBJECT-TYPE
 --            and RFC 5477 (Section 8.2)
 psampSampRandOutOfN OBJECT IDENTIFIER
     ::= { ipfixSelectorFunctions 4 }
-
 psampSampRandOutOfNAvail OBJECT-TYPE
     SYNTAX      TruthValue
     MAX-ACCESS  read-only
@@ -335,7 +329,6 @@ psampSampRandOutOfNIndex OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "The index of this parameter set in the
         psampSampRandOutOfNParamSetTable.  It is used in the
         object ipfixSelectionProcessSelectorFunction entries of
@@ -383,7 +376,6 @@ psampSampUniProbAvail OBJECT-TYPE
     DESCRIPTION
         "This object indicates the availability of random uniform
         probabilistic sampling at the managed node.
-
         A Selector may be unavailable if it is implemented but
         currently disabled due to, e.g., administrative reasons, lack
         of resources, or similar."
@@ -432,7 +424,6 @@ psampSampUniProbIndex OBJECT-TYPE
 
 psampSampUniProbProbability OBJECT-TYPE
     SYNTAX      Float64TC
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -480,7 +471,6 @@ psampFiltPropMatchAvail OBJECT-TYPE
 -- Reference: RFC 5475 (Section 6.2), RFC 5476 (Section 6.5.2.6),
 --            and RFC 5477 (Section 8.3)
 psampFiltHash OBJECT IDENTIFIER ::= { ipfixSelectorFunctions 7 }
-
 psampFiltHashAvail OBJECT-TYPE
     SYNTAX      TruthValue
     MAX-ACCESS  read-only
@@ -529,7 +519,6 @@ PsampFiltHashParamSetEntry ::=
         psampFiltHashIpPayloadSize    Unsigned64TC,
         psampFiltHashSelectedRangeMin Unsigned64TC,
         psampFiltHashSelectedRangeMax Unsigned64TC,
-
         psampFiltHashOutputRangeMin   Unsigned64TC,
         psampFiltHashOutputRangeMax   Unsigned64TC
     }
@@ -578,7 +567,6 @@ psampFiltHashInitializerValue OBJECT-TYPE
     DESCRIPTION
         "This object specifies the initializer value to the hash
         function."
-
     REFERENCE
         "RFC 5475, Sections 6.2, 3.8, and 7.1"
     ::= { psampFiltHashParamSetEntry 3 }
@@ -626,7 +614,6 @@ psampFiltHashSelectedRangeMax OBJECT-TYPE
     REFERENCE
         "RFC 5475, Sections 6.2, 3.8, and 7.1"
     ::= { psampFiltHashParamSetEntry 7 }
-
 psampFiltHashOutputRangeMin OBJECT-TYPE
     SYNTAX      Unsigned64TC
     MAX-ACCESS  read-only
@@ -675,7 +662,6 @@ psampCompliance MODULE-COMPLIANCE
         DESCRIPTION
             "These objects must be implemented if systematic
             time-based sampling is implemented in the equipment."
-
         GROUP psampGroupSampRandOutOfN
         DESCRIPTION
             "These objects must be implemented if random n-out-of-N
@@ -724,7 +710,6 @@ psampGroupSampTimeBased OBJECT-GROUP
 
 psampGroupSampRandOutOfN OBJECT-GROUP
     OBJECTS {
-
               psampSampRandOutOfNAvail,
               psampSampRandOutOfNSize,
               psampSampRandOutOfNPopulation
@@ -772,5 +757,4 @@ psampGroupFiltHash OBJECT-GROUP
     DESCRIPTION
         "These objects are needed if hash filtering is implemented."
     ::= { psampGroups 6 }
-
 END

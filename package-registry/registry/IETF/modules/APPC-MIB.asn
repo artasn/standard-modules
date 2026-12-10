@@ -41,7 +41,6 @@ appcMIB MODULE-IDENTITY
                         Raleigh, NC 27604, USA
                         Tel:    1 919 871 6326
                         E-mail: zbig@cisco.com
-
                         William Kwan
                         Jupiter Technology Inc.
                         200 Prospect Street
@@ -90,7 +89,6 @@ appcObjects          OBJECT IDENTIFIER ::= { appcMIB 1 }
 -- *********************************************************************
 
 -- *********************************************************************
-
 -- Textual Convention
 
 -- ---------------------------------------------------------------------
@@ -139,7 +137,6 @@ appcCntrlAdminStat OBJECT-TYPE
 
               notActive  collection of counters is not active.
               active     collection of counters is active.
-
            When this object is set to notActive, all of the entries are
            removed from the appcSessStatsTable."
 
@@ -188,7 +185,6 @@ appcCntrlAdminTraceParm OBJECT-TYPE
       ::= { appcCntrlAdminGroup  4 }
 
 -- *********************************************************************
-
 -- Control Oper
 --      These objects contain the actual states of the controls.
 -- *********************************************************************
@@ -236,7 +232,6 @@ appcCntrlOperRscv OBJECT-TYPE
                          is not active.
               active     collection of route selection control vectors
                          is active."
-
       ::= { appcCntrlOperGroup 3 }
 
 appcCntrlOperRscvTime OBJECT-TYPE
@@ -285,7 +280,6 @@ appcCntrlOperTraceParm OBJECT-TYPE
       ::= { appcCntrlOperGroup 7 }
 
 -- ******************************************************************
-
 --
 --    APPC global settings
 --
@@ -334,7 +328,6 @@ appcDefaultLuName OBJECT-TYPE
       DESCRIPTION
           "Specifies the name of the local LU that is to serve as the
           default LU.  This is the default LU to which are routed inbound
-
           BIND requests that exclude the secondary LU name.  This field
           is from 1 to 17 characters in length, including a period (.)
           which separates the NetId from the NAU name if the NetId is
@@ -382,7 +375,6 @@ appcDefaultMaxMcLlSndSize OBJECT-TYPE
           mapped conversation."
 
       ::= { appcGlobalObjects 5 }
-
 appcDefaultFileSpec OBJECT-TYPE
       SYNTAX DisplayString (SIZE (0..80))
       MAX-ACCESS read-only
@@ -431,7 +423,6 @@ appcDefaultTpOperation OBJECT-TYPE
                       queued.
 
               queuedOperatorPreloaded - Specifies that one version
-
                       of the program will be run at a time.  If an
                       incoming attach arrives and the program has not
                       been started yet, the Attach will be rejected.  The
@@ -480,7 +471,6 @@ appcLocalCpName OBJECT-TYPE
       DESCRIPTION
           "Specifies the name of the local control point.  This field is
           from 0 to 17 characters in length, including a period (.) which
-
           separates the NetId from the NAU name if the NetId is present.
           A null string indicates that the value is unknown."
 
@@ -529,7 +519,6 @@ appcCnosCommand OBJECT-TYPE
                      }
       MAX-ACCESS read-write
       STATUS current
-
       DESCRIPTION
           "Specifies the CNOS command or verb to issue.  First set the
           values of the particular CNOS parameter objects (from the range
@@ -578,7 +567,6 @@ appcCnosMaxSessLimit OBJECT-TYPE
           during CNOS processing, for the session limit.  The local LU,
           as a target LU, will negotiate a higher session limit it
           receives in the CNOS request down to this maximum value.  The
-
           local LU, as a source LU, will restrict the session limit it
           sends in a CNOS request to a value less than or equal to this
           maximum value.
@@ -626,7 +614,6 @@ appcCnosMinClosLimit OBJECT-TYPE
 
            This parameter applies to the INITIALIZE_SESSION_LIMIT and
            CHANGE_SESSION_LIMIT verbs."
-
       DEFVAL { 0 }
 
       ::= { appcCnosControl 4 }
@@ -674,7 +661,6 @@ appcCnosDrainPart OBJECT-TYPE
           setting the command (appcCnosCommand).
 
           This parameter applies only to the RESET_SESSION_LIMIT verb."
-
       DEFVAL { yes }
 
       ::= { appcCnosControl 6 }
@@ -723,7 +709,6 @@ appcCnosForce OBJECT-TYPE
           prevent the successful exchange of CNOS request and reply.
 
            This parameter should be set to the desired value before
-
            setting the command (appcCnosCommand).
 
            This parameter applies only to the RESET_SESSION_LIMIT verb."
@@ -772,7 +757,6 @@ appcCnosTargetModeName OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Specifies the mode name to which the CNOS command is to be
-
            applied.
 
            This object should be set to the desired value before setting
@@ -820,7 +804,6 @@ appcLluAdminEntry OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Information about local APPC LUs. "
-
       INDEX { appcLluAdminName }
 
       ::= { appcLluAdminTable 1 }
@@ -869,7 +852,6 @@ appcLluAdminLocalAddress OBJECT-TYPE
       DESCRIPTION
           "The local address for this LU is a byte with a value ranging
           from 0 to 254.  For dependent LUs, this value ranges from 1 to
-
           254; for independent LUs this value is always 0."
 
       ::= { appcLluAdminEntry 3 }
@@ -918,7 +900,6 @@ appcLluAdminCompression OBJECT-TYPE
                              level of compression is also negotiated."
 
       ::= { appcLluAdminEntry 6 }
-
 appcLluAdminInBoundCompLevel OBJECT-TYPE
       SYNTAX INTEGER {
                       none(1),
@@ -967,7 +948,6 @@ appcLluAdminOutBoundCompLevel OBJECT-TYPE
           outbound data.  The local LU uses this value in conjunction
           with appcLluAdminCompression for negotiation during session
           activation (SNA BIND).
-
               none  -  specifies that no compression is to be used.
               rle   -  specifies run-length encoding compression
                        in which a 1 or 2 byte sequence substitution is
@@ -1016,7 +996,6 @@ appcLluAdminAlias OBJECT-TYPE
 
 -- *********************************************************************
 --    APPC Local LU Oper Table
-
 --    Objects in this table contain current operational values, such
 --    as state values or negotiated parameters, for local 6.2 LUs.
 -- *********************************************************************
@@ -1064,7 +1043,6 @@ appcLluOperName OBJECT-TYPE
           the NetId from the NAU name if the NetId is present."
 
       ::= { appcLluOperEntry 1 }
-
 appcLluOperDepType OBJECT-TYPE
       SYNTAX INTEGER {
                       dependent(1),
@@ -1112,7 +1090,6 @@ appcLluOperBindRspMayQ OBJECT-TYPE
           immediately."
 
       ::= { appcLluOperEntry 5 }
-
 appcLluOperCompression OBJECT-TYPE
       SYNTAX INTEGER {
                       prohibited(1),
@@ -1161,7 +1138,6 @@ appcLluOperInBoundCompLevel OBJECT-TYPE
                        dictionary generated adaptively at both sender and
                        receiver as the data flows and compression occurs.
                        The larger of number bits used for the code, the
-
                        more storage space is required for the dictionary,
                        but the larger the compression ratio.
               lz10  -  specifies a 10 bit code Lempel-Ziv-like compression.
@@ -1210,7 +1186,6 @@ appcLluOperCompRleBeforeLZ OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Specifies whether run-length encoding is to be applied to the
           data before applying Lempel-Ziv-like compression.  The local LU
           uses this value for negotiation during session activation (SNA
@@ -1259,7 +1234,6 @@ appcLuPairAdminEntry OBJECT-TYPE
       SYNTAX AppcLuPairAdminEntry
       MAX-ACCESS not-accessible
       STATUS current
-
       DESCRIPTION
           "Entry of APPC Partner LU Information Table.
           It is indexed by the local and partner LU Names."
@@ -1307,7 +1281,6 @@ appcLuPairAdminParLuName OBJECT-TYPE
            This field is from 1 to 17 characters in
            length, including a period (.) which separates the
            NetId from the NAU name if the NetId is present."
-
       ::= { appcLuPairAdminEntry 2 }
 
 appcLuPairAdminParLuAlias OBJECT-TYPE
@@ -1356,7 +1329,6 @@ appcLuPairAdminSessSec OBJECT-TYPE
 
 appcLuPairAdminSecAccept OBJECT-TYPE
       SYNTAX INTEGER {
-
                       none(1),
                       conversation(2),
                       alreadyVerified(3),
@@ -1405,7 +1377,6 @@ appcLuPairAdminLinkObjId OBJECT-TYPE
       DESCRIPTION
           "Specifies the link associated with this partner LU.  This
           value points to the row in the table containing information on
-
           the link instance.  (e.g., the sdlcLSAdminTable of the SNA DLC
           MIB module).  This object may be NULL if the link is not
           specified or if a link is not applicable (as for APPN-level
@@ -1454,7 +1425,6 @@ appcLuPairOperEntry OBJECT-TYPE
           "Entry representing one partner/local LU pair."
 
       INDEX { appcLuPairOperLocLuName,
-
               appcLuPairOperParLuName  }
 
       ::= { appcLuPairOperTable 1 }
@@ -1503,7 +1473,6 @@ appcLuPairOperParLuAlias OBJECT-TYPE
       SYNTAX DisplayString (SIZE (0..8))
       MAX-ACCESS read-only
       STATUS current
-
       DESCRIPTION
           "A local alias for the partner LU.  If not known or
            not applicable, this object contains a zero-length
@@ -1552,7 +1521,6 @@ appcLuPairOperSecAccept OBJECT-TYPE
                       aVandpV(5)
                      }
       MAX-ACCESS read-only
-
       STATUS current
       DESCRIPTION
           "Specifies support for different levels of security acceptance
@@ -1601,7 +1569,6 @@ appcLuPairOperLinkObjId OBJECT-TYPE
       ::= { appcLuPairOperEntry 7 }
 
 appcLuPairOperParaSessSup OBJECT-TYPE
-
       SYNTAX INTEGER {
                       no(1),
                       yes(2)
@@ -1650,7 +1617,6 @@ appcLuPairOperState OBJECT-TYPE
                   inactive (1) - no active or pending session exists
                                  between the LUs.
                   active (2)   - an active or pending session exists
-
                                  between the LUs."
 
       ::= { appcLuPairOperEntry 10 }
@@ -1699,7 +1665,6 @@ AppcModeAdminEntry     ::= SEQUENCE {
                appcModeAdminPrefSendRuSz       Integer32,
                appcModeAdminRecvRuSzUpBnd      Integer32,
                appcModeAdminSendRuSzUpBnd      Integer32,
-
                appcModeAdminRecvRuSzLoBnd      Integer32,
                appcModeAdminSendRuSzLoBnd      Integer32,
                appcModeAdminSingSessReinit     INTEGER,
@@ -1748,7 +1713,6 @@ appcModeAdminModeName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..8))
       MAX-ACCESS not-accessible
       STATUS current
-
       DESCRIPTION
           "Specifies the mode name. A mode defines the characteristics
            for a group of sessions. The mode name can be blank (8
@@ -1797,7 +1761,6 @@ appcModeAdminMaxSessLimit OBJECT-TYPE
           "Specifies the maximum value that the local LU is to use,
           during CNOS processing, for the session limit.  The local LU,
           as a target LU, will negotiate a higher session limit it
-
           receives in the CNOS request down to this maximum value.  The
           local LU, as a source LU, will restrict the session limit it
           sends in a CNOS request to a value less than or equal to this
@@ -1846,7 +1809,6 @@ appcModeAdminConWinAutoActLmt OBJECT-TYPE
           processing).  The actual number of sessions activated is the
           lesser of this value and the new minimum number of contention
           winner sessions.  "
-
       ::= { appcModeAdminEntry 9 }
 
 appcModeAdminRecvPacWinSz OBJECT-TYPE
@@ -1894,7 +1856,6 @@ appcModeAdminPrefRecvRuSz OBJECT-TYPE
            size in session activation (SNA BIND) requests and responses.
            It will allow negotiation up to the appcModeAdminRecvRuSzUpBnd
            value or down to the appcModeAdminRecvRuSzLoBnd value."
-
       ::= { appcModeAdminEntry 12 }
 
 appcModeAdminPrefSendRuSz OBJECT-TYPE
@@ -1943,7 +1904,6 @@ appcModeAdminRecvRuSzLoBnd OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Specifies the lower bound for the maximum receive RU (Request
-
           Unit) size of normal-flow requests.  This is used for
           negotiation during session activations (SNA BIND).  "
 
@@ -1992,7 +1952,6 @@ appcModeAdminSingSessReinit OBJECT-TYPE
                                      lexicographically greater fully-
                                      qualified LU name.
                 primaryOnly        - specifies that the primary LU will
-
                                      automatically attempt to reinitiate
                                      the session.
                 secondaryOnly      - specifies that the secondary LU will
@@ -2041,7 +2000,6 @@ appcModeAdminInBoundCompLevel OBJECT-TYPE
           "Specifies the maximum level of compression supported for
           inbound data.  The local LU uses this value in conjunction with
           appcModeAdminCompression for negotiation during session
-
           activation (SNA BIND).
 
               none  -  specifies that no compression is to be used.
@@ -2090,7 +2048,6 @@ appcModeAdminOutBoundCompLevel OBJECT-TYPE
                        receiver as the data flows and compression occurs.
                        The larger of number bits used for the code, the
                        more storage space is required for the dictionary,
-
                        but the larger the compression ratio.
               lz10  -  specifies a 10 bit code Lempel-Ziv-like compression.
               lz12  -  specifies a 12 bit code Lempel-Ziv-like compression."
@@ -2139,7 +2096,6 @@ appcModeAdminCrypto OBJECT-TYPE
                       mandatory(2),
                       selective(3)
                      }
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -2186,7 +2142,6 @@ appcModeOperEntry OBJECT-TYPE
               appcModeOperModeName }
 
       ::= { appcModeOperTable 1 }
-
 AppcModeOperEntry     ::= SEQUENCE {
 
    appcModeOperLocLuName            DisplayString,
@@ -2235,7 +2190,6 @@ appcModeOperLocLuName OBJECT-TYPE
           "The SNA name of the local LU.  This field is from 1 to 17
           characters in length, including a period (.) which separates
           the NetId from the NAU name if the NetId is present.
-
           If this object has the same value as appcLluOperName,
           then the two entries being indexed apply to the same
           resource (specifically, to the same local LU)."
@@ -2284,7 +2238,6 @@ appcModeOperSessEndTpName OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Specifies the name of the transaction program (TP) to be
           invoked when a session using this mode is deactivated or ended.
           If the name is NULL, no transaction program is invoked.  When
@@ -2333,7 +2286,6 @@ appcModeOperMinCwinLimit OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "Specifies the minimum contention winner sessions limit that
            was negotiated via CNOS processing."
 
@@ -2382,7 +2334,6 @@ appcModeOperRecvPacWinSz OBJECT-TYPE
 appcModeOperSendPacWinSz OBJECT-TYPE
       SYNTAX Integer32
       MAX-ACCESS read-only
-
       STATUS current
       DESCRIPTION
           "Specifies the size of the send pacing window. This value is
@@ -2430,7 +2381,6 @@ appcModeOperPrefSendRuSz OBJECT-TYPE
            value or down to the appcModeOperSendRuSzLoBnd value."
 
       ::= { appcModeOperEntry 14 }
-
 appcModeOperRecvRuSzUpBnd OBJECT-TYPE
       SYNTAX Integer32
       MAX-ACCESS read-only
@@ -2479,7 +2429,6 @@ appcModeOperSingSessReinit OBJECT-TYPE
       SYNTAX INTEGER {
                       notApplicable(1),
                       operatorControlled(2),
-
                       primaryOnly(3),
                       secondaryOnly(4),
                       primaryOrSecondary(5)
@@ -2528,7 +2477,6 @@ appcModeOperCompression OBJECT-TYPE
                       negotiable(3)
                      }
       MAX-ACCESS read-only
-
       STATUS current
       DESCRIPTION
           "Specifies whether compression is supported.  The local LU uses
@@ -2576,7 +2524,6 @@ appcModeOperInBoundCompLevel OBJECT-TYPE
               lz12  -  specifies a 12 bit code Lempel-Ziv-like compression."
 
       ::= { appcModeOperEntry 21 }
-
 appcModeOperOutBoundCompLevel OBJECT-TYPE
       SYNTAX INTEGER {
                       none(1),
@@ -2624,7 +2571,6 @@ appcModeOperCompRleBeforeLZ OBJECT-TYPE
           uses this value for negotiation during session activation (SNA
           BIND).  This parameter is only supported if LZ compression is
           used."
-
       ::= { appcModeOperEntry 23 }
 
 appcModeOperSyncLvl OBJECT-TYPE
@@ -2673,7 +2619,6 @@ appcModeOperCrypto OBJECT-TYPE
 appcModeOperSyncLvlLastStart OBJECT-TYPE
       SYNTAX INTEGER {
                       none(1),
-
                       noneConfirm(2),
                       noneConfirmSyncPoint(3)
                      }
@@ -2722,7 +2667,6 @@ appcModeOperCNOSNeg OBJECT-TYPE
                       no(1),
                       yes(2)
                      }
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -2771,7 +2715,6 @@ appcModeOperPndClos OBJECT-TYPE
       ::= { appcModeOperEntry 32 }
 
 appcModeOperPtmCwin OBJECT-TYPE
-
       SYNTAX Gauge32
       MAX-ACCESS read-only
       STATUS current
@@ -2820,7 +2763,6 @@ appcModeOperDrainPart OBJECT-TYPE
           for this mode.  When a mode session limit is reset (via a CNOS
           RESET_SESSION_LIMIT request), the partner LU could be set to
           process all queued conversations before deactivating all of the
-
           sessions (using the SNA Bracket Initiation Stop or BIS
           protocol).  "
 
@@ -2869,7 +2811,6 @@ AppcTpAdminEntry     ::= SEQUENCE {
        appcTpAdminConvSecReq      INTEGER,
        appcTpAdminVerPip          INTEGER,
        appcTpAdminPipSubNum       Integer32
-
                      }
 
 appcTpAdminLocLuName OBJECT-TYPE
@@ -2917,7 +2858,6 @@ appcTpAdminFileSpec OBJECT-TYPE
           May be a zero-length string if not applicable."
 
       ::= { appcTpAdminEntry 3 }
-
 appcTpAdminStartParm OBJECT-TYPE
       SYNTAX DisplayString (SIZE (0..128))
       MAX-ACCESS read-only
@@ -2966,7 +2906,6 @@ appcTpAdminTpOperation OBJECT-TYPE
               queuedAmStarted - Specifies that one version of the
                       program will be run at a time and will be started
                       by the APPC attach manager.  Subsequent attaches
-
                       that arrive while the program is active will be
                       queued.
 
@@ -3015,7 +2954,6 @@ appcTpAdminSyncLvl OBJECT-TYPE
                       noneAndConfirm(3),
                       syncpoint(4),
                       noneAndSyncpoint(5),
-
                       confirmAndSyncpoint(6),
                       all(7)
                      }
@@ -3064,7 +3002,6 @@ appcTpAdminStatus OBJECT-TYPE
 
                 enabled         -    the local LU can start the program.
                 tempDisabled    -    the local LU cannot start the
-
                                      program. The local LU rejects the
                                      request with an indication that the
                                      TP is not available but retry is
@@ -3113,7 +3050,6 @@ appcTpAdminConvType OBJECT-TYPE
                  basicOrMapped - Indicates that this transaction program
                                  supports both basic and mapped
                                  conversations."
-
       ::= { appcTpAdminEntry 12 }
 
 appcTpAdminConvDuplex OBJECT-TYPE
@@ -3162,7 +3098,6 @@ appcTpAdminConvSecReq OBJECT-TYPE
 
                  no  - Indicates that no security information is
                        required.  ATTACHs designating the transaction
-
                        program can omit or include security information."
 
       ::= { appcTpAdminEntry 14 }
@@ -3211,7 +3146,6 @@ appcActSessEntry OBJECT-TYPE
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-
           "Entry of APPC Session Information Table.  Indexed by LU pair
           and integer-valued session index."
 
@@ -3260,7 +3194,6 @@ appcActSessLocLuName OBJECT-TYPE
           "Specifies the name of the local LU for the session.  This
           field is from 1 to 17 characters in length, including a period
           (.) which separates the NetId from the NAU name if the NetId is
-
           present.
 
           If this object has the same value as appcLluOperName, then the
@@ -3309,7 +3242,6 @@ appcActSessPcidCpName OBJECT-TYPE
           is located.  This field is from 3 to 17 characters in length,
           including a period (.) which separates the NetId from the NAU
           name.  A null string indicates that the value is unknown."
-
       ::= { appcActSessEntry 4 }
 
 appcActSessPcid OBJECT-TYPE
@@ -3358,7 +3290,6 @@ appcActSessCosName OBJECT-TYPE
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
-
           "The Class of Service (COS) name used for this session.
           A null string indicates that the value is unknown."
 
@@ -3407,7 +3338,6 @@ appcActSessEnhanceSecSup OBJECT-TYPE
 appcActSessSendPacingType OBJECT-TYPE
       SYNTAX INTEGER {
                       none(1),
-
                       fixed(2),
                       adaptive(3)
                      }
@@ -3456,7 +3386,6 @@ appcActSessRecvRpc OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The receive residual pace count.  This represents the number
-
           of MUs that can still be received in the current session
           window."
 
@@ -3504,7 +3433,6 @@ appcActSessMaxSndRuSize OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The maximum RU size used on this session for sending RUs."
-
       ::= { appcActSessEntry 19 }
 
 appcActSessMaxRcvRuSize OBJECT-TYPE
@@ -3553,7 +3481,6 @@ appcActSessOperState OBJECT-TYPE
 
                   'pendingBind (2)' - this state has different
                         meanings for dependent and independent LUs;
-
                         for dependent LU - waiting for BIND from
                         the host, for independent LU - waiting for
                         BIND response.  When a session enters this
@@ -3602,7 +3529,6 @@ appcActSessRtpNceId OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The local HPR Network Connection Endpoint of the session."
-
       ::= { appcActSessEntry 25 }
 
 appcActSessRtpTcid OBJECT-TYPE
@@ -3651,7 +3577,6 @@ appcSessStatsEntry OBJECT-TYPE
       SYNTAX AppcSessStatsEntry
       MAX-ACCESS not-accessible
       STATUS current
-
       DESCRIPTION
           "Contains statistics information for an APPC session.  Each
           entry is created by the Agent.  Objects in this table have
@@ -3700,7 +3625,6 @@ appcSessStatsParLuName OBJECT-TYPE
       MAX-ACCESS not-accessible
       STATUS current
       DESCRIPTION
-
           "Specifies the name of the partner LU for the session.  This
           field is from 1 to 17 characters in length, including a period
           (.) which separates the NetId from the NAU name if the NetId is
@@ -3749,7 +3673,6 @@ appcSessStatsSentNonFmdBytes OBJECT-TYPE
       ::= { appcSessStatsEntry 5 }
 
 appcSessStatsRcvdFmdBytes OBJECT-TYPE
-
       SYNTAX Counter32
       MAX-ACCESS read-only
       STATUS current
@@ -3798,7 +3721,6 @@ appcSessStatsRcvdFmdRus OBJECT-TYPE
           the local LU."
 
       ::= { appcSessStatsEntry 10 }
-
 appcSessStatsRcvdNonFmdRus OBJECT-TYPE
       SYNTAX Counter32
       MAX-ACCESS read-only
@@ -3847,7 +3769,6 @@ appcHistSessEntry OBJECT-TYPE
           "Entry of APPC Session History Table.  This table is indexed by
           an integer which is continuously incremented until it
           eventually wraps."
-
       INDEX
              { appcHistSessIndex }
 
@@ -3896,7 +3817,6 @@ appcHistSessType OBJECT-TYPE
                       unbindSent(4),
                       unbindReceived(5)
                      }
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -3945,7 +3865,6 @@ appcHistSessModeName OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "The mode name of the session."
-
       ::=  { appcHistSessEntry 6 }
 
 appcHistSessUnbindType OBJECT-TYPE
@@ -3994,7 +3913,6 @@ appcHistSessDetectModule OBJECT-TYPE
 -- *********************************************************************
 -- APPC Session RTP Connection Table
 -- ---------------------------------------------------------------------
-
 -- This table contains information on APPC sessions that are being
 -- transported on RTP connections by High Performance Routing (HPR).
 -- *********************************************************************
@@ -4043,7 +3961,6 @@ appcSessRtpTcid OBJECT-TYPE
           "The local TCID of the RTP connection."
 
       ::= { appcSessRtpEntry 2 }
-
 appcSessRtpSessions OBJECT-TYPE
       SYNTAX Gauge32
       MAX-ACCESS read-only
@@ -4092,7 +4009,6 @@ AppcActiveConvEntry     ::= SEQUENCE {
            appcActiveConvId                  OCTET STRING,
            appcActiveConvState               INTEGER,
            appcActiveConvType                INTEGER,
-
            appcActiveConvCorrelator          OCTET STRING,
            appcActiveConvSyncLvl             INTEGER,
            appcActiveConvSource              INTEGER,
@@ -4141,7 +4057,6 @@ appcActiveConvParLuName OBJECT-TYPE
           resource (specifically, to the same partner LU)."
 
       ::= { appcActiveConvEntry 2 }
-
 appcActiveConvSessIndex OBJECT-TYPE
       SYNTAX Integer32
       MAX-ACCESS not-accessible
@@ -4190,7 +4105,6 @@ appcActiveConvState OBJECT-TYPE
       DESCRIPTION
           "Indicates the state of the conversation at the instant when
           the information was retrieved.  The values are:
-
               reset
                         The conversation is reset (i.e., deallocated).
               send
@@ -4239,7 +4153,6 @@ appcActiveConvState OBJECT-TYPE
               deferDeallocate
                         Waiting for a successful SYNCPT verb operation to
                         go into the reset state.
-
               syncpoint
                         Need to response to a SYNCPT verb issued.  After
                         successful operation, the next state will be
@@ -4288,7 +4201,6 @@ appcActiveConvCorrelator OBJECT-TYPE
           conversation; the source LU is the one that sent the allocation
           request.  The conversation correlator is included on the
           allocation request.  The conversation correlator uniquely
-
           identifies a conversation, from among all conversations,
           between the local and partner LUs.  It may be used, for
           example, during problem determination associated with a
@@ -4337,7 +4249,6 @@ appcActiveConvSource OBJECT-TYPE
                       localLu(1),
                       partnerLu(2)
                      }
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -4386,7 +4297,6 @@ appcActiveConvUpTime OBJECT-TYPE
           hundredths of a second."
 
       ::= { appcActiveConvEntry 11 }
-
 appcActiveConvSendBytes OBJECT-TYPE
       SYNTAX Counter32
       MAX-ACCESS read-only
@@ -4435,7 +4345,6 @@ appcActiveConvPcidNauName OBJECT-TYPE
            NN serving the LEN node at which the origin LU is
            located.  This field is from 3 to 17 characters in
            length, including a period (.) which separates the
-
            NetId from the NAU name.  A null string indicates
            that the value is unknown."
 
@@ -4483,7 +4392,6 @@ appcActiveConvLuwIdInstance OBJECT-TYPE
           "The instance identifier for the logical unit of work."
 
       ::= { appcActiveConvEntry 19 }
-
 appcActiveConvLuwIdSequence OBJECT-TYPE
       SYNTAX OCTET STRING (SIZE (0..2))
       MAX-ACCESS read-only
@@ -4532,7 +4440,6 @@ appcHistConvTable OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Table of historical information about APPC Conversations that
-
           ended in error.  Possible categories of error conditions that
           could be saved in this table are:
 
@@ -4581,7 +4488,6 @@ appcHistConvIndex OBJECT-TYPE
       ::= { appcHistConvEntry 1 }
 
 appcHistConvEndTime OBJECT-TYPE
-
       SYNTAX DateAndTime
       MAX-ACCESS read-only
       STATUS current
@@ -4630,7 +4536,6 @@ appcHistConvTpName OBJECT-TYPE
           x'3F') as the first character, so they cannot be directly
           mapped to an ASCII display string.  These TP names are
           converted to a display string that is equivalent to a
-
           hexadecimal display of the EBCDIC code points.  For example,
           the 2-byte TP name x'06F1' (CNOS) is converted to the 6-byte
           ASCII display string '06F1' (including the two single quotes).
@@ -4678,7 +4583,6 @@ appcHistConvSenseData OBJECT-TYPE
           conversation, e.g., FMH-7 or UNBIND."
 
       ::= { appcHistConvEntry 8 }
-
 appcHistConvLogData OBJECT-TYPE
       SYNTAX OCTET STRING (SIZE (0..32))
       MAX-ACCESS read-only
@@ -4726,7 +4630,6 @@ appcCpicAdminEntry OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "Entry of APPC CPI-C side information Table."
-
       INDEX { appcCpicAdminLocLuName,
               appcCpicAdminSymbDestName }
 
@@ -4775,7 +4678,6 @@ appcCpicAdminParLuAlias OBJECT-TYPE
       STATUS current
       DESCRIPTION
           "A local alias for the partner LU.  If not known or
-
            not applicable, this object contains a zero-length
            string."
 
@@ -4824,7 +4726,6 @@ appcCpicAdminTpNameType OBJECT-TYPE
 
 appcCpicAdminTpName OBJECT-TYPE
       SYNTAX DisplayString (SIZE (1..64))
-
       MAX-ACCESS read-only
       STATUS current
       DESCRIPTION
@@ -4872,7 +4773,6 @@ appcCpicAdminSecurity OBJECT-TYPE
       DESCRIPTION
           "Specifies the security information to be used for allocating
           the conversation.
-
             none        - No security information.
             same        - Use the security environment currently
                           associated with this TP.
@@ -4919,7 +4819,6 @@ appcCpicOperEntry OBJECT-TYPE
               appcCpicOperSymbDestName }
 
       ::= { appcCpicOperTable 1 }
-
 AppcCpicOperEntry ::= SEQUENCE {
           appcCpicOperLocLuName          DisplayString,
           appcCpicOperSymbDestName       DisplayString,
@@ -4968,7 +4867,6 @@ appcCpicOperParLuAlias OBJECT-TYPE
       ::= { appcCpicOperEntry 3 }
 
 appcCpicOperParLuName OBJECT-TYPE
-
       SYNTAX DisplayString (SIZE (1..17))
       MAX-ACCESS read-only
       STATUS current
@@ -5016,7 +4914,6 @@ appcCpicOperTpName OBJECT-TYPE
           "Specifies the name of the partner TP to be used when a CPI-C
           application initiates a conversation specifying this side
           information entry.
-
           Display convention
 
               When the TP name consists entirely of displayable EBCDIC
@@ -5065,7 +4962,6 @@ appcCpicOperSecurity OBJECT-TYPE
             pgmStrong   - Use the program-supplied user_id and password.
                           The local LU will insure that the password is
                           not exposed in clear-text form on the physical
-
                           network.
             distributed - Use the security environment and a distributed
                           security system to generate the authentication
@@ -5113,7 +5009,6 @@ appcCompliance  MODULE-COMPLIANCE
             entities which implement activation and deactivation of
             specific controls such as statistics collecting and
             counting."
-
       GROUP  appcCnosConfGroup
         DESCRIPTION
             "The appcCnosConfGroup is mandatory only for those entities
@@ -5161,7 +5056,6 @@ appcGlobalConfGroup OBJECT-GROUP
           global information and defaults."
 
       ::= { appcGroups 1 }
-
 appcLluConfGroup OBJECT-GROUP
       OBJECTS  {
                 appcLluAdminDepType,
@@ -5210,7 +5104,6 @@ appcParLuConfGroup OBJECT-GROUP
                 appcLuPairOperParaSessSupLS,
                 appcLuPairOperState
                 }
-
       STATUS current
       DESCRIPTION
           "A collection of objects providing the instrumentation of APPC
@@ -5259,7 +5152,6 @@ appcModeConfGroup OBJECT-GROUP
                appcModeOperRecvRuSzLoBnd,
                appcModeOperSendRuSzLoBnd,
                appcModeOperSingSessReinit,
-
                appcModeOperCompression,
                appcModeOperInBoundCompLevel,
                appcModeOperOutBoundCompLevel,
@@ -5308,7 +5200,6 @@ appcTpConfGroup OBJECT-GROUP
           Transaction Programs."
 
       ::= { appcGroups 5 }
-
 appcSessionConfGroup OBJECT-GROUP
       OBJECTS  {
                 appcActSessPcidCpName,
@@ -5357,7 +5248,6 @@ appcSessionConfGroup OBJECT-GROUP
                 appcHistSessDetectModule,
 
                 appcSessRtpSessions
-
                 }
       STATUS current
       DESCRIPTION
@@ -5406,7 +5296,6 @@ appcCnosConfGroup OBJECT-GROUP
       DESCRIPTION
           "A collection of objects providing the instrumentation of APPC
           CNOS processing."
-
       ::= { appcGroups 8 }
 
 appcCpicConfGroup OBJECT-GROUP
@@ -5455,7 +5344,6 @@ appcConversationConfGroup OBJECT-GROUP
                 appcActiveConvTpName,
 
                 appcHistConvEndTime,
-
                 appcHistConvLocLuName,
                 appcHistConvParLuName,
                 appcHistConvTpName,

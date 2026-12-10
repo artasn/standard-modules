@@ -12,7 +12,6 @@ IMPORTS
 mdmMIB MODULE-IDENTITY
     LAST-UPDATED "9406120000Z"
     ORGANIZATION "IETF Modem Management Working Group"
-
     CONTACT-INFO
             "        Steven Waldbusser
              Postal: Carnegie Mellon University
@@ -61,7 +60,6 @@ mdmLineInterfaceGroup    OBJECT-GROUP
     ::= { mdmGroups 2 }
 
 mdmDTEInterfaceGroup    OBJECT-GROUP
-
     OBJECTS { mdmDTEActionDTROnToOff, mdmDTEActionDTROffToOn,
                 mdmDTESyncTimingSource, mdmDTESyncAsyncMode,
                 mdmDTEInactivityTimeout }
@@ -110,7 +108,6 @@ OBJECTS { mdmSCCurrentLineReceiveRate, mdmSCCurrentLineTransmitRate,
     ::= { mdmGroups 7 }
 
 mdmStatisticsGroup  OBJECT-GROUP
-
     OBJECTS { mdmStatsRingNoAnswers,
         mdmStatsIncomingConnectionFailures,
         mdmStatsIncomingConnectionCompletions,
@@ -159,7 +156,6 @@ mdmIDEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "Entries in this table are created only by the agent. One
-
             entry exists for each modem managed by the agent."
     INDEX       { mdmIndex }
     ::= { mdmIDTable 1 }
@@ -207,7 +203,6 @@ mdmIDProductDetails OBJECT-TYPE
     REFERENCE
             "V.58 attribute manufacturerID subfield productDetails"
     ::= { mdmIDEntry 3 }
-
 -- The modem Line Interface Table
 
 mdmLineTable OBJECT-TYPE
@@ -256,7 +251,6 @@ mdmLineState OBJECT-TYPE
                     busiedOut(5),
                     reset(6)
                 }
-
     MAX-ACCESS  read-write
     STATUS      current
     DESCRIPTION
@@ -305,7 +299,6 @@ MdmLineCapabilitiesEntry ::= SEQUENCE {
 mdmLineCapabilitiesIndex OBJECT-TYPE
     SYNTAX      Integer32
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
             "A unique index for this capabilities entry."
@@ -354,7 +347,6 @@ mdmLineCapabilitiesEnableGranted OBJECT-TYPE
             "The actual configuration of this capability.  The agent
             shall attempt to set this as close as possible to the
             associated mdmLineCapabilitiesEnableRequested value.  The
-
             agent shall make this determination in an implementation-
             specific manner that may take into account the configuration
             of other capabilities or other considerations.  The modem
@@ -403,7 +395,6 @@ mdmLineCapabilitiesV23SC OBJECT-IDENTITY
     STATUS  current
     DESCRIPTION
             "ITU V.23SC"
-
     ::= { mdmLineCapabilities 5 }
 
 mdmLineCapabilitiesV25bis OBJECT-IDENTITY
@@ -452,7 +443,6 @@ mdmLineCapabilitiesVFC OBJECT-IDENTITY
     STATUS  current
     DESCRIPTION
             "ITU V.FC"
-
     ::= { mdmLineCapabilities 13 }
 
 mdmLineCapabilitiesV34 OBJECT-IDENTITY
@@ -501,7 +491,6 @@ mdmLineCapabilitiesMNP5 OBJECT-IDENTITY
     STATUS  current
     DESCRIPTION
             "MNP5"
-
     ::= { mdmLineCapabilities 21 }
 
 mdmLineCapabilitiesMNP6 OBJECT-IDENTITY
@@ -550,7 +539,6 @@ mdmLineCapabilitiesBell208 OBJECT-IDENTITY
     STATUS  current
     DESCRIPTION
             "Bell 208"
-
     ::= { mdmLineCapabilities 29 }
 
 
@@ -599,7 +587,6 @@ mdmDTEActionDTROnToOff OBJECT-TYPE
             also be set to ignore(1) if this object is set to ignore(1).
 
             If the value is escapeToCommandMode(2), the modem remains
-
             connected and enters command mode.  If the value is
             disconnectCall(3), the current call (if any) is terminated
             and the modem will not auto-answer while DTR is off.  If the
@@ -648,7 +635,6 @@ mdmDTESyncTimingSource OBJECT-TYPE
     DESCRIPTION
             "The clock source for synchronous transmissions.  If set to
             internal(1), the modem is the clock source and sends the
-
             clock signals to the DTE.  If set to external(2), the
             transmit clock signals are provided by the DTE.  If
             loopback(3), the modem receiver clock is used for the
@@ -696,7 +682,6 @@ mdmDTEInactivityTimeout OBJECT-TYPE
 
 
 -- The Call Control Table
-
 mdmCallControlTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF MdmCallControlEntry
     MAX-ACCESS  not-accessible
@@ -745,7 +730,6 @@ mdmCCCallSetUpFailTimer OBJECT-TYPE
             that the modem shall allow between either answering a call
             (automatically or manually) or completion of dialing, and
             establishment of a connection with the remote modem. If no
-
             connection is established during this time, the modem
             disconnects from the line and returns a result code
             indicating the cause of the disconnection. In TIA-602, this
@@ -794,7 +778,6 @@ mdmCCCallDuration OBJECT-TYPE
     SYNTAX      Integer32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "Present or last completed connection time in seconds. If
             there have been no previous connections, this value should
@@ -843,7 +826,6 @@ mdmCCConnectionFailReason OBJECT-TYPE
             elsewhere.
 
                managementCommand:
-
             A management command terminated the call.  These
             commands include escaping to command mode, initiating
             dialing, restoring lines, and disconnecting.
@@ -892,7 +874,6 @@ mdmCCConnectionFailReason OBJECT-TYPE
             Indicates that the modem has disconnected due to
             detection of loss of carrier.  In TIA-602, the S10
             register determines the time that loss of carrier
-
             must be detected before the modem disconnects.
 
                trainingFailed:
@@ -941,7 +922,6 @@ mdmCCStoredDialString OBJECT-TYPE
     SYNTAX      DisplayString (SIZE(0..64))
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
             "A dial string stored in the modem."
     ::= { mdmCCStoredDialStringEntry 2 }
@@ -990,7 +970,6 @@ mdmDCTable OBJECT-TYPE
     SYNTAX      SEQUENCE OF MdmDCEntry
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
             "The modem data compression table augments the modem ID
             table."
@@ -1039,7 +1018,6 @@ mdmSCEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "Entries in this table are created only by the agent. One
-
             entry exists for each modem managed by the agent."
     AUGMENTS    { mdmIDEntry }
     ::= { mdmSCTable 1 }
@@ -1088,7 +1066,6 @@ mdmSCInitialLineReceiveRate OBJECT-TYPE
     SYNTAX      Integer32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
             "The initial link receive rate of the current connection, or
             the initial link receive rate of the last connection in bits
@@ -1137,7 +1114,6 @@ MdmStatsEntry ::= SEQUENCE {
     mdmStats2400OrLessConnections           Counter32,
     mdmStats2400To14400Connections          Counter32,
     mdmStatsGreaterThan14400Connections     Counter32,
-
     mdmStatsErrorControlledConnections      Counter32,
     mdmStatsCompressedConnections           Counter32,
     mdmStatsCompressionEfficiency           Integer32,
@@ -1186,7 +1162,6 @@ mdmStatsFailedDialAttempts OBJECT-TYPE
         ::= { mdmStatsEntry 4 }
 
 mdmStatsOutgoingConnectionFailures OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -1235,7 +1210,6 @@ mdmStats2400To14400Connections OBJECT-TYPE
             "The number of connections initially established at a
             modulation speed of greater than 2400 bits per second and
             less than 14400 bits per second."
-
     ::= { mdmStatsEntry 9 }
 
 mdmStatsGreaterThan14400Connections OBJECT-TYPE
@@ -1284,7 +1258,6 @@ mdmStatsSentOctets OBJECT-TYPE
     STATUS      current
     DESCRIPTION
             "The number of octets presented to the modem by the DTE."
-
     ::= { mdmStatsEntry 14 }
 
 mdmStatsReceivedOctets OBJECT-TYPE
@@ -1333,7 +1306,6 @@ mdmStatsErrorFrames OBJECT-TYPE
     DESCRIPTION
             "The number of block errors received on the link.  If there
             is no frame-oriented protocol in use on the line interface,
-
             this counter shall not increment."
     ::= { mdmStatsEntry 19 }
 

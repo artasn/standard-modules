@@ -44,7 +44,6 @@ KrbFastArmoredReq ::= SEQUENCE {
         -- KDC-REQ-BODY for the req-body field of the KDC-REQ
         -- structure;
         -- For TGS, contains the checksum performed over the type
-
         -- AP-REQ in the PA-TGS-REQ padata.
         -- The checksum key is the armor key, the checksum
         -- type is the required checksum type for the enctype of
@@ -93,7 +92,6 @@ KrbFastResponse ::= SEQUENCE {
         -- This, if present, strengthens the reply key for AS and
         -- TGS.  MUST be present for TGS
         -- MUST be absent in KRB-ERROR.
-
     finished       [2] KrbFastFinished OPTIONAL,
         -- Present in AS or TGS reply; absent otherwise.
     nonce          [3] UInt32,

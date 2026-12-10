@@ -8,7 +8,6 @@ BEGIN
 -- EXPORTS ALL --
 
 IMPORTS
-
      Extensions, AlgorithmIdentifier
      FROM PKIX1Explicit88 {iso(1) identified-organization(3)
      dod(6) internet(1) security(5) mechanisms(5) pkix(7)
@@ -57,7 +56,6 @@ TSAPolicyId ::= OBJECT IDENTIFIER
 TimeStampResp ::= SEQUENCE  {
      status                  PKIStatusInfo,
      timeStampToken          TimeStampToken     OPTIONAL  }
-
 -- The status is based on the definition of status
 -- in section 3.2.3 of [RFC2510]
 
@@ -106,7 +104,6 @@ PKIFailureInfo ::= BIT STRING {
       -- the request cannot be handled due to system failure  }
 
 TimeStampToken ::= ContentInfo
-
      -- contentType is id-signedData as defined in [CMS]
      -- content is SignedData as defined in([CMS])
      -- eContentType within SignedData is id-ct-TSTInfo

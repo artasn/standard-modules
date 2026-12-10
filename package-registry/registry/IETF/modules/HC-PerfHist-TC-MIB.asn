@@ -7,7 +7,6 @@ IMPORTS
     Integer32,
     mib-2                FROM SNMPv2-SMI
     TEXTUAL-CONVENTION   FROM SNMPv2-TC;
-
 hcPerfHistTCMIB MODULE-IDENTITY
    LAST-UPDATED "200402030000Z" -- February 3, 2004
    ORGANIZATION "ADSLMIB Working Group"
@@ -56,7 +55,6 @@ HCPerfValidIntervals ::= TEXTUAL-CONVENTION
     STATUS  current
     DESCRIPTION
        "The number of near end intervals for which data was
-
        collected.  The value of an object with an
        HCPerfValidIntervals syntax will be 96 unless the
        measurement was (re-)started within the last 1440 minutes,
@@ -105,7 +103,6 @@ HCPerfIntervalThreshold ::= TEXTUAL-CONVENTION
 HCPerfCurrentCount ::= TEXTUAL-CONVENTION
     STATUS  current
     DESCRIPTION
-
         "A gauge associated with a performance measurement in a
          current 15 minute measurement interval.  The value of an
          object with an HCPerfCurrentCount syntax starts from zero
@@ -154,7 +151,6 @@ HCPerfIntervalCount ::= TEXTUAL-CONVENTION
          instance does not exist.
 
          Let X be an object with HCPerfIntervalCount syntax.
-
          Let Y be an object with HCPerfCurrentCount syntax.
          Let Z be an object with HCPerfTotalCount syntax.
          Then, in a system supporting a history of n intervals with
@@ -203,7 +199,6 @@ HCPerfTotalCount ::= TEXTUAL-CONVENTION
          (18446744073709551615 decimal), nor fall below 0.  The
          value of an object with HCPerfTotalCount syntax
          assumes its maximum value whenever the underlying count
-
          exceeds 2^64-1.  If the underlying count subsequently
          decreases below 2^64-1 (due, e.g., to a retroactive
          adjustment as a result of entering or exiting unavailable

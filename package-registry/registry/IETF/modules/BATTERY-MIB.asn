@@ -12,7 +12,6 @@ IMPORTS
         FROM SNMP-FRAMEWORK-MIB                        -- RFC 3411
     entPhysicalIndex
         FROM ENTITY-MIB;                               -- RFC 6933
-
 batteryMIB MODULE-IDENTITY
     LAST-UPDATED "201506150000Z"         -- 15 June 2015
     ORGANIZATION "IETF EMAN Working Group"
@@ -54,7 +53,6 @@ batteryMIB MODULE-IDENTITY
         "Initial version published as RFC 7577."
 
     ::= { mib-2 233 }
-
 --******************************************************************
 -- Top-Level Structure of the MIB Module
 --******************************************************************
@@ -99,7 +97,6 @@ batteryEntry OBJECT-TYPE
         "An entry providing information on a battery."
     INDEX  { entPhysicalIndex }
     ::= { batteryTable 1 }
-
 BatteryEntry ::=
     SEQUENCE {
        batteryIdentifier               SnmpAdminString,
@@ -148,7 +145,6 @@ batteryIdentifier OBJECT-TYPE
         If the battery is identified by more than one value,
         for example, by a model number and a serial number,
         then the value of this object is a concatenation of these
-
         values, separated by the colon symbol ':'.  The values
         should be ordered so that a more significant value comes
         before a less significant one.  In the example above, the
@@ -197,7 +193,6 @@ batteryType OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "This object indicates the type of battery.
-
         It distinguishes between primary (not rechargeable)
         batteries, rechargeable (secondary) batteries, and
         capacitors.  Capacitors are not really batteries but
@@ -245,7 +240,6 @@ batteryNumberOfCells OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "This object indicates the number of cells contained in the
         battery.
@@ -294,7 +288,6 @@ batteryTrickleChargingCurrent OBJECT-TYPE
     UNITS       "milliampere"
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "This object provides the recommended average current
         to be used for trickle charging the battery in units of
@@ -343,7 +336,6 @@ batteryChargingCycleCount OBJECT-TYPE
         may include several steps of charging and discharging the
         battery until the discharging amount given by
         batteryDesignCapacity has been reached.  As soon as a
-
         charging cycle has been completed, the next one starts
         immediately, independent of the battery's current charge at
         the end of the cycle.
@@ -392,7 +384,6 @@ batteryChargingOperState OBJECT-TYPE
 
         Value maintainingCharge(3) indicates that the battery is
         being charged with a low-average current that compensates
-
         self-discharging.  This includes trickle charging, float
         charging, and other methods for maintaining the current
         charge of a battery.  In typical implementations of charging
@@ -441,7 +432,6 @@ batteryChargingAdminState OBJECT-TYPE
 
         Setting object batteryChargingAdminState to value notSet(1)
         is a request to the charging controller to operate
-
         autonomously and choose the operational state that is
         suitable.
 
@@ -489,7 +479,6 @@ batteryActualCharge OBJECT-TYPE
     UNITS       "milliampere hours"
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "This object provides the actual charge of the battery
         in units of mAh.
@@ -538,7 +527,6 @@ batteryTemperature OBJECT-TYPE
     DESCRIPTION
         "The ambient temperature at or within close proximity
         of the battery.
-
         A value of '7fffffff'H indicates that the temperature
         cannot be determined."
     ::= { batteryEntry 18 }
@@ -586,7 +574,6 @@ batteryAlarmLowCharge OBJECT-TYPE
           A value of 0 indicates that no alarm will be raised for any
           value of object batteryActualVoltage."
       ::= { batteryEntry 20 }
-
 batteryAlarmLowCapacity OBJECT-TYPE
     SYNTAX      Unsigned32
     UNITS       "milliampere hours"
@@ -633,7 +620,6 @@ batteryAlarmHighTemperature OBJECT-TYPE
         A value of '7fffffff'H indicates that no alarm will be
         raised for any value of object batteryTemperature."
     ::= { batteryEntry 23 }
-
 batteryAlarmLowTemperature OBJECT-TYPE
     SYNTAX      Integer32
     UNITS       "deci-degrees Celsius"
@@ -682,7 +668,6 @@ batteryCellIdentifier OBJECT-TYPE
 
         The initial value of this object is the empty string.  The
         value of this object is set each time a
-
         batteryLowNotification, batteryTemperatureNotification,
         batteryCriticalNotification, or batteryAgingNotification
         is generated.
@@ -731,7 +716,6 @@ batteryLowNotification NOTIFICATION-TYPE
         i.e., the device(s) powered by the battery must go to a
         'sleep' or 'off' state, then the batteryCriticalNotification
         should be used instead.
-
         If the low charge or voltage has been detected for a single
         cell or a set of cells of the battery and not for the entire
         battery, then object batteryCellIdentifier should be set to
@@ -780,7 +764,6 @@ batteryCriticalNotification NOTIFICATION-TYPE
         The notification should not be sent again for the same
         battery before either the battery charge has increased
         through charging to a non-critical value or an indication
-
         of a maintenance action has been detected, such as a battery
         disconnection event or a reinitialization of the battery
         monitoring system.
@@ -827,7 +810,6 @@ batteryTemperatureNotification NOTIFICATION-TYPE
         which previous notifications for the same battery or cell,
         respectively, had been sent."
     ::= { batteryNotifications 4 }
-
 batteryAgingNotification NOTIFICATION-TYPE
     OBJECTS     {
         batteryActualCapacity,
@@ -876,7 +858,6 @@ batteryDisconnectedNotification NOTIFICATION-TYPE
         "This notification can be generated when it has been
         detected that one or more batteries have been disconnected."
     ::= { batteryNotifications 7 }
-
 --==================================================================
 -- 3.  Conformance Information
 --==================================================================
@@ -925,7 +906,6 @@ batteryCompliance MODULE-COMPLIANCE
 
         GROUP   batteryAdminGroup
         DESCRIPTION
-
            "A compliant implementation does not have to implement
             the batteryAdminGroup."
 
@@ -974,7 +954,6 @@ batteryCompliance MODULE-COMPLIANCE
 batteryDescriptionGroup OBJECT-GROUP
     OBJECTS {
        batteryIdentifier,
-
        batteryFirmwareVersion,
        batteryType,
        batteryTechnology,
@@ -1023,7 +1002,6 @@ batteryAlarmThresholdsGroup OBJECT-GROUP
        batteryAlarmLowVoltage,
        batteryAlarmLowCapacity,
        batteryAlarmHighCycleCount,
-
        batteryAlarmHighTemperature,
        batteryAlarmLowTemperature
     }

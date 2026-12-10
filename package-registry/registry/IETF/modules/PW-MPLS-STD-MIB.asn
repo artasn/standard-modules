@@ -22,7 +22,6 @@ IMPORTS
 
    PwIndexType
       FROM PW-TC-STD-MIB                -- [RFC5542]
-
    pwIndex                              -- [RFC5601]
       FROM PW-STD-MIB
 ;
@@ -71,7 +70,6 @@ pwMplsStdMIB MODULE-IDENTITY
         CONTRIBUTORS 'AS IS' AND ANY EXPRESS OR IMPLIED WARRANTIES,
         INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
         MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-
         DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
         CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
         SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
@@ -120,7 +118,6 @@ pwMplsTable   OBJECT-TYPE
 pwMplsEntry   OBJECT-TYPE
    SYNTAX        PwMplsEntry
    MAX-ACCESS    not-accessible
-
    STATUS        current
    DESCRIPTION
         "A row in this table represents parameters specific to MPLS
@@ -169,7 +166,6 @@ pwMplsMplsType OBJECT-TYPE
          outer tunnel is set up by LDP or manually.  A combination of
          mplsTe(0) and mplsNonTe(1) MAY exist.
          pwOnly(2) is used if there is no outer tunnel label, i.e.,
-
          in static provisioning without an MPLS tunnel.  pwOnly(2)
          cannot be combined with mplsNonTe(1) or mplsTe(0).
          An implementation that can identify automatically that the
@@ -218,7 +214,6 @@ pwMplsExpBits OBJECT-TYPE
 pwMplsTtl OBJECT-TYPE
    SYNTAX        Unsigned32 (0..255)
    MAX-ACCESS    read-write
-
    STATUS        current
    DESCRIPTION
         "This object is set by the operator to indicate the PW TTL
@@ -266,7 +261,6 @@ pwMplsStorageType OBJECT-TYPE
        "This variable indicates the storage type for this row."
    DEFVAL { nonVolatile }
    ::= { pwMplsEntry 8 }
-
 -- End of PW MPLS Table
 
 -- Pseudowire MPLS Outbound Tunnel Table
@@ -313,7 +307,6 @@ pwMplsOutboundEntry OBJECT-TYPE
 
         In the case of PW label only (no outer tunnel), the ifIndex
         of the port to carry the PW is configured here.
-
         It is possible to associate a PW to one TE tunnel head-end
         and a non-TE tunnel together.  An indication in this table
         will report the currently active one.  In addition, in the
@@ -362,7 +355,6 @@ pwMplsOutboundTunnelIndex         OBJECT-TYPE
        "This object is applicable if the pwMplsMplsType mplsTe(0)
         bit is set, and MUST return a value of zero otherwise.
         It is part of the set of indexes for the outbound tunnel.
-
         The operator sets this object to represent the desired
         tunnel head-end toward the peer for carrying the PW
         traffic.
@@ -411,7 +403,6 @@ pwMplsOutboundTunnelPeerLSR       OBJECT-TYPE
 
 pwMplsOutboundIfIndex       OBJECT-TYPE
    SYNTAX         InterfaceIndexOrZero
-
    MAX-ACCESS     read-write
    STATUS         current
    DESCRIPTION
@@ -460,7 +451,6 @@ pwMplsInboundEntry OBJECT-TYPE
    MAX-ACCESS       not-accessible
    STATUS           current
    DESCRIPTION
-
         "A row in this table is created by the agent
          for each signaled PW, and shows the XC index related to
          the PW signaling in the inbound direction in the
@@ -509,7 +499,6 @@ pwMplsNonTeMappingEntry OBJECT-TYPE
         "A row in this table displays the association
          between the PW and
          - its non-TE MPLS outbound outer tunnel,
-
          - its XC entry in the MPLS-LSR-STD-MIB, or
          - its physical interface if there is no outer tunnel
            (PW label only) and manual configuration.
@@ -558,7 +547,6 @@ PwMplsNonTeMappingEntry ::= SEQUENCE {
       pwMplsNonTeMappingIfIndex           InterfaceIndexOrZero,
       pwMplsNonTeMappingPwIndex           PwIndexType
    }
-
 pwMplsNonTeMappingDirection OBJECT-TYPE
    SYNTAX        INTEGER {
                  psnBound (1),
@@ -607,7 +595,6 @@ pwMplsNonTeMappingPwIndex  OBJECT-TYPE
 
 
 -- PW to TE MPLS tunnels mapping Table.
-
 pwMplsTeMappingTable OBJECT-TYPE
    SYNTAX           SEQUENCE OF PwMplsTeMappingEntry
    MAX-ACCESS       not-accessible
@@ -652,7 +639,6 @@ PwMplsTeMappingEntry ::= SEQUENCE {
       pwMplsTeMappingTunnelLocalLsrID  MplsLsrIdentifier,
       pwMplsTeMappingPwIndex           PwIndexType
    }
-
 pwMplsTeMappingTunnelIndex OBJECT-TYPE
    SYNTAX        MplsTunnelIndex
    MAX-ACCESS    not-accessible
@@ -700,7 +686,6 @@ pwMplsTeMappingPwIndex  OBJECT-TYPE
        "This object returns the value that represents the PW in the
         pwTable."
    ::= { pwMplsTeMappingEntry 5 }
-
 -- End of PW to TE MPLS tunnels mapping Table.
 
 -- conformance information
@@ -749,7 +734,6 @@ pwMplsModuleFullCompliance MODULE-COMPLIANCE
                 "
 
    OBJECT       pwMplsLocalLdpEntityIndex
-
    MIN-ACCESS   read-only
    DESCRIPTION "A read-write access is required if the
                 implementation supports more than one LDP entity
@@ -798,7 +782,6 @@ pwMplsModuleReadOnlyCompliance MODULE-COMPLIANCE
 
    OBJECT       pwMplsMplsType
    MIN-ACCESS   read-only
-
    DESCRIPTION "Write access is not required.
                 Support of pwOnly(2) is not required.  At least one
                 of mplsTe(0) or mplsNonTe(1) MUST be supported if
@@ -847,7 +830,6 @@ pwMplsModuleReadOnlyCompliance MODULE-COMPLIANCE
    MIN-ACCESS   read-only
    DESCRIPTION "Write access is not required.
                 "
-
    OBJECT       pwMplsOutboundTunnelLclLSR
    MIN-ACCESS   read-only
    DESCRIPTION "Write access is not required.
@@ -896,7 +878,6 @@ pwMplsOutboundMainGroup OBJECT-GROUP
 
    STATUS  current
    DESCRIPTION
-
        "Collection of objects needed for outbound association of
         PW and MPLS tunnel."
    ::= { pwMplsGroups 2 }

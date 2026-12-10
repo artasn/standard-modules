@@ -41,7 +41,6 @@ IMPORTS
               xmled(21472) asnx(1) module(0)
               target-list-notation(4) }
     ;
-
 XER-EncodingInstructionAssignmentList ::= SEQUENCE {
     annotation    Annotation OPTIONAL,
     instructions  [GROUP] XER-TargettedEncodingInstructions
@@ -90,7 +89,6 @@ XER-GeneralEncodingInstruction ::= [SINGULAR-INSERTIONS] CHOICE {
     useNil               XER-SimpleInstruction,
     not-useNil           XER-NegatingInstruction,
     useNumber            XER-SimpleInstruction,
-
     not-useNumber        XER-NegatingInstruction,
     useOrder             XER-SimpleInstruction,
     not-useOrder         XER-NegatingInstruction,
@@ -139,7 +137,6 @@ XER-GlobalDefaultsInstruction ::= SEQUENCE {
 XER-ControlNamespace ::= SEQUENCE {
     name    [ATTRIBUTE] AnyURI,
     prefix  [ATTRIBUTE] NCName OPTIONAL
-
 }
 
 XER-NameInstruction ::= SEQUENCE {
@@ -188,7 +185,6 @@ XER-WhiteSpaceInstruction ::= SEQUENCE {
 }
 
 XER-WhiteSpaceAction ::= ENUMERATED {
-
     replace  (0),
     collapse (1)
 }

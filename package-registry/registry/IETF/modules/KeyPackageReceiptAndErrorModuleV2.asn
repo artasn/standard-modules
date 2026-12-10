@@ -37,7 +37,6 @@ DistinguishedName
 ---
 
 KeyPkgVersion ::= INTEGER  { v1(1), v2(2) } (1 .. 65535)
-
 --
 -- SIR Entity Name
 --
@@ -84,7 +83,6 @@ KeyPkgIdentifierAndReceiptReq ::= SEQUENCE {
     receiptReq  KeyPkgReceiptReq OPTIONAL }
 
 KeyPkgID ::= OCTET STRING
-
 KeyPkgReceiptReq ::= SEQUENCE {
     encryptReceipt     BOOLEAN DEFAULT FALSE,
     receiptsFrom   [0] SIREntityNames OPTIONAL,
@@ -130,7 +128,6 @@ id-ct-KP-keyPackageError OBJECT IDENTIFIER ::= {
     joint-iso-itu-t(2) country(16) us(840) organization(1)
     gov(101) dod(2) infosec(1) formats(2)
     key-package-content-types(78) 6 }
-
 KeyPackageError ::= SEQUENCE {
     version        KeyPkgVersion DEFAULT v2,
     errorOf    [0] KeyPkgIdentifier OPTIONAL,
@@ -179,7 +176,6 @@ EnumeratedErrorCode ::= ENUMERATED {
     badEncryptAlgorithm              (69),
     missingCiphertext                (70),
     decryptFailure                   (71),
-
     badMACAlgorithm                  (72),
     badAuthAttrs                     (73),
     badUnauthAttrs                   (74),

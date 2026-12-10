@@ -26,7 +26,6 @@ PKIXpermanentidentifier93 {iso(1) identified-organization(3) dod(6)
    id-on   OBJECT IDENTIFIER ::= { id-pkix 8 }
 
    id-on-permanentIdentifier   OBJECT IDENTIFIER ::= { id-on 3 }
-
    -- Permanent Identifier
 
    permanentIdentifier ATTRIBUTE ::= {

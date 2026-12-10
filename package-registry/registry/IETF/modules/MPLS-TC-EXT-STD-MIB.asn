@@ -43,7 +43,6 @@ mplsTcExtStdMIB MODULE-IDENTITY
    DESCRIPTION
       "This MIB module contains Textual Conventions for LSPs of MPLS-
        based transport networks.
-
        Copyright (c) 2015 IETF Trust and the persons identified as
        authors of the code.  All rights reserved.
 
@@ -92,7 +91,6 @@ STATUS      current
 DESCRIPTION
      "The CC (Country Code) is a string of two characters, each
       being an uppercase Basic Latin alphabetic (i.e., A-Z).
-
       The characters are encoded using ITU-T Recommendation T.50.
       The size of the CC string MUST be zero if the CC identifier
       is invalid."
@@ -140,7 +138,6 @@ MplsNodeId ::= TEXTUAL-CONVENTION
         Node_ID is not required to have any association
         with the IPv4 address space.  The value of 0 indicates
         an invalid Node_ID."
-
    REFERENCE
         "MPLS Transport Profile (MPLS-TP) Identifiers, RFC 6370,
          Section 4"

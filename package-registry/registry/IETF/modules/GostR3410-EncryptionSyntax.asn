@@ -19,7 +19,6 @@ BEGIN
         gostR3410-2001-PKISyntax,
         ALGORITHM-IDENTIFIER,
         cryptographic-Gost-Useful-Definitions
-
         FROM Cryptographic-Gost-Useful-Definitions -- in [CPALGS]
             { iso(1) member-body(2) ru(643) rans(2)
               cryptopro(2) other(1) modules(1)
@@ -68,7 +67,6 @@ BEGIN
     -- Algorithms for CMS/PKCS#7 Key transport are
     --      GostR3410-94-PublicKeyAlgorithms from
     --      GostR3410-94-PKISyntax or
-
     --      GostR3410-2001-PublicKeyAlgorithms from
     --      GostR3410-2001-PKISyntax
     -- SMIMECapability for CMS/PKCS#7 Key transport are

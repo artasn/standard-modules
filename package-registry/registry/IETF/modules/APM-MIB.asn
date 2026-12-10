@@ -20,7 +20,6 @@ apm MODULE-IDENTITY
     CONTACT-INFO
         "Author:
                      Steve Waldbusser
-
              Phone:  +1-650-948-6500
              Fax :   +1-650-745-0671
              Email:  waldbusser@nextbeacon.com
@@ -69,7 +68,6 @@ AppLocalIndex ::= TEXTUAL-CONVENTION
         AppLocalIndex values assigned to entries in another
         table. Further, every protocolDirLocalIndex value registered
         by the agent automatically assigns the same value out of the
-
         AppLocalIndex number space.
 
         For example, if the protocolDirLocalIndex values { 1, 3, 5, 7 }
@@ -118,7 +116,6 @@ ProtocolDirNetworkAddress ::= TEXTUAL-CONVENTION
     SYNTAX        OCTET STRING (SIZE(0..255))
 
 DataSourceOrZero ::= TEXTUAL-CONVENTION
-
     STATUS       current
     DESCRIPTION
         "Identifies the source of the data that the associated
@@ -167,7 +164,6 @@ RmonClientID ::= TEXTUAL-CONVENTION
 TransactionAggregationType ::= TEXTUAL-CONVENTION
     STATUS      current
     DESCRIPTION
-
         "Specifies one of 4 different techniques for aggregating
         transactions.
 
@@ -216,7 +212,6 @@ TransactionAggregationType ::= TEXTUAL-CONVENTION
 -- The APM Application Directory Group
 
 -- The Application Directory Table contains a record for every
-
 -- application monitored by this agent. This table is also used to
 -- configure whether or not an application will be measured and which
 -- bucket boundaries will be used for the application.
@@ -265,7 +260,6 @@ apmAppDirTable OBJECT-TYPE
         It is an implementation-dependent matter as to how the agent
         sets these default parameters. For example, it may leave
         certain entries in this table 'off(0)' if the agent developer
-
         believes that combination will be infrequently used, allowing
         a manager that needs that capability to set it to 'on(1)'.
 
@@ -314,7 +308,6 @@ ApmAppDirEntry ::= SEQUENCE {
 apmAppDirAppLocalIndex OBJECT-TYPE
     SYNTAX      AppLocalIndex
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "The AppLocalIndex assigned for this application Directory
@@ -363,7 +356,6 @@ apmAppDirResponsivenessType OBJECT-TYPE
 
         Note that for some applications, measuring more than one
         responsiveness type may be interesting. For agents that wish
-
         to support more than one measurement for a application, they
         will populate this table with multiple entries for that
         application, one for each type."
@@ -412,7 +404,6 @@ apmAppDirResponsivenessBoundary2 OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The boundary value between bucket2 and bucket 3. If this
-
         value is modified, all entries in the apmReportTable must be
         deleted by the agent.
 
@@ -461,7 +452,6 @@ apmAppDirResponsivenessBoundary6 OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The boundary value between bucket6 and bucket 7. If this
-
         value is modified, all entries in the apmReportTable must be
         deleted by the agent.
 
@@ -510,7 +500,6 @@ apmAppDirID OBJECT-TYPE
         In many cases when this feature is used, the application
         directory information will be in read-only memory and thus the
         tables may not be modified via SNMP requests. In the event
-
         that the tables are writable and a modification is made, the
         agent is responsible for setting this object to 0.0 if it
         cannot determine that the state is equal to a known state.
@@ -559,7 +548,6 @@ apmAppDirID OBJECT-TYPE
 --
 --      - An Intranet or ASP scenario where a business application is
 --        running on one or more web pages or scripts.
-
 --        (i.e., /expense/submit.cgi?employeeID=3426&...)
 --      - A web-hosting scenario where one wants to measure the
 --        service level for a particular customer
@@ -608,7 +596,6 @@ apmHttpFilterEntry OBJECT-TYPE
 ApmHttpFilterEntry ::= SEQUENCE {
     apmHttpFilterIndex              Unsigned32,
     apmHttpFilterAppLocalIndex      AppLocalIndex,
-
     apmHttpFilterServerProtocol     Unsigned32,
     apmHttpFilterServerAddress      ProtocolDirNetworkAddress,
     apmHttpFilterURLPath            OCTET STRING,
@@ -656,7 +643,6 @@ apmHttpFilterServerAddress OBJECT-TYPE
     DESCRIPTION
         "This entry will only represent transactions coming from the
         network address specified in this object.
-
         This is represented as an octet string with
         specific semantics and length as identified
         by the associated apmHttpFilterServerProtocol object.
@@ -705,7 +691,6 @@ apmHttpFilterMatchType OBJECT-TYPE
         If the value is exact(1), then the pathname component will be
         compared with the associated apmHttpFilterURLPath and
         will only be associated with this entry if it matches exactly.
-
         If the value is stripTrailingSlash(2), then the pathname
         component will be compared with the associated
         apmHttpFilterURLPath and will only be associated with this
@@ -754,7 +739,6 @@ apmHttpIgnoreUnregisteredURLs OBJECT-TYPE
     SYNTAX      TruthValue
     MAX-ACCESS  read-write
     STATUS      current
-
     DESCRIPTION
         "When true, APM measurements of HTTP transactions will only
         measure transactions relating to URLs that match a filter in
@@ -803,7 +787,6 @@ apmHttp4xxIsFailure OBJECT-TYPE
 
         The value of this object must persist across reboots."
     ::= { apmMibObjects 6 }
-
 -- The APM User-Defined Application Table
 
 -- Many application protocols will never be registered with a
@@ -852,7 +835,6 @@ apmUserDefinedAppEntry OBJECT-TYPE
 
 ApmUserDefinedAppEntry ::= SEQUENCE {
     apmUserDefinedAppParentIndex    Unsigned32,
-
     apmUserDefinedAppApplication    SnmpAdminString
 }
 
@@ -901,7 +883,6 @@ apmNameTable OBJECT-TYPE
         out old entries as the log becomes too large. Since this table
         contains information vital to the interpretation of other
         tables (e.g., the apmReportTable), the agent should ensure that
-
         the log doesn't age out entries that would be referenced by
         data in those tables.
 
@@ -950,7 +931,6 @@ apmNameEntry OBJECT-TYPE
 ApmNameEntry ::= SEQUENCE {
     apmNameClientID                  RmonClientID,
     apmNameClientAddress             ProtocolDirNetworkAddress,
-
     apmNameMappingStartTime          DateAndTime,
     apmNameMachineName               SnmpAdminString,
     apmNameUserName                  SnmpAdminString
@@ -998,7 +978,6 @@ apmNameMappingStartTime OBJECT-TYPE
         "The time that the agent first discovered this mapping
         as active."
     ::= { apmNameEntry 3 }
-
 apmNameMachineName OBJECT-TYPE
     SYNTAX      SnmpAdminString
     MAX-ACCESS  read-only
@@ -1047,7 +1026,6 @@ apmReportControlEntry OBJECT-TYPE
         "A conceptual row in the apmReportControlTable.
 
         An example of the indexing of this table is
-
         apmReportControlInterval.3"
     INDEX { apmReportControlIndex }
     ::= { apmReportControlTable 1 }
@@ -1096,7 +1074,6 @@ apmReportControlDataSource OBJECT-TYPE
         this should be set to the primary interface over which the
         measurement is being performed. If the measurement isn't being
         performed by a probe and there is no primary interface or this
-
         information isn't known, this object should be set to 0.0.
 
         This object may not be modified if the associated
@@ -1145,7 +1122,6 @@ apmReportControlAggregationType OBJECT-TYPE
 
         The applications(4) aggregation results in the most
         aggregation (i.e., the fewest resulting records). All
-
         transactions that share a common application are aggregated
         together, resulting in a set of metrics for all such unique
         applications.
@@ -1194,7 +1170,6 @@ apmReportControlRequestedSize OBJECT-TYPE
         "The number of entries requested to be allocated for each
         report generated on behalf of this entry."
     ::= { apmReportControlEntry 5 }
-
 apmReportControlGrantedSize OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
@@ -1243,7 +1218,6 @@ apmReportControlGrantedReports OBJECT-TYPE
         this number multiplied by the value of
         apmReportControlGrantedSize, or 1 if that object doesn't
         exist.
-
         When the associated apmReportControlRequestedReports object is
         created or modified, the agent should set this object as
         closely to the requested value as is possible for the
@@ -1292,7 +1266,6 @@ apmReportControlDeniedInserts OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "The number of failed attempts to add an entry to reports for
-
         this apmReportControlEntry because the number of entries
         would have exceeded apmReportControlGrantedSize.
 
@@ -1341,7 +1314,6 @@ apmReportControlOwner OBJECT-TYPE
     SYNTAX      OwnerString
     MAX-ACCESS  read-create
     STATUS      current
-
     DESCRIPTION
         "The entity that configured this entry and is
         therefore using the resources assigned to it."
@@ -1390,7 +1362,6 @@ apmReportTable OBJECT-TYPE
 apmReportEntry OBJECT-TYPE
     SYNTAX      ApmReportEntry
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
         "A conceptual row in the apmReportTable.
@@ -1439,7 +1410,6 @@ apmReportEntry OBJECT-TYPE
 ApmReportEntry ::= SEQUENCE {
     apmReportIndex                  Unsigned32,
     apmReportServerAddress          ProtocolDirNetworkAddress,
-
     apmReportTransactionCount       Unsigned32,
     apmReportSuccessfulTransactions Unsigned32,
     apmReportResponsivenessMean     Unsigned32,
@@ -1487,7 +1457,6 @@ apmReportServerAddress OBJECT-TYPE
         applications(4) or clients(2), then this object will be a null
         string and will be encoded simply as a length octet of 0."
     ::= { apmReportEntry 2 }
-
 apmReportTransactionCount OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
@@ -1536,7 +1505,6 @@ apmReportResponsivenessMax OBJECT-TYPE
 -- counted in more than 1 bucket in an entry. It will be counted in
 -- the first bucket that matches, starting with Bucket 1 (B1). Note
 -- that if a transaction matches 2 application types, it will update
-
 -- one bucket in each of 2 entries in this table.
 
 apmReportResponsivenessB1 OBJECT-TYPE
@@ -1584,7 +1552,6 @@ apmReportResponsivenessB4 OBJECT-TYPE
         for this application and less than the boundary4 value for
         this application."
     ::= { apmReportEntry 11 }
-
 apmReportResponsivenessB5 OBJECT-TYPE
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
@@ -1633,7 +1600,6 @@ apmTransactionTable OBJECT-TYPE
 
 apmTransactionEntry OBJECT-TYPE
     SYNTAX      ApmTransactionEntry
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -1682,7 +1648,6 @@ apmTransactionServerAddress OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "The network server address for this apmTransactionEntry.
 
         This is represented as an octet string with specific semantics
@@ -1731,7 +1696,6 @@ apmTransactionAge OBJECT-TYPE
     STATUS      current
     DESCRIPTION
         "If this transaction is still executing, this value shall be
-
         the length of time since it was started. If it has completed,
         this value shall be the length of time it was executing."
     ::= { apmTransactionEntry 4 }
@@ -1780,7 +1744,6 @@ apmExceptionTable OBJECT-TYPE
     DESCRIPTION
         "This table creates filters so that a management station can
         get immediate notification of a transaction that has had poor
-
         availability or responsiveness.
 
         Each apmExceptionEntry is associated with a particular type of
@@ -1829,7 +1792,6 @@ apmExceptionIndex OBJECT-TYPE
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "An index that uniquely identifies an entry in the
         apmExceptionTable amongst other entries with equivalent index
         values for apmAppDirAppLocalIndex and
@@ -1878,7 +1840,6 @@ apmExceptionResponsivenessEvents OBJECT-TYPE
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
         "The total number of responsiveness exceptions generated. This
         counter will be incremented even if no notification was sent
@@ -1927,7 +1888,6 @@ apmExceptionStatus OBJECT-TYPE
         apmExceptionResponsivenessThreshold and
         apmExceptionUnsuccessfulException."
     ::= { apmExceptionEntry 9 }
-
 apmThroughputExceptionMinTime OBJECT-TYPE
     SYNTAX      Unsigned32
     UNITS       "seconds"
@@ -1975,7 +1935,6 @@ apmNotificationMaxRate OBJECT-TYPE
         The value of this object must persist across reboots."
     DEFVAL { 1 }
     ::= { apmMibObjects 15 }
-
 -- APM Notifications
 
 apmNotifications OBJECT IDENTIFIER ::= { apm 0 }
@@ -2024,7 +1983,6 @@ apmTransactionUnsuccessfulAlarm NOTIFICATION-TYPE
 
 apmCompliance MODULE-COMPLIANCE
     STATUS  current
-
     DESCRIPTION
         "Describes the requirements for conformance to
         the APM MIB"
@@ -2073,7 +2031,6 @@ apmUserDefinedApplicationsGroup OBJECT-GROUP
                   apmHttpFilterStorageType, apmHttpFilterRowStatus,
                   apmHttpIgnoreUnregisteredURLs, apmHttp4xxIsFailure,
                   apmUserDefinedAppParentIndex,
-
                   apmUserDefinedAppApplication }
     STATUS  current
     DESCRIPTION
@@ -2122,7 +2079,6 @@ apmTransactionGroup OBJECT-GROUP
     DESCRIPTION
         "The apm transaction group contains statistics for
         individual transactions."
-
     ::=  { apmGroups 4 }
 
 apmExceptionGroup OBJECT-GROUP

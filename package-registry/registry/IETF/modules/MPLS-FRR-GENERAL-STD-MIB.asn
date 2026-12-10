@@ -35,7 +35,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
 
                   Thomas D. Nadeau
            Email: thomas.nadeau@ca.com
-
                   A S Kiran Koushik
            Email: kkoushik@cisco.com
 
@@ -84,7 +83,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
     SYNTAX        INTEGER {
                             unknown(1),
                             oneToOneBackup(2),
-
                             facilityBackup(3)
                           }
     MAX-ACCESS    read-write
@@ -133,7 +131,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
 
        Once the LSP or tunnel instance to be protected is identified
        in the mplsTunnelTable, the corresponding mplsTunnelIfIndex
-
        value of that tunnel can be used to get the ifIndex of
        the underlying physical interface using the ifStackTable.
        That ifIndex of the underlying physical interface will
@@ -182,7 +179,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
 
        - lower 16 bits : protected tunnel instance
        - higher 16 bits: must be all zeros"
-
     REFERENCE
       "Section 4.1 of RFC 4090 and Section 6.1 of RFC 3812."
     INDEX { mplsFrrGeneralConstraintsIfIndexOrZero,
@@ -231,7 +227,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
     REFERENCE
       "mplsTunnelTable from RFC 3812."
     ::= { mplsFrrGeneralConstraintsEntry 2 }
-
  mplsFrrGeneralConstraintsTunnelInstance OBJECT-TYPE
     SYNTAX        MplsTunnelInstanceIndex
     MAX-ACCESS    not-accessible
@@ -279,7 +274,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
     DESCRIPTION
       "Indicates the setup priority of the detour LSP
        or bypass tunnel."
-
     REFERENCE
       "Section 4.7 of RFC 3209."
     DEFVAL { 7 }
@@ -326,7 +320,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
       "Section 4.7 of RFC 3209."
     DEFVAL { 0 }
     ::= { mplsFrrGeneralConstraintsEntry 8 }
-
  mplsFrrGeneralConstraintsExclAnyAffinity OBJECT-TYPE
     SYNTAX        MplsTunnelAffinity
     MAX-ACCESS    read-create
@@ -375,7 +368,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
       "The storage type for this configuration entry.
        Conceptual rows having the value 'permanent'
        need not allow write access to any columnar
-
        objects in the row."
     DEFVAL { volatile }
     ::= { mplsFrrGeneralConstraintsEntry 12 }
@@ -423,7 +415,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
      mplsFrrGeneralTunnelARHopSessionAttributeFlags   BITS,
      mplsFrrGeneralTunnelARHopRROSubObjectFlags       BITS
  }
-
  mplsFrrGeneralTunnelARHopSessionAttributeFlags  OBJECT-TYPE
     SYNTAX            BITS { arHopSessionAttrFlagsUnsupported(0),
                              localProtectionDesired(1),
@@ -471,7 +462,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
     REFERENCE
        "Section 4.4 of RFC 4090."
     ::= { mplsFrrGeneralTunnelARHopEntry 2 }
-
  -- Notifications
 
  -- Module Conformance Statement
@@ -520,7 +510,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
 
  mplsFrrGeneralModuleReadOnlyCompliance MODULE-COMPLIANCE
     STATUS current
-
     DESCRIPTION
       "Compliance statements for SNMP engines that support the
        MPLS-FRR-GENERAL-STD-MIB module."
@@ -565,7 +554,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
     MIN-ACCESS    read-only
     DESCRIPTION
       "Write access is not required."
-
     OBJECT        mplsFrrGeneralConstraintsBandwidth
     MIN-ACCESS    read-only
     DESCRIPTION
@@ -614,7 +602,6 @@ MPLS-FRR-GENERAL-STD-MIB DEFINITIONS ::= BEGIN
        mplsFrrGeneralConstraintsHoldingPrio,
        mplsFrrGeneralConstraintsInclAnyAffinity,
        mplsFrrGeneralConstraintsInclAllAffinity,
-
        mplsFrrGeneralConstraintsExclAnyAffinity,
        mplsFrrGeneralConstraintsHopLimit,
        mplsFrrGeneralConstraintsBandwidth,

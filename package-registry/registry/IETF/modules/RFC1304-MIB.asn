@@ -39,7 +39,6 @@
          DESCRIPTION
                  "This table contains SIP L3 parameters and
                  state variables, one entry per SIP port."
-
         ::= { sip 1 }
 
     sipL3Entry  OBJECT-TYPE
@@ -87,7 +86,6 @@
                value as the ifIndex object, defined in RFC
                1156 and RFC 1213, for the same interface."
       ::= { sipL3Entry 1 }
-
   sipL3ReceivedIndividualDAs OBJECT-TYPE
       SYNTAX  Counter
       ACCESS  read-only
@@ -136,7 +134,6 @@ sipL3UnrecognizedGAs OBJECT-TYPE
 sipL3SentIndividualDAs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
-
     STATUS  mandatory
     DESCRIPTION
             "The number of individually addressed SIP Level 3
@@ -182,7 +179,6 @@ sipL3Errors OBJECT-TYPE
             L3PDUs and L3PDUs containing an individual
             destination address."
     ::= { sipL3Entry 8 }
-
 sipL3InvalidSMDSAddressTypes OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
@@ -230,7 +226,6 @@ sipL2Table  OBJECT-TYPE
             "This table contains SIP L2PDU parameters and
             state variables, one entry per SIP port."
     ::= { sip 2 }
-
 sipL2Entry  OBJECT-TYPE
     SYNTAX  SipL2Entry
     ACCESS  not-accessible
@@ -279,7 +274,6 @@ sipL2ReceivedCounts OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The number of SIP Level 2 PDUs received from the
             remote system across the SNI. The total includes
@@ -327,7 +321,6 @@ sipL2PayloadLengthErrors  OBJECT-TYPE
 
             - BOM or COM L2_PDU payload length field not
             - equal to 44 octets,
-
             - EOM L2_PDU payload length field value less
             - than 4 octets or greater than 44 octets."
     ::= { sipL2Entry 5 }
@@ -374,7 +367,6 @@ sipL2EomsMIDErrors  OBJECT-TYPE
             does not correspond to a BOM) OR the EOM has a MID
             equal to zero."
     ::= { sipL2Entry 9 }
-
 -- The SIP PLCP group
 -- Implementation of one of these groups is mandatory
 -- if the PLCP is implemented.
@@ -423,7 +415,6 @@ sipDS1PLCPIndex  OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The value of this object identifies the SIP port
-
             interface for which this entry contains management
             information.  The value of this object for a
             particular interface has the same value as the
@@ -472,7 +463,6 @@ sipDS1PLCPUASs OBJECT-TYPE
     SYNTAX  Counter
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The counter associated with the number of
             Unavailable Seconds, as defined by TR-TSV-000773,
@@ -521,7 +511,6 @@ sipDS3PLCPIndex  OBJECT-TYPE
     STATUS  mandatory
     DESCRIPTION
             "The value of this object identifies the SIP port
-
             interface for which this entry contains management
             information.  The value of this object for a
             particular interface has the same value as the
@@ -570,7 +559,6 @@ sipDS3PLCPUASs OBJECT-TYPE
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION
-
             "The counter associated with the number of
             Unavailable Seconds, as defined by TR-TSV-000773,
             encountered by the PLCP."
@@ -618,7 +606,6 @@ ipOverSMDSEntry OBJECT-TYPE
             entity's IP addresses."
     INDEX   { ipOverSMDSIndex, ipOverSMDSAddress }
     ::= { ipOverSMDSTable 1 }
-
 IpOverSMDSEntry ::=
     SEQUENCE {
        ipOverSMDSIndex
@@ -667,7 +654,6 @@ ipOverSMDSLISGA OBJECT-TYPE
     SYNTAX  SMDSAddress
     ACCESS  read-only
     STATUS  mandatory
-
     DESCRIPTION
             "The SMDS Group Address that has been configured
             to identify the SMDS Subscriber-Network Interfaces
@@ -716,7 +702,6 @@ sipL3PDUErrorTable OBJECT-TYPE
             using Binary Coded Decimal (BCD), with the most
             significant digit occurring left-most.  If not all
             15 digits are required, then the remainder of this
-
             field shall be padded on the right with bits set
             to one.  An error is considered to have occurred:
             a).  if the first four bits of the address
@@ -765,7 +750,6 @@ sipL3PDUErrorTable OBJECT-TYPE
             Version element with Length=3, Type=0, and Value=1
             does not appear first within the Header Extension,
             or an element Type=0 appears somewhere other than
-
             within the first three octets in the Header
             Extension.
 
@@ -813,7 +797,6 @@ sipL3PDUErrorTable OBJECT-TYPE
             As an optional check, an error is considered to
             have occurred when the length of a partially
             received SIP L3PDU exceeds the BAsize value.
-
             - MRI Timeout Error.
 
             An error is considered to have occurred when the
@@ -862,7 +845,6 @@ sipL3PDUErrorIndex OBJECT-TYPE
             interface for which this entry contains management
             information.   The value of this object for a
             particular interface has the same value as the
-
             ifIndex object, defined in RFC 1156 and RFC 1213,
             for the same interface."
     ::= { sipL3PDUErrorEntry 1 }
@@ -911,7 +893,6 @@ sipL3PDUErrorTimeStamp OBJECT-TYPE
     DESCRIPTION
             "The timestamp for the service disagreement.  The
             timestamp contains the value of sysUpTime at the
-
             latest occurrence of this type of service
             disagreement.  See textual description under
             sipL3PDUErrorTable for boundary conditions."

@@ -26,7 +26,6 @@ id-ct-anyContentType ContentType ::=
       ct(1) 0 }
 
 ct-Any CONTENT-TYPE ::= {NULL IDENTIFIED BY id-ct-anyContentType }
-
 --
 --  Add this to CertExtensions in PKIX1Implicit-2009
 --

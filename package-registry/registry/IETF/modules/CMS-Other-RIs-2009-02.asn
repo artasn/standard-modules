@@ -35,7 +35,6 @@ SupportedOtherRevokInfo OTHER-REVOK-INFO ::= {
 
 ri-ocsp-response OTHER-REVOK-INFO ::= {
   OCSPResponse IDENTIFIED BY id-ri-ocsp-response }
-
 id-ri OBJECT IDENTIFIER ::= { iso(1) identified-organization(3)
   dod(6) internet(1) security(5) mechanisms(5) pkix(7) ri(16) }
 

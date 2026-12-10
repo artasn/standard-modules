@@ -31,7 +31,6 @@ vdslExtMCMMIB MODULE-IDENTITY
                     USA
          Email:     rray@pesa.com
          Phone:     +1 256 726 9200 ext.  142
-
          Co-editor: Menachem Dodge
                     ECI Telecom Ltd.
          Postal:    30 hasivim St.
@@ -79,7 +78,6 @@ vdslLineExtMCMMibObjects OBJECT IDENTIFIER ::= {vdslLineExtMCMMib 1}
 --
 -- Multiple carrier modulation (MCM) configuration profile tables
 --
-
 vdslLineMCMConfProfileTable OBJECT-TYPE
     SYNTAX       SEQUENCE OF VdslLineMCMConfProfileEntry
     MAX-ACCESS   not-accessible
@@ -128,7 +126,6 @@ vdslLineMCMConfProfileTxWindowLength OBJECT-TYPE
         negotiated value of N."
     REFERENCE    "T1E1.4/2000-013R4"    -- Part 3, MCM
     ::= { vdslLineMCMConfProfileEntry 1 }
-
 vdslLineMCMConfProfileRowStatus OBJECT-TYPE
     SYNTAX       RowStatus
     MAX-ACCESS   read-create
@@ -177,7 +174,6 @@ vdslLineMCMConfProfileTxBandEntry OBJECT-TYPE
         "Each entry consists of a transmit band descriptor, which
         is defined by a start and a stop tone index."
     INDEX { vdslLineConfProfileName,
-
             vdslLineMCMConfProfileTxBandNumber }
     ::= { vdslLineMCMConfProfileTxBandTable 1 }
 
@@ -225,7 +221,6 @@ vdslLineMCMConfProfileTxBandRowStatus OBJECT-TYPE
         delete an existing row in this table.
         A profile is activated by setting this object to `active'.
         When `active' is set, the system will validate the profile.
-
         Each entry must be internally consistent, the Stop Tone must
         be greater than the Start Tone.  Each entry must also be
         externally consistent, all entries indexed by a specific
@@ -274,7 +269,6 @@ vdslLineMCMConfProfileRxBandEntry OBJECT-TYPE
     ::= { vdslLineMCMConfProfileRxBandTable 1 }
 
 VdslLineMCMConfProfileRxBandEntry ::=
-
     SEQUENCE
         {
         vdslLineMCMConfProfileRxBandNumber           Unsigned32,
@@ -323,7 +317,6 @@ vdslLineMCMConfProfileRxBandRowStatus OBJECT-TYPE
         Each entry must be internally consistent, the Stop Tone must
         be greater than the Start Tone.  Each entry must also be
         externally consistent, all entries indexed by a specific
-
         profile must not overlap.  Validation of the profile will
         check both internal and external consistency.
 
@@ -372,7 +365,6 @@ VdslLineMCMConfProfileTxPSDEntry ::=
     SEQUENCE
         {
         vdslLineMCMConfProfileTxPSDNumber            Unsigned32,
-
         vdslLineMCMConfProfileTxPSDTone              Unsigned32,
         vdslLineMCMConfProfileTxPSDPSD               Unsigned32,
         vdslLineMCMConfProfileTxPSDRowStatus         RowStatus
@@ -421,7 +413,6 @@ vdslLineMCMConfProfileTxPSDPSD OBJECT-TYPE
         row is in the 'active' state.
 
         Before a profile can be deleted or taken out of
-
         service, (by setting this object to `destroy' or
         `notInService') it must be first unreferenced
         from all associated lines."
@@ -470,7 +461,6 @@ VdslLineMCMConfProfileMaxTxPSDEntry ::=
 
 vdslLineMCMConfProfileMaxTxPSDNumber OBJECT-TYPE
     SYNTAX       Unsigned32 (1..4096)
-
     MAX-ACCESS   not-accessible
     STATUS       current
     DESCRIPTION
@@ -519,7 +509,6 @@ vdslLineMCMConfProfileMaxTxPSDRowStatus OBJECT-TYPE
         service, (by setting this object to `destroy' or
         `notInService') it must be first unreferenced
         from all associated lines."
-
     ::= { vdslLineMCMConfProfileMaxTxPSDEntry 4 }
 
 vdslLineMCMConfProfileMaxRxPSDTable OBJECT-TYPE
@@ -568,7 +557,6 @@ vdslLineMCMConfProfileMaxRxPSDNumber OBJECT-TYPE
     SYNTAX       Unsigned32 (1..4096)
     MAX-ACCESS   not-accessible
     STATUS       current
-
     DESCRIPTION
         "The index for this band descriptor entry."
     ::= { vdslLineMCMConfProfileMaxRxPSDEntry 1 }
@@ -617,7 +605,6 @@ vdslLineMCMConfProfileMaxRxPSDRowStatus OBJECT-TYPE
         `notInService') it must be first unreferenced
         from all associated lines."
     ::= { vdslLineMCMConfProfileMaxRxPSDEntry 4 }
-
 -- conformance information
 
 vdslLineExtMCMConformance OBJECT IDENTIFIER ::=
@@ -666,7 +653,6 @@ vdslLineExtMCMMibCompliance MODULE-COMPLIANCE
          STATUS     current
          DESCRIPTION
              "A collection of objects providing configuration
-
              information for a VDSL line based upon multiple
              carrier modulation modem."
      ::= { vdslLineExtMCMGroups 1 }

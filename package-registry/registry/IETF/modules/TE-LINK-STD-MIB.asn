@@ -26,7 +26,6 @@ teLinkStdMIB MODULE-IDENTITY
 
                 Thomas D. Nadeau
         Email:  tnadeau@cisco.com
-
                 Jonathan P. Lang
         Email:  jplang@ieee.org
 
@@ -75,7 +74,6 @@ TeLinkPriority ::= TEXTUAL-CONVENTION
         links, for resource allocation and for rerouting purposes.
         Value 0 is the highest priority.  Value 7 is the lowest
         priority."
-
    SYNTAX       Unsigned32 (0..7)
 
 TeLinkProtection ::= TEXTUAL-CONVENTION
@@ -124,7 +122,6 @@ TeLinkEncodingType ::= TEXTUAL-CONVENTION
                 }
 
 TeLinkSonetSdhIndication ::= TEXTUAL-CONVENTION
-
    STATUS       current
    DESCRIPTION
        "This convention is used to indicate whether the interface
@@ -173,7 +170,6 @@ teLinkEntry OBJECT-TYPE
         ifTable is destroyed, then so is the corresponding entry
         in the teLinkTable.  The administrative and operational
         status values are controlled from the ifEntry."
-
    INDEX         { ifIndex }
    ::= { teLinkTable 1 }
 
@@ -222,7 +218,6 @@ teLinkLocalIpAddr OBJECT-TYPE
         If ipAddrTable is implemented, this object must have the
         same value as the ipAdEntAddr object that belongs to the
         row in ipAddrTable where ipAdEntIfIndex is equal to
-
         ifIndex."
    ::= { teLinkEntry 2 }
 
@@ -271,7 +266,6 @@ teLinkMaximumReservableBandwidth OBJECT-TYPE
    REFERENCE
        "OSPF Extensions in Support of Generalized Multi-Protocol
         Label Switching (GMPLS), RFC 4203"
-
    ::= { teLinkEntry 5 }
 
 teLinkProtectionType OBJECT-TYPE
@@ -320,7 +314,6 @@ teLinkResourceClass OBJECT-TYPE
        "This attribute specifies the TE link resource class.
         The resource class is a 32 bit bitfield.  The resource class
         for a link bundle is derived from the resource class of its
-
         TE links.  All TE links within a link bundle must have the
         same resource class.  Encoding of the resource class is
         described in the 'Traffic Engineering (TE) Extensions to
@@ -368,7 +361,6 @@ teLinkRowStatus OBJECT-TYPE
         delete a row in this table.  None of the writable objects in
         a row can be changed if status is active(1)."
    ::= { teLinkEntry 11 }
-
 teLinkStorageType OBJECT-TYPE
    SYNTAX        StorageType
    MAX-ACCESS    read-create
@@ -417,7 +409,6 @@ TeLinkDescriptorEntry ::= SEQUENCE {
   teLinkDescrMaxLspBandwidthPrio0  TeLinkBandwidth,
   teLinkDescrMaxLspBandwidthPrio1  TeLinkBandwidth,
   teLinkDescrMaxLspBandwidthPrio2  TeLinkBandwidth,
-
   teLinkDescrMaxLspBandwidthPrio3  TeLinkBandwidth,
   teLinkDescrMaxLspBandwidthPrio4  TeLinkBandwidth,
   teLinkDescrMaxLspBandwidthPrio5  TeLinkBandwidth,
@@ -466,7 +457,6 @@ teLinkDescrMinLspBandwidth OBJECT-TYPE
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
-
        "This attribute specifies the minimum LSP bandwidth on
         the TE link.  This is derived from the union of the
         minimum LSP bandwidth of all the component links
@@ -515,7 +505,6 @@ teLinkDescrMaxLspBandwidthPrio2 OBJECT-TYPE
    DESCRIPTION
        "This attribute specifies the maximum LSP bandwidth at
         priority 2 on the TE link.  This is the union of the maximum
-
         LSP bandwidth at priority 2 of all the component links within
         the TE link that can be used to carry live traffic."
    REFERENCE
@@ -564,7 +553,6 @@ teLinkDescrMaxLspBandwidthPrio5 OBJECT-TYPE
         LSP bandwidth at priority 5 of all the component links within
         the TE link that can be used to carry live traffic."
    REFERENCE
-
        "OSPF Extensions in Support of Generalized Multi-Protocol
         Label Switching (GMPLS), RFC 4203"
    ::= { teLinkDescriptorEntry 10 }
@@ -613,7 +601,6 @@ teLinkDescrInterfaceMtu OBJECT-TYPE
 
 teLinkDescrIndication OBJECT-TYPE
    SYNTAX        TeLinkSonetSdhIndication
-
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
@@ -662,7 +649,6 @@ teLinkSrlgTable OBJECT-TYPE
 teLinkSrlgEntry OBJECT-TYPE
    SYNTAX        TeLinkSrlgEntry
    MAX-ACCESS    not-accessible
-
    STATUS        current
    DESCRIPTION
        "An entry in this table contains information about an
@@ -711,7 +697,6 @@ teLinkSrlgStorageType OBJECT-TYPE
    STATUS        current
    DESCRIPTION
        "The storage type for this conceptual row in the
-
         teLinkSrlgTable.  Conceptual rows having the value
         'permanent' need not allow write-access to any
         columnar object in the row."
@@ -760,7 +745,6 @@ teLinkBandwidthPriority OBJECT-TYPE
    DESCRIPTION
        "This attribute specifies the priority.  A value of 0 is valid
         as specified in the 'Traffic Engineering (TE) Extensions to
-
         OSPF Version 2' document."
    REFERENCE
        "OSPF Extensions in Support of Generalized Multi-Protocol
@@ -809,7 +793,6 @@ teLinkBandwidthStorageType OBJECT-TYPE
 
 
 -- Component Link Table
-
 componentLinkTable  OBJECT-TYPE
    SYNTAX        SEQUENCE OF ComponentLinkEntry
    MAX-ACCESS    not-accessible
@@ -858,7 +841,6 @@ componentLinkMaxResBandwidth OBJECT-TYPE
    ::= { componentLinkEntry 1 }
 
 componentLinkPreferredProtection OBJECT-TYPE
-
    SYNTAX        TeLinkProtection
    MAX-ACCESS    read-create
    STATUS        current
@@ -907,7 +889,6 @@ componentLinkDescriptorTable OBJECT-TYPE
    MAX-ACCESS    not-accessible
    STATUS        current
    DESCRIPTION
-
        "This table specifies the interface switching capability
         descriptors associated with the component links."
    ::= { teLinkObjects 6 }
@@ -955,7 +936,6 @@ componentLinkDescrId OBJECT-TYPE
    DESCRIPTION
        "This object specifies the link descriptor identifier."
    ::= { componentLinkDescriptorEntry 1 }
-
 componentLinkDescrSwitchingCapability OBJECT-TYPE
    SYNTAX        TeLinkSwitchingCapability
    MAX-ACCESS    read-create
@@ -1004,7 +984,6 @@ componentLinkDescrMaxLspBandwidthPrio0 OBJECT-TYPE
        "OSPF Extensions in Support of Generalized Multi-Protocol
         Label Switching (GMPLS), RFC 4203"
    ::= { componentLinkDescriptorEntry 5 }
-
 componentLinkDescrMaxLspBandwidthPrio1 OBJECT-TYPE
    SYNTAX        TeLinkBandwidth
    UNITS         "bps"
@@ -1053,7 +1032,6 @@ componentLinkDescrMaxLspBandwidthPrio4 OBJECT-TYPE
        "This attribute specifies the maximum LSP bandwidth at
         priority 4 on the component link."
    REFERENCE
-
        "OSPF Extensions in Support of Generalized Multi-Protocol
         Label Switching (GMPLS), RFC 4203"
    ::= { componentLinkDescriptorEntry 9 }
@@ -1102,7 +1080,6 @@ componentLinkDescrInterfaceMtu OBJECT-TYPE
    MAX-ACCESS    read-create
    STATUS        current
    DESCRIPTION
-
        "This attribute specifies the interface MTU for the component
         link descriptor."
    REFERENCE
@@ -1151,7 +1128,6 @@ componentLinkDescrStorageType OBJECT-TYPE
 
 componentLinkBandwidthTable OBJECT-TYPE
    SYNTAX        SEQUENCE OF ComponentLinkBandwidthEntry
-
    MAX-ACCESS    not-accessible
    STATUS        current
    DESCRIPTION
@@ -1200,7 +1176,6 @@ componentLinkBandwidthPriority OBJECT-TYPE
    ::= { componentLinkBandwidthEntry 1 }
 
 componentLinkBandwidthUnreserved OBJECT-TYPE
-
    SYNTAX        TeLinkBandwidth
    UNITS         "bps"
    MAX-ACCESS    read-only
@@ -1249,7 +1224,6 @@ teLinkGroups
 teLinkModuleFullCompliance MODULE-COMPLIANCE
    STATUS current
    DESCRIPTION
-
        "Compliance statement for agents that support read-create
         so that both configuration and monitoring of TE links can
         be accomplished via this MIB module."
@@ -1297,7 +1271,6 @@ teLinkModuleFullCompliance MODULE-COMPLIANCE
            TE link IP address size is zero if the link is unnumbered,
            four if the link IP address is IPv4, and sixteen if the
            link IP address is IPv6."
-
       OBJECT      teLinkRowStatus
       SYNTAX      RowStatus { active(1), notInService(2) }
       WRITE-SYNTAX RowStatus { active(1), notInService(2),
@@ -1345,7 +1318,6 @@ teLinkModuleFullCompliance MODULE-COMPLIANCE
       DESCRIPTION
           "Support for notReady(3) and createAndWait(5) is
            not required."
-
       -- componentLinkDescriptorTable
 
       OBJECT      componentLinkDescrRowStatus
@@ -1394,7 +1366,6 @@ teLinkModuleReadOnlyCompliance MODULE-COMPLIANCE
            switching capability."
 
       -- teLinkTable
-
       OBJECT      teLinkAddressType
       SYNTAX      INTEGER { unknown(0), ipv4(1), ipv6(2) }
       MIN-ACCESS  read-only
@@ -1442,7 +1413,6 @@ teLinkModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
-
       -- teLinkDescriptorTable
 
       OBJECT      teLinkDescrSwitchingCapability
@@ -1491,7 +1461,6 @@ teLinkModuleReadOnlyCompliance MODULE-COMPLIANCE
           "Write access is not required."
 
       OBJECT      teLinkDescrMaxLspBandwidthPrio6
-
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
@@ -1540,7 +1509,6 @@ teLinkModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required."
-
       -- componentLinkTable
 
       OBJECT      componentLinkMaxResBandwidth
@@ -1589,7 +1557,6 @@ teLinkModuleReadOnlyCompliance MODULE-COMPLIANCE
 
       OBJECT      componentLinkDescrMaxLspBandwidthPrio1
       MIN-ACCESS  read-only
-
       DESCRIPTION
           "Write access is not required."
 
@@ -1638,7 +1605,6 @@ teLinkModuleReadOnlyCompliance MODULE-COMPLIANCE
       MIN-ACCESS  read-only
       DESCRIPTION
           "Write access is not required and active(1) is the
-
            only status that needs to be supported."
 
       OBJECT      componentLinkDescrStorageType
@@ -1687,7 +1653,6 @@ teLinkGroup OBJECT-GROUP
              componentLinkDescrSwitchingCapability,
              componentLinkDescrEncodingType,
              componentLinkDescrRowStatus,
-
              componentLinkDescrStorageType
            }
 
@@ -1736,7 +1701,6 @@ componentLinkBandwidthGroup OBJECT-GROUP
              componentLinkDescrMaxLspBandwidthPrio1,
              componentLinkDescrMaxLspBandwidthPrio2,
              componentLinkDescrMaxLspBandwidthPrio3,
-
              componentLinkDescrMaxLspBandwidthPrio4,
              componentLinkDescrMaxLspBandwidthPrio5,
              componentLinkDescrMaxLspBandwidthPrio6,

@@ -46,7 +46,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             "Initial version, published as RFC 4711."
         ::= { rmon 31 }
 -- This OID allocation conforms to [RFC3737]
-
 --
 -- Node definitions
 --
@@ -95,7 +94,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              Rows are removed for inactive sessions
              when implementation-specific age or space limits are
              reached."
-
         INDEX { raqmonParticipantStartDate, raqmonParticipantIndex }
         ::= { raqmonParticipantTable 1 }
 
@@ -144,7 +142,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             raqmonParticipantAppDelayMean  Integer32,
             raqmonParticipantAppDelayMin   Integer32,
             raqmonParticipantAppDelayMax   Integer32,
-
             raqmonParticipantPacketsRcvd   Integer32,
             raqmonParticipantPacketsSent   Integer32,
             raqmonParticipantOctetsRcvd    Integer32,
@@ -193,7 +190,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             raqmonPartApplicationDelay(10),
             raqmonPartRepIAJitter(11),
             raqmonPartRepIPDV(12),
-
             raqmonPartRepRcvdPackets(13),
             raqmonPartRepRcvdOctets(14),
             raqmonPartRepSentPackets(15),
@@ -241,7 +237,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              If the participant can report the Session Setup Delay as
              defined in [RFC4710], Section 5.8, then the
              raqmonPartRepSetupDelay bit will be set.
-
              If the participant can report the Session Duration as
              defined in [RFC4710], Section 5.9, then the
              raqmonPartRepSessionDuration bit will be set.
@@ -289,7 +284,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              If the participant can report the number of cumulative
              packets lost as defined in [RFC4710], Section 5.20, then
              the raqmonPartRepCumPacketsLoss bit will be set.
-
              If the participant can report the fraction of packet
              loss as defined in [RFC4710], Section 5.21, then the
              raqmonPartRepFractionPacketsLoss bit will be set.
@@ -337,7 +331,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              If the participant can report the Application Name as
              defined in [RFC4710], Section 5.32, then the
              raqmonPartRepAppName bit will be set.
-
              The capability of reporting of a specific metric does
              not mandate that the metric must be reported permanently
              by the data source to the respective collector.  Some
@@ -386,7 +379,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              If the value was not reported to the collector,
              this object will have the value 0."
         REFERENCE
-
             "Section 5.6 of the [RFC4710]"
         ::= { raqmonParticipantEntry 7 }
 
@@ -435,7 +427,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         UNITS  "entries"
         MAX-ACCESS read-only
         STATUS current
-
         DESCRIPTION
             "The current number of entries in the raqmonQosTable
              for this participant and session."
@@ -483,7 +474,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              Value 'false' indicates that the session
              is closed (terminated)."
         ::= { raqmonParticipantEntry 15 }
-
     raqmonParticipantPeer OBJECT-TYPE
         SYNTAX RowPointer
         MAX-ACCESS read-only
@@ -532,7 +522,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS read-only
         STATUS current
         DESCRIPTION
-
             "Destination Layer 2 Priority.
              If the value was not reported to the collector,
              this object will have the value -1."
@@ -581,7 +570,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS read-only
         STATUS current
         DESCRIPTION
-
             "Minimum CPU utilization.
              If the value was not reported to the collector,
              this object will have the value -1."
@@ -630,7 +618,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
 
     raqmonParticipantMemoryMax OBJECT-TYPE
         SYNTAX Integer32 (-1|0..100)
-
         UNITS  "percents"
         MAX-ACCESS read-only
         STATUS current
@@ -679,7 +666,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             "Maximum round-trip end-to-end network delay
              over the entire session.
              If the value was not reported to the collector,
-
              this object will have the value -1."
         REFERENCE
             "Section 5.11 of the [RFC4710]"
@@ -728,7 +714,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         SYNTAX Integer32 (-1|0..2147483647)
         UNITS  "milliseconds"
         MAX-ACCESS read-only
-
         STATUS current
         DESCRIPTION
             "Mean IP packet delay variation over the entire session.
@@ -776,7 +761,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         REFERENCE
             "Section 5.12 of the [RFC4710]"
         ::= { raqmonParticipantEntry 38 }
-
     raqmonParticipantNetOwdMin OBJECT-TYPE
         SYNTAX Integer32 (-1|0..2147483647)
         UNITS  "milliseconds"
@@ -825,7 +809,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             "Minimum application delay over the entire session.
              If the value was not reported to the collector,
              this object will have the value -1."
-
         REFERENCE
             "Section 5.13 of the [RFC4710]"
         ::= { raqmonParticipantEntry 42 }
@@ -874,7 +857,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         UNITS  "Octets"
         MAX-ACCESS read-only
         STATUS current
-
         DESCRIPTION
             "Count of octets received for the entire session.
              If the value was not reported to the collector,
@@ -922,7 +904,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         REFERENCE
             "Section 5.21 of the [RFC4710]"
         ::= { raqmonParticipantEntry 49 }
-
     raqmonParticipantDiscards OBJECT-TYPE
         SYNTAX Integer32 (-1|0..2147483647)
         UNITS  "packets"
@@ -971,7 +952,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
              Indexation by the start time of the session aims
              to ease sorting by management applications.  Agents MUST
              NOT report identical start times for any two sessions
-
              on the same host.
              Rows are removed for inactive sessions when
              implementation-specific time or space limits are
@@ -1020,7 +1000,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
 
     raqmonQoSInterArrivalJitter OBJECT-TYPE
         SYNTAX Integer32 (-1 | 0..2147483647)
-
         UNITS  "milliseconds"
         MAX-ACCESS read-only
         STATUS current
@@ -1069,7 +1048,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
             "Count of packets sent since the previous report.
              Will contain the previous value if there
-
              was no report for this time, or -1 if the value
              has never been reported."
        REFERENCE
@@ -1118,7 +1096,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
 
 
     raqmonParticipantAddrTable OBJECT-TYPE
-
         SYNTAX SEQUENCE OF RaqmonParticipantAddrEntry
         MAX-ACCESS not-accessible
         STATUS current
@@ -1167,7 +1144,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
     raqmonException OBJECT IDENTIFIER ::= { raqmonMIBObjects 2 }
 
     raqmonSessionExceptionTable OBJECT-TYPE
-
         SYNTAX SEQUENCE OF RaqmonSessionExceptionEntry
         MAX-ACCESS not-accessible
         STATUS current
@@ -1216,7 +1192,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         MAX-ACCESS read-create
         STATUS current
         DESCRIPTION
-
             "Threshold for jitter.
              The value during a session must be greater than or
              equal to this value for an exception to be created."
@@ -1265,7 +1240,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
 
     raqmonConfigPort OBJECT-TYPE
         SYNTAX InetPortNumber
-
         MAX-ACCESS read-write
         STATUS current
         DESCRIPTION
@@ -1314,7 +1288,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
         DESCRIPTION
             "The number of seconds since the reception of the
              last RAQMON PDU from a RDS after which a session
-
              between the respective RDS and the collector will be
              considered terminated.
              The value of this object MUST be persistent across
@@ -1361,7 +1334,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             "Only IPv4 and IPv6 addresses need to be supported."
 
            ::= { raqmonCompliances 1 }
-
     raqmonCollectorGroup OBJECT-GROUP
         OBJECTS {
             raqmonParticipantReportCaps,
@@ -1410,7 +1382,6 @@ RAQMON-MIB DEFINITIONS ::= BEGIN
             raqmonParticipantOctetsRcvd,
             raqmonParticipantOctetsSent,
             raqmonParticipantLostPackets,
-
             raqmonParticipantLostPacketsFrct,
             raqmonParticipantDiscards,
             raqmonParticipantDiscardsFrct,

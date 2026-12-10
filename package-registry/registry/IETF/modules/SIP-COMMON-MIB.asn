@@ -8,7 +8,6 @@ IMPORTS
     Gauge32,
     TimeTicks,
     Unsigned32,
-
     mib-2
           FROM SNMPv2-SMI             -- RFC 2578
 
@@ -57,7 +56,6 @@ sipCommonMIB MODULE-IDENTITY
 
               Co-editor  Jean-Francois Mule
                          CableLabs
-
               postal:    858 Coal Creek Circle
                          Louisville, CO 80027
                          USA
@@ -106,7 +104,6 @@ sipCommonCfgBase       OBJECT IDENTIFIER ::= { sipCommonMIBObjects 1 }
 sipCommonCfgTimer      OBJECT IDENTIFIER ::= { sipCommonMIBObjects 2 }
 
 -- SIP message summary statistics
-
 sipCommonSummaryStats  OBJECT IDENTIFIER ::= { sipCommonMIBObjects 3 }
 
 -- Per method statistics
@@ -155,7 +152,6 @@ sipCommonCfgEntry OBJECT-TYPE
     ::= { sipCommonCfgTable 1 }
 
 SipCommonCfgEntry ::= SEQUENCE {
-
         sipCommonCfgProtocolVersion      SnmpAdminString,
         sipCommonCfgServiceOperStatus    INTEGER,
         sipCommonCfgServiceStartTime     TimeTicks,
@@ -204,7 +200,6 @@ sipCommonCfgServiceOperStatus OBJECT-TYPE
         down       : The application is currently unable to process
                      SIP messages.
         congested  : The application is operational but no additional
-
                      inbound transactions can be accommodated at the
                      moment.
         restarting : The application is currently unavailable, but it
@@ -253,7 +248,6 @@ sipCommonCfgOrganization OBJECT-TYPE
         inserts into Organization headers of SIP messages processed by
         this system.  If the string is empty, no Organization header is
         to be generated."
-
     REFERENCE
        "RFC 3261, Section 20.25"
     ::= { sipCommonCfgEntry 5 }
@@ -302,7 +296,6 @@ sipCommonCfgServiceNotifEnable OBJECT-TYPE
 sipCommonCfgEntityType OBJECT-TYPE
     SYNTAX      SipTCEntityRole
     MAX-ACCESS  read-only
-
     STATUS      current
     DESCRIPTION
        "This object identifies the list of SIP entities to which this
@@ -351,7 +344,6 @@ sipCommonPort OBJECT-TYPE
     SYNTAX      InetPortNumber (1..65535)
     MAX-ACCESS  not-accessible
     STATUS      current
-
     DESCRIPTION
        "This object reflects a particular port that can be used by the
         SIP application."
@@ -400,7 +392,6 @@ sipCommonOptionTagTable OBJECT-TYPE
 
         Normally, the list of such features supported by an entity is
         static (i.e., will not change over time)."
-
     REFERENCE
        "RFC 3261, Sections 19.2, 20.32, 20.29, 20.37, and 20.40"
     ::= { sipCommonCfgBase 3 }
@@ -449,7 +440,6 @@ sipCommonOptionTagHeaderField OBJECT-TYPE
     SYNTAX      SipTCOptionTagHeaders
     MAX-ACCESS  read-only
     STATUS      current
-
     DESCRIPTION
        "This object indicates whether the SIP option tag is supported
         (Supported header), unsupported (Unsupported header), or
@@ -498,7 +488,6 @@ SipCommonMethodSupportedEntry ::= SEQUENCE {
         sipCommonMethodSupportedIndex     Unsigned32,
         sipCommonMethodSupportedName      SipTCMethodName
     }
-
 sipCommonMethodSupportedIndex OBJECT-TYPE
     SYNTAX      Unsigned32 (1..4294967295)
     MAX-ACCESS  not-accessible
@@ -547,7 +536,6 @@ sipCommonCfgTimerEntry OBJECT-TYPE
         the common framework of the NETWORK-SERVICES-MIB (RFC 2788).
         The objects in this table entry SHOULD be non-volatile and
         their value SHOULD be kept at reboot."
-
     INDEX { applIndex }
     ::= { sipCommonCfgTimerTable 1 }
 
@@ -596,7 +584,6 @@ sipCommonCfgTimerB OBJECT-TYPE
         upon transmission of the initial INVITE request."
     REFERENCE
        "RFC 3261, Section 17.1.1.2"
-
     DEFVAL { 32000 }
 ::= { sipCommonCfgTimerEntry 2 }
 
@@ -645,7 +632,6 @@ sipCommonCfgTimerE OBJECT-TYPE
         to receive a provisional response to the request before
         resending the non-INVITE request."
     REFERENCE
-
        "RFC 3261, Section 17.1.2.2"
     DEFVAL { 500 }
     ::= { sipCommonCfgTimerEntry 5 }
@@ -694,7 +680,6 @@ sipCommonCfgTimerH  OBJECT-TYPE
     DESCRIPTION
        "This object reflects the maximum time a server will wait to
         receive an ACK before it abandons retransmitting the response.
-
         The timer is started upon entering the 'Completed' state."
     REFERENCE
        "RFC 3261, Section 17.2.1"
@@ -743,7 +728,6 @@ sipCommonCfgTimerK  OBJECT-TYPE
        "This object reflects the maximum time a SIP client will wait to
         receive retransmissions of responses to non-INVITE requests.
         The timer is started upon entering the 'Completed' state for
-
         non-INVITE transactions.  When timer K fires, the server MUST
         transition to the 'Terminated' state.  The default value MUST
         be T4 for UDP transport, and its value MUST be 0 for reliable
@@ -792,7 +776,6 @@ sipCommonCfgTimerT4  OBJECT-TYPE
         maximum duration a message will remain in the network.  It
         represents the amount of time the network will take to clear
         messages between client and server transactions.  It's used in
-
         various parts of the protocol to reset other Timer* objects to
         this value."
     REFERENCE
@@ -841,7 +824,6 @@ SipCommonSummaryStatsEntry ::= SEQUENCE {
     }
 
 sipCommonSummaryInRequests OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -890,7 +872,6 @@ sipCommonSummaryInResponses OBJECT-TYPE
     ::= { sipCommonSummaryStatsEntry 3 }
 
 sipCommonSummaryOutResponses OBJECT-TYPE
-
     SYNTAX      Counter32
     MAX-ACCESS  read-only
     STATUS      current
@@ -939,7 +920,6 @@ sipCommonSummaryTotalTransactions OBJECT-TYPE
 
         For a transaction stateless Proxy Server, this counter is
         always 0.
-
         Discontinuities in the value of this counter can occur at
         re-initialization of the SIP entity or service.  A Management
         Station can detect discontinuities in this counter by
@@ -988,7 +968,6 @@ sipCommonMethodStatsEntry OBJECT-TYPE
 SipCommonMethodStatsEntry ::= SEQUENCE {
         sipCommonMethodStatsName   SipTCMethodName,
         sipCommonMethodStatsOutbounds    Counter32,
-
         sipCommonMethodStatsInbounds     Counter32,
         sipCommonMethodStatsDisconTime   TimeStamp
 
@@ -1037,7 +1016,6 @@ sipCommonMethodStatsDisconTime  OBJECT-TYPE
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
-
        "The value of the sysUpTime object when the counters for the
         method statistics objects in this row last experienced a
         discontinuity."
@@ -1086,7 +1064,6 @@ SipCommonStatusCodeEntry ::= SEQUENCE {
 sipCommonStatusCodeMethod OBJECT-TYPE
     SYNTAX      SipTCMethodName
     MAX-ACCESS  not-accessible
-
     STATUS      current
     DESCRIPTION
        "This object uniquely identifies a conceptual row in the
@@ -1135,7 +1112,6 @@ sipCommonStatusCodeOuts OBJECT-TYPE
         Management Station can detect discontinuities in this counter
         by monitoring the sipCommonStatusCodeDisconTime object in the
         same row."
-
     ::= { sipCommonStatusCodeEntry 4 }
 
 sipCommonStatusCodeRowStatus OBJECT-TYPE
@@ -1184,7 +1160,6 @@ sipCommonStatusCodeNotifTable OBJECT-TYPE
         notification control objects separate from the actual status
         code statistics."
     ::= { sipCommonStatusCode 2 }
-
 sipCommonStatusCodeNotifEntry OBJECT-TYPE
     SYNTAX      SipCommonStatusCodeNotifEntry
     MAX-ACCESS  not-accessible
@@ -1233,7 +1208,6 @@ sipCommonStatusCodeNotifEmitMode OBJECT-TYPE
     MAX-ACCESS  read-write
     STATUS      current
     DESCRIPTION
-
        "The object sipCommonStatusCodeNotifSend MUST be set to 'true'
         for the values of this object to have any effect.  It is
         RECOMMENDED that the desired emit mode be established by this
@@ -1282,7 +1256,6 @@ sipCommonStatusCodeNotifThresh OBJECT-TYPE
         sipCommonStatusCodeThreshExceededInNotif notification or a
         sipCommonStatusCodeThreshExceededOutNotif will be sent.  The
         sipCommonStatusCodeThreshExceededInNotif and
-
         sipCommonStatusCodeThreshExceededOutNotif notifications can be
         used as an early warning mechanism in lieu of using
         sipCommonStatusCodeNotif.
@@ -1331,7 +1304,6 @@ sipCommonTransCurrentEntry OBJECT-TYPE
     STATUS      current
     DESCRIPTION
        "Information on a particular SIP entity's current transactions.
-
         Each row represents those objects for a particular SIP entity
         present in this system.  applIndex is used to uniquely identify
         these instances of SIP entities and correlate them through
@@ -1380,7 +1352,6 @@ sipCommonStatsRetryEntry OBJECT-TYPE
         present in this system.  applIndex is used to uniquely identify
         these instances of SIP entities and correlate them through the
         common framework of the NETWORK-SERVICES-MIB (RFC 2788)."
-
     INDEX { applIndex, sipCommonStatsRetryMethod }
     ::= { sipCommonStatsRetryTable 1 }
 
@@ -1429,7 +1400,6 @@ sipCommonStatsRetryFinalResponses OBJECT-TYPE
         Discontinuities in the value of this counter can occur at
         re-initialization of the SIP entity or service.  A Management
         Station can detect discontinuities in this counter by
-
         monitoring the sipCommonStatsRetryDisconTime object in the same
         row."
     ::= { sipCommonStatsRetryEntry 3 }
@@ -1478,7 +1448,6 @@ sipCommonOtherStatsEntry OBJECT-TYPE
     DESCRIPTION
        "Information on a particular SIP entity's other common
         statistics.
-
         Each row represents those objects for a particular SIP entity
         present in this system.  applIndex is used to uniquely identify
         these instances of SIP entities and correlate them through
@@ -1527,7 +1496,6 @@ sipCommonOtherStatsNumUnsupportedMethods OBJECT-TYPE
 
 sipCommonOtherStatsOtherwiseDiscardedMsgs OBJECT-TYPE
     SYNTAX      Counter32
-
     MAX-ACCESS  read-only
     STATUS      current
     DESCRIPTION
@@ -1576,7 +1544,6 @@ sipCommonStatusCodeNotifFrom OBJECT-TYPE
     DESCRIPTION
        "This object contains the value of the From header in the
         message containing the status code that caused the
-
         notification.  The header name will be part of this object
         value.  For example, 'From: Watson '."
     ::= { sipCommonNotifObjects 2 }
@@ -1625,7 +1592,6 @@ sipCommonNotifSequenceNumber OBJECT-TYPE
         generated by this SIP entity.  Each notification SHOULD have a
         unique sequence number.  A network manager can use this
         information to determine whether notifications from a
-
         particular SIP entity have been missed.  The value of this
         object MUST start at 1 and increase by 1 with each generated
         notification.  If a system restarts, the sequence number MAY
@@ -1674,7 +1640,6 @@ sipCommonStatusCodeThreshExceededOutNotif NOTIFICATION-TYPE
        sipCommonStatusCodeOuts
     }
     STATUS      current
-
     DESCRIPTION
        "Signifies that a specific status code was found to have been
         sent by the system enough to exceed the configured threshold.
@@ -1723,7 +1688,6 @@ sipCommonServiceStatusChanged NOTIFICATION-TYPE
 
 --
 -- Conformance
-
 --
 sipCommonMIBCompliances
     OBJECT IDENTIFIER ::= { sipCommonMIBConformance 1 }
@@ -1772,7 +1736,6 @@ sipCommonCompliance MODULE-COMPLIANCE
 
     GROUP        sipCommonNotifGroup
     DESCRIPTION
-
        "This group is OPTIONAL.  A SIP entity can elect to not provide
         any notifications.  If implemented, the
         sipCommonStatusCodeNotifGroup and sipCommonNotifObjectsGroup
@@ -1821,7 +1784,6 @@ sipCommonInformationalGroup OBJECT-GROUP
             sipCommonCfgOrganization
     }
     STATUS  current
-
     DESCRIPTION
        "A collection of objects providing configuration common to all
         SIP entities."
@@ -1870,7 +1832,6 @@ sipCommonStatsGroup OBJECT-GROUP
             sipCommonOtherStatsNumUnsupportedMethods,
             sipCommonOtherStatsOtherwiseDiscardedMsgs,
             sipCommonOtherStatsDisconTime
-
     }
     STATUS  current
     DESCRIPTION
@@ -1919,7 +1880,6 @@ sipCommonStatusCodeNotifGroup OBJECT-GROUP
     ::= { sipCommonMIBGroups 7 }
 
 sipCommonNotifObjectsGroup OBJECT-GROUP
-
     OBJECTS {
             sipCommonStatusCodeNotifTo,
             sipCommonStatusCodeNotifFrom,

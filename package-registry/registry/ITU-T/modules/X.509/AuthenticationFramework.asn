@@ -21,6 +21,11 @@ IMPORTS
     FROM UsefulDefinitions
       {joint-iso-itu-t ds(5) module(1) usefulDefinitions(0) 10} WITH SUCCESSORS
 
+  -- X.509 (2019) Cor.3 (2026) DR 437
+  SupportedSignatureAlgorithms
+    FROM SupportedInformationObjects
+      {joint-iso-itu-t ds(5) module(1) supportedInformationObjects(49) 10} WITH SUCCESSORS
+
 /*
   ATTRIBUTE, Attribute{}, DistinguishedName, --distinguishedNameMatch, MATCHING-RULE, -- Name, NAME-FORM, OBJECT-CLASS, 
   -- objectIdentifierMatch, RelativeDistinguishedName, -- SYNTAX-NAME, top
@@ -47,20 +52,15 @@ IMPORTS
 -- parameterized types 
 
 SIGNATURE ::= SEQUENCE {
-  agorithmIdentifier  AlgorithmIdentifier{{SupportedAlgorithms}},
+  algorithmIdentifier  AlgorithmIdentifier{{SupportedAlgorithms}}, -- X.509 (2019) Cor.3 (2026) DR 446
   signature            BIT STRING,
   ... }
  
+-- X.509 (2019) Cor.3 (2026) DR 446
 SIGNED{ToBeSigned} ::= SEQUENCE {
-  toBeSigned              ToBeSigned,
-  algorithmIdentifier     AlgorithmIdentifier{{SupportedAlgorithms}},
-  signature               BIT STRING,
-  ...,
-[[4:
-  altAlgorithmIdentifier  AlgorithmIdentifier{{SupportedAltAlgorithms}} OPTIONAL,
-  altSignature            BIT STRING OPTIONAL]] 
-  } (WITH COMPONENTS {..., altAlgorithmIdentifier PRESENT, altSignature PRESENT } |
-     WITH COMPONENTS {..., altAlgorithmIdentifier ABSENT,  altSignature ABSENT } )
+  toBeSigned    ToBeSigned,
+  COMPONENTS OF SIGNATURE,
+  ... }
 
 HASH{ToBeHashed} ::= SEQUENCE {
   algorithmIdentifier  AlgorithmIdentifier{{SupportedAlgorithms}},
@@ -79,19 +79,23 @@ ENCRYPTED-HASH{ToBeSigned} ::= BIT STRING (CONSTRAINED BY {
   -- to those octets -- } )
 
 -- Start of X.509 Cor. 1
+-- X.509 (2019) Cor.3 (2026) DR 449
 ALGORITHM ::= CLASS {
   &Type          OPTIONAL,
-  &DynParms      OPTIONAL, 
+  &DynParms      OPTIONAL,
+  &Transfer      OPTIONAL,
   &id            OBJECT IDENTIFIER UNIQUE }
 WITH SYNTAX {
   [PARMS         &Type]
-  [DYN-PARMS     &DynParms ]
+  [DYN-PARMS     &DynParms]
+  [TRANSFER      &Transfer]
   IDENTIFIED BY  &id }
 
 AlgorithmWithInvoke{ALGORITHM:SupportedAlgorithms} ::= SEQUENCE {
   algorithm       ALGORITHM.&id({SupportedAlgorithms}),
   parameters  [0] ALGORITHM.&Type({SupportedAlgorithms}{@algorithm}) OPTIONAL,
   dynamParms  [1] ALGORITHM.&DynParms({SupportedAlgorithms}{@algorithm}) OPTIONAL,
+  transfer    [2] ALGORITHM.&Transfer({SupportedAlgorithms}{@algorithm}) OPTIONAL,
   ... }
 
 AlgorithmIdentifier{ALGORITHM:SupportedAlgorithms} ::= SEQUENCE {
@@ -99,8 +103,11 @@ AlgorithmIdentifier{ALGORITHM:SupportedAlgorithms} ::= SEQUENCE {
   parameters      ALGORITHM.&Type({SupportedAlgorithms}{@algorithm}) OPTIONAL,
   ... }
  
-AlgoInvoke{ALGORITHM:SupportedAlgorithms} ::=
-    ALGORITHM.&DynParms({SupportedAlgorithms})
+-- X.509 (2019) Cor.3 (2026) DR 449
+AlgoInvoke{ALGORITHM:SupportedAlgorithms} ::= SEQUENCE {
+  dynamParms  [1] ALGORITHM.&DynParms({SupportedAlgorithms}) OPTIONAL,
+  transfer    [2] ALGORITHM.&Transfer({SupportedAlgorithms}) OPTIONAL,
+  ... }
  
 -- End of X.509 Cor. 1
 
@@ -171,6 +178,9 @@ Time ::= CHOICE {
   utcTime          UTCTime,
   generalizedTime  GeneralizedTime }
 
+-- X.509 (2019) Cor.3 (2026) DR 450
+UniqueIdentifier ::= BIT STRING
+
 Extensions ::= SEQUENCE SIZE (1..MAX) OF Extension
 
 -- For those extensions where ordering of individual extensions within the SEQUENCE is
@@ -220,9 +230,8 @@ PkiPath ::= SEQUENCE SIZE (1..MAX) OF Certificate
 CertificateList ::= SIGNED{CertificateListContent}
 
 CertificateListContent ::= SEQUENCE {
-  version              Version OPTIONAL,
-  -- if present, version shall be v2
-  signature            AlgorithmIdentifier{{SupportedAlgorithms}},
+  version              Version DEFAULT v2, -- X.509 (2019) Cor.3 (2026) DR 437
+  signature            AlgorithmIdentifier{{SupportedSignatureAlgorithms}}, -- X.509 (2019) Cor.3 (2026) DR 437
   issuer               Name,
   thisUpdate           Time,
   nextUpdate           Time OPTIONAL,

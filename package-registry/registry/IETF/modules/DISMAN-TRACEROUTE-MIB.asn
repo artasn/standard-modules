@@ -44,7 +44,6 @@ IMPORTS
         full legal notices."
 
      --  Revision history
-
      REVISION     "200606130000Z"         -- 13 June 2006
      DESCRIPTION
          "Updated version, published as RFC 4560.
@@ -93,7 +92,6 @@ IMPORTS
 
  traceRouteImplementationTypeDomains OBJECT IDENTIFIER
  ::= { traceRouteMIB 3 }
-
  traceRouteUsingUdpProbes OBJECT-IDENTITY
     STATUS      current
     DESCRIPTION
@@ -142,7 +140,6 @@ IMPORTS
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
-
         "Defines an entry in the traceRouteCtlTable.  The first
         index element, traceRouteCtlOwnerIndex, is of type
         SnmpAdminString, a textual convention that allows for
@@ -191,7 +188,6 @@ IMPORTS
 
  traceRouteCtlOwnerIndex OBJECT-TYPE
     SYNTAX      SnmpAdminString (SIZE(0..32))
-
     MAX-ACCESS  not-accessible
     STATUS      current
     DESCRIPTION
@@ -239,7 +235,6 @@ IMPORTS
         traceroute request at the remote host."
     DEFVAL { unknown }
     ::= { traceRouteCtlEntry 3 }
-
  traceRouteCtlTargetAddress OBJECT-TYPE
     SYNTAX      InetAddress
     MAX-ACCESS  read-create
@@ -287,7 +282,6 @@ IMPORTS
         is not appropriate, then the implementation SHOULD use
         whatever size (appropriate to the method) is closest to
         the specified size.
-
         The maximum value for this object was computed by
         subtracting the smallest possible IP header size of
         20 octets (IPv4 header with no options) and the UDP
@@ -336,7 +330,6 @@ IMPORTS
  traceRouteCtlMaxTtl OBJECT-TYPE
     SYNTAX      Unsigned32 (1..255)
     UNITS       "time-to-live value"
-
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
@@ -385,7 +378,6 @@ IMPORTS
         when a traceroute operation is performed."
     DEFVAL { unknown }
     ::= { traceRouteCtlEntry 12 }
-
  traceRouteCtlSourceAddress OBJECT-TYPE
     SYNTAX      InetAddress
     MAX-ACCESS  read-create
@@ -434,7 +426,6 @@ IMPORTS
     MAX-ACCESS  read-create
     STATUS      current
     DESCRIPTION
-
         "The value of this object indicates the maximum number
         of consecutive timeouts allowed before a remote traceroute
         request is terminated.  A value of either 255 (maximum
@@ -483,7 +474,6 @@ IMPORTS
 
         A value of 0 for this object implies that the test
         as defined by the corresponding entry will not be
-
         repeated."
     DEFVAL { 0 }
     ::= { traceRouteCtlEntry 19 }
@@ -532,7 +522,6 @@ IMPORTS
         test."
     DEFVAL { ''H }
     ::= { traceRouteCtlEntry 22 }
-
  traceRouteCtlMaxRows OBJECT-TYPE
     SYNTAX      Unsigned32
     UNITS       "rows"
@@ -581,7 +570,6 @@ IMPORTS
         The value of this object defaults to an empty set,
         indicating that none of the above options has been
         selected."
-
     DEFVAL { { } }
     ::= { traceRouteCtlEntry 24 }
 
@@ -629,7 +617,6 @@ IMPORTS
 
         A value MUST be specified for traceRouteCtlTargetAddress
         prior to acceptance of a transition to active(1) state.
-
         When a value for pingCtlTargetAddress is set,
         the value of object pingCtlRowStatus changes
         from notReady(3) to notInService(2).
@@ -678,7 +665,6 @@ IMPORTS
         the values of objects in a new entry would be.
 
         An entry is removed from the traceRouteResultsTable when
-
         its corresponding traceRouteCtlEntry is deleted."
    ::= { traceRouteObjects 3 }
 
@@ -727,7 +713,6 @@ IMPORTS
     ::= { traceRouteResultsEntry 1 }
 
  traceRouteResultsCurHopCount OBJECT-TYPE
-
     SYNTAX      Gauge32
     UNITS       "hops"
     MAX-ACCESS  read-only
@@ -776,7 +761,6 @@ IMPORTS
     ::= { traceRouteResultsEntry 5 }
 
  traceRouteResultsTestAttempts OBJECT-TYPE
-
     SYNTAX      Gauge32
     UNITS       "tests"
     MAX-ACCESS  read-only
@@ -825,7 +809,6 @@ IMPORTS
         for storing the results of a traceroute operation.
 
         An implementation of this MIB will remove the oldest
-
         entry in the traceRouteProbeHistoryTable of the
         corresponding entry in the traceRouteCtlTable to allow
         the addition of a new entry once the number of rows in
@@ -874,7 +857,6 @@ IMPORTS
     }
 
  traceRouteProbeHistoryIndex OBJECT-TYPE
-
     SYNTAX      Unsigned32 (1..'ffffffff'h)
     MAX-ACCESS  not-accessible
     STATUS      current
@@ -922,7 +904,6 @@ IMPORTS
         in the corresponding traceRouteProbeHistoryHAddr
         object."
     ::= { traceRouteProbeHistoryEntry 4 }
-
  traceRouteProbeHistoryHAddr OBJECT-TYPE
     SYNTAX      InetAddress
     MAX-ACCESS  read-only
@@ -971,7 +952,6 @@ IMPORTS
         either the maximum TTL is exceeded or the target host is
         received."
     ::= { traceRouteProbeHistoryEntry 8 }
-
  traceRouteProbeHistoryTime OBJECT-TYPE
     SYNTAX      DateAndTime
     MAX-ACCESS  read-only
@@ -1020,7 +1000,6 @@ IMPORTS
         traceRouteHopsMaxRtt           Unsigned32,
         traceRouteHopsAverageRtt       Unsigned32,
         traceRouteHopsRttSumOfSquares  Unsigned32,
-
         traceRouteHopsSentProbes       Unsigned32,
         traceRouteHopsProbeResponses   Unsigned32,
         traceRouteHopsLastGoodProbe    DateAndTime
@@ -1069,7 +1048,6 @@ IMPORTS
     STATUS      current
     DESCRIPTION
         "This object reports the IP address associated with
-
         the hop.  A value for this object should be reported
         as a numeric IP address, not as a DNS name.
 
@@ -1118,7 +1096,6 @@ IMPORTS
     ::= { traceRouteHopsEntry 7 }
 
  traceRouteHopsSentProbes OBJECT-TYPE
-
     SYNTAX      Unsigned32
     MAX-ACCESS  read-only
     STATUS      current
@@ -1167,7 +1144,6 @@ IMPORTS
         traceRouteCtlTargetAddress,
         traceRouteResultsIpTgtAddrType,
         traceRouteResultsIpTgtAddr
-
       }
       STATUS  current
       DESCRIPTION
@@ -1216,7 +1192,6 @@ IMPORTS
 
         GROUP traceRouteNotificationsGroup
         DESCRIPTION
-
             "This group defines a collection of optional
             notifications."
 
@@ -1265,7 +1240,6 @@ IMPORTS
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required.  If write access is
-
             not supported, return a 0 as the value of this object.
             A value of 0 implies that the function represented by
             this option is not supported."
@@ -1314,7 +1288,6 @@ IMPORTS
 
         OBJECT traceRouteProbeHistoryHAddrType
         SYNTAX  InetAddressType { unknown(0), ipv4(1), ipv6(2) }
-
         DESCRIPTION
             "An implementation should only support IPv4 and
             globally unique IPv6 address values for this object."
@@ -1363,7 +1336,6 @@ IMPORTS
             DISMAN-TRACEROUTE-MIB.  Implementors might choose this
             subset for small devices with limited resources."
     MODULE  -- this module
-
         MANDATORY-GROUPS { traceRouteMinimumGroup }
 
         GROUP traceRouteCtlRowStatusGroup
@@ -1412,7 +1384,6 @@ IMPORTS
         OBJECT traceRouteCtlSourceAddressType
         SYNTAX  InetAddressType { unknown(0), ipv4(1), ipv6(2) }
         MIN-ACCESS  read-only
-
         DESCRIPTION
             "Write access to this object is not required by
             implementations that are not capable of binding the
@@ -1461,7 +1432,6 @@ IMPORTS
         OBJECT traceRouteCtlFrequency
         MIN-ACCESS  read-only
         DESCRIPTION
-
             "Write access is not required.  If write access is
             not supported, return a 0 as the value of this object.
             A value of 0 implies that the function represented by
@@ -1510,7 +1480,6 @@ IMPORTS
         MIN-ACCESS  read-only
         DESCRIPTION
             "Write access is not required.  In addition, the only
-
             value that is RECOMMENDED to be supported by an
             implementation is traceRouteUsingUdpProbes."
 
@@ -1559,7 +1528,6 @@ IMPORTS
         SYNTAX  InetAddressType { unknown(0), ipv4(1), ipv6(2) }
         DESCRIPTION
             "An implementation should only support IPv4 and
-
             globally unique IPv6 address values for this object."
 
         OBJECT traceRouteHopsIpTgtAddress
@@ -1608,7 +1576,6 @@ IMPORTS
             "This group lists the objects that make up a
             traceRouteHopsEntry.  Support of the traceRouteHopsTable
             is optional."
-
         OBJECT traceRouteMaxConcurrentRequests
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1657,7 +1624,6 @@ IMPORTS
             "Support of this object is optional.  When not
             supporting, do not allow write access, and return a
             zero-length octet string as the value of the object."
-
         OBJECT traceRouteCtlStorageType
         MIN-ACCESS  read-only
         DESCRIPTION
@@ -1706,7 +1672,6 @@ IMPORTS
 
         OBJECT traceRouteHopsIpTgtAddressType
         SYNTAX  InetAddressType { unknown(0), ipv4(1), ipv6(2) }
-
         DESCRIPTION
             "An implementation should only support IPv4 and
             globally unique IPv6 address values for this object."
@@ -1755,7 +1720,6 @@ IMPORTS
              traceRouteResultsTestAttempts,
              traceRouteResultsTestSuccesses,
              traceRouteResultsLastGoodPath
-
           }
    STATUS  current
    DESCRIPTION
@@ -1804,7 +1768,6 @@ IMPORTS
    OBJECTS {
              traceRouteHopsIpTgtAddressType,
              traceRouteHopsIpTgtAddress,
-
              traceRouteHopsMinRtt,
              traceRouteHopsMaxRtt,
              traceRouteHopsAverageRtt,
@@ -1853,7 +1816,6 @@ IMPORTS
              traceRouteResultsIpTgtAddrType,
              traceRouteResultsIpTgtAddr,
              traceRouteResultsTestAttempts,
-
              traceRouteResultsTestSuccesses,
              traceRouteProbeHistoryHAddrType,
              traceRouteProbeHistoryHAddr,

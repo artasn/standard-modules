@@ -29,7 +29,6 @@ SubjectPublicKeyInfo {PUBLIC-KEY: IOSet} ::= SEQUENCE {
     algorithm        AlgorithmIdentifier {PUBLIC-KEY, {IOSet}},
     subjectPublicKey BIT STRING
 }
-
 PKInfoAlgorithms PUBLIC-KEY ::= {
     ... -- add any locally defined algorithms here -- }
 

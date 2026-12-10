@@ -36,7 +36,6 @@ vdslExtSCMMIB MODULE-IDENTITY
                     USA
          Email:     rray@pesa.com
          Phone:     +1 256 726 9200 ext.  142
-
          Co-editor: Menachem Dodge
                     ECI Telecom Ltd.
          Postal:    30 Hasivim St.
@@ -85,7 +84,6 @@ DESCRIPTION
        vdslLineExtSCMMibObjects OBJECT IDENTIFIER ::=
                                               { vdslLineExtSCMMib 1 }
 --
-
 -- textual conventions used in this MIB
 --
 
@@ -132,7 +130,6 @@ vdslLineSCMConfProfileBandTable OBJECT-TYPE
         each of the five bands.  Bands which are not in use will be
         marked as unused.  These entries are defined by a manager
         and can be used to configure the VDSL line.  If an entry in
-
         this table is referenced by a line which does not use SCM,
         it has no effect on the operation of that line."
     ::= { vdslLineExtSCMMibObjects 1 }
@@ -178,7 +175,6 @@ vdslLineSCMConfProfileBandId OBJECT-TYPE
        "The BandId for this entry, which specifies which band
         is being referred to."
     ::= { vdslLineSCMConfProfileBandEntry 1 }
-
 vdslLineSCMConfProfileBandInUse OBJECT-TYPE
     SYNTAX       TruthValue
     MAX-ACCESS   read-create
@@ -217,7 +213,6 @@ vdslLineSCMConfProfileBandConstellationSize OBJECT-TYPE
        "Specifies the constellation size."
     REFERENCE    "T1E1.4/2000-011R3"    -- Part 2, SCM
     ::= { vdslLineSCMConfProfileBandEntry 5 }
-
 vdslLineSCMConfProfileBandTransmitPSDLevel OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "-0.25 dBm/Hz"
@@ -266,7 +261,6 @@ vdslLineSCMPhysBandTable OBJECT-TYPE
         entries in this table will exist, one for each of the
         five bands.  Bands which are not in use will be marked
         as unused."
-
     ::= { vdslLineExtSCMMibObjects 2 }
 
 vdslLineSCMPhysBandEntry OBJECT-TYPE
@@ -309,7 +303,6 @@ vdslLineSCMPhysBandInUse OBJECT-TYPE
        "Indicates whether this band is in use.
         If set to True this band is in use."
     ::= { vdslLineSCMPhysBandEntry 2 }
-
 vdslLineSCMPhysBandCurrCenterFrequency OBJECT-TYPE
     SYNTAX       Unsigned32
     UNITS        "Hz"
@@ -351,7 +344,6 @@ vdslLineSCMPhysBandCurrPSDLevel    OBJECT-TYPE
         VDSL modem."
     REFERENCE    "T1E1.4/2000-011R3"    -- Part 2, SCM
     ::= { vdslLineSCMPhysBandEntry 6 }
-
 vdslLineSCMPhysBandCurrSnrMgn OBJECT-TYPE
     SYNTAX        Integer32
     UNITS         "0.25 dB"
@@ -396,7 +388,6 @@ vdslLineExtSCMMibCompliance MODULE-COMPLIANCE
     }
 
     ::= { vdslLineExtSCMCompliances 1 }
-
 -- units of conformance
 
 vdslLineExtSCMGroup    OBJECT-GROUP

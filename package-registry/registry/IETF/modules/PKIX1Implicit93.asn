@@ -43,7 +43,6 @@ SubjectKeyIdentifier ::= KeyIdentifier
 keyUsage EXTENSION ::= {
         SYNTAX  KeyUsage
         IDENTIFIED BY id-ce-keyUsage }
-
 KeyUsage ::= BIT STRING {
         digitalSignature     (0),
         nonRepudiation       (1),
@@ -92,7 +91,6 @@ PolicyInformation ::= SEQUENCE {
         policyIdentifier   CertPolicyId,
         policyQualifiers   SEQUENCE SIZE (1..MAX) OF
                 PolicyQualifierInfo OPTIONAL }
-
 CertPolicyId ::= OBJECT IDENTIFIER
 
 PolicyQualifierInfo ::= SEQUENCE {
@@ -140,7 +138,6 @@ GeneralName ::= CHOICE {
         registeredID                [8] OBJECT IDENTIFIER }
 
 OTHER-NAME ::= TYPE-IDENTIFIER
-
 EDIPartyName ::= SEQUENCE {
         nameAssigner        [0] DirectoryString {ub-name} OPTIONAL,
         partyName           [1] DirectoryString {ub-name} }
@@ -189,7 +186,6 @@ policyConstraints EXTENSION ::= {
 PolicyConstraintsSyntax ::= SEQUENCE {
         requireExplicitPolicy   [0] SkipCerts OPTIONAL,
         inhibitPolicyMapping    [1] SkipCerts OPTIONAL }
-
 SkipCerts ::= INTEGER (0..MAX)
 
 -- Basic CRL extensions --
@@ -238,7 +234,6 @@ invalidityDate EXTENSION ::= {
 -- CRL distribution points and delta-CRL extensions --
 
 cRLDistributionPoints EXTENSION ::= {
-
         SYNTAX  CRLDistPointsSyntax
         IDENTIFIED BY id-ce-cRLDistributionPoints }
 
@@ -287,7 +282,6 @@ BaseCRLNumber ::= CRLNumber
 id-ce   OBJECT IDENTIFIER       ::=     {joint-iso-ccitt(2) ds(5) 29}
 
 id-ce-subjectDirectoryAttributes   OBJECT IDENTIFIER ::= {id-ce 9}
-
 id-ce-subjectKeyIdentifier         OBJECT IDENTIFIER ::= {id-ce 14}
 id-ce-keyUsage                     OBJECT IDENTIFIER ::= {id-ce 15}
 id-ce-privateKeyUsagePeriod        OBJECT IDENTIFIER ::= {id-ce 16}
@@ -336,7 +330,6 @@ pointerToCPS CERT-POLICY-QUALIFIER ::= {
      POLICY-QUALIFIER-ID    id-qt-unotice QUALIFIER-TYPE   UserNotice}
 
 id-qt-cps      OBJECT IDENTIFIER ::=  { id-qt 1 }
-
 id-qt-unotice  OBJECT IDENTIFIER ::=  { id-qt 2 }
 
 CPSuri ::= IA5String

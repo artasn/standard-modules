@@ -42,7 +42,6 @@ dialControlMib MODULE-IDENTITY
         ::= { transmission 21 }
 
 AbsoluteCounter32 ::= TEXTUAL-CONVENTION
-
         STATUS      current
         DESCRIPTION
             "Represents a Counter32-like value that starts at zero,
@@ -91,7 +90,6 @@ dialCtlTrapEnable OBJECT-TYPE
         SYNTAX      INTEGER {
             enabled(1),
             disabled(2)
-
         }
         MAX-ACCESS  read-write
         STATUS      current
@@ -140,7 +138,6 @@ dialCtlPeerCfgEntry OBJECT-TYPE
              An entry in this table can only be created if the
              associated ifEntry already exists."
         INDEX       { dialCtlPeerCfgId, ifIndex }
-
       ::= { dialCtlPeerCfgTable 1 }
 
 DialCtlPeerCfgEntry ::= SEQUENCE {
@@ -189,7 +186,6 @@ dialCtlPeerCfgIfType OBJECT-TYPE
         STATUS      current
         DESCRIPTION
             "The interface type to be used for calling this peer.
-
              In case of ISDN, the value of isdn(63) is to be used."
         DEFVAL      { other }
         ::= { dialCtlPeerCfgEntry 2 }
@@ -238,7 +234,6 @@ dialCtlPeerCfgAnswerAddress OBJECT-TYPE
              This address can be used to identify the peer.
              If this address is either unknown or identical
              to dialCtlPeerCfgOriginateAddress, this object will be
-
              a zero length string."
         DEFVAL      { "" }
         ::= { dialCtlPeerCfgEntry 5 }
@@ -287,7 +282,6 @@ dialCtlPeerCfgInfoType OBJECT-TYPE
         SYNTAX      INTEGER {
             other(1),
             speech(2),
-
             unrestrictedDigital(3),     -- 64k/s data
             unrestrictedDigital56(4),   -- with 56k rate adaption
             restrictedDigital(5),
@@ -336,7 +330,6 @@ dialCtlPeerCfgInactivityTimer OBJECT-TYPE
         MAX-ACCESS  read-create
         STATUS      current
         DESCRIPTION
-
             "The connection will be automatically disconnected
              if no longer carrying useful data for a time
              period, in seconds, specified in this object.
@@ -385,7 +378,6 @@ dialCtlPeerCfgCarrierDelay OBJECT-TYPE
 
 dialCtlPeerCfgCallRetries OBJECT-TYPE
         SYNTAX      INTEGER (0..2147483647)
-
         MAX-ACCESS  read-create
         STATUS      current
         DESCRIPTION
@@ -434,7 +426,6 @@ dialCtlPeerCfgTrapEnable OBJECT-TYPE
             enabled(1),
             disabled(2)
         }
-
         MAX-ACCESS  read-create
         STATUS      current
         DESCRIPTION
@@ -483,7 +474,6 @@ DialCtlPeerStatsEntry ::=
             dialCtlPeerStatsSuccessCalls         AbsoluteCounter32,
             dialCtlPeerStatsFailCalls            AbsoluteCounter32,
             dialCtlPeerStatsAcceptCalls          AbsoluteCounter32,
-
             dialCtlPeerStatsRefuseCalls          AbsoluteCounter32,
             dialCtlPeerStatsLastDisconnectCause  OCTET STRING,
             dialCtlPeerStatsLastDisconnectText   DisplayString,
@@ -532,7 +522,6 @@ dialCtlPeerStatsFailCalls OBJECT-TYPE
 
 dialCtlPeerStatsAcceptCalls OBJECT-TYPE
         SYNTAX      AbsoluteCounter32
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -581,7 +570,6 @@ dialCtlPeerStatsLastDisconnectText OBJECT-TYPE
         DESCRIPTION
             "ASCII text describing the reason for the last call
              termination.
-
              This object exists because it would be impossible for
              a management station to store all possible cause values
              for all types of interfaces. It should be used only if
@@ -630,7 +618,6 @@ callActiveTable OBJECT-TYPE
 callActiveEntry OBJECT-TYPE
         SYNTAX      CallActiveEntry
         MAX-ACCESS  not-accessible
-
         STATUS      current
         DESCRIPTION
             "The information regarding a single active Connection.
@@ -679,7 +666,6 @@ callActiveIndex OBJECT-TYPE
         SYNTAX      INTEGER (1..'7fffffff'h)
         MAX-ACCESS  not-accessible
         STATUS      current
-
         DESCRIPTION
             "Small index variable to distinguish calls that start in
              the same hundredth of a second."
@@ -728,7 +714,6 @@ callActivePeerIfIndex OBJECT-TYPE
 
 callActiveLogicalIfIndex OBJECT-TYPE
         SYNTAX      InterfaceIndexOrZero
-
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
@@ -777,7 +762,6 @@ callActiveCallOrigin OBJECT-TYPE
         }
         MAX-ACCESS  read-only
         STATUS      current
-
         DESCRIPTION
             "The call origin."
         ::= { callActiveEntry 10 }
@@ -826,7 +810,6 @@ callActiveTransmitBytes OBJECT-TYPE
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
-
             "The number of bytes which were transmitted for this
              call."
         ::= { callActiveEntry 14 }
@@ -875,7 +858,6 @@ callHistoryRetainTimer OBJECT-TYPE
             "The minimum amount of time that an callHistoryEntry
              will be maintained before being deleted. A value of
              0 will prevent any history from being retained in the
-
              callHistoryTable, but will neither prevent callCompletion
              traps being generated nor affect other tables."
         ::= { callHistory 2 }
@@ -924,7 +906,6 @@ CallHistoryEntry ::=
             callHistoryTransmitPackets           AbsoluteCounter32,
             callHistoryTransmitBytes             AbsoluteCounter32,
             callHistoryReceivePackets            AbsoluteCounter32,
-
             callHistoryReceiveBytes              AbsoluteCounter32
         }
 
@@ -973,7 +954,6 @@ callHistoryLogicalIfIndex OBJECT-TYPE
         SYNTAX      InterfaceIndex
         MAX-ACCESS  read-only
         STATUS      current
-
         DESCRIPTION
             "This is the ifIndex value of the logical interface through
              which this call was made. For ISDN media, this would be
@@ -1022,7 +1002,6 @@ callHistoryConnectTime OBJECT-TYPE
         MAX-ACCESS  read-only
         STATUS      current
         DESCRIPTION
-
             "The value of sysUpTime when the call was connected."
         ::= { callHistoryEntry 8 }
 
@@ -1071,7 +1050,6 @@ callHistoryInfoType OBJECT-TYPE
             fax(10)
         }
         MAX-ACCESS  read-only
-
         STATUS      current
         DESCRIPTION
             "The information type for this call."
@@ -1120,7 +1098,6 @@ dialControlMibTraps OBJECT IDENTIFIER ::= { dialControlMibTrapPrefix 0 }
 
 dialCtlPeerCallInformation NOTIFICATION-TYPE
         OBJECTS {
-
             callHistoryPeerId,
             callHistoryPeerIfIndex,
             callHistoryLogicalIfIndex,
@@ -1168,7 +1145,6 @@ dialCtlPeerCallSetup NOTIFICATION-TYPE
      ::= { dialControlMibTraps 2 }
 
 -- conformance information
-
 dialControlMibConformance OBJECT IDENTIFIER ::=
                                 { dialControlMib 3 }
 dialControlMibCompliances OBJECT IDENTIFIER ::=
@@ -1217,7 +1193,6 @@ dialControlGroup OBJECT-GROUP
             dialCtlPeerStatsChargedUnits,
             dialCtlPeerStatsSuccessCalls,
             dialCtlPeerStatsFailCalls,
-
             dialCtlPeerStatsAcceptCalls,
             dialCtlPeerStatsRefuseCalls,
             dialCtlPeerStatsLastDisconnectCause,
@@ -1266,7 +1241,6 @@ callHistoryGroup OBJECT-GROUP
             callHistoryDisconnectText,
             callHistoryConnectTime,
             callHistoryDisconnectTime,
-
             callHistoryCallOrigin,
             callHistoryChargedUnits,
             callHistoryInfoType,

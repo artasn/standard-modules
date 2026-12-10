@@ -43,7 +43,6 @@ mgf1SHA256Identifier  AlgorithmIdentifier  ::=
 
 mgf1SHA384Identifier  AlgorithmIdentifier  ::=
                       { id-mgf1, sha384Identifier }
-
 mgf1SHA512Identifier  AlgorithmIdentifier  ::=
                       { id-mgf1, sha512Identifier }
 
@@ -92,7 +91,6 @@ rSAES-OAEP-SHA384-Identifier  AlgorithmIdentifier  ::=
 
 rSAES-OAEP-SHA512-Identifier  AlgorithmIdentifier  ::=
                       { id-RSAES-OAEP,
-
                          { sha512Identifier,
                            mgf1SHA512Identifier,
                            pSpecifiedEmptyIdentifier } }

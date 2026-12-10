@@ -35,7 +35,6 @@ SignPolicyInfo ::= SEQUENCE {
         signPolicyIdentifier            SignPolicyId,
         dateOfIssue                     GeneralizedTime,
         policyIssuerName                PolicyIssuerName,
-
         fieldOfApplication              FieldOfApplication,
         signatureValidationPolicy       SignatureValidationPolicy,
         signPolExtensions               SignPolExtensions
@@ -84,7 +83,6 @@ CommitmentRule  ::= SEQUENCE {
                                                            OPTIONAL,
         timeStampTrustCondition        [2]  TimestampTrustCondition
                                                            OPTIONAL,
-
         attributeTrustCondition        [3]  AttributeTrustCondition
                                                            OPTIONAL,
         algorithmConstraintSet         [4]  AlgorithmConstraintSet
@@ -133,7 +131,6 @@ CertRefReq ::= ENUMERATED {
                                                   }
 
 CertInfoReq ::= ENUMERATED {
-
                                 none (0),
 -- No mandatory requirements
                                 signerOnly (1),
@@ -182,7 +179,6 @@ NameConstraints ::= SEQUENCE {
 
 PolicyConstraints ::= SEQUENCE {
         requireExplicitPolicy           [0] SkipCerts OPTIONAL,
-
         inhibitPolicyMapping            [1] SkipCerts OPTIONAL }
 
 SkipCerts ::= INTEGER (0..MAX)
@@ -231,7 +227,6 @@ TimestampTrustCondition ::= SEQUENCE {
 DeltaTime ::= SEQUENCE {
         deltaSeconds    INTEGER,
         deltaMinutes    INTEGER,
-
         deltaHours      INTEGER,
         deltaDays       INTEGER }
 
@@ -280,7 +275,6 @@ AlgAndLength ::= SEQUENCE {
         minKeyLength    INTEGER         OPTIONAL,
                              -- Minimum key length in bits other
                 SignPolExtensions OPTIONAL
-
                  }
 
 SignPolExtensions ::= SEQUENCE OF SignPolExtn

@@ -34,7 +34,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
             Eugene Golovinsky
             Postal: BMC Software, Inc.
                     2101 CityWest Boulevard,
-
                     Houston, TX, 77094
                     USA
             Tel:    +713-918-1816
@@ -83,7 +82,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
             Note that there is no concern about the indexation of
             this table exceeding the limits defined by RFC 2578
             Section 3.5.  According to [RFC4710], Section 5.1,
-
             only IPv4 and IPv6 addresses can be reported as
             participant addresses."
        ::= { raqmonDsMIBObjects 1 }
@@ -132,7 +130,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
            raqmonDsDestinationDscp           Dscp,
            raqmonDsCpuUtilization            Unsigned32,
            raqmonDsMemoryUtilization         Unsigned32 }
-
    raqmonDsDSRC OBJECT-TYPE
        SYNTAX     Unsigned32
        MAX-ACCESS not-accessible
@@ -181,7 +178,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
        ::= { raqmonDsNotificationEntry 4 }
 
    raqmonDsAppName  OBJECT-TYPE
-
        SYNTAX     SnmpAdminString
        MAX-ACCESS accessible-for-notify
        STATUS     current
@@ -230,7 +226,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
        UNITS      "milliseconds"
        MAX-ACCESS accessible-for-notify
        STATUS     current
-
        DESCRIPTION
            "Session setup time."
        REFERENCE
@@ -279,7 +274,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
        UNITS      "milliseconds"
        MAX-ACCESS accessible-for-notify
        STATUS     current
-
        DESCRIPTION
            "Most recent available information about the
             one-way end-to-end network delay."
@@ -328,7 +322,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
        STATUS     current
        DESCRIPTION
            "The number of packets transmitted within a communication
-
             session by the receiver since the start of the session."
        REFERENCE
            "Section 5.16 of [RFC4710]"
@@ -377,7 +370,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
    raqmonDsCumulativePacketLoss OBJECT-TYPE
        SYNTAX     Counter32
        UNITS      "packets"
-
        MAX-ACCESS accessible-for-notify
        STATUS     current
        DESCRIPTION
@@ -425,7 +417,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
        REFERENCE
            "Section 5.23 of [RFC4710]"
        ::= { raqmonDsNotificationEntry 24 }
-
    raqmonDsSourcePayloadType OBJECT-TYPE
        SYNTAX     Unsigned32 (0..127)
        MAX-ACCESS accessible-for-notify
@@ -474,7 +465,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
        MAX-ACCESS accessible-for-notify
        STATUS     current
        DESCRIPTION
-
            "Destination Layer 2 priority.  This is the priority used
             by the peer communicating entity to send packets to the
             data source."
@@ -522,7 +512,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
    --
    -- raqmonDsAppName is the only object that MUST be sent by an
    -- RDS every time the static notification is generated.
-
    -- raqmonDsTotalPacketsReceived is the only object that MUST be
    -- sent by an RD every time the dynamic notification is generated.
 
@@ -571,7 +560,6 @@ RAQMON-RDS-MIB DEFINITIONS ::= BEGIN
 
             raqmonDsRoundTripEndToEndNetDelay,
             raqmonDsOneWayEndToEndNetDelay,
-
             raqmonDsApplicationDelay,
             raqmonDsInterArrivalJitter,
             raqmonDsIPPacketDelayVariation,
@@ -620,7 +608,6 @@ raqmonDsBasicCompliance MODULE-COMPLIANCE
 
             -- OBJECT      raqmonDsPeerAddrType
             -- SYNTAX      InetAddressType { ipv4(1), ipv6(2) }
-
             -- DESCRIPTION
             --     This MIB requires support for only global IPv4
             --     and IPv6 address types.
@@ -669,7 +656,6 @@ raqmonDsBasicCompliance MODULE-COMPLIANCE
                  raqmonDsDiscardsFraction,
                  raqmonDsSourcePayloadType,
                  raqmonDsReceiverPayloadType,
-
                  raqmonDsSourceLayer2Priority,
                  raqmonDsSourceDscp,
                  raqmonDsDestinationLayer2Priority,

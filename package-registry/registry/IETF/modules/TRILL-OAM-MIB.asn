@@ -31,7 +31,6 @@ IMPORTS
     LldpChassisId,
     LldpChassisIdSubtype,
     LldpPortId,
-
     LldpPortIdSubtype
         FROM LLDP-MIB;
 
@@ -55,7 +54,6 @@ trillOamMib MODULE-IDENTITY
         BSD License set forth in Section 4.c of the IETF Trust's
         Legal Provisions Relating to IETF Documents
         (http://trustee.ietf.org/license-info).
-
         -------------------------------------------------------------
 
         Abbreviations Used
@@ -103,7 +101,6 @@ trillOamMib MODULE-IDENTITY
         "Initial version.  Published as RFC 7784."
     ::= { mib-2 238 }
 --
-
 -- *****************************************************************
 -- Object Definitions in the TRILL OAM MIB Module
 -- *****************************************************************
@@ -152,7 +149,6 @@ trillOamMepEntry OBJECT-TYPE
         "The conceptual row of trillOamMepTable."
     AUGMENTS           { dot1agCfmMepEntry  }
     ::= { trillOamMepTable 1 }
-
 TrillOamMepEntry ::= SEQUENCE {
         trillOamMepRName               Unsigned32,
         trillOamMepNextPtmTId          Counter32,
@@ -200,7 +196,6 @@ trillOamMepRName OBJECT-TYPE
         Section 3.7."
     REFERENCE "RFC 7455 and RFC 6325, Section 3.7"
     ::= { trillOamMepEntry 1 }
-
 trillOamMepNextPtmTId OBJECT-TYPE
     SYNTAX          Counter32
     MAX-ACCESS      read-only
@@ -247,7 +242,6 @@ trillOamMepPtrInOutofOrder OBJECT-TYPE
          received."
     REFERENCE "RFC 7455, Section 10"
     ::= { trillOamMepEntry 5 }
-
 trillOamMepPtrOut OBJECT-TYPE
     SYNTAX          Counter32
     MAX-ACCESS      read-only
@@ -296,7 +290,6 @@ trillOamMepTxLbmDestRName OBJECT-TYPE
         "The Target Destination RBridge Nickname field, as
         defined in RFC 6325, Section 3.7, to be transmitted."
     REFERENCE "RFC 7455 and RFC 6325, Section 3.7"
-
     ::= { trillOamMepEntry 10 }
 
 trillOamMepTxLbmHC OBJECT-TYPE
@@ -345,7 +338,6 @@ trillOamMepTxPtmDestRName OBJECT-TYPE
     SYNTAX          Unsigned32 (0..65471)
     MAX-ACCESS      read-create
     STATUS          current
-
     DESCRIPTION
         "The Target Destination RBridge Nickname field,
         as defined in RFC 6325, Section 3.7, to be transmitted."
@@ -394,7 +386,6 @@ trillOamMepTxPtmFlowEntropy OBJECT-TYPE
         "96-byte Flow Entropy, as defined in RFC 7455, to be
          transmitted."
     REFERENCE "RFC 7455, Section 3"
-
     ::= { trillOamMepEntry 19 }
 
 trillOamMepTxPtmStatus OBJECT-TYPE
@@ -443,7 +434,6 @@ trillOamMepTxPtmSeqNumber OBJECT-TYPE
          PTM (to be) sent.  The value returned is
          undefined if trillOamMepTxPtmResultOK is false."
     REFERENCE "RFC 7455, Section 10"
-
     ::= { trillOamMepEntry 22 }
 
 trillOamMepTxPtmMessages OBJECT-TYPE
@@ -492,7 +482,6 @@ trillOamMepTxMtvmReplyModeOob OBJECT-TYPE
         "True indicates that the reply to an MTVM is out of
         band and this out-of-band IP Address TLV is where the
         reply is to be transmitted.
-
         False indicates that an in-band reply is transmitted."
     REFERENCE "RFC 7455, Section 11"
     ::= { trillOamMepEntry 26 }
@@ -541,7 +530,6 @@ trillOamMepTxMtvmStatus OBJECT-TYPE
         MTVM is transmitted."
     REFERENCE "RFC 7455, Section 11"
     DEFVAL          { false }
-
     ::= { trillOamMepEntry 29 }
 
 trillOamMepTxMtvmResultOK OBJECT-TYPE
@@ -590,7 +578,6 @@ trillOamMepTxMtvmScopeList OBJECT-TYPE
     DESCRIPTION
         "The Multi-destination RBridge Scope list, which
            requires 2 octets per RBridge."
-
     REFERENCE "RFC 7455, Section 11"
     ::= { trillOamMepEntry 33 }
 
@@ -639,7 +626,6 @@ trillOamMepFlowCfgEntry OBJECT-TYPE
                         dot1agCfmMdIndex,
                         dot1agCfmMaIndex,
                         dot1agCfmMepIdentifier,
-
                         trillOamMepFlowCfgIndex
                     }
     ::= { trillOamMepFlowCfgTable 1 }
@@ -686,7 +672,6 @@ trillOamMepFlowCfgDestRName OBJECT-TYPE
         defined in RFC 6325, Section 3.7, to be transmitted."
     REFERENCE "RFC 7455, Section 3, and RFC 6325, Section 3.7"
     ::= { trillOamMepFlowCfgEntry 3 }
-
 trillOamMepFlowCfgFlowHC OBJECT-TYPE
     SYNTAX          Unsigned32 (1..63)
     MAX-ACCESS      read-create
@@ -734,7 +719,6 @@ trillOamPtrTable OBJECT-TYPE
         write values for them in other cases will be ignored."
     REFERENCE       "RFC 7455"
     ::= { trillOamMep 3 }
-
 trillOamPtrEntry OBJECT-TYPE
     SYNTAX          TrillOamPtrEntry
     MAX-ACCESS      not-accessible
@@ -780,7 +764,6 @@ trillOamMepPtrTransactionId OBJECT-TYPE
          indicating which PTM's response is going to be returned."
     REFERENCE       "RFC 7455, Section 10"
     ::= { trillOamPtrEntry 1 }
-
 trillOamMepPtrHC  OBJECT-TYPE
     SYNTAX          Unsigned32 (1..63)
     MAX-ACCESS      read-only
@@ -829,7 +812,6 @@ trillOamMepPtrLastEgressId OBJECT-TYPE
         in the PTR Upstream RBridge Nickname TLV of the PTR.
         The Last Egress Identifier identifies the Upstream Nickname."
     REFERENCE       "RFC 7455, Section 8.4.1"
-
     ::= { trillOamPtrEntry 6 }
 
 trillOamMepPtrIngress OBJECT-TYPE
@@ -878,7 +860,6 @@ trillOamMepPtrEgress OBJECT-TYPE
     STATUS          current
     DESCRIPTION
         "The value returned in the Egress Action field of the PTR.
-
         The value ingNoTlv(0) indicates that no Reply Egress TLV was
         returned in the PTM."
     REFERENCE       "RFC 7455, Section 8.4.1"
@@ -924,7 +905,6 @@ trillOamMepPtrChassisIdSubtype OBJECT-TYPE
         has a length of 0."
     REFERENCE       "RFC 7455, Section 8.4.1"
     ::= { trillOamPtrEntry 15 }
-
 trillOamMepPtrChassisId OBJECT-TYPE
     SYNTAX          LldpChassisId
     MAX-ACCESS      read-only
@@ -973,7 +953,6 @@ trillOamMtvrTable OBJECT-TYPE
 
         Each row in the table represents a Multi-destination Reply
         Entry for the defined MEP and Transaction.  This table uses
-
         five indices.  The first three indices are the indices of the
         Maintenance Domain, MANET, and MEP tables.  The fourth index
         is the specific Transaction Identifier on the selected MEP.
@@ -1022,7 +1001,6 @@ TrillOamMtvrEntry ::= SEQUENCE {
         trillOamMepMtvrReceiverAvailability    TruthValue,
         trillOamMepMtvrReceiverCount           TruthValue
 }
-
 trillOamMepMtvrTransactionId OBJECT-TYPE
     SYNTAX          Unsigned32 (0..4294967295)
     MAX-ACCESS      not-accessible
@@ -1070,7 +1048,6 @@ trillOamMepMtvrLastEgressId OBJECT-TYPE
     SYNTAX          Unsigned32 (0..65535)
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
         "An Integer field holding the Last Egress Identifier returned
         in the MTVR Upstream RBridge Nickname TLV of the MTVR.  The
@@ -1118,7 +1095,6 @@ trillOamMepMtvrIngressPortId OBJECT-TYPE
         the value of the trillOamMepMtvrIngressPortId object."
     REFERENCE       "RFC 7455, Section 8.4.1"
     ::= { trillOamMtvrEntry 9 }
-
 trillOamMepMtvrEgress OBJECT-TYPE
     SYNTAX          Dot1agCfmEgressActionFieldValue
     MAX-ACCESS      read-only
@@ -1167,7 +1143,6 @@ trillOamMepMtvrChassisIdSubtype OBJECT-TYPE
         "This object specifies the format of the Chassis ID returned
         in the Sender ID TLV of the MTVR, if any.  This value is
         meaningless if the trillOamMepMtvrChassisId has a
-
         length of 0."
     REFERENCE       "RFC 7455, Section 8.4.1"
     ::= { trillOamMtvrEntry 14 }
@@ -1214,7 +1189,6 @@ trillOamMepMtvrReceiverAvailability OBJECT-TYPE
         Multicast receiver availability TLV."
     REFERENCE       "RFC 7455, Section 8.4.10"
     ::= { trillOamMtvrEntry 18 }
-
 trillOamMepMtvrReceiverCount OBJECT-TYPE
     SYNTAX          TruthValue
     MAX-ACCESS      read-only
@@ -1262,7 +1236,6 @@ TrillOamMepDbEntry ::= SEQUENCE {
       trillOamMepDbRBridgeName       Unsigned32,
       trillOamMepDbLastGoodSeqNum    Counter32
     }
-
 trillOamMepDbFlowIndex OBJECT-TYPE
     SYNTAX        Unsigned32 (1..65535)
     MAX-ACCESS    read-only
@@ -1311,7 +1284,6 @@ trillOamMepDbRBridgeName OBJECT-TYPE
     DESCRIPTION
          "Remote MEP RBridge Nickname."
     REFERENCE "RFC 7455 and RFC 6325, Section 3"
-
     ::= {trillOamMepDbEntry 5 }
 
 trillOamMepDbLastGoodSeqNum OBJECT-TYPE
@@ -1360,7 +1332,6 @@ trillOamFaultAlarm NOTIFICATION-TYPE
                               the MEP"
     REFERENCE       "RFC 7455"
    ::= { trillOamNotifications 1 }
-
 -- ******************************************************************
 -- TRILL OAM MIB Module - Conformance Information
 -- ******************************************************************
@@ -1409,7 +1380,6 @@ trillOamMepMandatoryGroup OBJECT-GROUP
                         trillOamMepTxMtvmResultOK,
                         trillOamMepTxMtvmMessages,
                         trillOamMepTxMtvmSeqNumber,
-
                         trillOamMepTxMtvmScopeList,
                         trillOamMepDiscontinuityTime
                     }
@@ -1454,7 +1424,6 @@ trillOamPtrTableGroup OBJECT-GROUP
     DESCRIPTION
         "TRILL OAM MEP PTR objects group."
     ::= { trillOamMibGroups 3 }
-
 trillOamMtvrTableGroup OBJECT-GROUP
     OBJECTS         {
                         trillOamMepMtvrFlag,
@@ -1501,7 +1470,6 @@ trillOamNotificationGroup NOTIFICATION-GROUP
     DESCRIPTION
         "A collection of objects describing notifications(traps)."
     ::= { trillOamMibGroups 6 }
-
 -- ******************************************************************
 -- TRILL OAM MIB Module Compliance Statements
 -- ******************************************************************
@@ -1550,7 +1518,6 @@ trillOamMibReadOnlyCompliance MODULE-COMPLIANCE
     MIN-ACCESS  read-only
          DESCRIPTION
              "Write access is not required."
-
     OBJECT trillOamMepTxLbmReplyModeOob
     MIN-ACCESS  read-only
          DESCRIPTION
@@ -1595,7 +1562,6 @@ trillOamMibReadOnlyCompliance MODULE-COMPLIANCE
     MIN-ACCESS  read-only
          DESCRIPTION
              "Write access is not required."
-
     OBJECT trillOamMepTxPtmResultOK
     MIN-ACCESS  read-only
          DESCRIPTION
@@ -1640,7 +1606,6 @@ trillOamMibReadOnlyCompliance MODULE-COMPLIANCE
     MIN-ACCESS  read-only
          DESCRIPTION
              "Write access is not required."
-
     OBJECT trillOamMepTxMtvmResultOK
     MIN-ACCESS  read-only
          DESCRIPTION

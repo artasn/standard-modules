@@ -1,0 +1,15 @@
+PKCS-12RU
+{
+    iso(1) member-body(2) ru(643) rosstandart(7)
+    tc26(1) modules(0) pkcs-12ruSyntax(5)
+}
+DEFINITIONS EXPLICIT TAGS ::=
+BEGIN
+IMPORTS
+    GostR3410-2012-PublicKey
+FROM GostR3410-2012-PKISyntax
+{
+    iso(1) member-body(2) ru(643) rosstandart(7) tc26(1)
+    modules(0) gostR3410-2012-PKISyntax(2)
+};
+END

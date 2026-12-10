@@ -12,7 +12,6 @@ IMPORTS
            FROM HCNUM-TC                   -- [RFC2856]
        TEXTUAL-CONVENTION,
        DateAndTime, TruthValue, TimeStamp
-
            FROM SNMPv2-TC                  -- [RFC2579]
        tcpListenerEntry, tcpConnectionEntry
            FROM TCP-MIB;                   -- [RFC4022]
@@ -61,7 +60,6 @@ tcpEStatsMIB MODULE-IDENTITY
          Copyright (C) The IETF Trust (2007).  This version
          of this MIB module is a part of RFC 4898; see the RFC
          itself for full legal notices."
-
     REVISION "200705180000Z"    -- 18 May 2007
     DESCRIPTION
         "Initial version, published as RFC 4898."
@@ -110,7 +108,6 @@ tcpEStatsListenerTableLastChange OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
            "The value of sysUpTime at the time of the last
             creation or deletion of an entry in the tcpListenerTable.
             If the number of entries has been unchanged since the
@@ -159,7 +156,6 @@ tcpEStatsControlStack  OBJECT-TYPE
 tcpEStatsControlApp  OBJECT-TYPE
     SYNTAX          TruthValue
     MAX-ACCESS      read-write
-
     STATUS          current
     DESCRIPTION
         "Controls the activation of the TCP Application
@@ -208,7 +204,6 @@ tcpEStatsConnTableLatency OBJECT-TYPE
          retain entries in the TCP connection tables, after the
          connection first enters the closed state.  The entity
          SHOULD provide a configuration option to enable
-
          customization of this value.  A value of 0
          results in entries being removed from the tables as soon as
          the connection enters the closed state.  The value of
@@ -257,7 +252,6 @@ TcpEStatsListenerEntry ::= SEQUENCE {
         tcpEStatsListenerHCSynRcvd         ZeroBasedCounter64,
         tcpEStatsListenerHCInitial         ZeroBasedCounter64,
         tcpEStatsListenerHCEstablished     ZeroBasedCounter64,
-
         tcpEStatsListenerHCAccepted        ZeroBasedCounter64,
         tcpEStatsListenerHCExceedBacklog   ZeroBasedCounter64,
         tcpEStatsListenerCurConns          Gauge32,
@@ -306,7 +300,6 @@ tcpEStatsListenerEstablished OBJECT-TYPE
     MAX-ACCESS read-only
     STATUS     current
     DESCRIPTION
-
         "The number of connections that have been established to
         this endpoint (e.g., the number of first ACKs that have
         been received for this listener)."
@@ -355,7 +348,6 @@ tcpEStatsListenerHCInitial     OBJECT-TYPE
        more than 1 million connections per second.  See
        tcpEStatsListenerInitial."
     ::= { tcpEStatsListenerEntry 8 }
-
 tcpEStatsListenerHCEstablished OBJECT-TYPE
     SYNTAX     ZeroBasedCounter64
     MAX-ACCESS read-only
@@ -404,7 +396,6 @@ tcpEStatsListenerCurConns   OBJECT-TYPE
     ::= { tcpEStatsListenerEntry 12 }
 
 tcpEStatsListenerMaxBacklog OBJECT-TYPE
-
    SYNTAX     Unsigned32
    MAX-ACCESS read-only
    STATUS     current
@@ -453,7 +444,6 @@ tcpEStatsConnectIdTable    OBJECT-TYPE
     DESCRIPTION
         "This table maps information that uniquely identifies
         each active TCP connection to the connection ID used by
-
         other tables in this MIB Module.  It is an extension of
         tcpConnectionTable in RFC 4022.
 
@@ -502,7 +492,6 @@ tcpEStatsPerfTable    OBJECT-TYPE
     DESCRIPTION
 
         "This table contains objects that are useful for
-
         measuring TCP performance and first line problem
         diagnosis.  Most objects in this table directly expose
         some TCP state variable or are easily implemented as
@@ -551,7 +540,6 @@ TcpEStatsPerfEntry ::= SEQUENCE {
         tcpEStatsPerfCurSsthresh            Gauge32,
         tcpEStatsPerfTimeouts               ZeroBasedCounter32,
         tcpEStatsPerfCurRwinSent            Gauge32,
-
         tcpEStatsPerfMaxRwinSent            Gauge32,
         tcpEStatsPerfZeroRwinSent           ZeroBasedCounter32,
         tcpEStatsPerfCurRwinRcvd            Gauge32,
@@ -599,7 +587,6 @@ tcpEStatsPerfDataOctetsOut  OBJECT-TYPE
         segments, including retransmitted data.  Note that this does
         not include TCP headers."
     ::= { tcpEStatsPerfEntry 3 }
-
 tcpEStatsPerfHCDataOctetsOut  OBJECT-TYPE
     SYNTAX          ZeroBasedCounter64
     UNITS           "octets"
@@ -648,7 +635,6 @@ tcpEStatsPerfDataSegsIn  OBJECT-TYPE
     STATUS          current
     DESCRIPTION
        "The number of segments received containing a positive
-
         length data segment."
     ::= { tcpEStatsPerfEntry 8 }
 
@@ -697,7 +683,6 @@ tcpEStatsPerfElapsedMicroSecs  OBJECT-TYPE
         event (segment sent or received).  This may be updated in
         whatever time granularity is the system supports."
     ::= { tcpEStatsPerfEntry 12 }
-
 tcpEStatsPerfStartTimeStamp  OBJECT-TYPE
     SYNTAX          DateAndTime
     MAX-ACCESS      read-only
@@ -746,7 +731,6 @@ tcpEStatsPerfPipeSize  OBJECT-TYPE
         unacknowledged data octets in the network.
 
         RFC 3517 describes a conservative algorithm to use SACK
-
         information to estimate the number of unacknowledged data
         octets in the network. tcpEStatsPerfPipeSize object SHOULD
         be the same as 'pipe' as defined in RFC 3517 if it is
@@ -795,7 +779,6 @@ tcpEStatsPerfCurRTO  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "The current value of the retransmit timer RTO."
     REFERENCE
        "RFC 2988, Computing TCP's Retransmission Timer"
@@ -844,7 +827,6 @@ tcpEStatsPerfCurSsthresh  OBJECT-TYPE
        "The current slow start threshold in octets."
     REFERENCE
        "RFC 2581, TCP Congestion Control"
-
     ::= { tcpEStatsPerfEntry 21 }
 
 tcpEStatsPerfTimeouts  OBJECT-TYPE
@@ -893,7 +875,6 @@ tcpEStatsPerfZeroRwinSent  OBJECT-TYPE
     STATUS          current
     DESCRIPTION
        "The number of acknowledgments sent announcing a zero
-
         receive window, when the previously announced window was
         not zero."
     REFERENCE
@@ -942,7 +923,6 @@ tcpEStatsPerfZeroRwinRcvd  OBJECT-TYPE
     ::= { tcpEStatsPerfEntry 28 }
 
 --
-
 --  The following optional objects can be used to quickly
 --  identify which subsystems are limiting TCP performance.
 --  There are three parallel pairs of instruments that measure
@@ -991,7 +971,6 @@ tcpEStatsPerfSndLimTransCwnd  OBJECT-TYPE
         limit defined by congestion control (e.g., cwnd) or other
         algorithms (retransmission timeouts) designed to control
         network traffic.  See the definition of 'CONGESTION WINDOW'
-
         in RFC 2581."
     REFERENCE
        "RFC 2581, TCP Congestion Control"
@@ -1040,7 +1019,6 @@ tcpEStatsPerfSndLimTimeSnd  OBJECT-TYPE
     UNITS           "milliseconds"
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
        "The cumulative time spent in the 'Sender Limited' state.
         See tcpEStatsPerfSndLimTransSnd."
@@ -1089,7 +1067,6 @@ TcpEStatsPathEntry ::= SEQUENCE {
         tcpEStatsPathMaxRTT                 Gauge32,
         tcpEStatsPathMinRTT                 Gauge32,
         tcpEStatsPathSumRTT                 ZeroBasedCounter32,
-
         tcpEStatsPathHCSumRTT               ZeroBasedCounter64,
         tcpEStatsPathCountRTT               ZeroBasedCounter32,
         tcpEStatsPathMaxRTO                 Gauge32,
@@ -1137,7 +1114,6 @@ tcpEStatsPathNonRecovDAEpisodes  OBJECT-TYPE
         not trigger a Fast Retransmit because ACK advanced prior to
         the number of duplicate acknowledgments reaching
         RetranThresh.
-
         In many implementations this is the number of times the
         'dupacks' counter is set to zero when it is non-zero but
         less than RetranThresh.
@@ -1186,7 +1162,6 @@ tcpEStatsPathNonRecovDA  OBJECT-TYPE
     REFERENCE
        "RFC 2581, TCP Congestion Control"
     ::= { tcpEStatsPathEntry 4 }
-
 --
 --  The following optional objects instrument the round trip
 --  time estimator and the retransmission timeout timer.
@@ -1235,7 +1210,6 @@ tcpEStatsPathMinRTT  OBJECT-TYPE
     DESCRIPTION
        "The minimum sampled round trip time."
     REFERENCE
-
        "RFC 2988, Computing TCP's Retransmission Timer"
     ::= { tcpEStatsPathEntry 14 }
 
@@ -1284,7 +1258,6 @@ tcpEStatsPathCountRTT  OBJECT-TYPE
 tcpEStatsPathMaxRTO  OBJECT-TYPE
     SYNTAX          Gauge32
     UNITS           "milliseconds"
-
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
@@ -1333,7 +1306,6 @@ tcpEStatsPathIpTosIn  OBJECT-TYPE
         This is useful to diagnose interactions between TCP and any
         IP layer packet scheduling and delivery policy, which might
         be in effect to implement Diffserv."
-
     REFERENCE
        "RFC 3260, New Terminology and Clarifications for Diffserv"
     ::= { tcpEStatsPathEntry 21 }
@@ -1382,7 +1354,6 @@ tcpEStatsPathPreCongSumRTT  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "Sum of the last sample of the RTT (tcpEStatsPathSampleRTT)
         prior to the received congestion signals.  This MUST be
         updated each time tcpEStatsPerfCongSignals is incremented,
@@ -1431,7 +1402,6 @@ tcpEStatsPathECNsignals  OBJECT-TYPE
        "The number of congestion signals delivered to the TCP
         sender via explicit congestion notification (ECN).  This is
         typically the number of segments bearing Echo Congestion
-
         Experienced (ECE) bits, but
         should also include segments failing the ECN nonce check or
         other explicit congestion signals."
@@ -1480,7 +1450,6 @@ tcpEStatsPathDupAcksOut  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "The number of duplicate ACKs sent.  The ratio of the change
         in tcpEStatsPathDupAcksOut to the change in
         tcpEStatsPathDupAckEpisodes is an indication of reorder or
@@ -1529,7 +1498,6 @@ tcpEStatsStackTable    OBJECT-TYPE
         "This table contains objects that are most useful for
         determining how well some of the TCP control
         algorithms are coping with this particular
-
         path.
 
         Entries are retained in this table for the number of
@@ -1578,7 +1546,6 @@ TcpEStatsStackEntry ::= SEQUENCE {
         tcpEStatsStackCongOverCount         ZeroBasedCounter32,
         tcpEStatsStackFastRetran            ZeroBasedCounter32,
         tcpEStatsStackSubsequentTimeouts    ZeroBasedCounter32,
-
         tcpEStatsStackCurTimeoutCount       Gauge32,
         tcpEStatsStackAbruptTimeouts        ZeroBasedCounter32,
         tcpEStatsStackSACKsRcvd             ZeroBasedCounter32,
@@ -1626,7 +1593,6 @@ tcpEStatsStackMSSSent  OBJECT-TYPE
        "RFC 1122, Requirements for Internet Hosts - Communication
         Layers"
     ::= { tcpEStatsStackEntry 2 }
-
 tcpEStatsStackMSSRcvd  OBJECT-TYPE
     SYNTAX          Unsigned32
     MAX-ACCESS      read-only
@@ -1675,7 +1641,6 @@ tcpEStatsStackWinScaleRcvd  OBJECT-TYPE
 tcpEStatsStackTimeStamps  OBJECT-TYPE
     SYNTAX          TcpEStatsNegotiated
     MAX-ACCESS      read-only
-
     STATUS          current
     DESCRIPTION
        "Enabled(1) if TCP timestamps have been negotiated on,
@@ -1724,7 +1689,6 @@ tcpEStatsStackWillUseSACK  OBJECT-TYPE
        "Enabled(1) if the local host will process SACK options,
         selfDisabled(2) if SACK is disabled or not implemented on
         the local host, or peerDisabled(3) if the remote host sends
-
         duplicate ACKs without SACK options, or the local host
         otherwise decides not to process received SACK options.
 
@@ -1773,7 +1737,6 @@ tcpEStatsStackState  OBJECT-TYPE
 
         The value DeleteTcb(12) is included only for parallelism to
         the tcpConnTable mechanism for terminating connections,
-
         although this table does not permit writing."
     REFERENCE
        "RFC 793, Transmission Control Protocol"
@@ -1822,7 +1785,6 @@ tcpEStatsStackMaxCaCwnd  OBJECT-TYPE
     REFERENCE
        "RFC 2581, TCP Congestion Control"
     ::= { tcpEStatsStackEntry 13 }
-
 tcpEStatsStackMaxSsthresh  OBJECT-TYPE
     SYNTAX          Gauge32
     UNITS           "octets"
@@ -1871,7 +1833,6 @@ tcpEStatsStackInRecovery  OBJECT-TYPE
 
         tcpESDataRecovery(3) indicates that the sender has
         outstanding retransmitted data that is still
-
         unacknowledged."
     REFERENCE
        "RFC 2581, TCP Congestion Control"
@@ -1920,7 +1881,6 @@ tcpEStatsStackSoftErrors  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "The number of segments that fail various consistency tests
         during TCP input processing.  Soft errors might cause the
         segment to be discarded but some do not.  Some of these soft
@@ -1969,7 +1929,6 @@ tcpEStatsStackSoftErrorReason  OBJECT-TYPE
         aboveTSWindow(6) - TSecr on the segment is newer than the
         current TS.Recent. (Indicates an implementation bug or
         possible attack).
-
         dataCheckSum(7) - Incorrect checksum.  Note that this value
         is intrinsically fragile, because the header fields used to
         identify the connection may have been corrupted.
@@ -2017,7 +1976,6 @@ tcpEStatsStackOtherReductions  OBJECT-TYPE
         Examples of non-multiplicative window reductions include
         Congestion Window Validation [RFC2861] and experimental
         algorithms such as Vegas [Bra94].
-
         All window reductions MUST be counted as either
         tcpEStatsPerfCongSignals or tcpEStatsStackOtherReductions."
     REFERENCE
@@ -2064,7 +2022,6 @@ tcpEStatsStackSubsequentTimeouts  OBJECT-TYPE
     REFERENCE
        "RFC 2988, Computing TCP's Retransmission Timer"
     ::= { tcpEStatsStackEntry 28 }
-
 tcpEStatsStackCurTimeoutCount  OBJECT-TYPE
     SYNTAX          Gauge32
     MAX-ACCESS      read-only
@@ -2113,7 +2070,6 @@ tcpEStatsStackSACKBlocksRcvd  OBJECT-TYPE
     STATUS          current
     DESCRIPTION
        "The number of SACK blocks received (within SACK options)."
-
     REFERENCE
        "RFC 2018, TCP Selective Acknowledgement Options"
     ::= { tcpEStatsStackEntry 32 }
@@ -2162,7 +2118,6 @@ tcpEStatsStackMinMSS  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "The minimum MSS, in octets."
     REFERENCE
        "RFC 1191, Path MTU discovery"
@@ -2211,7 +2166,6 @@ tcpEStatsStackCurRetxQueue  OBJECT-TYPE
     UNITS           "octets"
     MAX-ACCESS      read-only
     STATUS          current
-
     DESCRIPTION
        "The current number of octets of data occupying the
         retransmit queue."
@@ -2260,7 +2214,6 @@ tcpEStatsAppTable    OBJECT-TYPE
     DESCRIPTION
         "This table contains objects that are useful for
         determining if the application using TCP is
-
         limiting TCP performance.
 
         Entries are retained in this table for the number of
@@ -2309,7 +2262,6 @@ tcpEStatsAppSndUna  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "The value of SND.UNA, the oldest unacknowledged sequence
         number.
 
@@ -2358,7 +2310,6 @@ tcpEStatsAppThruOctetsAcked  OBJECT-TYPE
 tcpEStatsAppHCThruOctetsAcked  OBJECT-TYPE
     SYNTAX          ZeroBasedCounter64
     UNITS           "octets"
-
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
@@ -2407,7 +2358,6 @@ tcpEStatsAppHCThruOctetsReceived  OBJECT-TYPE
     ::= { tcpEStatsAppEntry 8 }
 
 tcpEStatsAppCurAppWQueue  OBJECT-TYPE
-
     SYNTAX          Gauge32
     UNITS           "octets"
     MAX-ACCESS      read-only
@@ -2456,7 +2406,6 @@ tcpEStatsAppMaxAppRQueue  OBJECT-TYPE
     MAX-ACCESS      read-only
     STATUS          current
     DESCRIPTION
-
        "The maximum number of octets of application data that has
         been acknowledged by TCP but not yet delivered to the
         application."
@@ -2505,7 +2454,6 @@ TcpEStatsTuneEntry ::= SEQUENCE {
 
 tcpEStatsTuneLimCwnd  OBJECT-TYPE
     SYNTAX          Unsigned32
-
     UNITS           "octets"
     MAX-ACCESS      read-write
     STATUS          current
@@ -2554,7 +2502,6 @@ tcpEStatsTuneLimMSS  OBJECT-TYPE
     SYNTAX          Unsigned32
     UNITS           "octets"
     MAX-ACCESS      read-write
-
     STATUS          current
     DESCRIPTION
        "A control to limit the maximum segment size in octets, that
@@ -2603,7 +2550,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
 --
 
   tcpEStatsCompliance MODULE-COMPLIANCE
-
      STATUS current
      DESCRIPTION
          "Compliance statement for all systems that implement TCP
@@ -2652,7 +2598,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
              under one hour."
 
          GROUP tcpEStatsStackOptionalGroup
-
          DESCRIPTION
              "This group is optional for all systems."
 
@@ -2701,7 +2646,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
               tcpEStatsListenerCurConns,
               tcpEStatsListenerMaxBacklog,
               tcpEStatsListenerCurBacklog,
-
               tcpEStatsListenerCurEstabBacklog
          }
          STATUS current
@@ -2750,7 +2694,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
               tcpEStatsPerfStartTimeStamp, tcpEStatsPerfCurMSS,
               tcpEStatsPerfPipeSize, tcpEStatsPerfMaxPipeSize,
               tcpEStatsPerfSmoothedRTT, tcpEStatsPerfCurRTO,
-
               tcpEStatsPerfCongSignals, tcpEStatsPerfCurCwnd,
               tcpEStatsPerfCurSsthresh, tcpEStatsPerfTimeouts,
               tcpEStatsPerfCurRwinSent,
@@ -2799,7 +2742,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
               tcpEStatsPathRetranThresh,
               tcpEStatsPathNonRecovDAEpisodes,
               tcpEStatsPathSumOctetsReordered,
-
               tcpEStatsPathNonRecovDA
          }
          STATUS current
@@ -2848,7 +2790,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
          OBJECTS {
               tcpEStatsControlStack,
               tcpEStatsStackActiveOpen, tcpEStatsStackMSSSent,
-
               tcpEStatsStackMSSRcvd, tcpEStatsStackWinScaleSent,
               tcpEStatsStackWinScaleRcvd,
               tcpEStatsStackTimeStamps, tcpEStatsStackECN,
@@ -2897,7 +2838,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
               "The tcpEStatsConnState group includes objects that
               provide additional information about the operation of
               algorithms used within TCP."
-
       ::= { tcpEStatsGroups 11 }
 
     tcpEStatsAppGroup  OBJECT-GROUP
@@ -2946,7 +2886,6 @@ tcpEStatsCloseNotification NOTIFICATION-TYPE
               tcpEStatsControlTune,
               tcpEStatsTuneLimCwnd, tcpEStatsTuneLimSsthresh,
               tcpEStatsTuneLimRwin, tcpEStatsTuneLimMSS
-
          }
          STATUS current
          DESCRIPTION

@@ -36,7 +36,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
         General Discussion: adslmib@ietf.org
         To Subscribe: adslmib-request@ietf.org
         In Body: subscribe your_email_address
-
        Chair: Menachem Dodge
       Postal: ECI Telecom, Ltd.
               30 Hasivim St.,
@@ -83,7 +82,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
         GBS-R - Generic Bonding Sub-layer, RT (or CPE) side
         PM    - Performance Monitoring
         RT    - Remote Terminal
-
         SNR   - Signal to Noise Ratio
         SES   - Severely Errored Seconds
         UAS   - Unavailable Seconds
@@ -126,7 +124,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
 
    g9981PortNotifications OBJECT IDENTIFIER
      ::= { g9981Port 0 }
-
    g9981UpDiffDelayToleranceExceeded NOTIFICATION-TYPE
      OBJECTS {
        -- ifIndex is not needed here, since we are under specific GBS
@@ -175,7 +172,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        delay equals the threshold or is below it) and from low to
        normal.  This notification is not applicable to the GBS-R
        ports.
-
        Generation of this notification is controlled by the
        g9981PortConfDiffDelayToleranceExceededEnable attribute.
 
@@ -222,7 +218,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      UNITS       "milliseconds"
      MAX-ACCESS  read-write
      STATUS      current
-
      DESCRIPTION
        "A maximum tolerated upstream differential delay (among
        the member BCEs) of a G.Bond/ATM port, expressed in ms.
@@ -270,7 +265,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        A value of true(1) indicates that the notifications are enabled.
        A value of false(2) indicates that the notifications are
        disabled.
-
        This object is read-write for the GBS-C.
        It is irrelevant for the GBS-R ports -- an attempt to read or
        change this object MUST be rejected (in the case of SNMP, with
@@ -318,7 +312,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        g9981PortStatMaxUpDiffDelay   Unsigned32,
        g9981PortStatMaxDnDiffDelay   Unsigned32
      }
-
    g9981PortStatRxLostCells  OBJECT-TYPE
      SYNTAX      Counter32
      UNITS       "cells"
@@ -367,7 +360,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      SYNTAX      Unsigned32
      UNITS       "0.1 ms"
      MAX-ACCESS  read-only
-
      STATUS      current
      DESCRIPTION
        "Current maximum upstream differential delay between all
@@ -414,7 +406,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      SYNTAX      SEQUENCE OF G9981PortPmCurEntry
      MAX-ACCESS  not-accessible
      STATUS      current
-
      DESCRIPTION
        "This table contains current Performance Monitoring information
        for a G.Bond/ATM port.  This table contains live data from the
@@ -462,7 +453,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        (re)started recently, in which case the value will be the
        number of complete 15-minute intervals for which there are at
        least some data.
-
        In certain cases, it is possible that some intervals are
        unavailable.  In this case, this object reports the maximum
        interval number for which data is available.
@@ -509,7 +499,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      UNITS       "cells"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only count of lost ATM cells detected by a G.Bond/ATM
        port (e.g., the GBS-C) in the receive direction, during the
@@ -557,7 +546,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        indicated by the g9981PortStatMaxUpDiffDelay object.
 
        This object is inhibited during Unavailable Seconds (UAS)."
-
      REFERENCE
        "[TR-159], Section 5.5.2.3"
      ::= { g9981PortPmCurEntry 6}
@@ -605,7 +593,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      UNITS       "days"
      MAX-ACCESS  read-only
      STATUS      current
-
      DESCRIPTION
        "A read-only number of 1-day intervals for which data was
        not always available.  The value will typically be zero, except
@@ -652,7 +639,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
 
        This object is inhibited during Unavailable Seconds (UAS)."
      ::= { g9981PortPmCurEntry 12 }
-
    g9981PortPmCur1DayUpDiffDelay  OBJECT-TYPE
      SYNTAX      HCPerfCurrentCount
      UNITS       "0.1 ms"
@@ -701,7 +687,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      DESCRIPTION
        "An entry in the G.Bond/ATM Port historical 15-minute PM table.
        Each entry represents Performance Monitoring data for a
-
        G.Bond/ATM port, indexed by the ifIndex, collected during a
        particular 15-minute interval, indexed by the
        g9981PortPm15MinIntervalIndex."
@@ -750,7 +735,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      SYNTAX      HCPerfIntervalCount
      UNITS       "cells"
      MAX-ACCESS  read-only
-
      STATUS      current
      DESCRIPTION
        "A read-only count of lost ATM cells detected by a G.Bond/ATM
@@ -799,7 +783,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        indicated by the g9981PortStatMaxUpDiffDelay object.
 
        This object is inhibited during Unavailable Seconds (UAS)."
-
      REFERENCE
        "[TR-159], Section 5.5.2.3"
      ::= { g9981PortPm15MinEntry 5 }
@@ -844,7 +827,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.1.58"
      ::= { g9981PortPm15MinEntry 7 }
-
    -- Port PM history: 1-day buckets
 
    g9981PortPm1DayTable OBJECT-TYPE
@@ -892,7 +874,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
 
        This object partially maps to the TR-159 attribute
        aGroupPerf1DayIntervalNumber."
-
      REFERENCE
        "[TR-159], Section 5.5.1.62"
      ::= { g9981PortPm1DayEntry 1 }
@@ -939,7 +920,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
 
        This object is inhibited during Unavailable Seconds (UAS)."
      ::= { g9981PortPm1DayEntry 4 }
-
    g9981PortPm1DayIntervalUpDiffDelay  OBJECT-TYPE
      SYNTAX      HCPerfIntervalCount
      UNITS       "0.1 ms"
@@ -988,7 +968,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
      REFERENCE
        "[TR-159], Section 5.5.1.63"
      ::= { g9981PortPm1DayEntry 7 }
-
   --
   -- Conformance Statements
   --
@@ -1036,7 +1015,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        "This group supports notifications of significant conditions
        associated with G.Bond/ATM ports."
      ::= { g9981Groups 3 }
-
    g9981PerfCurrGroup OBJECT-GROUP
      OBJECTS {
        g9981PortPmCur15MinValidIntervals,
@@ -1085,7 +1063,6 @@ G9981-MIB DEFINITIONS ::= BEGIN
        g9981PortPm1DayIntervalDnDiffDelay,
        g9981PortPm1DayIntervalValid
      }
-
      STATUS      current
      DESCRIPTION
        "A collection of objects supporting OPTIONAL historical

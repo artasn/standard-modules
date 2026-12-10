@@ -1105,48 +1105,48 @@ UpdateProblem ::= INTEGER {
 id-at-family-information OBJECT IDENTIFIER ::= {id-at 64}
 
 END -- DirectoryAbstractService
-â
+ 
 Annex B
 
 Operational semantics for Basic Access Control
 (This annex does not form an integral part of this Recommendation | International Standard.)
 This annex contains a number of charts that describe the semantics associated with Basic Access Control as it applies to the processing of a Directory operation (see Figures B.1 to B.16).
  
-Figure B.1 â Alias dereferencing in Name Resolution
+Figure B.1 – Alias dereferencing in Name Resolution
 
  
-Figure B.2 â Return of Name Error
+Figure B.2 – Return of Name Error
  
-Figure B.3 â Non-disclosure of the existence of an Entry
+Figure B.3 – Non-disclosure of the existence of an Entry
 
  
-Figure B.4 â Return of Distinguished Name
+Figure B.4 – Return of Distinguished Name
  
-Figure B.5 â Read operation
+Figure B.5 – Read operation
  
-Figure B.6 â NoSuchAttributeOrValue for Read
+Figure B.6 – NoSuchAttributeOrValue for Read
  
-Figure B.7 â Compare operation
+Figure B.7 – Compare operation
  
-Figure B.8 â List operation
+Figure B.8 – List operation
  
-Figure B.9 â Search operation
+Figure B.9 – Search operation
  
-Figure B.10 â Alias dereference in Search
+Figure B.10 – Alias dereference in Search
  
-Figure B.11 â Entry selection in Search
+Figure B.11 – Entry selection in Search
  
-Figure B.12 â Add Entry operation
+Figure B.12 – Add Entry operation
 
  
-Figure B.13 â Remove Entry operation
+Figure B.13 – Remove Entry operation
  
-Figure B.14 â Modify Entry operation
+Figure B.14 – Modify Entry operation
  
-Figure B.15 â ModifyDN operation
+Figure B.15 – ModifyDN operation
  
-Figure B.16 â Modify Add Attribute or Values
-â
+Figure B.16 – Modify Add Attribute or Values
+ 
 Annex C
 
 Examples of searching families of entries
@@ -1154,7 +1154,7 @@ Examples of searching families of entries
 C.1	Single family example
 Suppose Charles Smith has multiple modes of communication: A landline telephone, a fax, a mobile phone and e-mail, and each mode has its own associated parameters. Suppose further that Charles Smith has two e-mail accounts, one at his place of work and one at home, and that both offer POP3 mailboxes and SMTP servers. All this information can be held in a compound entry, with Charles Smith''s member being the ancestor, with each mode of communication being a child member, and with each e-mail service being a child of the e-mail mode of communication. This is shown in Figure C.1 below. As all the members immediately subordinate to the ancestor has the same structural object class (comAddr), the compound entry consists of a single family.
  
-Figure C.1 â Charles Smith''s family of entries
+Figure C.1 – Charles Smith''s family of entries
 Suppose a search request is generated with a base object of {...o=Andersen Express}, a filter of {telNo=1234 & tariff=normal}, and a subset of wholeSubtree or oneLevel. With the familyGrouping parameter set to:
 a)	entryOnly: No members of the family would match the filter.
 b)	strands or multiStrand: No strand or multi-strand in the family would match the filter.
@@ -1166,7 +1166,7 @@ ii)	participatingEntriesOnly and compoundEntry: All the members in the compound 
 C.2	Multiple families example
 Suppose Charles Smith only has a landline telephone and e-mail, but also has two postal addresses with associated parameters. All this information can be held in a compound entry, with Charles Smith''s member being the ancestor and with each mode of communication or postal address being a child member. This is shown in Figure C.2 below. As the members immediately subordinate to the ancestor are of two different structural object classes (comAddr and postAddr), the compound entry consists of two families, where members 1, 2 and 3 constitute one family, and members 1, 4, 5, 6, 7, 8 and 9 constitute another family.
  
-Figure C.2 â Charles Smith''s families of entries
+Figure C.2 – Charles Smith''s families of entries
 C.2.1	Filter example 1
 Now suppose a Search request is generated with a base object of {...o=Andersen Express}, a filter of {telNo=1234 & service=e-mail & streetAddr=Main & postalCode=3740 }, and a subset of wholeSubtree or oneLevel. With the familyGrouping parameter set to:
 a)	entryOnly: No single member of the compound entry would match the filter.
@@ -1221,7 +1221,7 @@ ii)	compoundEntry: All the members of the compound entry would be returned.
 For case b) above, the returned information would be dependent on the family return specification:
 i)	contributingEntriesOnly: Member 1 would be returned.
 ii)	participatingEntriesOnly and compoundEntry: All the members of the compound entry would be returned.
-â
+ 
 Annex D
 
 External ASN.1 module
@@ -1483,7 +1483,7 @@ spkm-2 OBJECT IDENTIFIER ::=
    mechanisms(5) spkm(1) spkm-2(2)}
 
 END -- SpkmGssTokens
-â
+ 
 Annex E
 
 Use of protected passwords for Bind operations
@@ -1502,7 +1502,7 @@ a)	The time1 value should specify the time after which the authentication should
 b)	The random1 value is a new random number generated for each authentication attempt. The value should be sufficiently large to prevent the same number to be generated frequently.
 The same pair of time1 and random1 should never be used more than once.
 The same value of name, time1 and random1 shall be supplied in the SimpleCredentials data type of the Bind.
-NOTE 1 â The hashing algorithm is also transferred.
+NOTE 1 – The hashing algorithm is also transferred.
 The receiver of a Bind request/result will perform the authentication as follows:
 a)	If the value in time1, as supplied in the SimpleCredentials, is less than the current time seen by the recipient, the authentication already fails here. Also, the time value should be different from recently received time values.
 b)	If the value in the random1, as supplied in the SimpleCredentials, is equal to a value received in a recent Bind request/response, the authentication also fails.
@@ -1518,13 +1518,13 @@ SEQUENCE {
 The DER encoding of this data type is then used as the octet string in the SimpleCredentials.
 In this case, the time2 and random2 also have to be included in SimpleCredentials.
 The hashing algorithm used for producing the f1 component shall be the same as that used for the hashing, as indicated within the HASH data type within SimpleCredentials.
-NOTE 2 â This Directory Specification does not give any recommendation as to how values for time2 and random2 are selected.
-â
+NOTE 2 – This Directory Specification does not give any recommendation as to how values for time2 and random2 are selected.
+ 
 Annex F
 
 Amendments and corrigenda
 (This annex does not form an integral part of this Recommendation | International Standard.)
 This edition of this Directory Specification includes the following amendment to the previous edition that was balloted and approved by ISO/IEC:
-â	Amendment 1 on General updates
+–	Amendment 1 on General updates
 This edition of this Directory Specification does not include any technical corrigenda, as there were no accepted defect reports against the previous edition of this Directory Specification.
 ________________

@@ -7,9 +7,9 @@ AS-PROTOCOL-for-legacy-mode {itu-t(0) recommendation(0) t(20) t128(128)
   version(0) 2 as-protocol-for-legacy-mode(2)} DEFINITIONS AUTOMATIC TAGS ::=
 BEGIN
 
--- NOTE  =====================================================
--- NOTE  All abstract types defined shall be exported
--- NOTE  =====================================================
+-- NOTE – =====================================================
+-- NOTE – All abstract types defined shall be exported
+-- NOTE – =====================================================
 -- Constants
 maxSourceDescriptor INTEGER ::=
   48

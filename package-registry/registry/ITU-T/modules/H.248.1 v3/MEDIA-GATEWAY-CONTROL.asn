@@ -39,7 +39,7 @@ Mid ::= CHOICE {
   --    25 - 15           0
   --       |  PC        | NI |
   --    24 - 14 bits    2 bits
-  -- NOTE  14 bits are defined for international use.
+  -- NOTE – 14 bits are defined for international use.
   -- Two national options exist where the point code is 16 or 24 bits.
   -- To octet align the mtpAddress, the MSBs shall be encoded as 0s.
   ...

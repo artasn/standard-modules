@@ -8,9 +8,9 @@ EXPORTS ALL;
 IMPORTS
 KeyUsage
 FROM PKIX1Implicit-2009
-{iso(1) identified-organization(3) dod(6) internet(1)
-security(5) mechanisms(5) pkix(7) id-mod(0)
-id-mod-pkix1-implicit-02(59)} ;
+  {iso(1) identified-organization(3) dod(6) internet(1)
+  security(5) mechanisms(5) pkix(7) id-mod(0)
+  id-mod-pkix1-implicit-02(59)} ;
 --  Suggested prefixes for algorithm objects are:
 --
 --  mda-   Message Digest Algorithms
@@ -24,14 +24,14 @@ id-mod-pkix1-implicit-02(59)} ;
 --  cea-   Content (symmetric) Encryption Algorithms
 --  cap-   S/MIME Capabilities
 ParamOptions ::= ENUMERATED {
-required,         -- Parameters MUST be encoded in structure
-preferredPresent, -- Parameters SHOULD be encoded in structure
-preferredAbsent,  -- Parameters SHOULD NOT be encoded in structure
-absent,           -- Parameters MUST NOT be encoded in structure
-inheritable,      -- Parameters are inherited if not present
-optional,         -- Parameters MAY be encoded in the structure
-...
-}
+  required,         -- Parameters MUST be encoded in structure
+  preferredPresent, -- Parameters SHOULD be encoded in structure
+  preferredAbsent,  -- Parameters SHOULD NOT be encoded in structure
+  absent,           -- Parameters MUST NOT be encoded in structure
+  inheritable,      -- Parameters are inherited if not present
+  optional,         -- Parameters MAY be encoded in the structure
+  ...
+  }
 --  DIGEST-ALGORITHM
 --
 --  Describes the basic information for ASN.1 and a digest
@@ -53,13 +53,13 @@ optional,         -- Parameters MAY be encoded in the structure
 --      PARAMS TYPE NULL ARE preferredAbsent
 --  }
 DIGEST-ALGORITHM ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence ]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence ]
+  }
 --  SIGNATURE-ALGORITHM
 --
 --  Describes the basic properties of a signature algorithm
@@ -86,21 +86,21 @@ IDENTIFIER &id
 --     PUBLIC-KEYS { pk-rsa | pk-rsa-pss }
 -- }
 SIGNATURE-ALGORITHM ::= CLASS {
-&id             OBJECT IDENTIFIER UNIQUE,
-&Value          OPTIONAL,
-&Params         OPTIONAL,
-&paramPresence  ParamOptions DEFAULT absent,
-&HashSet        DIGEST-ALGORITHM OPTIONAL,
-&PublicKeySet   PUBLIC-KEY OPTIONAL,
-&smimeCaps      SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[VALUE &Value]
-[PARAMS [TYPE &Params] ARE &paramPresence ]
-[HASHES &HashSet]
-[PUBLIC-KEYS &PublicKeySet]
-[SMIME-CAPS &smimeCaps]
-}
+  &id             OBJECT IDENTIFIER UNIQUE,
+  &Value          OPTIONAL,
+  &Params         OPTIONAL,
+  &paramPresence  ParamOptions DEFAULT absent,
+  &HashSet        DIGEST-ALGORITHM OPTIONAL,
+  &PublicKeySet   PUBLIC-KEY OPTIONAL,
+  &smimeCaps      SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [VALUE &Value]
+  [PARAMS [TYPE &Params] ARE &paramPresence ]
+  [HASHES &HashSet]
+  [PUBLIC-KEYS &PublicKeySet]
+  [SMIME-CAPS &smimeCaps]
+  }
 --  PUBLIC-KEY
 --
 --  Describes the basic properties of a public key
@@ -124,19 +124,19 @@ IDENTIFIER &id
 --      CERT-KEY-USAGE { .... }
 --  }
 PUBLIC-KEY ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&KeyValue		OPTIONAL,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&keyUsage		KeyUsage OPTIONAL,
-&PrivateKey		OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[KEY &KeyValue]
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[CERT-KEY-USAGE &keyUsage]
-[PRIVATE-KEY &PrivateKey]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &KeyValue		OPTIONAL,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &keyUsage		KeyUsage OPTIONAL,
+  &PrivateKey		OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [KEY &KeyValue]
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [CERT-KEY-USAGE &keyUsage]
+  [PRIVATE-KEY &PrivateKey]
+  }
 --  KEY-TRANSPORT
 --
 --  Describes the basic properties of a key transport algorithm
@@ -157,17 +157,17 @@ IDENTIFIER &id
 --      PUBLIC-KEYS  { pk-rsa | pk-rsa-pss }
 --  }
 KEY-TRANSPORT ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&PublicKeySet	PUBLIC-KEY OPTIONAL,
-&smimeCaps		SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[PUBLIC-KEYS &PublicKeySet]
-[SMIME-CAPS &smimeCaps]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &PublicKeySet	PUBLIC-KEY OPTIONAL,
+  &smimeCaps		SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [PUBLIC-KEYS &PublicKeySet]
+  [SMIME-CAPS &smimeCaps]
+  }
 --  KEY-AGREE
 --
 --  Describes the basic properties of a key agreement algorithm
@@ -195,20 +195,20 @@ IDENTIFIER &id
 --      UKM ARE preferredPresent
 --  }
 KEY-AGREE ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&PublicKeySet	PUBLIC-KEY OPTIONAL,
-&Ukm			OPTIONAL,
-&ukmPresence	ParamOptions DEFAULT absent,
-&smimeCaps		SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[PUBLIC-KEYS &PublicKeySet]
-[UKM [TYPE &Ukm] ARE &ukmPresence]
-[SMIME-CAPS &smimeCaps]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &PublicKeySet	PUBLIC-KEY OPTIONAL,
+  &Ukm			OPTIONAL,
+  &ukmPresence	ParamOptions DEFAULT absent,
+  &smimeCaps		SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [PUBLIC-KEYS &PublicKeySet]
+  [UKM [TYPE &Ukm] ARE &ukmPresence]
+  [SMIME-CAPS &smimeCaps]
+  }
 --  KEY-WRAP
 --
 --  Describes the basic properties of a key wrap algorithm
@@ -226,15 +226,15 @@ IDENTIFIER &id
 --      PARAMS TYPE NULL ARE required
 --  }
 KEY-WRAP ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&smimeCaps		SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[SMIME-CAPS &smimeCaps]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &smimeCaps		SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [SMIME-CAPS &smimeCaps]
+  }
 --  KEY-DERIVATION
 --
 --  Describes the basic properties of a key derivation algorithm
@@ -252,15 +252,15 @@ IDENTIFIER &id
 --      PARAMS TYPE PBKDF2-params ARE required
 --  }
 KEY-DERIVATION ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&smimeCaps		SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[SMIME-CAPS &smimeCaps]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &smimeCaps		SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [SMIME-CAPS &smimeCaps]
+  }
 -- MAC-ALGORITHM
 --
 --  Describes the basic properties of a message
@@ -286,17 +286,17 @@ IDENTIFIER &id
 --      SMIME-CAPS {IDENTIFIED BY hMAC-SHA1}
 --  }
 MAC-ALGORITHM ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&keyed		BOOLEAN,
-&smimeCaps		SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-IS-KEYED-MAC &keyed
-[SMIME-CAPS &smimeCaps]
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &keyed		BOOLEAN,
+  &smimeCaps		SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  IS-KEYED-MAC &keyed
+  [SMIME-CAPS &smimeCaps]
+  }
 --  CONTENT-ENCRYPTION
 --
 --  Describes the basic properties of a content encryption
@@ -317,15 +317,15 @@ IS-KEYED-MAC &keyed
 --      SMIME-CAPS { IDENTIFIED BY des-ede3-cbc }
 --  }
 CONTENT-ENCRYPTION ::= CLASS {
-&id                OBJECT IDENTIFIER UNIQUE,
-&Params            OPTIONAL,
-&paramPresence     ParamOptions DEFAULT absent,
-&smimeCaps         SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[SMIME-CAPS &smimeCaps]
-}
+  &id                OBJECT IDENTIFIER UNIQUE,
+  &Params            OPTIONAL,
+  &paramPresence     ParamOptions DEFAULT absent,
+  &smimeCaps         SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [SMIME-CAPS &smimeCaps]
+  }
 -- ALGORITHM
 --
 -- Describes a generic algorithm identifier
@@ -342,15 +342,15 @@ IDENTIFIER &id
 --  a more complete algorithm structure (such as the one above)
 --  or use the TYPE-IDENTIFIER class.
 ALGORITHM ::= CLASS {
-&id		OBJECT IDENTIFIER UNIQUE,
-&Params		OPTIONAL,
-&paramPresence	ParamOptions DEFAULT absent,
-&smimeCaps	SMIME-CAPS OPTIONAL
-} WITH SYNTAX {
-IDENTIFIER &id
-[PARAMS [TYPE &Params] ARE &paramPresence]
-[SMIME-CAPS &smimeCaps]
-}
+  &id		OBJECT IDENTIFIER UNIQUE,
+  &Params		OPTIONAL,
+  &paramPresence	ParamOptions DEFAULT absent,
+  &smimeCaps	SMIME-CAPS OPTIONAL
+  } WITH SYNTAX {
+  IDENTIFIER &id
+  [PARAMS [TYPE &Params] ARE &paramPresence]
+  [SMIME-CAPS &smimeCaps]
+  }
 -- AlgorithmIdentifier
 --
 -- Provides the generic structure that is used to encode algorithm
@@ -375,9 +375,9 @@ IDENTIFIER &id
 --    SignatureAlgorithmIdentifier ::=
 --       AlgorithmIdentifier{SIGNATURE-ALGORITHM, {SignatureAlgSet}}
 AlgorithmIdentifier{ALGORITHM-TYPE, ALGORITHM-TYPE:AlgorithmSet} ::= SEQUENCE {
-algorithm	ALGORITHM-TYPE.&id({AlgorithmSet}),
-parameters	ALGORITHM-TYPE.&Params({AlgorithmSet}{@algorithm}) OPTIONAL
-}
+  algorithm	ALGORITHM-TYPE.&id({AlgorithmSet}),
+  parameters	ALGORITHM-TYPE.&Params({AlgorithmSet}{@algorithm}) OPTIONAL
+  }
 --  S/MIME Capabilities
 --
 --  We have moved the SMIME-CAPS from the module for RFC 3851 to here
@@ -412,20 +412,20 @@ parameters	ALGORITHM-TYPE.&Params({AlgorithmSet}{@algorithm}) OPTIONAL
 --  capabilities with the object identifier.
 --
 SMIME-CAPS ::= CLASS {
-&id			OBJECT IDENTIFIER UNIQUE,
-&Type		OPTIONAL
-}
-WITH SYNTAX { [TYPE &Type] IDENTIFIED BY &id }
+  &id			OBJECT IDENTIFIER UNIQUE,
+  &Type		OPTIONAL
+  }
+  WITH SYNTAX { [TYPE &Type] IDENTIFIED BY &id }
 --
 --  Generic type - this is used for defining values.
 --
 --  Define a single S/MIME capability encoding
 SMIMECapability{SMIME-CAPS:CapabilitySet} ::= SEQUENCE {
-capabilityID	SMIME-CAPS.&id({CapabilitySet}),
-parameters		SMIME-CAPS.&Type({CapabilitySet}{@capabilityID})
-				OPTIONAL
-}
+  capabilityID	SMIME-CAPS.&id({CapabilitySet}),
+  parameters		SMIME-CAPS.&Type({CapabilitySet}{@capabilityID})
+    OPTIONAL
+  }
 --  Define a sequence of S/MIME capability values
 SMIMECapabilities { SMIME-CAPS:CapabilitySet } ::=
-SEQUENCE SIZE (1..MAX) OF SMIMECapability{{CapabilitySet} }
+  SEQUENCE SIZE (1..MAX) OF SMIMECapability{{CapabilitySet} }
 END

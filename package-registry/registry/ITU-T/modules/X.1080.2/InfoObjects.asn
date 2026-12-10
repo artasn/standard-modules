@@ -121,7 +121,7 @@ farad UNIT ::= {
 
 ohm UNIT ::= {
   NAME    "ohm"
-  SYMBOL  "Î©"
+  SYMBOL  "Ω"
   VALUE   REAL
   ID      id-un-ohm }
 
@@ -151,7 +151,7 @@ henry UNIT ::= {
 
 degreeCelsius UNIT ::= {
   NAME    "degreeCelsius"
-  SYMBOL  "Â°C"
+  SYMBOL  "°C"
   VALUE   REAL
   ID      id-un-degreeCelsius }
 

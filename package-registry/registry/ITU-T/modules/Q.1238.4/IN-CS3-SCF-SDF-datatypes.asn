@@ -243,7 +243,7 @@ MethodIdentifier ::= SEQUENCE {
   inputAttributes
     SET OF METHOD.&InputAttributes.&id({SupportedMethods}{@methodid})
       OPTIONAL,
-  --EDITOR: check this, for METHOD.&InputAttributes is a set of information object classes
+  --EDITOR: check this, for “METHOD.&InputAttributes” is a set of information object classes
   --and cannot be the governor of a component of a SEQUENCE
   specific-Input
     [0]  METHOD.&SpecificInput({SupportedMethods}{@methodid}) OPTIONAL

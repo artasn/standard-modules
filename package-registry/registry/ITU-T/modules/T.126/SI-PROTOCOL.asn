@@ -264,15 +264,15 @@ ColorAccuracyEnhancementCIELab ::= CHOICE {
               --  space (in degrees Kelvin)
               gamut
                 SEQUENCE {lSpan    INTEGER(-32768..32767),
-                          --  max L*  min L*
+                          --  max L* – min L*
                           lOffset  INTEGER(-32768..32767),
                           --  offset of the zero point for L
                           aSpan    INTEGER(-32768..32767),
-                          --  max a*  min a*
+                          --  max a* – min a*
                           aOffset  INTEGER(-32768..32767),
                           --  offset of the zero point for a
                           bSpan    INTEGER(-32768..32767),
-                          --  max b*  min b*
+                          --  max b* – min b*
                           bOffset  INTEGER(-32768..32767)
                           --  offset of the zero point for b} OPTIONAL,
               ...},
@@ -737,7 +737,7 @@ PixelAspectRatio ::= CHOICE {
   general
     SEQUENCE
      --  The following two integers specify a rational number that
-    --  is equivalent to a pixels width divided by a pixels height.
+    --  is equivalent to a pixel’s width divided by a pixel’s height.
     {numerator    INTEGER(1..65535),
      denominator  INTEGER(1..65535)},
   nonStandardAspectRatio  NonStandardIdentifier,
@@ -805,7 +805,7 @@ PointListEdits ::=
 
 --  PointDiff4
 --  A point specified differentially relative to an anchor point
---  with a range from 8 to +7.
+--  with a range from –8 to +7.
 PointDiff4 ::= SEQUENCE {
   xCoordinate  INTEGER(-8..7),
   --  X component of a Cartesian address
@@ -815,7 +815,7 @@ PointDiff4 ::= SEQUENCE {
 
 --  PointDiff8
 --  A point specified differentially relative to an anchor point
---  with a range from 128 to +127.
+--  with a range from –128 to +127.
 PointDiff8 ::= SEQUENCE {
   xCoordinate  INTEGER(-128..127),
   --  X component of a Cartesian address
@@ -825,7 +825,7 @@ PointDiff8 ::= SEQUENCE {
 
 --  PointDiff16
 --  A point specified differentially relative to an anchor point
---  with a range from 32768 to +32767.
+--  with a range from –32768 to +32767.
 PointDiff16 ::= SEQUENCE {
   xCoordinate  INTEGER(-32768..32767),
   --  X component of a Cartesian address
@@ -859,7 +859,7 @@ RotationSpecifier ::= SEQUENCE {
   --  0 degrees to 359 degrees 59 minutes in units of minutes
   --  of arc.
   rotationAxis   PointDiff16
-  --  Workspace location relative to an objects anchor point.
+  --  Workspace location relative to an object’s anchor point.
 }
 
 --  SoftCopyDataPlaneAddress
@@ -982,7 +982,7 @@ VideoWindowCreatePDU ::= SEQUENCE {
 
 --  VideoWindowEditPDU
 --  A VideoWindowEditPDU is used to alter one or more of
---  a video window elements attributes or parameters.
+--  a video window element’s attributes or parameters.
 VideoWindowEditPDU ::= SEQUENCE {
   videoWindowHandle                Handle,
   --  Identifier of item to be edited
@@ -1209,7 +1209,7 @@ WorkspaceViewAttribute ::= CHOICE {
 }
 
 --  WorkspaceViewState
---  A views state indicates how the local terminal should
+--  A view’s state indicates how the local terminal should
 --  display the view.
 WorkspaceViewState ::= CHOICE {
   hidden            NULL,
@@ -1377,16 +1377,16 @@ BitmapCreatePDU ::= SEQUENCE {
      --  Parameters for the uncompressed pixel representation
      bitmapHeaderT4            BitmapHeaderT4,
      --  Parameters for T4 (G3) encoded bitstreams outside
-     --  the T.4 standards scope
+     --  the T.4 standard’s scope
      bitmapHeaderT6            BitmapHeaderT6,
      --  Parameters for T6 (G4) encoded bitstreams outside
-     --  the T.6 standards scope
+     --  the T.6 standard’s scope
      bitmapHeaderT81           BitmapHeaderT81,
      --  Parameters for T.81 (JPEG) encoded bitstreams 
-     --  outside the T.81 standards scope
+     --  outside the T.81 standard’s scope
      bitmapHeaderT82           BitmapHeaderT82,
      --  Parameters for T.82 (JBIG) encoded bitstreams 
-     --  outside the T.82 standards scope
+     --  outside the T.82 standard’s scope
      bitmapHeaderNonStandard   NonStandardParameter,
      ...},
   bitmapData              BitmapData OPTIONAL,
@@ -1533,7 +1533,7 @@ DrawingDeletePDU ::= SEQUENCE {
 
 --  DrawingEditPDU
 --  A DrawingEditPDU is used to alter one or more of 
---  a drawing elements attributes or parameters.
+--  a drawing element’s attributes or parameters.
 DrawingEditPDU ::= SEQUENCE {
   drawingHandle          Handle,
   --  Identifier of item to be edited

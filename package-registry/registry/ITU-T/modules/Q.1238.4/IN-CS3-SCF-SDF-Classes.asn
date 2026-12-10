@@ -27,7 +27,7 @@ METHOD ::= CLASS {
   &OutputAttributes  ATTRIBUTE OPTIONAL,
   &SpecificOutput    OPTIONAL,
   &description       IA5String OPTIONAL,
-  --EDITOR: newlines are used later on when describing the BEHAVIOUR
+  --EDITOR: newlines are used later on when describing the “BEHAVIOUR”
   --but newlines are not allowed by PrintableString.
   &id                OBJECT IDENTIFIER UNIQUE
 }

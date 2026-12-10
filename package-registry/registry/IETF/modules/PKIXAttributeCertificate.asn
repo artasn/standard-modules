@@ -52,7 +52,7 @@ PKIXAttributeCertificate {iso(1) identified-organization(3) dod(6)
           }
 
           AttributeCertificateInfo ::= SEQUENCE {
-             version        AttCertVersion  -- version is v2,
+             version        AttCertVersion,  -- version is v2
              holder         Holder,
              issuer         AttCertIssuer,
              signature      AlgorithmIdentifier,

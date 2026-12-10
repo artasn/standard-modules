@@ -3,7 +3,7 @@ BEGIN
 
 EXPORTS Character-Coding-Attributes;
 
-Character-Coding-Attributes ::= SET {
+  Character-Coding-Attributes ::= SET {
 }
 
 --	no character coding attributes 

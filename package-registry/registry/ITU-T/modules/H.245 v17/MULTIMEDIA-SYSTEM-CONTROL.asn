@@ -406,7 +406,7 @@ H235SecurityCapability ::= SEQUENCE
 	encryptionAuthenticationAndIntegrity	EncryptionAuthenticationAndIntegrity,
 
 	mediaCapability				CapabilityTableEntryNumber,
-		-- NOTE â The mediaCapability shall refer to Capability Table Entries 
+		-- NOTE – The mediaCapability shall refer to Capability Table Entries 
 		-- that do contain, directly or indirectly, one or more transmit,
 		-- receive, or receiveAndTransmit AudioCapability, VideoCapability,
 		-- DataApplicationCapability, or similar capabilities indicated by a
@@ -1636,7 +1636,7 @@ CapabilityIdentifier ::= CHOICE
 	...
 }
 
--- NOTE â The ranges of parameter values have been selected to ensure that the 
+-- NOTE – The ranges of parameter values have been selected to ensure that the 
 -- GenericParameter preamble, standard part of ParameterIdentifier and the 
 -- encoding of that choice, and the preamble of ParameterValue to fit into 
 -- 2 octets.
@@ -1654,7 +1654,7 @@ ParameterIdentifier ::= CHOICE
 	standard						INTEGER (0..127), -- Assigned by 
 								                  -- Capability 
 								                  -- specifications
-	h221NonStandard				NonStandardParameter, -- NOTE â 														       -- NonStandardIdentifier 
+	h221NonStandard				NonStandardParameter, -- NOTE – 														       -- NonStandardIdentifier 
 								                           -- is not sufficient in 
 								                           -- this case
 	uuid							OCTET STRING ( SIZE (16) ), -- For non-
@@ -4117,7 +4117,7 @@ JitterIndication ::= SEQUENCE
 	estimatedReceivedJitterExponent	INTEGER (0..7),
 	skippedFrameCount				INTEGER (0..15) OPTIONAL,
 	additionalDecoderBuffer			INTEGER (0..262143) OPTIONAL, 
-								-- 262143 is 2^18 â 1
+								-- 262143 is 2^18 – 1
 	...
 }
 

@@ -74,7 +74,7 @@ IN-EntryInformation ::=
      })
 
 -- Operations, Arguments and Results definition
--- EDITOR: execute has been imported and cannot be redefined
+-- EDITOR: “execute” has been imported and cannot be redefined
 --execute OPERATION ::= {
 --	ARGUMENT	IN-ExecuteArgument
 --	RESULT		ExecuteResult
@@ -149,7 +149,7 @@ IN-ModifyEntryArgument ::=
 IN-ModifyEntryResult ::=
   ModifyEntryResult
 
--- EDITOR: ModifyEntryResult is a NULL type and cannot be followed by a WITH COMPONENTS constraint.
+-- EDITOR: “ModifyEntryResult” is a NULL type and cannot be followed by a WITH COMPONENTS constraint.
 --(WITH COMPONENTS {
 --	..., 
 --	information	 (WITH COMPONENTS {

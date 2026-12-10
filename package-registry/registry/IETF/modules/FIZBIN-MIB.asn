@@ -6,7 +6,7 @@ IMPORTS
 
 
 fizbin MODULE-IDENTITY
-    LAST-UPDATED "9505241811Z"
+    LAST-UPDATED "199505241811Z"
     ORGANIZATION "IETF SNMPv2 Working Group"
     CONTACT-INFO
             "        Marshall T. Rose
@@ -20,6 +20,7 @@ fizbin MODULE-IDENTITY
                 Fax: +1 415 968 2510
 
              E-mail: mrose@dbc.mtview.ca.us"
+
     DESCRIPTION
             "The MIB module for entities implementing the xxxx
             protocol."
@@ -28,9 +29,9 @@ fizbin MODULE-IDENTITY
             "The latest version of this MIB module."
     REVISION      "9210070433Z"
     DESCRIPTION
-            "The initial version of this MIB module."
+            "The initial version of this MIB module, published in
+            RFC yyyy."
 -- contact IANA for actual number
     ::= { experimental xx }
-
 
 END

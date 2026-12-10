@@ -26,31 +26,31 @@ BEGIN
 --  aa- for CMS attributes
 --
 ATTRIBUTE ::= CLASS {
-&id				OBJECT IDENTIFIER UNIQUE,
-&Type			OPTIONAL,
-&equality-match	MATCHING-RULE OPTIONAL,
-&minCount		INTEGER DEFAULT 1,
-&maxCount		INTEGER OPTIONAL
-} WITH SYNTAX {
-[TYPE &Type]
-[EQUALITY MATCHING RULE &equality-match]
-[COUNTS [MIN &minCount] [MAX &maxCount]]
-IDENTIFIED BY &id
-}
+  &id				OBJECT IDENTIFIER UNIQUE,
+  &Type			OPTIONAL,
+  &equality-match	MATCHING-RULE OPTIONAL,
+  &minCount		INTEGER DEFAULT 1,
+  &maxCount		INTEGER OPTIONAL
+  } WITH SYNTAX {
+  [TYPE &Type]
+  [EQUALITY MATCHING RULE &equality-match]
+  [COUNTS [MIN &minCount] [MAX &maxCount]]
+  IDENTIFIED BY &id
+  }
 -- Specification of MATCHING-RULE information object class
 --
 MATCHING-RULE ::= CLASS {
-&ParentMatchingRules	MATCHING-RULE OPTIONAL,
-&AssertionType		OPTIONAL,
-&uniqueMatchIndicator	ATTRIBUTE OPTIONAL,
-&id					OBJECT IDENTIFIER UNIQUE
-}
-WITH SYNTAX {
-[PARENT &ParentMatchingRules]
-[SYNTAX &AssertionType]
-[UNIQUE-MATCH-INDICATOR &uniqueMatchIndicator]
-ID &id
-}
+  &ParentMatchingRules	MATCHING-RULE OPTIONAL,
+  &AssertionType		OPTIONAL,
+  &uniqueMatchIndicator	ATTRIBUTE OPTIONAL,
+  &id					OBJECT IDENTIFIER UNIQUE
+  }
+  WITH SYNTAX {
+  [PARENT &ParentMatchingRules]
+  [SYNTAX &AssertionType]
+  [UNIQUE-MATCH-INDICATOR &uniqueMatchIndicator]
+  ID &id
+  }
 --  AttributeSet
 --
 --  Used when a set of attributes is to occur.
@@ -63,9 +63,9 @@ ID &id
 --      those attributes that can occur in this location.
 --
 AttributeSet{ATTRIBUTE:AttrSet} ::= SEQUENCE {
-type		ATTRIBUTE.&id({AttrSet}),
-values	SET SIZE (1..MAX) OF ATTRIBUTE.&Type({AttrSet}{@type})
-}
+  type		ATTRIBUTE.&id({AttrSet}),
+  values	SET SIZE (1..MAX) OF ATTRIBUTE.&Type({AttrSet}{@type})
+  }
 --  SingleAttribute
 --
 --  Used for a single valued attribute
@@ -74,9 +74,9 @@ values	SET SIZE (1..MAX) OF ATTRIBUTE.&Type({AttrSet}{@type})
 --      attributes that can occur in this location
 --
 SingleAttribute{ATTRIBUTE:AttrSet} ::= SEQUENCE {
-type		ATTRIBUTE.&id({AttrSet}),
-value 	ATTRIBUTE.&Type({AttrSet}{@type})
-}
+  type		ATTRIBUTE.&id({AttrSet}),
+  value 	ATTRIBUTE.&Type({AttrSet}{@type})
+  }
 --  EXTENSION
 --
 --  This class definition is used to describe the association of
@@ -91,13 +91,13 @@ value 	ATTRIBUTE.&Type({AttrSet}{@type})
 --      restricted to just one of these values.
 --
 EXTENSION ::= CLASS {
-&id			OBJECT IDENTIFIER UNIQUE,
-&ExtnType,
-&Critical	BOOLEAN DEFAULT {TRUE | FALSE }
-} WITH SYNTAX {
-SYNTAX &ExtnType IDENTIFIED BY &id
-[CRITICALITY &Critical]
-}
+  &id			OBJECT IDENTIFIER UNIQUE,
+  &ExtnType,
+  &Critical	BOOLEAN DEFAULT {TRUE | FALSE }
+  } WITH SYNTAX {
+  SYNTAX &ExtnType IDENTIFIED BY &id
+  [CRITICALITY &Critical]
+  }
 --  Extensions
 --
 --  Used for a sequence of extensions.
@@ -106,7 +106,7 @@ SYNTAX &ExtnType IDENTIFIED BY &id
 --  occur in this sequence.
 --
 Extensions{EXTENSION:ExtensionSet} ::=
-SEQUENCE SIZE (1..MAX) OF Extension{{ExtensionSet}}
+  SEQUENCE SIZE (1..MAX) OF Extension{{ExtensionSet}}
 --  Extension
 --
 --  Used for a single extension
@@ -120,16 +120,16 @@ SEQUENCE SIZE (1..MAX) OF Extension{{ExtensionSet}}
 --  compiler-generated code, however.
 --
 Extension{EXTENSION:ExtensionSet} ::= SEQUENCE {
-extnID	EXTENSION.&id({ExtensionSet}),
-critical    BOOLEAN
---			(EXTENSION.&Critical({ExtensionSet}{@extnID}))
-			DEFAULT FALSE,
-extnValue	OCTET STRING (CONTAINING
-			EXTENSION.&ExtnType({ExtensionSet}{@extnID}))
---  contains the DER encoding of the ASN.1 value
---  corresponding to the extension type identified
---  by extnID
-}
+  extnID	EXTENSION.&id({ExtensionSet}),
+  critical    BOOLEAN
+    --			(EXTENSION.&Critical({ExtensionSet}{@extnID}))
+    DEFAULT FALSE,
+  extnValue	OCTET STRING (CONTAINING
+    EXTENSION.&ExtnType({ExtensionSet}{@extnID}))
+  --  contains the DER encoding of the ASN.1 value
+  --  corresponding to the extension type identified
+  --  by extnID
+  }
 --  Security Category
 --
 --  Security categories are used both for specifying clearances and
@@ -139,7 +139,7 @@ extnValue	OCTET STRING (CONTAINING
 --
 SECURITY-CATEGORY ::= TYPE-IDENTIFIER
 SecurityCategory{SECURITY-CATEGORY:Supported} ::= SEQUENCE {
-type		[0]  IMPLICIT SECURITY-CATEGORY.&id({Supported}),
-value		[1]  EXPLICIT SECURITY-CATEGORY.&Type({Supported}{@type})
-}
+  type		[0]  IMPLICIT SECURITY-CATEGORY.&id({Supported}),
+  value		[1]  EXPLICIT SECURITY-CATEGORY.&Type({Supported}{@type})
+  }
 END

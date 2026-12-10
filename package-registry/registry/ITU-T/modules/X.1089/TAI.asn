@@ -46,7 +46,7 @@ URI ::=
     (CONSTRAINED BY {
        -- shall be a valid URI as defined in IETF RFC 3986 --})
 
--- BC definition  (see 8.2 for additional comments)
+-- BC definition – (see 8.2 for additional comments)
 BiometricCertificate ::=
   SIGNED{BiometricCertificateInfo}
 
@@ -93,7 +93,7 @@ BiometricTemplateInfo ::= CHOICE {
   ...
 }
 
--- BPC definition  (see clause 9 for additional comments)
+-- BPC definition – (see clause 9 for additional comments)
 BiometricPolicyCertificate ::=
   SIGNED{BiometricPolicyCertificateInfo}
 
@@ -132,7 +132,7 @@ BiometricPara ::=
               requestQuality  INTEGER OPTIONAL,
               ...}
 
--- BDC definition  (see clause 10 for additional comments)
+-- BDC definition – (see clause 10 for additional comments)
 BiometricDeviceCertificate ::=
   SIGNED{BiometricDeviceCertificateInfo}
 
@@ -225,7 +225,7 @@ BioCert ::= SEQUENCE {
 (CONSTRAINED BY { -- at least one of baseCertificateID,
    
    -- entityName or 
-   -- objectDigestInfo shall be present 
+   -- objectDigestInfo shall be present –
    })
 
 -- TAI EXTENSION for security level in PMI (see 11.5)

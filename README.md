@@ -4,11 +4,11 @@ This repository uses GitHub Pages to statically serve the ASN.1 module package r
 
 ## Acknowledgements
 
-Every `*.asn` file in this repository is an unmodified* ASN.1 module sourced directly from either IETF or ITU-T.
+Every `*.asn` file in this repository is an ASN.1 module sourced directly from either IETF or ITU-T.
 All credits for the content of these modules go to these organizations.
-ASN1Chef and its developers had no part in the creation or publication of these files.
+ArtASN and its developers had no part in the creation or original publication of these files.
 
-*: Some files were modified because they contained malformed ASN.1 syntax. All occurrences of modifications are documented in the registry generator in the ArtASN repository.
+Note that some files were modified because they contained malformed ASN.1 syntax. All occurrences of modifications are documented in the registry generator in the ArtASN repository with the patch files.
 
 ## Licensing
 

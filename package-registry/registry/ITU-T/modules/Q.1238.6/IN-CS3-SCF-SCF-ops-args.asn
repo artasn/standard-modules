@@ -515,7 +515,7 @@ ChainingResult{B1:b1, B2:b2, B6:b6} ::= SEQUENCE {
 
 makeConfirm{OPERATION:operation, Code:code} OPERATION ::= {
   ARGUMENT         operation.&ArgumentType
-  --EDITOR: The field &argumentTypeOptional cannot be extracted because it is OPTIONAL.
+  --EDITOR: The field “&argumentTypeOptional” cannot be extracted because it is OPTIONAL.
   RESULT           NULL
   ERRORS           {operation.&Errors}
   ALWAYS RESPONDS  TRUE

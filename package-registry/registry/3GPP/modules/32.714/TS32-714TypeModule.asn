@@ -1,6 +1,4 @@
-TS32-714TypeModule {itu-t(0) identified-organization(4) etsi(0)
-mobileDomain(0) umts-Operation-Maintenance(3) ts-32-714(714)
-informationModel(0) asn1Module(2) version10600(10600)}
+TS32-714TypeModule {itu-t(0) identified-organization(4) etsi(0) mobileDomain(0) umts-Operation-Maintenance(3) ts-32-714(714) informationModel(0) asn1Module(2) version10600(10600)}
 
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
@@ -11,27 +9,20 @@ BEGIN
 
 -- 3GPP TS 32.714 related Object Identifiers
 
-baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
-organization(4)
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-organization(4)
                                               etsi(0) mobileDomain(0)
-                                              umts-Operation-
-Maintenance(3)}
+                                              umts-Operation-Maintenance(3)}
 
 ts32-714               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-714(714)}
 ts32-714InfoModel      OBJECT IDENTIFIER ::= {ts32-714 informationModel(0)}
 
-ts32-714ObjectClass    OBJECT IDENTIFIER ::= {ts32-714InfoModel
-managedObjectClass(3)}
+ts32-714ObjectClass    OBJECT IDENTIFIER ::= {ts32-714InfoModel managedObjectClass(3)}
 ts32-714Package        OBJECT IDENTIFIER ::= {ts32-714InfoModel package(4)}
-ts32-714Parameter      OBJECT IDENTIFIER ::= {ts32-714InfoModel
-parameter(5)}
-ts32-714NameBinding    OBJECT IDENTIFIER ::= {ts32-714InfoModel
-nameBinding(6)}
-ts32-714Attribute      OBJECT IDENTIFIER ::= {ts32-714InfoModel
-attribute(7)}
+ts32-714Parameter      OBJECT IDENTIFIER ::= {ts32-714InfoModel parameter(5)}
+ts32-714NameBinding    OBJECT IDENTIFIER ::= {ts32-714InfoModel nameBinding(6)}
+ts32-714Attribute      OBJECT IDENTIFIER ::= {ts32-714InfoModel attribute(7)}
 ts32-714Action         OBJECT IDENTIFIER ::= {ts32-714InfoModel action(9)}
-ts32-714Notification   OBJECT IDENTIFIER ::= {ts32-714InfoModel
-notification(10)}
+ts32-714Notification   OBJECT IDENTIFIER ::= {ts32-714InfoModel notification(10)}
 
 
 -- Start of 3GPP SA5 own definitions
@@ -73,8 +64,7 @@ PhysicalInterfaceType ::= ENUMERATED
    other      (255)
    }
 
-PhysicalLinkType ::= GraphicString               --same as
-physicalInterfaceType
+PhysicalLinkType ::= GraphicString               --same as physicalInterfaceType
 
 PhysicalPortId ::= GraphicalString
 

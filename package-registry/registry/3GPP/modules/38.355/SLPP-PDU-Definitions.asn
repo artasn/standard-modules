@@ -3,1139 +3,608 @@ SLPP-PDU-Definitions DEFINITIONS AUTOMATIC TAGS ::=
 BEGIN
 
 IMPORTS
-
-CommonIEsRequestCapabilities,
-
-CommonIEsProvideCapabilities,
-
-CommonIEsRequestAssistanceData,
-
-CommonIEsProvideAssistanceData,
-
-CommonIEsRequestLocationInformation,
-
-CommonIEsProvideLocationInformation
+    CommonIEsRequestCapabilities,
+    CommonIEsProvideCapabilities,
+    CommonIEsRequestAssistanceData,
+    CommonIEsProvideAssistanceData,
+    CommonIEsRequestLocationInformation,
+    CommonIEsProvideLocationInformation
 
 FROM
+    SLPP-PDU-CommonContents
 
-SLPP-PDU-CommonContents
-
-CommonSL-PRS-MethodsIEsRequestCapabilities,
-
-CommonSL-PRS-MethodsIEsProvideCapabilities,
-
-CommonSL-PRS-MethodsIEsRequestAssistanceData,
-
-CommonSL-PRS-MethodsIEsProvideAssistanceData,
-
-CommonSL-PRS-MethodsIEsRequestLocationInformation,
-
-CommonSL-PRS-MethodsIEsProvideLocationInformation
+    CommonSL-PRS-MethodsIEsRequestCapabilities,
+    CommonSL-PRS-MethodsIEsProvideCapabilities,
+    CommonSL-PRS-MethodsIEsRequestAssistanceData,
+    CommonSL-PRS-MethodsIEsProvideAssistanceData,
+    CommonSL-PRS-MethodsIEsRequestLocationInformation,
+    CommonSL-PRS-MethodsIEsProvideLocationInformation
 
 FROM
+    SLPP-PDU-CommonSL-PRS-MethodsContents
 
-SLPP-PDU-CommonSL-PRS-MethodsContents
-
-SL-AoA-RequestCapabilities,
-
-SL-AoA-ProvideCapabilities,
-
-SL-AoA-RequestAssistanceData,
-
-SL-AoA-ProvideAssistanceData,
-
-SL-AoA-RequestLocationInformation,
-
-SL-AoA-ProvideLocationInformation
+    SL-AoA-RequestCapabilities,
+    SL-AoA-ProvideCapabilities,
+    SL-AoA-RequestAssistanceData,
+    SL-AoA-ProvideAssistanceData,
+    SL-AoA-RequestLocationInformation,
+    SL-AoA-ProvideLocationInformation
 
 FROM
+    SLPP-PDU-SL-AoA-Contents
 
-SLPP-PDU-SL-AoA-Contents
-
-SL-RTT-RequestCapabilities,
-
-SL-RTT-ProvideCapabilities,
-
-SL-RTT-RequestAssistanceData,
-
-SL-RTT-ProvideAssistanceData,
-
-SL-RTT-RequestLocationInformation,
-
-SL-RTT-ProvideLocationInformation
+    SL-RTT-RequestCapabilities,
+    SL-RTT-ProvideCapabilities,
+    SL-RTT-RequestAssistanceData,
+    SL-RTT-ProvideAssistanceData,
+    SL-RTT-RequestLocationInformation,
+    SL-RTT-ProvideLocationInformation
 
 FROM
+    SLPP-PDU-SL-RTT-Contents
 
-SLPP-PDU-SL-RTT-Contents
-
-SL-TDOA-RequestCapabilities,
-
-SL-TDOA-ProvideCapabilities,
-
-SL-TDOA-RequestAssistanceData,
-
-SL-TDOA-ProvideAssistanceData,
-
-SL-TDOA-RequestLocationInformation,
-
-SL-TDOA-ProvideLocationInformation
+    SL-TDOA-RequestCapabilities,
+    SL-TDOA-ProvideCapabilities,
+    SL-TDOA-RequestAssistanceData,
+    SL-TDOA-ProvideAssistanceData,
+    SL-TDOA-RequestLocationInformation,
+    SL-TDOA-ProvideLocationInformation
 
 FROM
+    SLPP-PDU-SL-TDOA-Contents
 
-SLPP-PDU-SL-TDOA-Contents
-
-SL-TOA-RequestCapabilities,
-
-SL-TOA-ProvideCapabilities,
-
-SL-TOA-RequestAssistanceData,
-
-SL-TOA-ProvideAssistanceData,
-
-SL-TOA-RequestLocationInformation,
-
-SL-TOA-ProvideLocationInformation
+    SL-TOA-RequestCapabilities,
+    SL-TOA-ProvideCapabilities,
+    SL-TOA-RequestAssistanceData,
+    SL-TOA-ProvideAssistanceData,
+    SL-TOA-RequestLocationInformation,
+    SL-TOA-ProvideLocationInformation
 
 FROM
-
-SLPP-PDU-SL-TOA-Contents;
+    SLPP-PDU-SL-TOA-Contents;
 
 -- TAG-SLPP-PDU-DEFINITIONS-STOP
-
 -- ASN1STOP
 
-NOTE 1: An implementation needs to include only the supported "Method"
-PDUs. Not supported methods do not need to be included. For example, if
-SL-RTT is not supported by an implementation, the
-SLPP-PDU-SL-RTT-Contents PDU does not need to be included in the
-protocol.
 
-NOTE 2: An implementation supporting SL-RTT, SL-AoA, SL-TDOA, or SL-TOA
-must also support the SLPP-PDU-CommonSL-PRS-MethodsContents PDU.
+NOTE 1:	An implementation needs to include only the supported "Method" PDUs. Not supported methods do not need to be included. For example, if SL-RTT is not supported by an implementation, the SLPP-PDU-SL-RTT-Contents PDU does not need to be included in the protocol.
 
-– SLPP-Message
+NOTE 2:	An implementation supporting SL-RTT, SL-AoA, SL-TDOA, or SL-TOA must also support the SLPP-PDU-CommonSL-PRS-MethodsContents PDU.
 
-The SLPP-Message provides the complete set of information for an
-invocation or response pertaining to an SLPP transaction.
+–	SLPP-Message
 
+The SLPP-Message provides the complete set of information for an invocation or response pertaining to an SLPP transaction.
 -- ASN1START
-
 -- TAG-SLPP-MESSAGE-START
 
-SLPP-Message ::= SEQUENCE {
-
-applicationLayerID OCTET STRING OPTIONAL,
-
-transactionID INTEGER (0..255) OPTIONAL,
-
-endTransaction BOOLEAN,
-
-sequenceNumber SequenceNumber OPTIONAL,
-
-sessionID SessionID OPTIONAL,
-
-acknowledgement Acknowledgement OPTIONAL,
-
-slpp-MessageBody SLPP-MessageBody OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+SLPP-Message ::=            SEQUENCE {
+    applicationLayerID          OCTET STRING        OPTIONAL,
+    transactionID               INTEGER (0..255)    OPTIONAL,
+    endTransaction              BOOLEAN,
+    sequenceNumber              SequenceNumber      OPTIONAL,
+    sessionID                   SessionID           OPTIONAL,
+    acknowledgement             Acknowledgement     OPTIONAL,
+    slpp-MessageBody            SLPP-MessageBody    OPTIONAL,
+    nonCriticalExtension        SEQUENCE {}         OPTIONAL
 }
 
 SequenceNumber ::= INTEGER (0..255)
-
 SessionID ::= OCTET STRING (SIZE (6))
 
 Acknowledgement ::= SEQUENCE {
-
-ackRequested BOOLEAN,
-
-ackIndicator SequenceNumber OPTIONAL
-
+    ackRequested        BOOLEAN,
+    ackIndicator        SequenceNumber        OPTIONAL
 }
 
 -- TAG-SLPP-MESSAGE-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SLPP-Message field descriptions                                       |
-+=======================================================================+
-| acknowledgement                                                       |
-|                                                                       |
-| This field is included in an SLPP acknowledgement and in any SLPP     |
-| message requesting an acknowledgement and is omitted otherwise.       |
-|                                                                       |
-| - ackRequested: This field indicates whether an SLPP acknowledgement  |
-| is requested (TRUE) or not (FALSE). A value of TRUE may only be       |
-| included when an slpp-MessageBody is included.                        |
-|                                                                       |
-| - ackIndicator: This field indicates the sequence number of the       |
-| message being acknowledged.                                           |
-+-----------------------------------------------------------------------+
-| applicationLayerID                                                    |
-|                                                                       |
-| This field indicates the application layer ID of the UE which is      |
-| sending the message.                                                  |
-+-----------------------------------------------------------------------+
-| endTransaction                                                        |
-|                                                                       |
-| This field indicates whether an SLPP message is the last message      |
-| carrying an slpp-MessageBody in a transaction (TRUE) or not last      |
-| (FALSE).                                                              |
-+-----------------------------------------------------------------------+
-| sequenceNumber                                                        |
-|                                                                       |
-| This field may be included when an slpp-MessageBody is included but   |
-| shall be omitted otherwise.                                           |
-+-----------------------------------------------------------------------+
-| sessionID                                                             |
-|                                                                       |
-| This field indicates the session ID which is used to identify         |
-| messages belonging to the same session.                               |
-+-----------------------------------------------------------------------+
-| slpp-MessageBody                                                      |
-|                                                                       |
-| This field may be omitted in the case the message is sent only to     |
-| acknowledge a previously received message.                            |
-+-----------------------------------------------------------------------+
-| transactionID                                                         |
-|                                                                       |
-| This field is omitted if an slpp-MessageBody is not present (i.e. in  |
-| an SLPP message sent only to acknowledge a previously received        |
-| message) or if it is not available to the transmitting endpoint       |
-| (e.g., in an SLPP-Error message triggered by a message that could not |
-| be parsed). If present, this field shall be ignored at a receiver in  |
-| an SLPP message for which the slpp-MessageBody is not present.        |
-+-----------------------------------------------------------------------+
 
-– SLPP-MessageBody
 
-The SLPP-MessageBody identifies the type of an SLPP message and contains
-all SLPP information specifically associated with that type.
 
+–	SLPP-MessageBody
+
+The SLPP-MessageBody identifies the type of an SLPP message and contains all SLPP information specifically associated with that type.
 -- ASN1START
-
 -- TAG-SLPP-MESSAGEBODY-START
 
 SLPP-MessageBody ::= CHOICE {
-
-c1 CHOICE {
-
-requestCapabilities RequestCapabilities,
-
-provideCapabilities ProvideCapabilities,
-
-requestAssistanceData RequestAssistanceData,
-
-provideAssistanceData ProvideAssistanceData,
-
-requestLocationInformation RequestLocationInformation,
-
-provideLocationInformation ProvideLocationInformation,
-
-abort Abort,
-
-error Error,
-
-spare8 NULL, spare7 NULL, spare6 NULL, spare5 NULL, spare4 NULL, spare3
-NULL, spare2 NULL, spare1 NULL
-
-},
-
-messageClassExtension SEQUENCE {}
-
+    c1                          CHOICE {
+        requestCapabilities         RequestCapabilities,
+        provideCapabilities         ProvideCapabilities,
+        requestAssistanceData       RequestAssistanceData,
+        provideAssistanceData       ProvideAssistanceData,
+        requestLocationInformation  RequestLocationInformation,
+        provideLocationInformation  ProvideLocationInformation,
+        abort                       Abort,
+        error                       Error,
+        spare8 NULL, spare7 NULL, spare6 NULL, spare5 NULL, spare4 NULL, spare3 NULL, spare2 NULL, spare1 NULL
+    },
+    messageClassExtension    SEQUENCE {}
 }
 
 -- TAG-SLPP-MESSAGEBODY-STOP
-
 -- ASN1STOP
 
-6.2.2 Message body information elements definitions
 
-– RequestCapabilities
+6.2.2	Message body information elements definitions
 
-The RequestCapabilities message body in an SLPP message is used by
-Endpoint B to request Endpoint A capability information for SLPP and the
-supported individual positioning methods.
+–	RequestCapabilities
 
+The RequestCapabilities message body in an SLPP message is used by Endpoint B to request Endpoint A capability information for SLPP and the supported individual positioning methods.
 -- ASN1START
-
 -- TAG-REQUESTCAPABILITIES-START
 
 RequestCapabilities ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-requestCapabilities RequestCapabilities-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions      CHOICE {
+        requestCapabilities         RequestCapabilities-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
 }
 
 RequestCapabilities-IEs ::= SEQUENCE {
-
-commonIEsRequestCapabilities OCTET STRING OPTIONAL, -- Containing
-CommonIEsRequestCapabilities
-
-commonSL-PRS-MethodsIEsRequestCapabilities OCTET STRING OPTIONAL, --
-Containing CommonSL-PRS-MethodsIEsRequestCapabilities
-
-sl-AoA-RequestCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-AoA-RequestCapabilities
-
-sl-RTT-RequestCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-RTT-RequestCapabilities
-
-sl-TDOA-RequestCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-TDOA-RequestCapabilities
-
-sl-TOA-RequestCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-TOA-RequestCapabilities
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
+    commonIEsRequestCapabilities                  OCTET STRING    OPTIONAL, -- Containing CommonIEsRequestCapabilities
+    commonSL-PRS-MethodsIEsRequestCapabilities    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsRequestCapabilities
+    sl-AoA-RequestCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-RequestCapabilities
+    sl-RTT-RequestCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-RequestCapabilities
+    sl-TDOA-RequestCapabilities                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-RequestCapabilities
+    sl-TOA-RequestCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-RequestCapabilities
+    lateNonCriticalExtension                      OCTET STRING    OPTIONAL,
+    nonCriticalExtension                          SEQUENCE {}     OPTIONAL
 
 }
 
 -- TAG-REQUESTCAPABILITIES-STOP
-
 -- ASN1STOP
 
-– ProvideCapabilities
 
-The ProvideCapabilities message body in an SLPP message indicates the
-SLPP capabilities of Endpoint A to Endpoint B.
+–	ProvideCapabilities
 
+The ProvideCapabilities message body in an SLPP message indicates the SLPP capabilities of Endpoint A to Endpoint B.
 -- ASN1START
-
 -- TAG-PROVIDECAPABILITIES-START
 
 ProvideCapabilities ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-provideCapabilities ProvideCapabilities-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions      CHOICE {
+        provideCapabilities         ProvideCapabilities-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
 }
 
 ProvideCapabilities-IEs ::= SEQUENCE {
-
-commonIEsProvideCapabilities OCTET STRING OPTIONAL, -- Containing
-CommonIEsProvideCapabilities
-
-commonSL-PRS-MethodsIEsProvideCapabilities OCTET STRING OPTIONAL, --
-Containing CommonSL-PRS-MethodsIEsProvideCapabilities
-
-sl-AoA-ProvideCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-AoA-ProvideCapabilities
-
-sl-RTT-ProvideCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-RTT-ProvideCapabilities
-
-sl-TDOA-ProvideCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-TDOA-ProvideCapabilities
-
-sl-TOA-ProvideCapabilities OCTET STRING OPTIONAL, -- Containing
-SL-TOA-ProvideCapabilities
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
+    commonIEsProvideCapabilities                  OCTET STRING    OPTIONAL, -- Containing CommonIEsProvideCapabilities
+    commonSL-PRS-MethodsIEsProvideCapabilities    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsProvideCapabilities
+    sl-AoA-ProvideCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-ProvideCapabilities
+    sl-RTT-ProvideCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-ProvideCapabilities
+    sl-TDOA-ProvideCapabilities                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-ProvideCapabilities
+    sl-TOA-ProvideCapabilities                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-ProvideCapabilities
+    lateNonCriticalExtension                      OCTET STRING    OPTIONAL,
+    nonCriticalExtension                          SEQUENCE {}     OPTIONAL
 
 }
 
 -- TAG-PROVIDECAPABILITIES-STOP
-
 -- ASN1STOP
 
-– RequestAssistanceData
 
-The RequestAssistanceData message body in an SLPP message is used by the
-Endpoint A to request assistance data from Endpoint B.
+–	RequestAssistanceData
 
+The RequestAssistanceData message body in an SLPP message is used by the Endpoint A to request assistance data from Endpoint B.
 -- ASN1START
-
 -- TAG-REQUESTASSISTANCEDATA-START
 
 RequestAssistanceData ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-requestAssistanceData RequestAssistanceData-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions        CHOICE {
+        requestAssistanceData     RequestAssistanceData-IEs,
+        criticalExtensionsFuture  SEQUENCE {}
+    }
 }
 
 RequestAssistanceData-IEs ::= SEQUENCE {
-
-commonIEsRequestAssistanceData OCTET STRING OPTIONAL, -- Containing
-CommonIEsRequestAssistanceData
-
-commonSL-PRS-MethodsIEsRequestAssistanceData OCTET STRING OPTIONAL, --
-Containing CommonSL-PRS-MethodsIEsRequestAssistanceData
-
-sl-AoA-RequestAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-AoA-RequestAssistanceData
-
-sl-RTT-RequestAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-RTT-RequestAssistanceData
-
-sl-TDOA-RequestAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-TDOA-RequestAssistanceData
-
-sl-TOA-RequestAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-TOA-RequestAssistanceData
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+    commonIEsRequestAssistanceData                  OCTET STRING    OPTIONAL, -- Containing CommonIEsRequestAssistanceData
+    commonSL-PRS-MethodsIEsRequestAssistanceData    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsRequestAssistanceData
+    sl-AoA-RequestAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-RequestAssistanceData
+    sl-RTT-RequestAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-RequestAssistanceData
+    sl-TDOA-RequestAssistanceData                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-RequestAssistanceData
+    sl-TOA-RequestAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-RequestAssistanceData
+    lateNonCriticalExtension                        OCTET STRING    OPTIONAL,
+    nonCriticalExtension                            SEQUENCE {}     OPTIONAL
 }
 
 -- TAG-REQUESTASSISTANCEDATA-STOP
-
 -- ASN1STOP
 
-– ProvideAssistanceData
 
-The ProvideAssistanceData message body in an SLPP message is used by
-Endpoint B to provide assistance data to Endpoint A either in response
-to a request from Endpoint A or in an unsolicited manner. Upon receiving
-an SLPP message ProvideAsssistanceData, the UE releases the value
-received in previous SLPP message ProvideAsssistanceData if any.
+–	ProvideAssistanceData
 
+The ProvideAssistanceData message body in an SLPP message is used by Endpoint B to provide assistance data to Endpoint A either in response to a request from Endpoint A or in an unsolicited manner. Upon receiving an SLPP message ProvideAsssistanceData, the UE releases the value received in previous SLPP message ProvideAsssistanceData if any.
 -- ASN1START
-
 -- TAG-PROVIDEASSISTANCEDATA-START
 
 ProvideAssistanceData ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-provideAssistanceData ProvideAssistanceData-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions        CHOICE {
+        provideAssistanceData     ProvideAssistanceData-IEs,
+        criticalExtensionsFuture  SEQUENCE {}
+    }
 }
 
 ProvideAssistanceData-IEs ::= SEQUENCE {
-
-commonIEsProvideAssistanceData OCTET STRING OPTIONAL, -- Containing
-CommonIEsProvideAssistanceData
-
-commonSL-PRS-MethodsIEsProvideAssistanceData OCTET STRING OPTIONAL, --
-Containing CommonSL-PRS-MethodsIEsProvideAssistanceData
-
-sl-AoA-ProvideAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-AoA-ProvideAssistanceData
-
-sl-RTT-ProvideAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-RTT-ProvideAssistanceData
-
-sl-TDOA-ProvideAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-TDOA-ProvideAssistanceData
-
-sl-TOA-ProvideAssistanceData OCTET STRING OPTIONAL, -- Containing
-SL-TOA-ProvideAssistanceData
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+    commonIEsProvideAssistanceData                  OCTET STRING    OPTIONAL, -- Containing CommonIEsProvideAssistanceData
+    commonSL-PRS-MethodsIEsProvideAssistanceData    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsProvideAssistanceData
+    sl-AoA-ProvideAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-ProvideAssistanceData
+    sl-RTT-ProvideAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-ProvideAssistanceData
+    sl-TDOA-ProvideAssistanceData                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-ProvideAssistanceData
+    sl-TOA-ProvideAssistanceData                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-ProvideAssistanceData
+    lateNonCriticalExtension                        OCTET STRING    OPTIONAL,
+    nonCriticalExtension                            SEQUENCE {}     OPTIONAL
 }
 
 -- TAG-PROVIDEASSISTANCEDATA-STOP
-
 -- ASN1STOP
 
-– RequestLocationInformation
 
-The RequestLocationInformation message body in an SLPP message is used
-by Endpoint B to request positioning measurements or a position estimate
-from Endpoint A.
+–	RequestLocationInformation
 
+The RequestLocationInformation message body in an SLPP message is used by Endpoint B to request positioning measurements or a position estimate from Endpoint A.
 -- ASN1START
-
 -- TAG-REQUESTLOCATIONINFORMATION-START
 
 RequestLocationInformation ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-requestLocationInformation RequestLocationInformation-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions             CHOICE {
+        requestLocationInformation     RequestLocationInformation-IEs,
+        criticalExtensionsFuture       SEQUENCE {}
+    }
 }
 
 RequestLocationInformation-IEs ::= SEQUENCE {
-
-commonIEsRequestLocationInformation OCTET STRING OPTIONAL, -- Containing
-CommonIEsRequestLocationInformation
-
-commonSL-PRS-MethodsIEsRequestLocationInformation OCTET STRING OPTIONAL,
--- Containing CommonSL-PRS-MethodsIEsRequestLocationInformation
-
-sl-AoA-RequestLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-AoA-RequestLocationInformation
-
-sl-RTT-RequestLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-RTT-RequestLocationInformation
-
-sl-TDOA-RequestLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-TDOA-RequestLocationInformation
-
-sl-TOA-RequestLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-TOA-RequestLocationInformation
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+    commonIEsRequestLocationInformation                  OCTET STRING    OPTIONAL, -- Containing CommonIEsRequestLocationInformation
+    commonSL-PRS-MethodsIEsRequestLocationInformation    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsRequestLocationInformation
+    sl-AoA-RequestLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-RequestLocationInformation
+    sl-RTT-RequestLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-RequestLocationInformation
+    sl-TDOA-RequestLocationInformation                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-RequestLocationInformation
+    sl-TOA-RequestLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-RequestLocationInformation
+    lateNonCriticalExtension                             OCTET STRING    OPTIONAL,
+    nonCriticalExtension                                 SEQUENCE {}     OPTIONAL
 }
 
 -- TAG-REQUESTLOCATIONINFORMATION-STOP
-
 -- ASN1STOP
 
-– ProvideLocationInformation
 
-The ProvideLocationInformation message body in an SLPP message is used
-by Endpoint A to provide positioning measurements or position estimates
-to Endpoint B.
+–	ProvideLocationInformation
 
+The ProvideLocationInformation message body in an SLPP message is used by Endpoint A to provide positioning measurements or position estimates to Endpoint B.
 -- ASN1START
-
 -- TAG-PROVIDELOCATIONINFORMATION-START
 
 ProvideLocationInformation ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-provideLocationInformation ProvideLocationInformation-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions             CHOICE {
+        provideLocationInformation    ProvideLocationInformation-IEs,
+        criticalExtensionsFuture      SEQUENCE {}
+    }
 }
 
 ProvideLocationInformation-IEs ::= SEQUENCE {
-
-commonIEsProvideLocationInformation OCTET STRING OPTIONAL, -- Containing
-CommonIEsProvideLocationInformation
-
-commonSL-PRS-MethodsIEsProvideLocationInformation OCTET STRING OPTIONAL,
--- Containing CommonSL-PRS-MethodsIEsProvideLocationInformation
-
-sl-AoA-ProvideLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-AoA-ProvideLocationInformation
-
-sl-RTT-ProvideLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-RTT-ProvideLocationInformation
-
-sl-TDOA-ProvideLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-TDOA-ProvideLocationInformation
-
-sl-TOA-ProvideLocationInformation OCTET STRING OPTIONAL, -- Containing
-SL-TOA-ProvideLocationInformation
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+    commonIEsProvideLocationInformation                  OCTET STRING    OPTIONAL, -- Containing CommonIEsProvideLocationInformation
+    commonSL-PRS-MethodsIEsProvideLocationInformation    OCTET STRING    OPTIONAL, -- Containing CommonSL-PRS-MethodsIEsProvideLocationInformation
+    sl-AoA-ProvideLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-AoA-ProvideLocationInformation
+    sl-RTT-ProvideLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-RTT-ProvideLocationInformation
+    sl-TDOA-ProvideLocationInformation                   OCTET STRING    OPTIONAL, -- Containing SL-TDOA-ProvideLocationInformation
+    sl-TOA-ProvideLocationInformation                    OCTET STRING    OPTIONAL, -- Containing SL-TOA-ProvideLocationInformation
+    lateNonCriticalExtension                             OCTET STRING    OPTIONAL,
+    nonCriticalExtension                                 SEQUENCE {}     OPTIONAL
 }
 
 -- TAG-PROVIDELOCATIONINFORMATION-STOP
-
 -- ASN1STOP
 
-– Abort
 
-The Abort message body in an SLPP message carries a request to abort an
-ongoing SLPP procedure.
+–	Abort
 
+The Abort message body in an SLPP message carries a request to abort an ongoing SLPP procedure.
 -- ASN1START
-
 -- TAG-ABORT-START
 
 Abort ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-abort Abort-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions    CHOICE {
+        abort                       Abort-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
 }
 
 Abort-IEs ::= SEQUENCE {
-
-commonIEsAbort CommonIEsAbort OPTIONAL,
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+    commonIEsAbort             CommonIEsAbort  OPTIONAL,
+    lateNonCriticalExtension   OCTET STRING    OPTIONAL,
+    nonCriticalExtension       SEQUENCE {}     OPTIONAL
 }
 
 -- TAG-ABORT-STOP
-
 -- ASN1STOP
 
-– Error
 
-The Error message body in an SLPP message carries information concerning
-an SLPP message that was received with errors.
+–	Error
 
+The Error message body in an SLPP message carries information concerning an SLPP message that was received with errors.
 -- ASN1START
-
 -- TAG-ERROR-START
 
 Error ::= CHOICE {
-
-criticalExtensions CHOICE {
-
-error Error-IEs,
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+    criticalExtensions    CHOICE {
+        error                       Error-IEs,
+        criticalExtensionsFuture    SEQUENCE {}
+    }
 }
 
 Error-IEs ::= SEQUENCE {
-
-commonIEsError CommonIEsError OPTIONAL,
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+    commonIEsError              CommonIEsError  OPTIONAL,
+    lateNonCriticalExtension    OCTET STRING    OPTIONAL,
+    nonCriticalExtension        SEQUENCE {}     OPTIONAL
 }
-
 -- TAG-ERROR-STOP
-
 -- ASN1STOP
 
-6.3 SLPP information elements
 
-6.3.1 Common information elements
+6.3	SLPP information elements
 
-– ARFCN-ValueNR
+6.3.1	Common information elements
 
-The IE ARFCN-ValueNR is used to indicate the ARFCN applicable for a
-downlink, uplink or bi-directional (TDD) NR global frequency raster, as
-defined in TS 38.101-2 [10] and TS 38.101-1 [11].
+–	ARFCN-ValueNR
 
+The IE ARFCN-ValueNR is used to indicate the ARFCN applicable for a downlink, uplink or bi-directional (TDD) NR global frequency raster, as defined in TS 38.101-2 [10] and TS 38.101-1 [11].
 -- ASN1START
-
 -- TAG-ARFCN-VALUENR-START
 
 ARFCN-ValueNR ::= INTEGER (0..3279165)
 
 -- TAG-ARFCN-VALUENR-STOP
-
 -- ASN1STOP
 
-– CommonIEsAbort
+
+–	CommonIEsAbort
 
 The IE CommonIEsAbort carries common IEs for an Abort SLPP message Type.
-
 -- ASN1START
-
 -- TAG-COMMONIESABORT-START
 
 CommonIEsAbort ::= SEQUENCE {
-
-abortCause ENUMERATED { undefined, stopPeriodicReporting }
-
+    abortCause        ENUMERATED { undefined, stopPeriodicReporting }
 }
 
 -- TAG-COMMONIESABORT-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| CommonIEsAbort field descriptions                                     |
-+=======================================================================+
-| abortCause                                                            |
-|                                                                       |
-| This field defines the request to abort an ongoing procedure. The     |
-| abort cause 'stopPeriodicReporting' is used by an endpoint to stop    |
-| any ongoing location reporting configured as periodicalReporting in   |
-| the IE CommonIEsRequestLocationInformation.                           |
-+-----------------------------------------------------------------------+
 
-– CommonIEsError
+
+
+–	CommonIEsError
 
 The IE CommonIEsError carries common IEs for an Error SLPP message Type.
-
 -- ASN1START
-
 -- TAG-COMMONIESERROR-START
 
 CommonIEsError ::= SEQUENCE {
-
-errorCause ENUMERATED { undefined, slppMessageHeaderError,
-slppMessageBodyError, incorrectDataValue }
-
+    errorCause         ENUMERATED { undefined, slppMessageHeaderError, slppMessageBodyError, incorrectDataValue }
 }
 
 -- TAG-COMMONIESERROR-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| CommonIEsError field descriptions                                     |
-+=======================================================================+
-| errorCause                                                            |
-|                                                                       |
-| This field defines the cause for an error. 'slppMessageHeaderError'   |
-| and 'slppMessageBodyError' are used if a receiver is able to detect a |
-| coding error in the SLPP header (i.e., in the common fields) or SLPP  |
-| message body respectively. 'incorrectDataValue' is used if a receiver |
-| receives an incorrect data value.                                     |
-+-----------------------------------------------------------------------+
 
-– GNSS-ID-Bitmap
+
+
+–	GNSS-ID-Bitmap
 
 The IE GNSS-ID-Bitmap is used to indicate several GNSSs using a bit map.
-
 -- ASN1START
-
 -- TAG-GNSS-ID-BITMAP-START
 
-GNSS-ID-Bitmap ::= BIT STRING { gps (0), sbas (1), qzss (2), galileo
-(3), glonass (4), bds (5), navic (6) } (SIZE (1..16))
+GNSS-ID-Bitmap ::= BIT STRING { gps (0), sbas (1), qzss (2), galileo (3), glonass (4), bds (5), navic (6) } (SIZE (1..16))
 
 -- TAG-GNSS-ID-BITMAP-STOP
-
 -- ASN1STOP
 
-– LCS-GCS-Translation
 
-The IE LCS-GCS-Translation provides the angles α (bearing angle), β
-(downtilt angle) and γ (slant angle) for the translation of a Local
-Coordinate System (LCS) to a Global Coordinate System (GCS) as defined
-in TR 38.901 [8].
+–	LCS-GCS-Translation
 
+The IE LCS-GCS-Translation provides the angles α (bearing angle), β (downtilt angle) and γ (slant angle) for the translation of a Local Coordinate System (LCS) to a Global Coordinate System (GCS) as defined in TR 38.901 [8].
 -- ASN1START
-
 -- TAG-LCS-GCS-TRANSLATION-START
 
 LCS-GCS-Translation ::= SEQUENCE {
-
-alpha INTEGER (0..3599),
-
-beta INTEGER (0..3599),
-
-gamma INTEGER (0..3599)
-
+    alpha                    INTEGER (0..3599),
+    beta                     INTEGER (0..3599),
+    gamma                    INTEGER (0..3599)
 }
-
 -- TAG-LCS-GCS-TRANSLATION-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| LCS-GCS-Translation field descriptions                                |
-+=======================================================================+
-| alpha                                                                 |
-|                                                                       |
-| This field specifies the bearing angle α for the translation of the   |
-| LCS to a GCS as defined in TR 38.901 [8]. Scale factor 0.1 degree;    |
-| range 0 to 359.9 degrees.                                             |
-+-----------------------------------------------------------------------+
-| beta                                                                  |
-|                                                                       |
-| This field specifies the downtilt angle β for the translation of the  |
-| LCS to a GCS as defined in TR 38.901 [8]. Scale factor 0.1 degrees;   |
-| range 0 to 359.9 degrees.                                             |
-+-----------------------------------------------------------------------+
-| gamma                                                                 |
-|                                                                       |
-| This field specifies the slant angle γ for the translation of the LCS |
-| to a GCS as defined in TR 38.901 [8]. Scale factor 0.1 degree; range  |
-| 0 to 359.9 degrees.                                                   |
-+-----------------------------------------------------------------------+
 
-– LOS-NLOS-Indicator
 
-The IE LOS-NLOS-Indicator provides information on the likelihood of a
-Line-of-Sight (LOS) propagation path from the source to the receiver.
 
+–	LOS-NLOS-Indicator
+
+The IE LOS-NLOS-Indicator provides information on the likelihood of a Line-of-Sight (LOS) propagation path from the source to the receiver.
 -- ASN1START
-
 -- TAG-LOS-NLOS-INDICATOR-START
 
 LOS-NLOS-Indicator ::= SEQUENCE {
-
-indicator CHOICE {
-
-soft INTEGER (0..10),
-
-hard BOOLEAN
-
-}
-
+    indicator              CHOICE {
+        soft                   INTEGER (0..10),
+        hard                   BOOLEAN
+    }
 }
 
 -- TAG-LOS-NLOS-INDICATOR-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| LOS-NLOS-Indicator field descriptions                                 |
-+=======================================================================+
-| indicator                                                             |
-|                                                                       |
-| This field provides information on the likelihood of a Line-of-Sight  |
-| propagation path from the source to the receiver with a value of 1    |
-| corresponding to LoS and a value of 0 corresponding to NLoS.          |
-|                                                                       |
-| - soft: Integer value '0' indicates likelihood 0, integer value '10'  |
-| indicates likelihood 1. Scale factor 0.1; range 0 to 1.               |
-|                                                                       |
-| - hard: FALSE indicates likelihood '0', TRUE indicates likelihood     |
-| '1'.                                                                  |
-+-----------------------------------------------------------------------+
 
-– NCGI
 
-The IE NCGI specifies the NR Cell Global Identifier (NCGI) which is used
-to identify NR cells globally (TS 38.331 [2]).
 
+–	NCGI
+
+The IE NCGI specifies the NR Cell Global Identifier (NCGI) which is used to identify NR cells globally (TS 38.331 [2]).
 -- ASN1START
-
 -- TAG-NCGI-START
 
 NCGI ::= SEQUENCE {
-
-mcc SEQUENCE (SIZE (3)) OF INTEGER (0..9),
-
-mnc SEQUENCE (SIZE (2..3)) OF INTEGER (0..9),
-
-nr-CellIdentity BIT STRING (SIZE (36))
-
+    mcc                SEQUENCE (SIZE (3))     OF INTEGER (0..9),
+    mnc                SEQUENCE (SIZE (2..3))  OF INTEGER (0..9),
+    nr-CellIdentity    BIT STRING (SIZE (36))
 }
 
 -- TAG-NCGI-STOP
-
 -- ASN1STOP
 
-– NR-PhysCellID
 
-The IE NR-PhysCellID specifies the NR physical cell identifier (TS
-38.331 [2]).
+–	NR-PhysCellID
 
+The IE NR-PhysCellID specifies the NR physical cell identifier (TS 38.331 [2]).
 -- ASN1START
-
 -- TAG-NR-PHYSCELLID-START
 
 NR-PhysCellID ::= INTEGER (0..1007)
 
 -- TAG-NR-PHYSCELLID-STOP
-
 -- ASN1STOP
 
-– PositioningModes
 
-The IE PositioningModes is used to indicate several positioning modes
-using a bit map. This is represented by a bit string, with a one value
-at the bit position means the particular positioning mode is addressed;
-a zero value means not addressed.
+–	PositioningModes
 
+The IE PositioningModes is used to indicate several positioning modes using a bit map. This is represented by a bit string, with a one value at the bit position means the particular positioning mode is addressed; a zero value means not addressed.
 -- ASN1START
-
 -- TAG-POSITIONINGMODES-START
 
-PositioningModes ::= BIT STRING { sl-TargetUE-Based (0),
-sl-TargetUE-Assisted (1) } (SIZE (1..8))
+PositioningModes ::= BIT STRING { sl-TargetUE-Based (0), sl-TargetUE-Assisted (1) } (SIZE (1..8))
 
 -- TAG-POSITIONINGMODES-STOP
-
 -- ASN1STOP
 
-– SL-RTD-Info
 
-The IE SL-RTD-Info provides time synchronization information of SL
-Anchor UEs.
+–	SL-RTD-Info
 
+The IE SL-RTD-Info provides time synchronization information of SL Anchor UEs.
 -- ASN1START
-
 -- TAG-SL-RTD-INFO-START
 
-SL-RTD-Info ::= SEQUENCE ( SIZE (1.. maxNrOfUEs)) OF
-RTD-InfoListPerAnchorUE
+SL-RTD-Info ::= SEQUENCE ( SIZE (1.. maxNrOfUEs)) OF RTD-InfoListPerAnchorUE
 
 RTD-InfoListPerAnchorUE ::= SEQUENCE {
-
-applicationLayerID OCTET STRING,
-
-referenceRTD-Info ReferenceRTD-Info OPTIONAL,
-
-rtd-BetweenAnchorUEs CHOICE {
-
-subframeOffset INTEGER (0..1966079),
-
-sl-OffsetDFN INTEGER (0..1000)
-
-} OPTIONAL,
-
-rtd-Quality SL-TimingQuality OPTIONAL,
-
-syncSourceType ENUMERATED { gnss, gNB-eNB, ue} OPTIONAL
-
+    applicationLayerID          OCTET STRING,
+    referenceRTD-Info           ReferenceRTD-Info                  OPTIONAL,
+    rtd-BetweenAnchorUEs        CHOICE {
+        subframeOffset              INTEGER (0..1966079),
+        sl-OffsetDFN                INTEGER (0..1000)
+    }                                                              OPTIONAL,
+    rtd-Quality                 SL-TimingQuality                   OPTIONAL,
+    syncSourceType              ENUMERATED { gnss, gNB-eNB, ue}    OPTIONAL
 }
 
 ReferenceRTD-Info ::= SEQUENCE {
-
-syncSourceType ENUMERATED { gnss, gNB-eNB, ue},
-
-applicationLayerID OCTET STRING OPTIONAL,
-
-nrCell-Identify SEQUENCE {
-
-nr-PhysCellID NR-PhysCellID OPTIONAL,
-
-nr-ARFCN ARFCN-ValueNR OPTIONAL,
-
-nr-CellGlobalID NCGI OPTIONAL
-
-} OPTIONAL
-
+    syncSourceType        ENUMERATED { gnss, gNB-eNB, ue},
+    applicationLayerID    OCTET STRING                       OPTIONAL,
+    nrCell-Identify       SEQUENCE {
+        nr-PhysCellID             NR-PhysCellID              OPTIONAL,
+        nr-ARFCN                  ARFCN-ValueNR              OPTIONAL,
+        nr-CellGlobalID           NCGI                       OPTIONAL
+    }                                                        OPTIONAL
 }
 
 -- TAG-SL-RTD-INFO-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-RTD-Info field descriptions                                        |
-+=======================================================================+
-| nrCell-Identify                                                       |
-|                                                                       |
-| This field provides NR cell identity information. The field is        |
-| present only if the synchronization source of an SL Anchor UE is      |
-| gNB/eNB.                                                              |
-+-----------------------------------------------------------------------+
-| referenceRTD-Info                                                     |
-|                                                                       |
-| This field defines the reference RTD and comprises the following      |
-| sub-fields:                                                           |
-|                                                                       |
-| - syncSourceType: This field specifies the synchronization source     |
-| type.                                                                 |
-|                                                                       |
-| - applicationLayerID: This field provides the application layer ID of |
-| the reference UE if the syncSourceType is set to UE.                  |
-+-----------------------------------------------------------------------+
-| rtdBetweenAnchorUEs                                                   |
-|                                                                       |
-| This field specifies the RTD between SL Anchor UEs:                   |
-|                                                                       |
-| - subframeOffset: This field specifies the subframe boundary offset   |
-| at the TRP antenna location between the reference UE and this         |
-| neighbour UE in time units [] where Δf_(max) = 480 • 10³ Hz and []    |
-| (TS 38.211 [6]). The offset is counted from the beginning of a        |
-| subframe #0 of the reference UE to the beginning of the closest       |
-| subsequent subframe of this neighbour UE. Scale factor 1 Tc.          |
-|                                                                       |
-| - sl-OffsetDFN: This field indicates the timing offset for the UE to  |
-| determine DFN timing when GNSS is used for timing reference. Value 1  |
-| corresponds to 0.001 milliseconds, value 2 corresponds to 0.002       |
-| milliseconds, and so on.                                              |
-+-----------------------------------------------------------------------+
-| rtd-Quality                                                           |
-|                                                                       |
-| This field specifies the quality of the RTD.                          |
-+-----------------------------------------------------------------------+
 
-– SL-TimeStamp
+
+
+–	SL-TimeStamp
 
 The IE SL-TimeStamp defines the UE measurement associated time stamp.
-
 -- ASN1START
-
 -- TAG-SL-TIMESTAMP-START
 
 SL-TimeStamp ::= CHOICE {
-
-dfn-Time SEQUENCE {
-
-syncSourceType ENUMERATED { gnss, ue} OPTIONAL,
-
-applicationLayerID OCTET STRING OPTIONAL,
-
-dfn INTEGER (0.. 1023),
-
-nr-Slot CHOICE {
-
-scs15 INTEGER (0..9),
-
-scs30 INTEGER (0..19),
-
-scs60 INTEGER (0..39),
-
-scs120 INTEGER (0..79)
-
+    dfn-Time                    SEQUENCE {
+        syncSourceType              ENUMERATED { gnss, ue}    OPTIONAL,
+        applicationLayerID          OCTET STRING              OPTIONAL,
+        dfn                         INTEGER (0.. 1023),
+        nr-Slot                     CHOICE {
+            scs15                       INTEGER (0..9),
+            scs30                       INTEGER (0..19),
+            scs60                       INTEGER (0..39),
+            scs120                      INTEGER (0..79)
+        }
+    },
+    sfn-Time                    SEQUENCE {
+        nr-PhysCellID               NR-PhysCellID             OPTIONAL,
+        nr-ARFCN                    ARFCN-ValueNR             OPTIONAL,
+        nr-CellGlobalID             NCGI                      OPTIONAL,
+        nr-SFN                      INTEGER (0..1023),
+        nr-Slot                     CHOICE {
+            scs15                       INTEGER (0..9),
+            scs30                       INTEGER (0..19),
+            scs60                       INTEGER (0..39),
+            scs120                      INTEGER (0..79)
+        }
+    }
 }
-
-},
-
-sfn-Time SEQUENCE {
-
-nr-PhysCellID NR-PhysCellID OPTIONAL,
-
-nr-ARFCN ARFCN-ValueNR OPTIONAL,
-
-nr-CellGlobalID NCGI OPTIONAL,
-
-nr-SFN INTEGER (0..1023),
-
-nr-Slot CHOICE {
-
-scs15 INTEGER (0..9),
-
-scs30 INTEGER (0..19),
-
-scs60 INTEGER (0..39),
-
-scs120 INTEGER (0..79)
-
-}
-
-}
-
-}
-
 -- TAG-SL-TIMESTAMP-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-TimeStamp field descriptions                                       |
-+=======================================================================+
-| dfn-Time                                                              |
-|                                                                       |
-| This field provides the DFN based time stamp.                         |
-+-----------------------------------------------------------------------+
-| sfn-Time                                                              |
-|                                                                       |
-| This field provides the SFN based time stamp. If this field is        |
-| present, at least one of nr-PhysCellID, nr-ARFCN, or nr-CellGlobalID  |
-| shall be present.                                                     |
-+-----------------------------------------------------------------------+
 
-– SL-TimingQuality
 
-The IE SL-TimingQuality defines the quality of a timing value (e.g., of
-a TOA measurement).
 
+–	SL-TimingQuality
+
+The IE SL-TimingQuality defines the quality of a timing value (e.g., of a TOA measurement).
 -- ASN1START
-
 -- TAG-SL-TIMINGQUALITY-START
 
 SL-TimingQuality ::= SEQUENCE {
-
-timingQualityValue INTEGER (0..31),
-
-timingQualityResolution ENUMERATED {mdot1, m1, m10, m30}
-
+    timingQualityValue        INTEGER (0..31),
+    timingQualityResolution   ENUMERATED {mdot1, m1, m10, m30}
 }
-
 -- TAG-SL-TIMINGQUALITY-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-TimingQuality field descriptions                                   |
-+=======================================================================+
-| timingQualityValue                                                    |
-|                                                                       |
-| This field provides an estimate of uncertainty of the timing value    |
-| for which the IE SL-TimingQuality is provided in units of metres.     |
-+-----------------------------------------------------------------------+
-| timingQualityResolution                                               |
-|                                                                       |
-| This field provides the resolution used in the timingQualityValue     |
-| field. Enumerated values mdot1, m1, m10, m30 correspond to 0.1, 1,    |
-| 10, 30 metres, respectively.                                          |
-+-----------------------------------------------------------------------+
 
-6.3.2 UE capability information elements
 
-– ScheduledLocationTimeSupportPerMode
 
-The IE ScheduledLocationTimeSupportPerMode is used by the endpoint to
-indicate the time bases supported for scheduled location requests for
-each positioning mode indicated by PositioningModes.
+6.3.2	UE capability information elements
 
+–	ScheduledLocationTimeSupportPerMode
+
+The IE ScheduledLocationTimeSupportPerMode is used by the endpoint to indicate the time bases supported for scheduled location requests for each positioning mode indicated by PositioningModes.
 -- ASN1START
-
 -- TAG-SCHEDULEDLOCATIONTIMESUPPORTPERMODE-START
 
 ScheduledLocationTimeSupportPerMode ::= SEQUENCE {
-
-utcTime PositioningModes OPTIONAL,
-
-gnssTime SEQUENCE {
-
-posModes PositioningModes,
-
-gnss-TimeIDs GNSS-ID-Bitmap
-
-} OPTIONAL,
-
-nrTime PositioningModes OPTIONAL,
-
-relativeTime PositioningModes OPTIONAL
-
+    utcTime                                 PositioningModes                              OPTIONAL,
+    gnssTime                                SEQUENCE {
+        posModes                                PositioningModes,
+        gnss-TimeIDs                            GNSS-ID-Bitmap
+    }                                                                                     OPTIONAL,
+    nrTime                                  PositioningModes                              OPTIONAL,
+    relativeTime                            PositioningModes                              OPTIONAL
 }
-
 -- TAG-SCHEDULEDLOCATIONTIMESUPPORTPERMODE-STOP
-
 -- ASN1STOP
 
-6.3.3 Void
 
-6.4 Multiplicity and type constraint values
+6.3.3	Void
 
-– Multiplicity and type constraint definitions
+6.4	Multiplicity and type constraint values
 
+–	Multiplicity and type constraint definitions
 -- ASN1START
-
 -- TAG-MULTIPLICITY-AND-TYPE-CONSTRAINT-DEFINITIONS-START
 
-maxNrOfUEs INTEGER ::= 256 -- Max number of Tx UEs or Rx UEs
-
-nrMaxBands INTEGER ::= 1024 -- Maximum number of supported bands in UE
-capability
+maxNrOfUEs                                  INTEGER ::= 256        -- Max number of Tx UEs or Rx UEs
+nrMaxBands                                  INTEGER ::= 1024       -- Maximum number of supported bands in UE capability
 
 -- TAG-MULTIPLICITY-AND-TYPE-CONSTRAINT-DEFINITIONS-STOP
-
 -- ASN1STOP
 
-– End of SLPP-PDU-Definitions
 
+–	End of SLPP-PDU-Definitions
 -- ASN1START
 
 END

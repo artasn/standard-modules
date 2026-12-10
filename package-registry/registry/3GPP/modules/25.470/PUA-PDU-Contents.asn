@@ -1,298 +1,180 @@
 PUA-PDU-Contents {
-
-itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
-
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) 
 umts-Access (20) modules (3) pua(7) version1 (1) pUA-PDU-Contents (1) }
 
-DEFINITIONS AUTOMATIC TAGS ::=
+DEFINITIONS AUTOMATIC TAGS ::= 
 
 BEGIN
 
 -- **************************************************************
-
 --
-
 -- IE parameter types from other modules.
-
 --
-
 -- **************************************************************
 
 IMPORTS
-
-Cause,
-
-CriticalityDiagnostics,
-
-PCAP-Context-ID,
-
-PCAP-Message,
-
-SAS-Indicator,
-
-TransactionID
+	Cause,
+	CriticalityDiagnostics,
+	PCAP-Context-ID,
+	PCAP-Message,
+	SAS-Indicator,
+	TransactionID
 
 FROM PUA-IEs
 
-ProtocolExtensionContainer{},
 
-ProtocolIE-ContainerList{},
-
-ProtocolIE-Container{},
-
-ProtocolIE-Single-Container{},
-
-PrivateIE-Container{},
-
-PUA-PRIVATE-IES,
-
-PUA-PROTOCOL-EXTENSION,
-
-PUA-PROTOCOL-IES
-
+	ProtocolExtensionContainer{},
+	ProtocolIE-ContainerList{},
+	ProtocolIE-Container{},
+	ProtocolIE-Single-Container{},
+	PrivateIE-Container{},
+	PUA-PRIVATE-IES,
+	PUA-PROTOCOL-EXTENSION,
+	PUA-PROTOCOL-IES
 FROM PUA-Containers
 
-id-Cause,
-
-id-CriticalityDiagnostics,
-
-id-PCAP-Context-ID,
-
-id-PCAP-Message,
-
-id-SAS-Indicator,
-
-id-TransactionID
+	id-Cause,
+	id-CriticalityDiagnostics,
+	id-PCAP-Context-ID,
+	id-PCAP-Message,
+	id-SAS-Indicator,
+	id-TransactionID
 
 FROM PUA-Constants;
 
+
 -- **************************************************************
-
 --
-
 -- Connect
-
 --
-
 -- **************************************************************
 
 Connect ::= SEQUENCE {
-
-protocolIEs ProtocolIE-Container { {ConnectIEs} },
-
-protocolExtensions ProtocolExtensionContainer { {ConnectExtensions} }
-OPTIONAL,
-
-...
-
+	protocolIEs			ProtocolIE-Container       { {ConnectIEs} },
+	protocolExtensions	ProtocolExtensionContainer { {ConnectExtensions} } 	OPTIONAL,
+	...
 }
 
 ConnectIEs PUA-PROTOCOL-IES ::= {
-
-{ ID id-PCAP-Context-ID CRITICALITY reject TYPE PCAP-Context-ID PRESENCE
-mandatory } |
-
-{ ID id-PCAP-Message CRITICALITY reject TYPE PCAP-Message PRESENCE
-mandatory } |
-
-{ ID id-SAS-Indicator CRITICALITY ignore TYPE SAS-Indicator PRESENCE
-optional },
-
-...
-
+	{ ID id-PCAP-Context-ID					CRITICALITY reject	TYPE PCAP-Context-ID				PRESENCE mandatory } |
+	{ ID id-PCAP-Message					CRITICALITY reject	TYPE PCAP-Message					PRESENCE mandatory } |
+	{ ID id-SAS-Indicator					CRITICALITY ignore	TYPE SAS-Indicator					PRESENCE optional },
+	...
 }
 
 ConnectExtensions PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
+
 -- **************************************************************
-
 --
-
 -- Direct Transfer
-
 --
-
 -- **************************************************************
 
 DirectTransfer ::= SEQUENCE {
-
-protocolIEs ProtocolIE-Container { {DirectTransferIEs} },
-
-protocolExtensions ProtocolExtensionContainer {
-{DirectTransferExtensions} } OPTIONAL,
-
-...
-
+	protocolIEs			ProtocolIE-Container       { {DirectTransferIEs} },
+	protocolExtensions	ProtocolExtensionContainer { {DirectTransferExtensions} } 	OPTIONAL,
+	...
 }
 
 DirectTransferIEs PUA-PROTOCOL-IES ::= {
-
-{ ID id-PCAP-Context-ID CRITICALITY reject TYPE PCAP-Context-ID PRESENCE
-mandatory } |
-
-{ ID id-PCAP-Message CRITICALITY reject TYPE PCAP-Message PRESENCE
-mandatory },
-
-...
-
+	{ ID id-PCAP-Context-ID					CRITICALITY reject	TYPE PCAP-Context-ID		PRESENCE mandatory } |
+	{ ID id-PCAP-Message					CRITICALITY reject	TYPE PCAP-Message			PRESENCE mandatory  },
+	...
 }
 
 DirectTransferExtensions PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
+
+
 -- **************************************************************
-
 --
-
 -- Disconnect
-
 --
-
 -- **************************************************************
 
 Disconnect ::= SEQUENCE {
-
-protocolIEs ProtocolIE-Container { {DisconnectIEs} },
-
-protocolExtensions ProtocolExtensionContainer { {DisconnectExtensions} }
-OPTIONAL,
-
-...
-
+	protocolIEs			ProtocolIE-Container       { {DisconnectIEs} },
+	protocolExtensions	ProtocolExtensionContainer { {DisconnectExtensions} } 	OPTIONAL,
+	...
 }
 
 DisconnectIEs PUA-PROTOCOL-IES ::= {
-
-{ ID id-PCAP-Context-ID CRITICALITY reject TYPE PCAP-Context-ID PRESENCE
-mandatory } |
-
-{ ID id-Cause CRITICALITY reject TYPE Cause PRESENCE mandatory } |
-
-{ ID id-PCAP-Message CRITICALITY reject TYPE PCAP-Message PRESENCE
-optional },
-
-...
-
+	{ ID id-PCAP-Context-ID					CRITICALITY reject	TYPE PCAP-Context-ID		PRESENCE mandatory } |
+	{ ID id-Cause							CRITICALITY reject	TYPE Cause					PRESENCE mandatory } |
+	{ ID id-PCAP-Message					CRITICALITY reject	TYPE PCAP-Message			PRESENCE optional  },
+	...
 }
 
 DisconnectExtensions PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
 -- **************************************************************
-
 --
-
 -- Connectionless Transfer
-
 --
-
 -- **************************************************************
 
 ConnectionlessTransfer ::= SEQUENCE {
-
-protocolIEs ProtocolIE-Container { {ConnectionlessTransferIEs} },
-
-protocolExtensions ProtocolExtensionContainer {
-{ConnectionlessTransferExtensions} } OPTIONAL,
-
-...
-
+	protocolIEs			ProtocolIE-Container       { {ConnectionlessTransferIEs} },
+	protocolExtensions	ProtocolExtensionContainer { {ConnectionlessTransferExtensions} } 	OPTIONAL,
+	...
 }
 
 ConnectionlessTransferIEs PUA-PROTOCOL-IES ::= {
-
-{ ID id-PCAP-Message CRITICALITY reject TYPE PCAP-Message PRESENCE
-mandatory } |
-
-{ ID id-SAS-Indicator CRITICALITY ignore TYPE SAS-Indicator PRESENCE
-optional },
-
-...
-
+	{ ID id-PCAP-Message					CRITICALITY reject	TYPE PCAP-Message			PRESENCE mandatory  } |
+	{ ID id-SAS-Indicator					CRITICALITY ignore	TYPE SAS-Indicator			PRESENCE optional },
+	...
 }
 
 ConnectionlessTransferExtensions PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
+
 -- **************************************************************
-
 --
-
 -- ERROR INDICATION
-
 --
-
 -- **************************************************************
 
 ErrorIndication ::= SEQUENCE {
-
-protocolIEs ProtocolIE-Container { {ErrorIndicationIEs} },
-
-protocolExtensions ProtocolExtensionContainer {
-{ErrorIndicationExtensions} } OPTIONAL,
-
-...
-
+	protocolIEs			ProtocolIE-Container       { {ErrorIndicationIEs} },
+	protocolExtensions	ProtocolExtensionContainer { {ErrorIndicationExtensions} } 	OPTIONAL,
+	...
 }
 
 ErrorIndicationIEs PUA-PROTOCOL-IES ::= {
-
-{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory } |
-
-{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
-CriticalityDiagnostics PRESENCE optional } |
-
-{ ID id-PCAP-Context-ID CRITICALITY ignore TYPE PCAP-Context-ID PRESENCE
-optional } |
-
-{ ID id-TransactionID CRITICALITY ignore TYPE TransactionID PRESENCE
-optional },
-
-...
-
+	{ ID id-Cause						CRITICALITY ignore	TYPE Cause						PRESENCE mandatory } |
+	{ ID id-CriticalityDiagnostics		CRITICALITY ignore	TYPE CriticalityDiagnostics		PRESENCE optional } |
+	{ ID id-PCAP-Context-ID				CRITICALITY ignore	TYPE PCAP-Context-ID			PRESENCE optional } |
+	{ ID id-TransactionID				CRITICALITY ignore	TYPE TransactionID				PRESENCE optional },
+		...
 }
 
 ErrorIndicationExtensions PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
 -- **************************************************************
-
 --
-
 -- PRIVATE MESSAGE
-
 --
-
 -- **************************************************************
 
 PrivateMessage ::= SEQUENCE {
-
-privateIEs PrivateIE-Container {{PrivateMessage-IEs}},
-
-...
-
+	privateIEs		PrivateIE-Container  {{PrivateMessage-IEs}},
+	...
 }
 
 PrivateMessage-IEs PUA-PRIVATE-IES ::= {
-
-...
-
+	...
 }
+
 
 END

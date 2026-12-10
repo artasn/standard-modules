@@ -7,150 +7,150 @@ BEGIN
 
 
 IMPORTS
-   OPERATION
+	OPERATION
 FROM TCAPMessages {
    ccitt recommendation q 773 modules (2) messages (1) version2 (2)}
 
 SystemFailure,
-   DataMissing,
-   UnexpectedDataValue,
-   FacilityNotSupported,
-   UnknownSubscriber,
+	DataMissing,
+	UnexpectedDataValue,
+	FacilityNotSupported,
+	UnknownSubscriber,
 FROM MAP-Errors {
    ccitt identified-organization (4) etsi (0) mobileDomain (0)
    gsm-Network (1) modules (3) map-Errors (10) version4 (4)}
 
 
-   UnDefinedError
+	UnDefinedError
 FROM LLP-Errors
 -- {}
 
-   StartRITReq,
-   StartRITRsp,
-   ReportRITArg,
-   StopRITReq,
-   StopRITRsp,
-   ErrorRITArg,
-   PerformTOAReq,
-   TOAResultRsp,
-   StatusReq,
-   StatusRsp,
-   ResetReq,
-   ResetRsp,
+	StartRITReq,
+	StartRITRsp,
+	ReportRITArg,
+	StopRITReq,
+	StopRITRsp,
+	ErrorRITArg,
+	PerformTOAReq,
+	TOAResultRsp,
+	StatusReq,
+	StatusRsp,
+	ResetReq,
+	ResetRsp,
 
-   StatusUpdateReq,
-   StatusUpdateRsp
+	StatusUpdateReq,
+	StatusUpdateRsp
 FROM LLP-DataTypes {
    ccitt identified-organization (4) etsi (0) mobileDomain (0)
    gsm-Network (1) modules (3) map-LCS-DataTypes (n) version4 (4)}
 
-   OMMngrReq,
-   OMMngrRsp,
-   OMAgntReq,
-   OMAgntRsp,
-   NACKCauses
+	OMMngrReq,
+	OMMngrRsp,
+	OMAgntReq,
+	OMAgntRsp,
+	NACKCauses
 FROM LLP-OM-Protocol --{ LLP-OM-Protocol Object identifier }--
 ;
 
 -- OPERATION definitions based on macro notation
 
-StartRIT::= OPERATION    -- identifier StartRIT-Measurement
-   ARGUMENT
-     startRITReq    StartRITReq
+StartRIT::= OPERATION		-- identifier StartRIT-Measurement
+	ARGUMENT
+		startRITReq		StartRITReq
 RESULT
-     startRITRsp    StartRITRsp
-   ERROR {
+		startRITRsp		StartRITRsp
+	ERROR {
 
-   SystemFailure,
-   DataMissing,
-   UnexpectedDataValue,
-   ResourcesNotAvailable,
-   UnDefinedError
-   }
-
-
-ReportRIT::= OPERATION   -- identifier ReportRIT-Measurement
-   ARGUMENT
-     reportRITArg   ReportRITArgR
+	SystemFailure,
+	DataMissing,
+	UnexpectedDataValue,
+	ResourcesNotAvailable,
+	UnDefinedError
+	}
 
 
-StopRIT::= OPERATION     -- identifier StopRIT-Measurement
+ReportRIT::= OPERATION		-- identifier ReportRIT-Measurement
+	ARGUMENT
+		reportRITArg		ReportRITArgR
 
-   ARGUMENT
-     stopRITReq   StopRITReq
-   RESULT
-     StopRITRsp   StopRITRsp
+
+StopRIT::= OPERATION		-- identifier StopRIT-Measurement
+
+	ARGUMENT
+		stopRITReq		StopRITReq
+	RESULT
+		StopRITRsp		StopRITRsp
 
 
 IndicateRITError ::= OPERATION
-   ARGUMENT
-     reportRITArg   ReportRITArgR
+	ARGUMENT
+		reportRITArg		ReportRITArgR
 
 
-PerformTOA::= OPERATION    -- identifier PerformTOA-Measurment
-   ARGUMENT
-     performTOAReq     PerformTOAReq
+PerformTOA::= OPERATION		-- identifier PerformTOA-Measurment
+	ARGUMENT
+		performTOAReq		PerformTOAReq
 RESULT
-     toaResultRsp   TOAResultRsp
-   ERROR {
-   SystemFailure,
-   DataMissing,
-   UnexpectedDataValue,
-   ResourcesNotAvailable,
-   UnDefinedError
-   }
+		toaResultRsp		TOAResultRsp
+	ERROR {
+	SystemFailure,
+	DataMissing,
+	UnexpectedDataValue,
+	ResourcesNotAvailable,
+	UnDefinedError
+	}
 
 StatusQuery::= OPERATION
-   ARGUMENT
-     statusReq      StatusReq
-   RESULT
-     statusRsp      StatusRsp
-   ERROR {
-   }
+	ARGUMENT
+		statusReq			StatusReq
+	RESULT
+		statusRsp			StatusRsp
+	ERROR {
+	}
 
 ResetRequest::= OPERATION
-   ARGUMENT
-     resetReq     ResetReq
-   RESULT
-     resetRsp     ResetRsp
-   ERROR {
-   SystemFailure,
-   UnDefinedError
-   }
+	ARGUMENT
+		resetReq			ResetReq
+	RESULT
+		resetRsp			ResetRsp
+	ERROR {
+	SystemFailure,
+	UnDefinedError
+	}
 
 
-OMMngrRequest ::= OPERATION       -- defined in LLP-OM, 12.71
-   ARGURMENT
-     oMMngrReq  OMMngrReq
-   RESULT
-     oMMngrRsp  OMMngrRsp
-   ERROR
-   {
-   NACKCauses
-   }
+OMMngrRequest ::= OPERATION			-- defined in LLP-OM, 12.71
+	ARGURMENT
+		oMMngrReq	OMMngrReq
+	RESULT
+		oMMngrRsp	OMMngrRsp
+	ERROR
+	{
+	NACKCauses
+	}
 
 
-OMAgntRequest ::= OPERATION     -- defined in LLP-OM, 12.71
-   ARGURMENT
-     oMAgntReq  OMAgntReq
-   RESULT
-     oMAgntRsp  OMAgntRsp
-     ERROR
-   {
-     NACKCauses
-   }
+OMAgntRequest	::= OPERATION		-- defined in LLP-OM, 12.71
+	ARGURMENT
+		oMAgntReq	OMAgntReq
+	RESULT
+		oMAgntRsp	OMAgntRsp
+		ERROR
+	{
+		NACKCauses
+	}
 
-StatusUpdate ::= OPERATION   -- identifier Status Update
-   ARGUMENT
-     statusUpdateReq       StatusUpdateReq
-   RESULT
-     statusUpdateRsp       StatusUpdateRsp
-   ERROR {
-   SystemFailure,
-   DataMissing,
-   UnexpectedDataValue,
-   ResourceNotAvailable,
-   UnDefinedError
+StatusUpdate ::= OPERATION		-- identifier Status Update
+	ARGUMENT
+		statusUpdateReq			StatusUpdateReq
+	RESULT
+		statusUpdateRsp			StatusUpdateRsp
+	ERROR {
+	SystemFailure,
+	DataMissing,
+	UnexpectedDataValue,
+	ResourceNotAvailable,
+	UnDefinedError
 }
 
 

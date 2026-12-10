@@ -1,6 +1,4 @@
-TS32-324TypeModule {itu-t(0) identified-organization(4) etsi(0)
-mobileDomain(0) umts-Operation-Maintenance(3) ts32-324(324)
-informationModel(0) asn1Module(2) version1(1)}
+TS32-324TypeModule {itu-t(0) identified-organization(4) etsi(0) mobileDomain(0) umts-Operation-Maintenance(3) ts32-324(324) informationModel(0) asn1Module(2) version1(1)}
 
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
@@ -8,34 +6,23 @@ BEGIN
 IMPORTS
 
 TestResultInfo
-FROM Test-ASN1Module { joint-iso-ccitt ms(9) function(2) part12(12)
-asn1Module(2) 0 };
+FROM Test-ASN1Module { joint-iso-ccitt ms(9) function(2) part12(12) asn1Module(2) 0 };
 
-baseNodeUMTS        OBJECT IDENTIFIER ::= {  itu-t (0) identified-
-organization (4) etsi (0)                             mobileDomain (0) umts-
-Operation-Maintenance (3)}
+baseNodeUMTS				OBJECT IDENTIFIER ::= {	itu-t (0) identified-organization (4) etsi (0) 													mobileDomain (0) umts-Operation-Maintenance (3)}
 
-ts32-324Prefix         OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-324
-       (324)}
-ts32-324InfoModel      OBJECT IDENTIFIER ::= {ts32-324Prefix
-informationModel      (  0)}
-ts32-324ObjectClass      OBJECT IDENTIFIER ::= {ts32-324InfoModel
-managedObjectClass (  3)}
-ts32-324Package     O  BJECT IDENTIFIER ::= {ts32-324InfoModel package
-       (  4)}
-ts32-324Parameter      OBJECT IDENTIFIER ::= {ts32-324InfoModel parameter
-       (  5)}
-ts32-324Attribute      OBJECT IDENTIFIER ::= {ts32-324InfoModel attribute
-       (  7)}
-ts32-324Action         OBJECT IDENTIFIER ::= {ts32-324InfoModel action
-       (  9)}
-ts32-324Notification     OBJECT IDENTIFIER ::= {ts32-324InfoModel
-notification       ( 10)}
+ts32-324Prefix				OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-324                (324)}
+ts32-324InfoModel			OBJECT IDENTIFIER ::= {ts32-324Prefix informationModel      (  0)}
+ts32-324ObjectClass			OBJECT IDENTIFIER ::= {ts32-324InfoModel managedObjectClass (  3)}
+ts32-324Package			O	BJECT IDENTIFIER ::= {ts32-324InfoModel package             (  4)}
+ts32-324Parameter			OBJECT IDENTIFIER ::= {ts32-324InfoModel parameter          (  5)}
+ts32-324Attribute			OBJECT IDENTIFIER ::= {ts32-324InfoModel attribute          (  7)}
+ts32-324Action				OBJECT IDENTIFIER ::= {ts32-324InfoModel action             (  9)}
+ts32-324Notification		OBJECT IDENTIFIER ::= {ts32-324InfoModel notification       ( 10)}
 
 ErrorCauses ::= ENUMERATED
 {
-noError (0),             -- operation / notification successfully performed
-unspecifiedErrorReason (255)    -- operation failed, specific error unknown
+noError (0),						-- operation / notification successfully performed
+unspecifiedErrorReason (255)		-- operation failed, specific error unknown
 }
 
 FileReference ::= GraphicString
@@ -44,22 +31,22 @@ FileExpiryDate ::= GeneralizedTime
 
 GetNotificationProfileReply ::= SEQUENCE
 {
-notificationNameProfile      NotificationList,
-notificationParameterProfile ParameterListOfList,
-status              ErrorCauses
+notificationNameProfile			NotificationList,
+notificationParameterProfile	ParameterListOfList,
+status							ErrorCauses
 }
 
 GetOperationProfileReply ::= SEQUENCE
 {
-operationNameProfile       OperationList,
-operationParameterProfile    ParameterListOfList,
-status              ErrorCauses
+operationNameProfile			OperationList,
+operationParameterProfile		ParameterListOfList,
+status							ErrorCauses
 }
 
 GetTestManagementIRPVersionReply ::= SEQUENCE
 {
-versionNumberList          SupportedTestManagementIRPVersions,
-status                 ErrorCauses
+versionNumberList					SupportedTestManagementIRPVersions,
+status								ErrorCauses
 }
 
 GeneralObjectId ::= INTEGER

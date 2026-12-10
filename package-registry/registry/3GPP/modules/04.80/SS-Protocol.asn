@@ -1,5 +1,4 @@
-SS-Protocol{ 0 identified-organization (4) etsi (0) mobileDomain (0) gsm-
-Access (2) modules (3) ss-Protocol (3) version5 (5) }
+SS-Protocol{ 0 identified-organization (4) etsi (0) mobileDomain (0) gsm-Access (2) modules (3) ss-Protocol (3) version5 (5) }
 
 DEFINITIONS
 
@@ -13,14 +12,10 @@ registerSS OPERATION
          ss-Code                 OCTET STRING (  SIZE (1 ) ),
          basicService            CHOICE {
             bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
-         forwardedToNumber       [4] IMPLICIT OCTET STRING (  SIZE (1 .. 20
-) ) OPTIONAL,
-         forwardedToSubaddress   [6] IMPLICIT OCTET STRING (  SIZE (1 .. 21
-) ) OPTIONAL,
+            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+         forwardedToNumber       [4] IMPLICIT OCTET STRING (  SIZE (1 .. 20 ) ) OPTIONAL,
+         forwardedToSubaddress   [6] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
          noReplyConditionTime    [5] IMPLICIT INTEGER ( 5 .. 30 ) OPTIONAL,
-
          ... ,
          defaultPriority         [7] IMPLICIT INTEGER ( 0 .. 15 ) OPTIONAL}
    RESULT
@@ -30,20 +25,13 @@ OPTIONAL,
             forwardingFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService            CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE
-(1 .. 9 ) ) OPTIONAL,
-                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE
-(1 .. 21 ) ) OPTIONAL,
-                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
+                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 ) OPTIONAL,
                   ... },
             ... },
          callBarringInfo     [1] IMPLICIT SEQUENCE {
@@ -51,18 +39,14 @@ OPTIONAL,
             callBarringFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService   CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
                   ... },
             ... },
          ss-Data             [3] IMPLICIT SEQUENCE {
             ss-Code                 OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 )
-) OPTIONAL,
+            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
             ss-SubscriptionOption   CHOICE {
                cliRestrictionOption     [2] IMPLICIT ENUMERATED {
                   permanent                     (0 ),
@@ -73,10 +57,8 @@ OPTIONAL,
                   overrideDisabled    (1 )}} OPTIONAL,
             basicServiceGroupList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                CHOICE {
-                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 )
-),
-                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 )
-)} OPTIONAL,
+                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
             ... ,
             defaultPriority         INTEGER ( 0 .. 15 ) OPTIONAL}}
    ERRORS {
@@ -97,8 +79,7 @@ eraseSS    OPERATION
          ss-Code        OCTET STRING (  SIZE (1 ) ),
          basicService   CHOICE {
             bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
          ... }
    RESULT
       ss-Info    CHOICE {
@@ -107,20 +88,13 @@ OPTIONAL,
             forwardingFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService            CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE
-(1 .. 9 ) ) OPTIONAL,
-                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE
-(1 .. 21 ) ) OPTIONAL,
-                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
+                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 ) OPTIONAL,
                   ... },
             ... },
          callBarringInfo     [1] IMPLICIT SEQUENCE {
@@ -128,18 +102,14 @@ OPTIONAL,
             callBarringFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService   CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
                   ... },
             ... },
          ss-Data             [3] IMPLICIT SEQUENCE {
             ss-Code                 OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 )
-) OPTIONAL,
+            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
             ss-SubscriptionOption   CHOICE {
                cliRestrictionOption     [2] IMPLICIT ENUMERATED {
                   permanent                     (0 ),
@@ -150,10 +120,8 @@ OPTIONAL,
                   overrideDisabled    (1 )}} OPTIONAL,
             basicServiceGroupList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                CHOICE {
-                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 )
-),
-                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 )
-)} OPTIONAL,
+                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
             ... ,
             defaultPriority         INTEGER ( 0 .. 15 ) OPTIONAL}}
    ERRORS {
@@ -173,8 +141,7 @@ activateSS OPERATION
          ss-Code        OCTET STRING (  SIZE (1 ) ),
          basicService   CHOICE {
             bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
          ... }
    RESULT
       ss-Info    CHOICE {
@@ -183,20 +150,13 @@ OPTIONAL,
             forwardingFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService            CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE
-(1 .. 9 ) ) OPTIONAL,
-                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE
-(1 .. 21 ) ) OPTIONAL,
-                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
+                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 ) OPTIONAL,
                   ... },
             ... },
          callBarringInfo     [1] IMPLICIT SEQUENCE {
@@ -204,18 +164,14 @@ OPTIONAL,
             callBarringFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService   CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
                   ... },
             ... },
          ss-Data             [3] IMPLICIT SEQUENCE {
             ss-Code                 OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 )
-) OPTIONAL,
+            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
             ss-SubscriptionOption   CHOICE {
                cliRestrictionOption     [2] IMPLICIT ENUMERATED {
                   permanent                     (0 ),
@@ -226,10 +182,8 @@ OPTIONAL,
                   overrideDisabled    (1 )}} OPTIONAL,
             basicServiceGroupList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                CHOICE {
-                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 )
-),
-                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 )
-)} OPTIONAL,
+                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
             ... ,
             defaultPriority         INTEGER ( 0 .. 15 ) OPTIONAL}}
    ERRORS {
@@ -253,8 +207,7 @@ deactivateSS OPERATION
          ss-Code        OCTET STRING (  SIZE (1 ) ),
          basicService   CHOICE {
             bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
          ... }
    RESULT
       ss-Info    CHOICE {
@@ -263,20 +216,13 @@ OPTIONAL,
             forwardingFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService            CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE
-(1 .. 9 ) ) OPTIONAL,
-                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE
-(1 .. 21 ) ) OPTIONAL,
-                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
-                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+                  forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
+                  forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+                  noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 ) OPTIONAL,
                   ... },
             ... },
          callBarringInfo     [1] IMPLICIT SEQUENCE {
@@ -284,18 +230,14 @@ OPTIONAL,
             callBarringFeatureList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                SEQUENCE {
                   basicService   CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
-                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+                  ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
                   ... },
             ... },
          ss-Data             [3] IMPLICIT SEQUENCE {
             ss-Code                 OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 )
-) OPTIONAL,
+            ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
             ss-SubscriptionOption   CHOICE {
                cliRestrictionOption     [2] IMPLICIT ENUMERATED {
                   permanent                     (0 ),
@@ -306,10 +248,8 @@ OPTIONAL,
                   overrideDisabled    (1 )}} OPTIONAL,
             basicServiceGroupList   SEQUENCE  (  SIZE (1 .. 13 ) ) OF
                CHOICE {
-                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 )
-),
-                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 )
-)} OPTIONAL,
+                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
             ... ,
             defaultPriority         INTEGER ( 0 .. 15 ) OPTIONAL}}
    ERRORS {
@@ -332,37 +272,25 @@ interrogateSS OPERATION
          ss-Code        OCTET STRING (  SIZE (1 ) ),
          basicService   CHOICE {
             bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
          ... }
    RESULT
       interrogateSS-Res CHOICE {
-         ss-Status                 [0] IMPLICIT OCTET STRING (  SIZE (1 )
-),
-         basicServiceGroupList     [2] IMPLICIT SEQUENCE  (  SIZE (1 .. 13
-) ) OF
+         ss-Status                 [0] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+         basicServiceGroupList     [2] IMPLICIT SEQUENCE  (  SIZE (1 .. 13 ) ) OF
             CHOICE {
                bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
                teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )},
-
-         forwardingFeatureList     [3] IMPLICIT SEQUENCE  (  SIZE (1 .. 13
-) ) OF
+         forwardingFeatureList     [3] IMPLICIT SEQUENCE  (  SIZE (1 .. 13 ) ) OF
             SEQUENCE {
                basicService            CHOICE {
-                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 )
-),
-                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 )
-)} OPTIONAL,
-               ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1
-) ) OPTIONAL,
-               forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE (1
-.. 9 ) ) OPTIONAL,
-               forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE (1
-.. 21 ) ) OPTIONAL,
-               forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE (1
-) ) OPTIONAL,
-               noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 )
-OPTIONAL,
+                  bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                  teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
+               ss-Status               [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+               forwardedToNumber       [5] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+               forwardedToSubaddress   [8] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
+               forwardingOptions       [6] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+               noReplyConditionTime    [7] IMPLICIT INTEGER ( 5 .. 30 ) OPTIONAL,
                ... },
          genericServiceInfo        [4] IMPLICIT SEQUENCE {
             ss-Status                 OCTET STRING (  SIZE (1 ) ),
@@ -371,24 +299,16 @@ OPTIONAL,
                temporaryDefaultRestricted    (1 ),
                temporaryDefaultAllowed       (2 )} OPTIONAL,
             ... ,
-            maximumEntitledPriority   [0] IMPLICIT INTEGER ( 0 .. 15 )
-OPTIONAL,
-            defaultPriority           [1] IMPLICIT INTEGER ( 0 .. 15 )
-OPTIONAL,
-            ccbs-FeatureList          [2] IMPLICIT SEQUENCE  (  SIZE (1 ..
-5 ) ) OF
+            maximumEntitledPriority   [0] IMPLICIT INTEGER ( 0 .. 15 ) OPTIONAL,
+            defaultPriority           [1] IMPLICIT INTEGER ( 0 .. 15 ) OPTIONAL,
+            ccbs-FeatureList          [2] IMPLICIT SEQUENCE  (  SIZE (1 .. 5 ) ) OF
                SEQUENCE {
-                  ccbs-Index               [0] IMPLICIT INTEGER ( 1 .. 5 )
-OPTIONAL,
-                  b-subscriberNumber       [1] IMPLICIT OCTET STRING (
-SIZE (1 .. 9 ) ) OPTIONAL,
-                  b-subscriberSubaddress   [2] IMPLICIT OCTET STRING (
-SIZE (1 .. 21 ) ) OPTIONAL,
+                  ccbs-Index               [0] IMPLICIT INTEGER ( 1 .. 5 ) OPTIONAL,
+                  b-subscriberNumber       [1] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+                  b-subscriberSubaddress   [2] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
                   basicServiceGroup        [3] CHOICE {
-                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1
-) ),
-                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1
-) )} OPTIONAL,
+                     bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
+                     teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
                   ... } OPTIONAL}}
    ERRORS {
       -- systemFailure -- localValue : 34,
@@ -404,19 +324,15 @@ SIZE (1 .. 21 ) ) OPTIONAL,
 notifySS   OPERATION
    ARGUMENT
       notifySS-Arg SEQUENCE {
-         ss-Code                   [1] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
-         ss-Status                 [4] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
-         ss-Notification           [5] IMPLICIT OCTET STRING (  SIZE (1 ) )
-OPTIONAL,
+         ss-Code                   [1] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+         ss-Status                 [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
+         ss-Notification           [5] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
          callIsWaiting-Indicator   [14] IMPLICIT NULL OPTIONAL,
          callOnHold-Indicator      [15] IMPLICIT ENUMERATED {
             callRetrieved    (0 ),
             callOnHold       (1 )} OPTIONAL,
          mpty-Indicator            [16] IMPLICIT NULL OPTIONAL,
-         cug-Index                 [17] IMPLICIT INTEGER ( 0 .. 32767 )
-OPTIONAL,
+         cug-Index                 [17] IMPLICIT INTEGER ( 0 .. 32767 ) OPTIONAL,
          clirSuppressionRejected   [18] IMPLICIT NULL OPTIONAL,
          ... ,
          ect-Indicator             [19] IMPLICIT SEQUENCE {
@@ -424,64 +340,48 @@ OPTIONAL,
                alerting    (0 ),
                active      (1 )},
             rdn             [1] CHOICE {
-               presentationAllowedAddress              [0] IMPLICIT
-SEQUENCE {
-                  partyNumber             [0] IMPLICIT OCTET STRING (  SIZE
-(1 .. 9 ) ),
-                  partyNumberSubaddress   [1] IMPLICIT OCTET STRING (  SIZE
-(1 .. 21 ) ) OPTIONAL,
+               presentationAllowedAddress              [0] IMPLICIT SEQUENCE {
+                  partyNumber             [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ),
+                  partyNumberSubaddress   [1] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
                   ... },
                presentationRestricted                  [1] IMPLICIT NULL,
                numberNotAvailableDueToInterworking     [2] IMPLICIT NULL,
-               presentationRestrictedAddress           [3] IMPLICIT
-SEQUENCE {
-                  partyNumber             [0] IMPLICIT OCTET STRING (  SIZE
-(1 .. 9 ) ),
-                  partyNumberSubaddress   [1] IMPLICIT OCTET STRING (  SIZE
-(1 .. 21 ) ) OPTIONAL,
+               presentationRestrictedAddress           [3] IMPLICIT SEQUENCE {
+                  partyNumber             [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ),
+                  partyNumberSubaddress   [1] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
                   ... }} OPTIONAL,
             ... } OPTIONAL,
          nameIndicator             [20] IMPLICIT SEQUENCE {
             callingName   [0] CHOICE {
                namePresentationAllowed        [0] IMPLICIT SEQUENCE {
-                  dataCodingScheme     [0] IMPLICIT OCTET STRING (  SIZE (1
-) ),
+                  dataCodingScheme     [0] IMPLICIT OCTET STRING (  SIZE (1 ) ),
                   lengthInCharacters   [1] IMPLICIT INTEGER,
-                  nameString           [2] IMPLICIT OCTET STRING (  SIZE (1
-.. 160 ) ),
+                  nameString           [2] IMPLICIT OCTET STRING (  SIZE (1 .. 160 ) ),
                   ... },
                presentationRestricted         [1] IMPLICIT NULL,
                nameUnavailable                [2] IMPLICIT NULL,
                namePresentationRestricted     [3] IMPLICIT SEQUENCE {
-                  dataCodingScheme     [0] IMPLICIT OCTET STRING (  SIZE (1
-) ),
+                  dataCodingScheme     [0] IMPLICIT OCTET STRING (  SIZE (1 ) ),
                   lengthInCharacters   [1] IMPLICIT INTEGER,
-                  nameString           [2] IMPLICIT OCTET STRING (  SIZE (1
-.. 160 ) ),
+                  nameString           [2] IMPLICIT OCTET STRING (  SIZE (1 .. 160 ) ),
                   ... }} OPTIONAL,
             ... } OPTIONAL,
          ccbs-Feature              [21] IMPLICIT SEQUENCE {
-            ccbs-Index               [0] IMPLICIT INTEGER ( 1 .. 5 )
-OPTIONAL,
-            b-subscriberNumber       [1] IMPLICIT OCTET STRING (  SIZE (1
-.. 9 ) ) OPTIONAL,
-            b-subscriberSubaddress   [2] IMPLICIT OCTET STRING (  SIZE (1
-.. 21 ) ) OPTIONAL,
+            ccbs-Index               [0] IMPLICIT INTEGER ( 1 .. 5 ) OPTIONAL,
+            b-subscriberNumber       [1] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+            b-subscriberSubaddress   [2] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
             basicServiceGroup        [3] CHOICE {
                bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-               teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+               teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
             ... } OPTIONAL,
-         alertingPattern           [22] IMPLICIT OCTET STRING (  SIZE (1 )
-) OPTIONAL}
+         alertingPattern           [22] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL}
  ::= localValue : 16
 
 registerPassword OPERATION
    ARGUMENT
       ss-Code    OCTET STRING (  SIZE (1 ) )
    RESULT
-      newPassword NumericString ( FROM
-("0"|"1"|"2"|"3"|"4"|"5"|"6"|"7"|"8"|"9" ) |  SIZE (4 ) )
+      newPassword NumericString ( FROM ("0"|"1"|"2"|"3"|"4"|"5"|"6"|"7"|"8"|"9" ) |  SIZE (4 ) )
    ERRORS {
       -- systemFailure -- localValue : 34,
       -- dataMissing -- localValue : 35,
@@ -502,8 +402,7 @@ getPassword OPERATION
          enterNewPW          (1 ),
          enterNewPW-Again    (2 )}
    RESULT
-      currentPassword NumericString ( FROM
-("0"|"1"|"2"|"3"|"4"|"5"|"6"|"7"|"8"|"9" ) |  SIZE (4 ) )
+      currentPassword NumericString ( FROM ("0"|"1"|"2"|"3"|"4"|"5"|"6"|"7"|"8"|"9" ) |  SIZE (4 ) )
  ::= localValue : 18
 
 processUnstructuredSS-Data OPERATION
@@ -526,8 +425,7 @@ processUnstructuredSS-Request OPERATION
          ussd-String             OCTET STRING (  SIZE (1 .. 160 ) ),
          ... ,
          alertingPattern         OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-         msisdn                  [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9
-) ) OPTIONAL}
+         msisdn                  [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL}
    RESULT
       ussd-Res   SEQUENCE {
          ussd-DataCodingScheme   OCTET STRING (  SIZE (1 ) ),
@@ -548,8 +446,7 @@ unstructuredSS-Request OPERATION
          ussd-String             OCTET STRING (  SIZE (1 .. 160 ) ),
          ... ,
          alertingPattern         OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-         msisdn                  [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9
-) ) OPTIONAL}
+         msisdn                  [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL}
    RESULT
       ussd-Res   SEQUENCE {
          ussd-DataCodingScheme   OCTET STRING (  SIZE (1 ) ),
@@ -573,8 +470,7 @@ unstructuredSS-Notify OPERATION
          ussd-String             OCTET STRING (  SIZE (1 .. 160 ) ),
          ... ,
          alertingPattern         OCTET STRING (  SIZE (1 ) ) OPTIONAL,
-         msisdn                  [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9
-) ) OPTIONAL}
+         msisdn                  [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL}
    ERRORS {
       -- systemFailure -- localValue : 34,
       -- dataMissing -- localValue : 35,
@@ -609,10 +505,8 @@ eraseCCEntry OPERATION
 callDeflection OPERATION
    ARGUMENT
       callDeflectionArg SEQUENCE {
-         deflectedToNumber       [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9
-) ),
-         deflectedToSubaddress   [1] IMPLICIT OCTET STRING (  SIZE (1 .. 21
-) ) OPTIONAL,
+         deflectedToNumber       [0] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ),
+         deflectedToSubaddress   [1] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
          ... }
    ERRORS {
       -- illegalSS-Operation -- localValue : 16,
@@ -659,16 +553,12 @@ accessRegisterCCEntry OPERATION
    RESULT
       registerCCEntryRes SEQUENCE {
          ccbs-Feature   [0] IMPLICIT SEQUENCE {
-            ccbs-Index               [0] IMPLICIT INTEGER ( 1 .. 5 )
-OPTIONAL,
-            b-subscriberNumber       [1] IMPLICIT OCTET STRING (  SIZE (1
-.. 9 ) ) OPTIONAL,
-            b-subscriberSubaddress   [2] IMPLICIT OCTET STRING (  SIZE (1
-.. 21 ) ) OPTIONAL,
+            ccbs-Index               [0] IMPLICIT INTEGER ( 1 .. 5 ) OPTIONAL,
+            b-subscriberNumber       [1] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+            b-subscriberSubaddress   [2] IMPLICIT OCTET STRING (  SIZE (1 .. 21 ) ) OPTIONAL,
             basicServiceGroup        [3] CHOICE {
                bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-               teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+               teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
             ... } OPTIONAL,
          ... }
    ERRORS {
@@ -785,11 +675,9 @@ lcs-LocationNotification OPERATION
                ... },
             ... },
          lcsClientExternalID   [2] IMPLICIT SEQUENCE {
-            externalAddress      [0] IMPLICIT OCTET STRING (  SIZE (1 .. 20
-) ) OPTIONAL,
+            externalAddress      [0] IMPLICIT OCTET STRING (  SIZE (1 .. 20 ) ) OPTIONAL,
             extensionContainer   [1] IMPLICIT SEQUENCE {
-               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 ..
-10 ) ) OF
+               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                   SEQUENCE {
                      extId      MAP-EXTENSION .&extensionId  ( {
                         ,
@@ -803,8 +691,7 @@ lcs-LocationNotification OPERATION
             ... } OPTIONAL,
          lcsClientName         [3] IMPLICIT SEQUENCE {
             dataCodingScheme   [0] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            nameString         [2] IMPLICIT OCTET STRING (  SIZE (1 .. 63 )
-),
+            nameString         [2] IMPLICIT OCTET STRING (  SIZE (1 .. 63 ) ),
             ... } OPTIONAL,
          ... }
    RESULT
@@ -833,11 +720,9 @@ lcs-MOLR   OPERATION
             assistedGPS       (2 ),
             ... } OPTIONAL,
          lcs-QoS               [2] IMPLICIT SEQUENCE {
-            horizontal-accuracy         [0] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
+            horizontal-accuracy         [0] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
             verticalCoordinateRequest   [1] IMPLICIT NULL OPTIONAL,
-            vertical-accuracy           [2] IMPLICIT OCTET STRING (  SIZE
-(1 ) ) OPTIONAL,
+            vertical-accuracy           [2] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
             responseTime                [3] IMPLICIT SEQUENCE {
                responseTimeCategory   ENUMERATED {
                   lowdelay         (0 ),
@@ -845,8 +730,7 @@ lcs-MOLR   OPERATION
                   ... },
                ... } OPTIONAL,
             extensionContainer          [4] IMPLICIT SEQUENCE {
-               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 ..
-10 ) ) OF
+               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                   SEQUENCE {
                      extId      MAP-EXTENSION .&extensionId  ( {
                         ,
@@ -859,11 +743,9 @@ lcs-MOLR   OPERATION
                ... } OPTIONAL,
             ... } OPTIONAL,
          lcsClientExternalID   [3] IMPLICIT SEQUENCE {
-            externalAddress      [0] IMPLICIT OCTET STRING (  SIZE (1 .. 20
-) ) OPTIONAL,
+            externalAddress      [0] IMPLICIT OCTET STRING (  SIZE (1 .. 20 ) ) OPTIONAL,
             extensionContainer   [1] IMPLICIT SEQUENCE {
-               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 ..
-10 ) ) OF
+               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                   SEQUENCE {
                      extId      MAP-EXTENSION .&extensionId  ( {
                         ,
@@ -875,17 +757,13 @@ lcs-MOLR   OPERATION
                   ... } OPTIONAL,
                ... } OPTIONAL,
             ... } OPTIONAL,
-         mlc-Number            [4] IMPLICIT OCTET STRING (  SIZE (1 .. 9 )
-) OPTIONAL,
-         gpsAssistanceData     [5] IMPLICIT OCTET STRING (  SIZE (1 .. 38 )
-) OPTIONAL,
+         mlc-Number            [4] IMPLICIT OCTET STRING (  SIZE (1 .. 9 ) ) OPTIONAL,
+         gpsAssistanceData     [5] IMPLICIT OCTET STRING (  SIZE (1 .. 38 ) ) OPTIONAL,
          ... }
    RESULT
       lcs-MOLRRes SEQUENCE {
-         locationEstimate   [0] IMPLICIT OCTET STRING (  SIZE (1 .. 20 ) )
-OPTIONAL,
-         decipheringKeys    [1] IMPLICIT OCTET STRING (  SIZE (15 ) )
-OPTIONAL,
+         locationEstimate   [0] IMPLICIT OCTET STRING (  SIZE (1 .. 20 ) ) OPTIONAL,
+         decipheringKeys    [1] IMPLICIT OCTET STRING (  SIZE (15 ) ) OPTIONAL,
          ... }
    ERRORS {
       -- systemFailure -- localValue : 34,
@@ -900,8 +778,7 @@ unknownSubscriber ERROR
    PARAMETER
       unknownSubscriberParam SEQUENCE {
          extensionContainer            SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -923,8 +800,7 @@ illegalSubscriber ERROR
    PARAMETER
       illegalSubscriberParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -942,8 +818,7 @@ bearerServiceNotProvisioned ERROR
    PARAMETER
       bearerServNotProvParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -961,8 +836,7 @@ teleserviceNotProvisioned ERROR
    PARAMETER
       teleservNotProvParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -980,8 +854,7 @@ illegalEquipment ERROR
    PARAMETER
       illegalEquipmentParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -1006,8 +879,7 @@ callBarred ERROR
                barringServiceActive    (0 ),
                operatorBarring         (1 )} OPTIONAL,
             extensionContainer              SEQUENCE {
-               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 ..
-10 ) ) OF
+               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                   SEQUENCE {
                      extId      MAP-EXTENSION .&extensionId  ( {
                         ,
@@ -1042,8 +914,7 @@ ss-Incompatibility ERROR
          ss-Code        [1] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
          basicService   CHOICE {
             bearerService     [2] IMPLICIT OCTET STRING (  SIZE (1 ) ),
-            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )}
-OPTIONAL,
+            teleservice       [3] IMPLICIT OCTET STRING (  SIZE (1 ) )} OPTIONAL,
          ss-Status      [4] IMPLICIT OCTET STRING (  SIZE (1 ) ) OPTIONAL,
          ... }
  ::= localValue : 20
@@ -1052,8 +923,7 @@ facilityNotSupported ERROR
    PARAMETER
       facilityNotSupParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -1071,8 +941,7 @@ absentSubscriber ERROR
    PARAMETER
       absentSubscriberParam SEQUENCE {
          extensionContainer       SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -1126,8 +995,7 @@ systemFailure ERROR
                eir               (6 ),
                rss               (7 )} OPTIONAL,
             extensionContainer   SEQUENCE {
-               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 ..
-10 ) ) OF
+               privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                   SEQUENCE {
                      extId      MAP-EXTENSION .&extensionId  ( {
                         ,
@@ -1145,8 +1013,7 @@ dataMissing ERROR
    PARAMETER
       dataMissingParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,
@@ -1164,8 +1031,7 @@ unexpectedDataValue ERROR
    PARAMETER
       unexpectedDataParam SEQUENCE {
          extensionContainer   SEQUENCE {
-            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10
-) ) OF
+            privateExtensionList   [0] IMPLICIT SEQUENCE  (  SIZE (1 .. 10 ) ) OF
                SEQUENCE {
                   extId      MAP-EXTENSION .&extensionId  ( {
                      ,

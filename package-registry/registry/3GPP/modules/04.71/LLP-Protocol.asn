@@ -8,49 +8,49 @@ BEGIN
 IMPORTS
 
 SystemFailure,
-   DataMissing,
-   UnexpectedDataValue,
-   FacilityNotSupported,
-   UnknownSubscriber,
+	DataMissing,
+	UnexpectedDataValue,
+	FacilityNotSupported,
+	UnknownSubscriber,
 FROM MAP-Errors {
    ccitt identified-organization (4) etsi (0) mobileDomain (0)
    gsm-Network (1) modules (3) map-Errors (10) version4 (4)}
 
 
-   UnDefinedError
+	UnDefinedError
 FROM LLP-Errors
 -- { LLP-Errors object identifier }
 
 StartRIT,
-   ReportRIT,
-   StopRIT,
+	ReportRIT,
+	StopRIT,
 IndicateRITError,
-   PerformTOA,
-   StatusQuery,
-   ResetRequest,
-   OMRequest,
-   OMReport,
-   StatusUpdate
+	PerformTOA,
+	StatusQuery,
+	ResetRequest,
+	OMRequest,
+	OMReport,
+	StatusUpdate
 FROM -LLP-Operations
 -- { LLP-Operations object identifier }
 -- allocate local values for errors
 
-systemFailure SystemFailure ::= localValue 10
-dataMissing   DataMissing ::= localValue 11
-unexpectedDataValue UnexpectedDataValue ::= localValue 12
-facilityNotSupported   FacilityNotSupported ::= localValue 13
-unknownSubscriber   UnknownSubscriber ::= localValue 14
-unDefinedError  UnDefinedError ::= localValue 50
+systemFailure	SystemFailure ::= localValue 10
+dataMissing		DataMissing ::= localValue 11
+unexpectedDataValue	UnexpectedDataValue ::= localValue 12
+facilityNotSupported	FacilityNotSupported ::= localValue 13
+unknownSubscriber		UnknownSubscriber ::= localValue 14
+unDefinedError	UnDefinedError ::= localValue 50
 
-startRIT StartRIT ::= localValue 10
-reportRIT   ReportRIT ::= localValue 11
-stopRIT  StopRIT ::= localValue 12
-indicateRITError  IndicateRITError ::= localValue 13
-performTOA  PerformTOA ::= localValue 20
-statusQuery statusQuery ::= localValue 30
-resetRequest  ResetRequest ::= localValue 31
-omMngrRequest OMMngrRequest ::= LocalValue 32
-omAgntRequest OMAgntRequest ::= LocalValue 33
-StatusUpdate  StatusUpdate ::= LocalValue 34
+startRIT	StartRIT ::= localValue 10
+reportRIT	ReportRIT ::= localValue 11
+stopRIT	StopRIT ::= localValue 12
+indicateRITError	IndicateRITError ::= localValue 13
+performTOA	PerformTOA ::= localValue 20
+statusQuery	statusQuery ::= localValue 30
+resetRequest	ResetRequest ::= localValue 31
+omMngrRequest	OMMngrRequest ::= LocalValue 32
+omAgntRequest	OMAgntRequest ::= LocalValue 33
+StatusUpdate	StatusUpdate ::= LocalValue 34
 
 END

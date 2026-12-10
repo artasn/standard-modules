@@ -1,6 +1,4 @@
-TS32-344TypeModule {itu-t(0) identified-organization(4) etsi(0)
-mobileDomain(0) umts-Operation-Maintenance(3) ts-32-344(344)
-informationModel(0) asn1Module(2) version10600(10600)}
+TS32-344TypeModule {itu-t(0) identified-organization(4) etsi(0) mobileDomain(0) umts-Operation-Maintenance(3) ts-32-344(344) informationModel(0) asn1Module(2) version10600(10600)}
 
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
@@ -10,8 +8,7 @@ BEGIN
 IMPORTS
 
 NotificationIdentifier, AdditionalText, EventType, EventTime,
-   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
-asn1Module(2) 1}
+   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2) asn1Module(2) 1}
 
 
 CMISFilter, ObjectInstance, ObjectClass, EventTypeId
@@ -20,27 +17,20 @@ CMISFilter, ObjectInstance, ObjectClass, EventTypeId
 
 -- 3GPP TS 32.314 related Object Identifiers
 
-baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
-organization(4)
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-organization(4)
                                               etsi(0) mobileDomain(0)
-                                              umts-Operation-
-Maintenance(3)}
+                                              umts-Operation-Maintenance(3)}
 
 ts32-344               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-344(344)}
 ts32-344InfoModel      OBJECT IDENTIFIER ::= {ts32-344 informationModel(0)}
 
-ts32-344ObjectClass    OBJECT IDENTIFIER ::= {ts32-344InfoModel
-managedObjectClass(3)}
+ts32-344ObjectClass    OBJECT IDENTIFIER ::= {ts32-344InfoModel managedObjectClass(3)}
 ts32-344Package        OBJECT IDENTIFIER ::= {ts32-344InfoModel package(4)}
-ts32-344Parameter      OBJECT IDENTIFIER ::= {ts32-344InfoModel
-parameter(5)}
-ts32-344NameBinding    OBJECT IDENTIFIER ::= {ts32-344InfoModel
-nameBinding(6)}
-ts32-344Attribute      OBJECT IDENTIFIER ::= {ts32-344InfoModel
-attribute(7)}
+ts32-344Parameter      OBJECT IDENTIFIER ::= {ts32-344InfoModel parameter(5)}
+ts32-344NameBinding    OBJECT IDENTIFIER ::= {ts32-344InfoModel nameBinding(6)}
+ts32-344Attribute      OBJECT IDENTIFIER ::= {ts32-344InfoModel attribute(7)}
 ts32-344Action         OBJECT IDENTIFIER ::= {ts32-344InfoModel action(9)}
-ts32-344Notification   OBJECT IDENTIFIER ::= {ts32-344InfoModel
-notification(10)}
+ts32-344Notification   OBJECT IDENTIFIER ::= {ts32-344InfoModel notification(10)}
 
 
 -- Start of 3GPP SA5 own definitions
@@ -90,16 +80,12 @@ ListAvailableFilesReply ::= SEQUENCE
 
 ManagementDataType ::= ENUMERATED
    {
-   PM   (0),   -- for performance data files (Performance Management IRP TS
-32.41x [8])
-   CM   (1),   -- for configuration files (except inventory) (Bulk CM IRP
-TS 32.61x [10])
+   PM   (0),   -- for performance data files (Performance Management IRP TS 32.41x [8])
+   CM   (1),   -- for configuration files (except inventory) (Bulk CM IRP TS 32.61x [10])
    IM   (2),   -- for inventory files
    TE   (3),   -- for test files (Test Management IRP TS 32.32x [6])
-   CT   (4),   -- for call trace files (Subscriber and Equipment Trace TS
-32.421 [9])
-   NL   (5),   -- for notification log files (Notification Log IRP TS
-32.33x [11])
+   CT   (4),   -- for call trace files (Subscriber and Equipment Trace TS 32.421 [9])
+   NL   (5),   -- for notification log files (Notification Log IRP TS 32.33x [11])
    CG   (6),   -- for charging files (TS 32.240 [13])
    OT   (7)    -- for other files
    };

@@ -1,244 +1,147 @@
 PUA-Containers {
-
-itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
-
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) 
 umts-Access (20) modules (3) pua(7) version1 (1) pUA-Containers (5) }
 
-DEFINITIONS AUTOMATIC TAGS ::=
+DEFINITIONS AUTOMATIC TAGS ::= 
 
 BEGIN
 
 -- **************************************************************
-
 --
-
 -- IE parameter types from other modules.
-
 --
-
 -- **************************************************************
 
 IMPORTS
-
-Criticality,
-
-Presence,
-
-PrivateIE-ID,
-
-ProtocolIE-ID,
-
-maxPrivateIEs,
-
-maxProtocolExtensions,
-
-maxProtocolIEs
-
+	Criticality,
+	Presence,
+	PrivateIE-ID,
+	ProtocolIE-ID,
+	maxPrivateIEs,
+	maxProtocolExtensions,
+	maxProtocolIEs
 FROM PUA-CommonDataTypes;
 
 -- **************************************************************
-
 --
-
 -- Class Definition for Private IEs
-
 --
-
 -- **************************************************************
 
 PUA-PRIVATE-IES ::= CLASS {
-
-&id PrivateIE-ID,
-
-&criticality Criticality,
-
-&Value,
-
-&presence Presence
-
+	&id					PrivateIE-ID,
+	&criticality		Criticality,
+	&Value,
+	&presence			Presence
 }
-
 WITH SYNTAX {
-
-ID &id
-
-CRITICALITY &criticality
-
-TYPE &Value
-
-PRESENCE &presence
-
+	ID					&id
+	CRITICALITY			&criticality
+	TYPE				&Value
+	PRESENCE			&presence
 }
+
 
 -- **************************************************************
-
 --
-
 -- Class Definition for Protocol IEs
-
 --
-
 -- **************************************************************
 
 PUA-PROTOCOL-IES ::= CLASS {
-
-&id ProtocolIE-ID UNIQUE,
-
-&criticality Criticality,
-
-&Value,
-
-&presence Presence
-
+	&id					ProtocolIE-ID		UNIQUE,
+	&criticality		Criticality,
+	&Value,
+	&presence			Presence
 }
-
 WITH SYNTAX {
-
-ID &id
-
-CRITICALITY &criticality
-
-TYPE &Value
-
-PRESENCE &presence
-
+	ID					&id
+	CRITICALITY			&criticality
+	TYPE				&Value
+	PRESENCE			&presence
 }
 
 -- **************************************************************
-
 --
-
 -- Class Definition for Protocol Extensions
-
 --
-
 -- **************************************************************
 
 PUA-PROTOCOL-EXTENSION ::= CLASS {
-
-&id ProtocolIE-ID UNIQUE,
-
-&criticality Criticality,
-
-&Extension,
-
-&presence Presence
-
+	&id					ProtocolIE-ID UNIQUE,
+	&criticality		Criticality,
+	&Extension,
+	&presence			Presence
 }
-
 WITH SYNTAX {
-
-ID &id
-
-CRITICALITY &criticality
-
-EXTENSION &Extension
-
-PRESENCE &presence
-
+	ID					&id
+	CRITICALITY			&criticality
+	EXTENSION			&Extension
+	PRESENCE			&presence
 }
 
+
 -- **************************************************************
-
 --
-
 -- Container for Protocol IEs
-
 --
-
 -- **************************************************************
 
-ProtocolIE-Container {PUA-PROTOCOL-IES : IEsSetParam} ::=
+ProtocolIE-Container {PUA-PROTOCOL-IES : IEsSetParam} ::= 
+	SEQUENCE (SIZE (0..maxProtocolIEs)) OF
+		ProtocolIE-Field {{IEsSetParam}}
 
-SEQUENCE (SIZE (0..maxProtocolIEs)) OF
-
-ProtocolIE-Field {{IEsSetParam}}
-
-ProtocolIE-Single-Container {PUA-PROTOCOL-IES : IEsSetParam} ::=
-
-ProtocolIE-Field {{IEsSetParam}}
+ProtocolIE-Single-Container {PUA-PROTOCOL-IES : IEsSetParam} ::= 
+	ProtocolIE-Field {{IEsSetParam}}
 
 ProtocolIE-Field {PUA-PROTOCOL-IES : IEsSetParam} ::= SEQUENCE {
-
-id PUA-PROTOCOL-IES.&id ({IEsSetParam}),
-
-criticality PUA-PROTOCOL-IES.&criticality ({IEsSetParam}{@id}),
-
-value PUA-PROTOCOL-IES.&Value ({IEsSetParam}{@id})
-
+	id					PUA-PROTOCOL-IES.&id				({IEsSetParam}),
+	criticality			PUA-PROTOCOL-IES.&criticality		({IEsSetParam}{@id}),
+	value				PUA-PROTOCOL-IES.&Value				({IEsSetParam}{@id})
 }
 
 -- **************************************************************
-
 --
-
 -- Container Lists for Protocol IE Containers
-
 --
-
 -- **************************************************************
 
-ProtocolIE-ContainerList {INTEGER : lowerBound, INTEGER : upperBound,
-PUA-PROTOCOL-IES : IEsSetParam} ::=
-
-SEQUENCE (SIZE (lowerBound..upperBound)) OF
-
-ProtocolIE-Container {{IEsSetParam}}
+ProtocolIE-ContainerList {INTEGER : lowerBound, INTEGER : upperBound, PUA-PROTOCOL-IES : IEsSetParam} ::=
+	SEQUENCE (SIZE (lowerBound..upperBound)) OF
+		ProtocolIE-Container {{IEsSetParam}}
 
 -- **************************************************************
-
 --
-
 -- Container for Protocol Extensions
-
 --
-
 -- **************************************************************
 
-ProtocolExtensionContainer {PUA-PROTOCOL-EXTENSION : ExtensionSetParam}
-::=
+ProtocolExtensionContainer {PUA-PROTOCOL-EXTENSION : ExtensionSetParam} ::= 
+	SEQUENCE (SIZE (1..maxProtocolExtensions)) OF
+		ProtocolExtensionField {{ExtensionSetParam}}
 
-SEQUENCE (SIZE (1..maxProtocolExtensions)) OF
-
-ProtocolExtensionField {{ExtensionSetParam}}
-
-ProtocolExtensionField {PUA-PROTOCOL-EXTENSION : ExtensionSetParam} ::=
-SEQUENCE {
-
-id PUA-PROTOCOL-EXTENSION.&id ({ExtensionSetParam}),
-
-criticality PUA-PROTOCOL-EXTENSION.&criticality
-({ExtensionSetParam}{@id}),
-
-extensionValue PUA-PROTOCOL-EXTENSION.&Extension
-({ExtensionSetParam}{@id})
-
+ProtocolExtensionField {PUA-PROTOCOL-EXTENSION : ExtensionSetParam} ::= SEQUENCE {
+	id					PUA-PROTOCOL-EXTENSION.&id				({ExtensionSetParam}),
+	criticality			PUA-PROTOCOL-EXTENSION.&criticality		({ExtensionSetParam}{@id}),
+	extensionValue		PUA-PROTOCOL-EXTENSION.&Extension		({ExtensionSetParam}{@id})
 }
 
+
 -- **************************************************************
-
 --
-
 -- Container for Private IEs
-
 --
-
 -- **************************************************************
 
-PrivateIE-Container {PUA-PRIVATE-IES : IEsSetParam } ::=
-
-SEQUENCE (SIZE (1.. maxPrivateIEs)) OF
-
-PrivateIE-Field {{IEsSetParam}}
+PrivateIE-Container {PUA-PRIVATE-IES : IEsSetParam } ::= 
+	SEQUENCE (SIZE (1.. maxPrivateIEs)) OF
+		PrivateIE-Field {{IEsSetParam}}
 
 PrivateIE-Field {PUA-PRIVATE-IES : IEsSetParam} ::= SEQUENCE {
-
-id PUA-PRIVATE-IES.&id ({IEsSetParam}),
-
-criticality PUA-PRIVATE-IES.&criticality ({IEsSetParam}{@id}),
-
-value PUA-PRIVATE-IES.&Value ({IEsSetParam}{@id})
-
+	id					PUA-PRIVATE-IES.&id					({IEsSetParam}),
+	criticality			PUA-PRIVATE-IES.&criticality		({IEsSetParam}{@id}),
+	value				PUA-PRIVATE-IES.&Value				({IEsSetParam}{@id})
 }
+
 
 END

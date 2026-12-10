@@ -2,9 +2,9 @@ Constant-definitions DEFINITIONS AUTOMATIC TAGS ::=
 
 BEGIN
 
-maxCNdomains    INTEGER  ::= 4
-maxRBallRABs    INTEGER ::= 27
-maxRB       INTEGER ::= 32
+maxCNdomains		INTEGER	::= 4
+maxRBallRABs		INTEGER ::= 27
+maxRB			INTEGER	::= 32
 
 
 END

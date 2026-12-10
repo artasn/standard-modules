@@ -1,7 +1,6 @@
 TS32-106-7TypeModule {ccitt (0) identified-organization (4) etsi (0)
-      mobileDomain (0) umts-Operation-Maintenance (3) ts-32-106 (106) part7
-      (7)
-          informationModel (0) asn1Module (2) version1 (1)}
+      mobileDomain (0) umts-Operation-Maintenance (3) ts-32-106 (106) part7 (7)
+	       informationModel (0) asn1Module (2) version1 (1)}
 
 
 
@@ -10,34 +9,23 @@ BEGIN
 --EXPORTS everything
 
 IMPORTS
-ObjectInstance FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0)
-protocol(3)};
+ObjectInstance FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)};
 
 
 -- 3GPP TS 32.106-7 related Object Identifiers
 
-baseNodeUMTS  OBJECT IDENTIFIER ::= {itu-t(0) identified-organization(4)
-etsi(0) mobileDomain(0)                        umts-Operation-
-Maintenance(3)}
-ts32-106Prefix    OBJECT IDENTIFIER ::= { baseNodeUMTS ts-32-106(106)}
-ts32-106Part7   OBJECT IDENTIFIER ::= { ts32-106Prefix  part7(7)}
-ts32-106-7InfoModel OBJECT IDENTIFIER ::= { ts32-106Part7
-informationModel(0)}
+baseNodeUMTS  OBJECT IDENTIFIER ::= {itu-t(0) identified-organization(4) etsi(0) mobileDomain(0) 				      				umts-Operation-Maintenance(3)}
+ts32-106Prefix		OBJECT IDENTIFIER ::= { baseNodeUMTS ts-32-106(106)}
+ts32-106Part7		OBJECT IDENTIFIER ::= { ts32-106Prefix	part7(7)}
+ts32-106-7InfoModel	OBJECT IDENTIFIER ::= { ts32-106Part7 informationModel(0)}
 
-ts32-106-7BCMObjectClass   OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-managedObjectClass(3)}
-ts32-106-7BCMPackage     OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-package(4)}
-ts32-106-7BCMParameter   OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-parameter(5)}
-ts32-106-7BCMNameBinding   OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-nameBinding(6)}
-ts32-106-7BCMAttribute   OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-attribute(7)}
-ts32-106-7BCMAction    OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-action(9)}
-ts32-106-7BCMNotification  OBJECT IDENTIFIER ::= { ts32-106-7InfoModel
-notification(10)}
+ts32-106-7BCMObjectClass  	OBJECT IDENTIFIER ::= { ts32-106-7InfoModel managedObjectClass(3)}
+ts32-106-7BCMPackage		OBJECT IDENTIFIER ::= { ts32-106-7InfoModel package(4)}
+ts32-106-7BCMParameter		OBJECT IDENTIFIER ::= { ts32-106-7InfoModel parameter(5)}
+ts32-106-7BCMNameBinding  	OBJECT IDENTIFIER ::= { ts32-106-7InfoModel nameBinding(6)}
+ts32-106-7BCMAttribute		OBJECT IDENTIFIER ::= { ts32-106-7InfoModel attribute(7)}
+ts32-106-7BCMAction		OBJECT IDENTIFIER ::= { ts32-106-7InfoModel action(9)}
+ts32-106-7BCMNotification	OBJECT IDENTIFIER ::= { ts32-106-7InfoModel notification(10)}
 
 
 -- Start of 3gPP SA5 own definitions
@@ -54,35 +42,35 @@ GeneralObjectPointerList ::= SEQUENCE OF ObjectInstance
 GeneralUserLable ::= GraphicString
 GetBCmIRPVersionReply ::= SEQUENCE
 {
-versionNumbersList     SupportedBCmIRPVersions,
-status        ErrorCauses
+versionNumbersList		SupportedBCmIRPVersions,
+status				ErrorCauses
 }
 IRPNames::= SET OF ENUMERATED
 {
-notificationIRP (1),
-alarmIRP    (2),
-basicCMIRP  (3)
+notificationIRP	(1),
+alarmIRP		(2),
+basicCMIRP	(3)
 }
 IRPVersionNumber ::= GraphicString
 ManagedElementType::= SET OF ENUMERATED
 {
-rnc    (1),
-nodeB    (2),
-msc    (3),
-hLR    (4),
-vLR    (5),
-aUC    (6),
-eIR    (7),
-sms-IWNSC   (8),
-sms-GMSC (9),
-sGSN   (10),
-gGSN   (11),
-bG   (12),
-gmsc   (13)
+rnc		(1),
+nodeB		(2),
+msc		(3),
+hLR		(4),
+vLR		(5),
+aUC		(6),
+eIR		(7),
+sms-IWNSC	(8),
+sms-GMSC	(9),
+sGSN		(10),
+gGSN		(11),
+bG		(12),
+gmsc		(13)
 }
 SupportedBCmIRPVersions ::= SET OF IRPVersionNumber
 SupportedIRPs ::= SET OF IRPNames
 UserDefinedState ::= INTEGER
 
 
-END  -- of TS32-106-7TypeModule
+END	-- of TS32-106-7TypeModule

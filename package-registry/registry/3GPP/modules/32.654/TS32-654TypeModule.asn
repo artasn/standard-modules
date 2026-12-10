@@ -1,7 +1,5 @@
-TS32-654TypeModule {ccitt(0) identified-organization(4) etsi(0)
-mobileDomain(0)
-umts-Operation-Maintenance(3) ts-32-654(654) informationModel(0)
-asn1Module(2) version1(1)}
+TS32-654TypeModule {ccitt(0) identified-organization(4) etsi(0) mobileDomain(0)
+umts-Operation-Maintenance(3) ts-32-654(654) informationModel(0) asn1Module(2) version1(1)}
 
 
 DEFINITIONS IMPLICIT TAGS ::=
@@ -12,40 +10,29 @@ BEGIN
 IMPORTS
 
 GeneralObjectId
-   FROM TS32-624TypeModule {ccitt(0) identified-organization(4) etsi(0)
-mobileDomain(0)
-   umts-Operation-Maintenance(3) ts32-624(624) informationModel(0)
-asn1Module(2) version1(1)}
+   FROM TS32-624TypeModule {ccitt(0) identified-organization(4) etsi(0) mobileDomain(0)
+   umts-Operation-Maintenance(3) ts32-624(624) informationModel(0) asn1Module(2) version1(1)}
 
 Rac
-   FROM TS32-644TypeModule {ccitt(0) identified-organization(4) etsi(0)
-mobileDomain(0)
-   umts-Operation-Maintenance(3) ts-32-644(644) informationModel(0)
-asn1Module(2) version1(1)};
+   FROM TS32-644TypeModule {ccitt(0) identified-organization(4) etsi(0) mobileDomain(0)
+   umts-Operation-Maintenance(3) ts-32-644(644) informationModel(0) asn1Module(2) version1(1)};
 
 
 -- 3GPP TS 32.654 related Object Identifiers
 
-baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
-organization(4) etsi(0)
-                                              mobileDomain(0) umts-
-Operation-Maintenance(3)}
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-organization(4) etsi(0)
+                                              mobileDomain(0) umts-Operation-Maintenance(3)}
 
 ts32-654               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-654(654)}
 ts32-654InfoModel      OBJECT IDENTIFIER ::= {ts32-654 informationModel(0)}
 
-ts32-654ObjectClass    OBJECT IDENTIFIER ::= {ts32-654InfoModel
-managedObjectClass(3)}
+ts32-654ObjectClass    OBJECT IDENTIFIER ::= {ts32-654InfoModel managedObjectClass(3)}
 ts32-654Package        OBJECT IDENTIFIER ::= {ts32-654InfoModel package(4)}
-ts32-654Parameter      OBJECT IDENTIFIER ::= {ts32-654InfoModel
-parameter(5)}
-ts32-654NameBinding    OBJECT IDENTIFIER ::= {ts32-654InfoModel
-nameBinding(6)}
-ts32-654Attribute      OBJECT IDENTIFIER ::= {ts32-654InfoModel
-attribute(7)}
+ts32-654Parameter      OBJECT IDENTIFIER ::= {ts32-654InfoModel parameter(5)}
+ts32-654NameBinding    OBJECT IDENTIFIER ::= {ts32-654InfoModel nameBinding(6)}
+ts32-654Attribute      OBJECT IDENTIFIER ::= {ts32-654InfoModel attribute(7)}
 ts32-654Action         OBJECT IDENTIFIER ::= {ts32-654InfoModel action(9)}
-ts32-654Notification   OBJECT IDENTIFIER ::= {ts32-654InfoModel
-notification(10)}
+ts32-654Notification   OBJECT IDENTIFIER ::= {ts32-654InfoModel notification(10)}
 
 
 -- Start of 3GPP SA5 own definitions

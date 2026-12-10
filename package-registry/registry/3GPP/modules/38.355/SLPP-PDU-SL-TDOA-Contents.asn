@@ -3,559 +3,226 @@ SLPP-PDU-SL-TDOA-Contents DEFINITIONS AUTOMATIC TAGS ::=
 BEGIN
 
 IMPORTS
-
-LOS-NLOS-Indicator,
-
-PositioningModes,
-
-SL-RTD-Info,
-
-SL-TimeStamp,
-
-SL-TimingQuality,
-
-maxNrOfUEs,
-
-ScheduledLocationTimeSupportPerMode,
-
-nrMaxBands
+    LOS-NLOS-Indicator,
+    PositioningModes,
+    SL-RTD-Info,
+    SL-TimeStamp,
+    SL-TimingQuality,
+    maxNrOfUEs,
+    ScheduledLocationTimeSupportPerMode,
+    nrMaxBands
 
 FROM
+    SLPP-PDU-Definitions
 
-SLPP-PDU-Definitions
-
-LocationCoordinateTypes,
-
-VelocityTypes
+    LocationCoordinateTypes,
+    VelocityTypes
 
 FROM
-
-SLPP-PDU-CommonContents;
+    SLPP-PDU-CommonContents;
 
 -- TAG-SLPP-PDU-SL-TDOA-CONTENTS-STOP
-
 -- ASN1STOP
 
-– SL-TDOA-RequestCapabilities
 
+–	SL-TDOA-RequestCapabilities
 -- ASN1START
-
 -- TAG-SL-TDOA-REQUESTCAPABILITIES-START
 
 SL-TDOA-RequestCapabilities ::= SEQUENCE {
-
-...
-
+    ...
 }
 
 -- TAG-SL-TDOA-REQUESTCAPABILITIES-STOP
-
 -- ASN1STOP
 
-– SL-TDOA-ProvideCapabilities
 
-The IE SL-TDOA-ProvideCapabilities is used to indicate the support of
-SL-TDOA and to provide SL-TDOA positioning capabilities.
+–	SL-TDOA-ProvideCapabilities
 
+The IE SL-TDOA-ProvideCapabilities is used to indicate the support of SL-TDOA and to provide SL-TDOA positioning capabilities.
 -- ASN1START
-
 -- TAG-SL-TDOA-PROVIDECAPABILITIES-START
 
 SL-TDOA-ProvideCapabilities ::= SEQUENCE {
-
-positioningModes PositioningModes,
-
-tenMsUnitResponseTime PositioningModes OPTIONAL,
-
-periodicalReporting PositioningModes OPTIONAL,
-
-scheduledLocationRequestSupported ScheduledLocationTimeSupportPerMode
-OPTIONAL,
-
-locationCoordinateTypes LocationCoordinateTypes OPTIONAL,
-
-velocityTypes VelocityTypes OPTIONAL,
-
-sl-TDOA-CapabilityBandList SEQUENCE (SIZE (1..nrMaxBands)) OF
-SL-TDOA-CapabilityPerBand,
-
-...
-
+    positioningModes                     PositioningModes,
+    tenMsUnitResponseTime                PositioningModes                            OPTIONAL,
+    periodicalReporting                  PositioningModes                            OPTIONAL,
+    scheduledLocationRequestSupported    ScheduledLocationTimeSupportPerMode         OPTIONAL,
+    locationCoordinateTypes              LocationCoordinateTypes                     OPTIONAL,
+    velocityTypes                        VelocityTypes                               OPTIONAL,
+    sl-TDOA-CapabilityBandList           SEQUENCE (SIZE (1..nrMaxBands)) OF SL-TDOA-CapabilityPerBand,
+    ...
 }
 
-SL-TDOA-CapabilityPerBand ::= SEQUENCE {
-
---R1 41-1-7a SL PRS measurement for SL-RSTD
-
-sl-PRS-RSTD-Meas ENUMERATED {n1,n2,n3,n4} OPTIONAL,
-
-dummy ENUMERATED { supported } OPTIONAL,
-
-...,
-
-[[
-
---R1 41-1-19a Report of Rx ARP-ID with SL positioning measurements
-
-measurementsForMultipleARP-IDs-Rx ENUMERATED {n2, n3, n4} OPTIONAL
-
-]],
-
-[[
-
-freqBandIndicatorNR INTEGER (1..1024) OPTIONAL
-
-]]
-
+SL-TDOA-CapabilityPerBand ::=      SEQUENCE {
+    --R1 41-1-7a    SL PRS measurement for SL-RSTD
+    sl-PRS-RSTD-Meas                   ENUMERATED {n1,n2,n3,n4}                      OPTIONAL,
+    dummy                              ENUMERATED { supported }                      OPTIONAL,
+    ...,
+    [[
+    --R1 41-1-19a Report of Rx ARP-ID with SL positioning measurements
+    measurementsForMultipleARP-IDs-Rx  ENUMERATED {n2, n3, n4}                        OPTIONAL
+    ]],
+    [[
+    freqBandIndicatorNR                INTEGER (1..1024)                              OPTIONAL
+    ]]
 }
 
 -- TAG-SL-TDOA-PROVIDECAPABILITIES-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-TDOA-ProvideCapabilities field descriptions                        |
-+=======================================================================+
-| dummy                                                                 |
-|                                                                       |
-| This field is not used in the specification. If received it shall be  |
-| ignored by the receiving endpoint.                                    |
-+-----------------------------------------------------------------------+
-| locationCoordinateTypes                                               |
-|                                                                       |
-| This parameter identifies the geographical location coordinate types  |
-| that a target UE supports for SL-TDOA. TRUE indicates that a location |
-| coordinate type is supported and FALSE that it is not.                |
-+-----------------------------------------------------------------------+
-| measurementsForMultipleARP-IDs-Rx                                     |
-|                                                                       |
-| This field, if present, indicates the maximum number of Rx ARP-IDs    |
-| with SL-TDOA measurements that the UE supports.                       |
-+-----------------------------------------------------------------------+
-| periodicalReporting                                                   |
-|                                                                       |
-| This field, if present, specifies the positioning modes for which the |
-| UE supports periodicalReporting. This is represented by a bit string, |
-| with a one value at the bit position means periodicalReporting for    |
-| the positioning mode is supported; a zero value means not supported.  |
-| If this field is absent, the UE does not support periodicalReporting  |
-| in IE CommonIEsRequestLocationInformation.                            |
-+-----------------------------------------------------------------------+
-| positioningModes                                                      |
-|                                                                       |
-| This field specifies the SL-TDOA mode(s) supported by the UE.         |
-+-----------------------------------------------------------------------+
-| scheduledLocationRequestSupported                                     |
-|                                                                       |
-| This field, if present, specifies the positioning modes for which the |
-| UE supports scheduled location requests, i.e., supports the IE        |
-| ScheduledLocationTime in IE CommonIEsRequestLocationInformation and   |
-| the time base(s) supported for the scheduled location time for each   |
-| positioning mode. If this field is absent, the UE does not support    |
-| scheduled location requests.                                          |
-+-----------------------------------------------------------------------+
-| sl-PRS-RSTD-Meas                                                      |
-|                                                                       |
-| Indicates whether UE supports SL PRS measurement for SL-RSTD, and is  |
-| comprised of the following functional components:                     |
-|                                                                       |
-| - Support SL RSTD measurement based on SL-PRS;                        |
-|                                                                       |
-| - Support SL RSTD measurement reporting;                              |
-|                                                                       |
-| The value indicates the supported maximum number of SL RSTD           |
-| measurement reporting for different SL-PRS reception for the same     |
-| pair of UEs.                                                          |
-|                                                                       |
-| UE supporting this feature shall also support                         |
-| sl-PRS-CommonProcCapabilityPerBand.                                   |
-+-----------------------------------------------------------------------+
-| tenMsUnitResponseTime                                                 |
-|                                                                       |
-| This field, if present, specifies the positioning modes for which the |
-| UE supports the enumerated value 'tenMilliSeconds' in the IE          |
-| ResponseTime in IE CommonIEsRequestLocationInformation. This is       |
-| represented by a bit string, with a one value at the bit position     |
-| means 'tenMilliSeconds' response time unit for the positioning mode   |
-| is supported; a zero value means not supported. If this field is      |
-| absent, the UE does not support 'tenMilliSeconds' response time unit  |
-| in CommonIEsRequestLocationInformation.                               |
-+-----------------------------------------------------------------------+
-| velocityTypes                                                         |
-|                                                                       |
-| This parameter identifies the velocity types that a target UE         |
-| supports for SL-TDOA. TRUE indicates that a velocity type is          |
-| supported and FALSE that it is not. If this field is absent, velocity |
-| reporting is not supported.                                           |
-+-----------------------------------------------------------------------+
 
-– SL-TDOA-RequestAssistanceData
 
+
+–	SL-TDOA-RequestAssistanceData
 -- ASN1START
-
 -- TAG-SL-TDOA-REQUESTASSISTANCEDATA-START
 
 SL-TDOA-RequestAssistanceData ::= SEQUENCE {
-
-sl-RTD-InfoRequest ENUMERATED { true} OPTIONAL,
-
-...
-
+    sl-RTD-InfoRequest                 ENUMERATED { true}                    OPTIONAL,
+    ...
 }
-
 -- TAG-SL-TDOA-REQUESTASSISTANCEDATA-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-TDOA-RequestAssistanceData field descriptions                      |
-+=======================================================================+
-| sl-RTD-InfoRequest                                                    |
-|                                                                       |
-| This field indicates that the SL RTD information is requested.        |
-+-----------------------------------------------------------------------+
 
-– SL-TDOA-ProvideAssistanceData
 
+
+–	SL-TDOA-ProvideAssistanceData
 -- ASN1START
-
 -- TAG-SL-TDOA-PROVIDEASSISTANCEDATA-START
 
 SL-TDOA-ProvideAssistanceData ::= SEQUENCE {
-
-sl-RTD-Info SL-RTD-Info OPTIONAL,
-
-sl-TDOA-Error SL-TDOA-AssistanceDataError OPTIONAL,
-
-...
-
+    sl-RTD-Info                              SL-RTD-Info                                                   OPTIONAL,
+    sl-TDOA-Error                            SL-TDOA-AssistanceDataError                                   OPTIONAL,
+    ...
 }
 
-SL-TDOA-AssistanceDataError ::= ENUMERATED { undefined,
-assistanceDataNotAvailable, ... }
+SL-TDOA-AssistanceDataError ::= ENUMERATED { undefined, assistanceDataNotAvailable, ... }
 
 -- TAG-SL-TDOA-PROVIDEASSISTANCEDATA-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-TDOA-ProvideAssistanceData field descriptions                      |
-+=======================================================================+
-| sl-RTD-Info                                                           |
-|                                                                       |
-| This field provides synchronization information of SL Anchor UEs.     |
-+-----------------------------------------------------------------------+
-| sl-TDOA-Error                                                         |
-|                                                                       |
-| This field provides SL-TDOA error reasons.                            |
-+-----------------------------------------------------------------------+
 
-– SL-TDOA-RequestLocationInformation
 
+
+–	SL-TDOA-RequestLocationInformation
 -- ASN1START
-
 -- TAG-SL-TDOA-REQUESTLOCATIONINFORMATION-START
 
 SL-TDOA-RequestLocationInformation ::= SEQUENCE {
-
-sl-ARP-InfoRequest ENUMERATED { true } OPTIONAL,
-
-sl-LOS-NLOS-IndicatorRequest ENUMERATED { true } OPTIONAL,
-
-sl-PRS-RSRP-Request ENUMERATED { true } OPTIONAL,
-
-sl-RSRPP-Request ENUMERATED { true } OPTIONAL,
-
-sl-AdditionalPathsRequest ENUMERATED { true } OPTIONAL,
-
-measurementsForMultipleARP-IDs-Rx SEQUENCE {
-
-requestedARP-IDs-Rx BIT STRING (SIZE (4)) OPTIONAL
-
-} OPTIONAL,
-
-...,
-
-[[
-
-maxNumberOfMeasurementsPerARP INTEGER (2..4) OPTIONAL
-
-]]
-
+    sl-ARP-InfoRequest                     ENUMERATED { true }        OPTIONAL,
+    sl-LOS-NLOS-IndicatorRequest           ENUMERATED { true }        OPTIONAL,
+    sl-PRS-RSRP-Request                    ENUMERATED { true }        OPTIONAL,
+    sl-RSRPP-Request                       ENUMERATED { true }        OPTIONAL,
+    sl-AdditionalPathsRequest              ENUMERATED { true }        OPTIONAL,
+    measurementsForMultipleARP-IDs-Rx      SEQUENCE {
+        requestedARP-IDs-Rx                    BIT STRING (SIZE (4))  OPTIONAL
+    }                                                                 OPTIONAL,
+    ...,
+    [[
+    maxNumberOfMeasurementsPerARP          INTEGER (2..4)             OPTIONAL
+    ]]
 }
 
 -- TAG-SL-TDOA-REQUESTLOCATIONINFORMATION-STOP
-
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| SL-TDOA-RequestLocationInformation field descriptions                 |
-+=======================================================================+
-| maxNumberOfMeasurementsPerARP                                         |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| the indicated maximum number of SL-TDOA measurements per ARP for      |
-| different SL-PRS reception for the same pair of UEs.                  |
-+-----------------------------------------------------------------------+
-| measurementsForMultipleARP-IDs-Rx                                     |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| the requested SL-TDOA measurements for multiple SL-PRS Rx ARP-IDs.    |
-+-----------------------------------------------------------------------+
-| requestedARP-IDs-Rx                                                   |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| the requested SL-TDOA measurements for indicated SL-PRS Rx ARP-IDs.   |
-| Bit 1 in the bit string indicates ARP-ID = 1, bit 2 indicates ARP-ID  |
-| = 2, and so on.                                                       |
-+-----------------------------------------------------------------------+
-| sl-AdditionalPathsRequest                                             |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| sl-TDOA-AdditionalPathList.                                           |
-+-----------------------------------------------------------------------+
-| sl-ARP-InfoRequest                                                    |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| sl-POS-ARP-ID-Rx.                                                     |
-+-----------------------------------------------------------------------+
-| sl-LOS-NLOS-IndicatorRequest                                          |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| the estimated los-NLOS-Indicator.                                     |
-+-----------------------------------------------------------------------+
-| sl-PRS-RSRP-Request                                                   |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| sl-PRS-RSRP-Result.                                                   |
-+-----------------------------------------------------------------------+
-| sl-RSRPP-Request                                                      |
-|                                                                       |
-| This field, if present, indicates that the UE is requested to provide |
-| sl-RSRPP.                                                             |
-+-----------------------------------------------------------------------+
 
-– SL-TDOA-ProvideLocationInformation
 
+
+–	SL-TDOA-ProvideLocationInformation
 -- ASN1START
-
 -- TAG-SL-TDOA-PROVIDELOCATIONINFORMATION-START
 
 SL-TDOA-ProvideLocationInformation ::= SEQUENCE {
-
-sl-RSTD-ReferenceUE-Info SEQUENCE {
-
-applicationLayerID OCTET STRING
-
-} OPTIONAL,
-
-sl-TDOA-SignalMeasurementInformation
-SL-TDOA-SignalMeasurementInformation OPTIONAL,
-
-sl-TDOA-Error SL-TDOA-LocationInformationError OPTIONAL,
-
-...
-
+    sl-RSTD-ReferenceUE-Info               SEQUENCE {
+        applicationLayerID                     OCTET STRING
+    }                                                                              OPTIONAL,
+    sl-TDOA-SignalMeasurementInformation   SL-TDOA-SignalMeasurementInformation    OPTIONAL,
+    sl-TDOA-Error                          SL-TDOA-LocationInformationError        OPTIONAL,
+    ...
 }
 
 SL-TDOA-SignalMeasurementInformation ::= SEQUENCE {
-
-sl-TDOA-MeasList SEQUENCE (SIZE(1..maxNrOfUEs)) OF
-SL-TDOA-MeasElementPerARP-ID-Rx,
-
-...
-
+    sl-TDOA-MeasList                         SEQUENCE (SIZE(1..maxNrOfUEs)) OF SL-TDOA-MeasElementPerARP-ID-Rx,
+    ...
 }
 
-SL-TDOA-MeasElementPerARP-ID-Rx ::= SEQUENCE (SIZE(1..4)) OF
-SL-TDOA-MeasElement
+SL-TDOA-MeasElementPerARP-ID-Rx ::= SEQUENCE (SIZE(1..4)) OF SL-TDOA-MeasElement
 
 SL-TDOA-MeasElement ::= SEQUENCE {
-
-applicationLayerID OCTET STRING OPTIONAL, -- Cond FirstElement
-
-los-NLOS-Indicator LOS-NLOS-Indicator OPTIONAL, -- sl-losNlosIndicator
-
-sl-POS-ARP-ID-Rx INTEGER (1..4) OPTIONAL, -- sl-pos-arpID-Rx
-
-sl-PRS-ResourceId INTEGER (0..16) OPTIONAL, -- sl-PRS-ResourceId
-
-sl-PRS-RSRP-Result INTEGER (0..126) OPTIONAL, -- sl-PRS-RSRP
-
-sl-PRS-RSRPP-Result INTEGER (0..126) OPTIONAL, -- sl-PRS-RSRPP
-
-sl-RSTD-Result CHOICE {
-
-k0 INTEGER (0..1970049),
-
-k1 INTEGER (0..985025),
-
-k2 INTEGER (0..492513),
-
-k3 INTEGER (0..246257),
-
-k4 INTEGER (0..123129),
-
-k5 INTEGER (0..61565)
-
-} OPTIONAL, -- sl-PRS-RSTD
-
-sl-TDOA-AdditionalPathList SL-TDOA-AdditionalPathList OPTIONAL,
-
-sl-TimeStamp SL-TimeStamp OPTIONAL, -- sl-Timestamp
-
-sl-TimingQuality SL-TimingQuality OPTIONAL, -- sl-TimingQuality
-
-...,
-
-[[
-
-sl-TDOA-AdditionalMeasurements SL-TDOA-AdditionalMeasurements OPTIONAL
-
-]]
-
+    applicationLayerID                    OCTET STRING              OPTIONAL,  -- Cond FirstElement
+    los-NLOS-Indicator                    LOS-NLOS-Indicator        OPTIONAL,  -- sl-losNlosIndicator
+    sl-POS-ARP-ID-Rx                      INTEGER (1..4)            OPTIONAL,  -- sl-pos-arpID-Rx
+    sl-PRS-ResourceId                     INTEGER (0..16)           OPTIONAL,  -- sl-PRS-ResourceId
+    sl-PRS-RSRP-Result                    INTEGER (0..126)          OPTIONAL,  -- sl-PRS-RSRP
+    sl-PRS-RSRPP-Result                   INTEGER (0..126)          OPTIONAL,  -- sl-PRS-RSRPP
+    sl-RSTD-Result                        CHOICE {
+        k0                                    INTEGER (0..1970049),
+        k1                                    INTEGER (0..985025),
+        k2                                    INTEGER (0..492513),
+        k3                                    INTEGER (0..246257),
+        k4                                    INTEGER (0..123129),
+        k5                                    INTEGER (0..61565)
+    }                                                                OPTIONAL,  -- sl-PRS-RSTD
+    sl-TDOA-AdditionalPathList            SL-TDOA-AdditionalPathList OPTIONAL,
+    sl-TimeStamp                          SL-TimeStamp               OPTIONAL,  -- sl-Timestamp
+    sl-TimingQuality                      SL-TimingQuality           OPTIONAL,  -- sl-TimingQuality
+    ...,
+    [[
+    sl-TDOA-AdditionalMeasurements        SL-TDOA-AdditionalMeasurements          OPTIONAL
+    ]]
 }
 
-SL-TDOA-AdditionalMeasurements ::= SEQUENCE (SIZE (1..3)) OF
-SL-TDOA-AdditionalMeasurementElement
+SL-TDOA-AdditionalMeasurements ::= SEQUENCE (SIZE (1..3)) OF SL-TDOA-AdditionalMeasurementElement
 
 SL-TDOA-AdditionalMeasurementElement ::= SEQUENCE {
-
-sl-PRS-ResourceId INTEGER (0..16) OPTIONAL,
-
-sl-PRS-RSRP-Result INTEGER (0..126) OPTIONAL,
-
-sl-PRS-RSRPP-Result INTEGER (0..126) OPTIONAL,
-
-sl-RSTD-Result CHOICE {
-
-k0 INTEGER (0..1970049),
-
-k1 INTEGER (0..985025),
-
-k2 INTEGER (0..492513),
-
-k3 INTEGER (0..246257),
-
-k4 INTEGER (0..123129),
-
-k5 INTEGER (0..61565)
-
-} OPTIONAL,
-
-los-NLOS-Indicator LOS-NLOS-Indicator OPTIONAL,
-
-sl-TDOA-AdditionalPathList SL-TDOA-AdditionalPathList OPTIONAL,
-
-sl-TimeStamp SL-TimeStamp OPTIONAL,
-
-sl-TimingQuality SL-TimingQuality OPTIONAL,
-
-...
-
+    sl-PRS-ResourceId                        INTEGER (0..16)                      OPTIONAL,
+    sl-PRS-RSRP-Result                       INTEGER (0..126)                     OPTIONAL,
+    sl-PRS-RSRPP-Result                      INTEGER (0..126)                     OPTIONAL,
+    sl-RSTD-Result                           CHOICE {
+        k0                                       INTEGER (0..1970049),
+        k1                                       INTEGER (0..985025),
+        k2                                       INTEGER (0..492513),
+        k3                                       INTEGER (0..246257),
+        k4                                       INTEGER (0..123129),
+        k5                                       INTEGER (0..61565)
+    }                                                                             OPTIONAL,
+    los-NLOS-Indicator                       LOS-NLOS-Indicator                   OPTIONAL,
+    sl-TDOA-AdditionalPathList               SL-TDOA-AdditionalPathList           OPTIONAL,
+    sl-TimeStamp                             SL-TimeStamp                         OPTIONAL,
+    sl-TimingQuality                         SL-TimingQuality                     OPTIONAL,
+    ...
 }
 
-SL-TDOA-AdditionalPathList ::= SEQUENCE (SIZE(1..8)) OF
-SL-TDOA-AdditionalPath
+SL-TDOA-AdditionalPathList ::= SEQUENCE (SIZE(1..8)) OF SL-TDOA-AdditionalPath
 
-SL-TDOA-AdditionalPath ::= SEQUENCE {
-
-sl-RSTD-AdditionalPathResult CHOICE {
-
-k0 INTEGER (0..1970049),
-
-k1 INTEGER (0..985025),
-
-k2 INTEGER (0..492513),
-
-k3 INTEGER (0..246257),
-
-k4 INTEGER (0..123129),
-
-k5 INTEGER (0..61565)
-
-} OPTIONAL, -- additionalPath-SL-PRS-RSTD
-
-sl-PRS-AdditionalPathRSRPP-Result INTEGER (0..126) OPTIONAL, --
-additionalPath-SL-PRS-RSRPP
-
-sl-TimingQuality SL-TimingQuality OPTIONAL, -- sl-TimingQuality
-
-...
-
+SL-TDOA-AdditionalPath  ::= SEQUENCE {
+    sl-RSTD-AdditionalPathResult          CHOICE {
+        k0                                    INTEGER (0..1970049),
+        k1                                    INTEGER (0..985025),
+        k2                                    INTEGER (0..492513),
+        k3                                    INTEGER (0..246257),
+        k4                                    INTEGER (0..123129),
+        k5                                    INTEGER (0..61565)
+    }                                                               OPTIONAL,  -- additionalPath-SL-PRS-RSTD
+    sl-PRS-AdditionalPathRSRPP-Result      INTEGER (0..126)         OPTIONAL,  -- additionalPath-SL-PRS-RSRPP
+    sl-TimingQuality                       SL-TimingQuality         OPTIONAL,  -- sl-TimingQuality
+    ...
 }
 
-SL-TDOA-LocationInformationError ::= ENUMERATED { undefined,
-assistanceDataMissing, notAllRequestedMeasurementsPossible, ... }
+SL-TDOA-LocationInformationError ::= ENUMERATED { undefined, assistanceDataMissing, notAllRequestedMeasurementsPossible, ... }
 
 -- TAG-SL-TDOA-PROVIDELOCATIONINFORMATION-STOP
-
 -- ASN1STOP
 
-  -----------------------------------------------------------------------
-  Conditional      Explanation
-  presence         
-  ---------------- ------------------------------------------------------
-  FirstElement     The field is mandatory present in the first
-                   SL-TDOA-MeasElement in IE
-                   SL-TDOA-MeasElementPerARP-ID-Rx. Otherwise, it is not
-                   present.
 
-  -----------------------------------------------------------------------
 
-+-----------------------------------------------------------------------+
-| SL-TDOA-ProvideLocationInformation field descriptions                 |
-+=======================================================================+
-| los-NLOS-Indicator                                                    |
-|                                                                       |
-| This field specifies the UE's best estimate of the LOS or NLOS of the |
-| UE measurements (including RSTD, RTOA, RSRP, RSRPP, AoA and UE Rx-Tx  |
-| time difference).                                                     |
-+-----------------------------------------------------------------------+
-| sl-POS-ARP-ID-Rx                                                      |
-|                                                                       |
-| This field indicates ARP ID of an ARP used for reception for per-ARP  |
-| measurement reporting. The ARP ID is used to uniquely identify an ARP |
-| associated with a UE.                                                 |
-+-----------------------------------------------------------------------+
-| sl-PRS-ResourceId                                                     |
-|                                                                       |
-| This field specifies the sidelink PRS resource ID used for SL         |
-| positioning measurements.                                             |
-+-----------------------------------------------------------------------+
-| sl-PRS-RSRP-Result                                                    |
-|                                                                       |
-| This field specifies the sidelink PRS reference signal received power |
-| (RSRP) measurement.                                                   |
-+-----------------------------------------------------------------------+
-| sl-PRS-RSRPP-Result                                                   |
-|                                                                       |
-| This field specifies the SL-RSRPP measurement based on first path of  |
-| arrival.                                                              |
-+-----------------------------------------------------------------------+
-| sl-TDOA-AdditionalPathList                                            |
-|                                                                       |
-| This field specifies the sidelink PRS measurements based on           |
-| additional path of arrival.                                           |
-+-----------------------------------------------------------------------+
-| sl-RSTD-Result                                                        |
-|                                                                       |
-| This field specifies the SL-RSTD measurement based on first path of   |
-| arrival. In this release, this field is always included.              |
-+-----------------------------------------------------------------------+
-| sl-RSTD-ReferenceUE-Info                                              |
-|                                                                       |
-| This field indicates reference UE information for SL-PRS based RSTD   |
-| measurement report.                                                   |
-+-----------------------------------------------------------------------+
-| sl-TimeStamp                                                          |
-|                                                                       |
-| This field specifies the time instance at which the SL RSTD and       |
-| SL-PRS RSRP (if included) measurement is performed.                   |
-+-----------------------------------------------------------------------+
 
-– End of SLPP-PDU-SL-TDOA-Contents
 
+
+–	End of SLPP-PDU-SL-TDOA-Contents
 -- ASN1START
 
 END

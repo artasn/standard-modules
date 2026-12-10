@@ -1,6 +1,4 @@
-TS32-414TypeModule {itu-t(0) identified-organization(4) etsi(0)
-mobileDomain(0) umts-Operation-Maintenance(3) ts-32-414(414)
-informationModel(0) asn1Module(2) version10600(10600)}
+TS32-414TypeModule {itu-t(0) identified-organization(4) etsi(0) mobileDomain(0) umts-Operation-Maintenance(3) ts-32-414(414) informationModel(0) asn1Module(2) version10600(10600)}
 
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
@@ -10,38 +8,26 @@ BEGIN
 IMPORTS
 
 NotificationIdentifier, EventType, EventTime
-   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
-asn1Module(2) 1}
+   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2) asn1Module(2) 1}
 
 
 CMISFilter, ObjectInstance, ObjectClass, EventTypeId
    FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)};
 
-baseNodeUMTS                  OBJECT IDENTIFIER ::= {itu-t (0) identified-
-organization (4)
-                                                     etsi (0) mobileDomain
-(0)
-                                                     umts-Operation-
-Maintenance (3)}
+baseNodeUMTS                  OBJECT IDENTIFIER ::= {itu-t (0) identified-organization (4)
+                                                     etsi (0) mobileDomain (0)
+                                                     umts-Operation-Maintenance (3)}
 
-ts32-414Prefix                OBJECT IDENTIFIER ::= {baseNodeUMTS ts-32-
-414(414)}
+ts32-414Prefix                OBJECT IDENTIFIER ::= {baseNodeUMTS ts-32-414(414)}
 ts32-414                      OBJECT IDENTIFIER ::= {ts32-414}
-ts32-414InfoModel             OBJECT IDENTIFIER ::= {ts32-414
-informationModel(0)}
+ts32-414InfoModel             OBJECT IDENTIFIER ::= {ts32-414 informationModel(0)}
 
-ts32-414ObjectClass      OBJECT IDENTIFIER ::= {ts32-414
-managedObjectClass(3)}
-ts32-414Package          OBJECT IDENTIFIER ::= {ts32-414InfoModel
-package(4)}
-ts32-414Parameter        OBJECT IDENTIFIER ::= {ts32-414InfoModel
-parameter(5)}
-ts32-414Attribute        OBJECT IDENTIFIER ::= {ts32-414InfoModel
-attribute(7)}
-ts32-414Action           OBJECT IDENTIFIER ::= {ts32-414InfoModel
-action(9)}
-ts32-414Notification     OBJECT IDENTIFIER ::= {ts32-414InfoModel
-notification(10)}
+ts32-414ObjectClass      OBJECT IDENTIFIER ::= {ts32-414 managedObjectClass(3)}
+ts32-414Package          OBJECT IDENTIFIER ::= {ts32-414InfoModel package(4)}
+ts32-414Parameter        OBJECT IDENTIFIER ::= {ts32-414InfoModel parameter(5)}
+ts32-414Attribute        OBJECT IDENTIFIER ::= {ts32-414InfoModel attribute(7)}
+ts32-414Action           OBJECT IDENTIFIER ::= {ts32-414InfoModel action(9)}
+ts32-414Notification     OBJECT IDENTIFIER ::= {ts32-414InfoModel notification(10)}
 
 
 -- Start of 3GPP SA5 own definitions
@@ -90,8 +76,7 @@ DeleteThresholdMonitorReply ::= ErrorCauses
 
 ErrorCauses ::= ENUMERATED
    {
-   success                                (0),  -- operation / notification
-successfully performed
+   success                                (0),  -- operation / notification successfully performed
    partialSuccess                         (1),
 
    -- from createMeasurementJob (3GPP TS32.412 [7])
@@ -141,8 +126,7 @@ successfully performed
    resumeThresholdMonitor                   (31),
    suspendThresholdMonitor                  (32),
 
-   failure                                  (255)    -- operation failed,
-specific error unknown
+   failure                                  (255)    -- operation failed, specific error unknown
    }
 
 Gauge ::= REAL
@@ -154,12 +138,10 @@ JobId ::= ObjectInstance
 JobInfo ::= SEQUENCE
    {
    mOCName                      GraphicString,
-   mOCInstanceList              SEQUENCE OF ObjectInstance,    --MOI to be
-monitored
+   mOCInstanceList              SEQUENCE OF ObjectInstance,    --MOI to be monitored
    measurementCategoryList      SEQUENCE OF ObjectClass,
    granularityPeriod            GranularityPeriod,
-   reportingPeriod              INTEGER,     -- must be an integer multiple
-of GranularityPeriod
+   reportingPeriod              INTEGER,     -- must be an integer multiple of GranularityPeriod
    startTime                    GeneralizedTime,
    stopTime                     GeneralizedTime,
    schedule                     JobMeasurementSchedule
@@ -318,8 +300,7 @@ TimeInterval ::= INTEGER
 Timetable ::= SEQUENCE
    {
     dailyOrWeekly           DailyOrWeekly
-    scheduledDaysOfTheWeek  DaysOfTheWeek   --may be any combination of the
-bits of DaysOfTheWeek
+    scheduledDaysOfTheWeek  DaysOfTheWeek   --may be any combination of the bits of DaysOfTheWeek
    }
 
 UnsupportedList ::= SEQUENCE
@@ -334,38 +315,23 @@ UnsupportedListReason ::= ENUMERATED
   {
    -- from createMeasurementJob (3GPP TS32.412 [7])
    measurementTypeNameIsUnknownToThePMIRP                              (0),
-
    measurementTypeNameIsInvalid                                        (1),
-
    measurementTypeNameIsNotSupportedInTheSpecificImplementation        (2),
-
    theRelatedIOCInstanceIsUnknownToThePMIRP                            (3),
-
-   --for the ErrorCause highWorkload any of the following reasons may occur
-in UnsupportedList:
+   --for the ErrorCause highWorkload any of the following reasons may occur in UnsupportedList:
    insufficientCapacityToMonitorTheRelatedIOCInstances                 (4),
    emCpuBusy                                                           (5),
    emHDShortage                                                        (6),
-
    emLowMemory                                                         (7),
-
-   neCpuBusyNeObjectInstList             (8), -- neObjectInstList=list of
-affected network elements
+   neCpuBusyNeObjectInstList             (8), -- neObjectInstList=list of affected network elements
    neHDShortageNeObjectInstList          (9),
    neLowMemoryNeObjectInstList          (10),
    maxJobReached                        (11),
-
-measurementTypeNameIsAlreadyMonitoredForTheIOCInstanceWithTheSameOrAnotherGr
-anularityPeriod (12),
-
+   measurementTypeNameIsAlreadyMonitoredForTheIOCInstanceWithTheSameOrAnotherGranularityPeriod (12),
    -- from createThresholdMonitor (3GPP TS32.412 [7])
-   thePMIRPHasTroubleStartingMonitoringTheThresholdOfThisMeasurementType
-        (13),
-   theMeasurementTypeIsIllegal
-        (14),
-
-theMeasurementTypeExistsButItIsNotCurrentlyUnderMonitoringByAnyMeasurementJo
-b    (15),
+   thePMIRPHasTroubleStartingMonitoringTheThresholdOfThisMeasurementType            (13),
+   theMeasurementTypeIsIllegal                                                      (14),
+   theMeasurementTypeExistsButItIsNotCurrentlyUnderMonitoringByAnyMeasurementJob    (15),
 
    otherReason                                                        (255)
    }

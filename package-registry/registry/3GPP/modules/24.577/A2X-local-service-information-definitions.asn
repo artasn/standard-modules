@@ -1,135 +1,85 @@
-A2X-local-service-information-definitions DEFINITIONS AUTOMATIC TAGS ::=
-BEGIN
+A2X-local-service-information-definitions DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+
+	A2X-local-service-information ::= SEQUENCE {
+		a2x-as-info-list				ListOfA2X-as-info,
+		a2x-mbs-configuration-list		ListOfA2X-MBS-configuration		OPTIONAL,
+		...
+	}
+
+	ListOfA2X-as-info ::= SEQUENCE OF A2X-as-info
+
+	ListOfA2X-MBS-configuration ::= SEQUENCE OF A2X-MBS-configuration
+
+
+	A2X-as-info ::= SEQUENCE {
+		a2x-service-identifier			OCTET STRING (SIZE (4)),
+		a2x-as-address					A2X-as-address,
+		udp-port						INTEGER,
+		...
+	}
+
+	A2X-MBS-configuration ::= SEQUENCE {
+		a2x-service-identifier			OCTET STRING (SIZE (4)),
+		tmgi							OCTET STRING (SIZE (6)),
+		mbs-service-type				MBS-service-type,
+		mbs-service-area				List-of-MBS-service-area-parameters			OPTIONAL,
+		frequency-selection-parameter	Frequency-assistance-information			OPTIONAL,
+		ip-multicast-address			IP-multicast-address,
+		udp-port						INTEGER,
+		...
+	}
+
+	MBS-service-type ::= ENUMERATED {
+		multicast	(0),
+		broadcast	(1),
+		...
+	}
+
+	Frequency-assistance-information ::= SEQUENCE {
+		frequency		INTEGER (0..3279165)	OPTIONAL,
+		mbs-fsai-list 	MBS-FSAI-List			OPTIONAL
+	}
+
+	MBS-FSAI-List ::= SEQUENCE OF MBS-FSAI
+
+	MBS-FSAI ::= OCTET STRING (SIZE (3))
+
+	List-of-MBS-service-area-parameters ::= SEQUENCE OF MBS-service-area-parameter
+	MBS-service-area-parameter ::= CHOICE {
+		tai					OCTET STRING (SIZE (6)),
+		cell-id				OCTET STRING (SIZE (8)),
+		geographical-area	Geographical-area,
+		...
+	}
+
+	Geographical-area ::= SEQUENCE OF Coordinate
+
+	IP-multicast-address ::= CHOICE {
+		ipv4-address		OCTET STRING (SIZE (4)),
+		ipv6-address		OCTET STRING (SIZE (16)),
+		ipv4v6-address		IPv4v6-address,
+		...
+	}
+
+	A2X-as-address ::= CHOICE {
+		ipv4-address		OCTET STRING (SIZE (4)),
+		ipv6-address		OCTET STRING (SIZE (16)),
+		ipv4v6-address		IPv4v6-address,
+		fqdn				VisibleString (SIZE (1..255)),
+		...
+	}
+
+	IPv4v6-address ::= SEQUENCE {
+		ipv4-address		OCTET STRING (SIZE (4)),
+		ipv6-address		OCTET STRING (SIZE (16)),
+		...
+	}
+
+	Coordinate ::= SEQUENCE {
+	latitudeSign				ENUMERATED {north, south},
+	degreesLatitude				INTEGER (0..8388607),
+	degreesLongitude			INTEGER (-8388608..8388607)
+	}
 
-A2X-local-service-information ::= SEQUENCE {
-
-a2x-as-info-list ListOfA2X-as-info,
-
-a2x-mbs-configuration-list ListOfA2X-MBS-configuration OPTIONAL,
-
-...
-
-}
-
-ListOfA2X-as-info ::= SEQUENCE OF A2X-as-info
-
-ListOfA2X-MBS-configuration ::= SEQUENCE OF A2X-MBS-configuration
-
-A2X-as-info ::= SEQUENCE {
-
-a2x-service-identifier OCTET STRING (SIZE (4)),
-
-a2x-as-address A2X-as-address,
-
-udp-port INTEGER,
-
-...
-
-}
-
-A2X-MBS-configuration ::= SEQUENCE {
-
-a2x-service-identifier OCTET STRING (SIZE (4)),
-
-tmgi OCTET STRING (SIZE (6)),
-
-mbs-service-type MBS-service-type,
-
-mbs-service-area List-of-MBS-service-area-parameters OPTIONAL,
-
-frequency-selection-parameter Frequency-assistance-information OPTIONAL,
-
-ip-multicast-address IP-multicast-address,
-
-udp-port INTEGER,
-
-...
-
-}
-
-MBS-service-type ::= ENUMERATED {
-
-multicast (0),
-
-broadcast (1),
-
-...
-
-}
-
-Frequency-assistance-information ::= SEQUENCE {
-
-frequency INTEGER (0..3279165) OPTIONAL,
-
-mbs-fsai-list MBS-FSAI-List OPTIONAL
-
-}
-
-MBS-FSAI-List ::= SEQUENCE OF MBS-FSAI
-
-MBS-FSAI ::= OCTET STRING (SIZE (3))
-
-List-of-MBS-service-area-parameters ::= SEQUENCE OF
-MBS-service-area-parameter
-
-MBS-service-area-parameter ::= CHOICE {
-
-tai OCTET STRING (SIZE (6)),
-
-cell-id OCTET STRING (SIZE (8)),
-
-geographical-area Geographical-area,
-
-...
-
-}
-
-Geographical-area ::= SEQUENCE OF Coordinate
-
-IP-multicast-address ::= CHOICE {
-
-ipv4-address OCTET STRING (SIZE (4)),
-
-ipv6-address OCTET STRING (SIZE (16)),
-
-ipv4v6-address IPv4v6-address,
-
-...
-
-}
-
-A2X-as-address ::= CHOICE {
-
-ipv4-address OCTET STRING (SIZE (4)),
-
-ipv6-address OCTET STRING (SIZE (16)),
-
-ipv4v6-address IPv4v6-address,
-
-fqdn VisibleString (SIZE (1..255)),
-
-...
-
-}
-
-IPv4v6-address ::= SEQUENCE {
-
-ipv4-address OCTET STRING (SIZE (4)),
-
-ipv6-address OCTET STRING (SIZE (16)),
-
-...
-
-}
-
-Coordinate ::= SEQUENCE {
-
-latitudeSign ENUMERATED {north, south},
-
-degreesLatitude INTEGER (0..8388607),
-
-degreesLongitude INTEGER (-8388608..8388607)
-
-}
 
 END

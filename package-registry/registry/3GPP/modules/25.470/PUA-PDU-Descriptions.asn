@@ -1,271 +1,160 @@
-PUA-PDU-Descriptions {
+PUA-PDU-Descriptions  { 
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) 
+umts-Access (20) modules (3) pua(7) version1 (1) pUA-PDU-Descriptions (0)}
 
-itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
-
-umts-Access (20) modules (3) pua(7) version1 (1) pUA-PDU-Descriptions
-(0)}
-
-DEFINITIONS AUTOMATIC TAGS ::=
+DEFINITIONS AUTOMATIC TAGS ::= 
 
 BEGIN
 
 -- **************************************************************
-
 --
-
 -- IE parameter types from other modules.
-
 --
-
 -- **************************************************************
 
 IMPORTS
-
-Criticality,
-
-ProcedureCode
-
+	Criticality,
+	ProcedureCode
 FROM PUA-CommonDataTypes
+	Connect,
+	DirectTransfer,
+	Disconnect,
+	ConnectionlessTransfer,		
+	ErrorIndication,
+	PrivateMessage
 
-Connect,
-
-DirectTransfer,
-
-Disconnect,
-
-ConnectionlessTransfer,
-
-ErrorIndication,
-
-PrivateMessage
 
 FROM PUA-PDU-Contents
-
-id-Connect,
-
-id-DirectTransfer,
-
-id-Disconnect,
-
-id-ConnectionlessTransfer,
-
-id-ErrorIndication,
-
-id-privateMessage
-
+	id-Connect,
+	id-DirectTransfer,
+	id-Disconnect,
+	id-ConnectionlessTransfer,
+	id-ErrorIndication,
+	id-privateMessage
 FROM PUA-Constants;
 
 -- **************************************************************
-
 --
-
 -- Interface Elementary Procedure Class
-
 --
-
 -- **************************************************************
 
 PUA-ELEMENTARY-PROCEDURE ::= CLASS {
-
-&InitiatingMessage ,
-
-&SuccessfulOutcome OPTIONAL,
-
-&UnsuccessfulOutcome OPTIONAL,
-
-&procedureCode ProcedureCode UNIQUE,
-
-&criticality Criticality DEFAULT ignore
-
+	&InitiatingMessage			,
+	&SuccessfulOutcome			OPTIONAL,
+	&UnsuccessfulOutcome		OPTIONAL,
+	&procedureCode				ProcedureCode 	UNIQUE,
+	&criticality				Criticality 	DEFAULT ignore
 }
 
 WITH SYNTAX {
-
-INITIATING MESSAGE &InitiatingMessage
-
-[SUCCESSFUL OUTCOME &SuccessfulOutcome]
-
-[UNSUCCESSFUL OUTCOME &UnsuccessfulOutcome]
-
-PROCEDURE CODE &procedureCode
-
-[CRITICALITY &criticality]
-
+	INITIATING MESSAGE			&InitiatingMessage
+	[SUCCESSFUL OUTCOME			&SuccessfulOutcome]
+	[UNSUCCESSFUL OUTCOME		&UnsuccessfulOutcome]
+	PROCEDURE CODE				&procedureCode
+	[CRITICALITY				&criticality]
 }
 
 -- **************************************************************
-
 --
-
 -- Interface PDU definitions
-
 --
-
 -- **************************************************************
 
 PUA-PDU ::= CHOICE {
-
-initiatingMessage InitiatingMessage,
-
-successfulOutcome SuccessfulOutcome,
-
-unsuccessfulOutcome UnsuccessfulOutcome,
-
-...
-
+	initiatingMessage		InitiatingMessage,
+	successfulOutcome		SuccessfulOutcome,
+	unsuccessfulOutcome		UnsuccessfulOutcome,
+	...
 }
 
+
 InitiatingMessage ::= SEQUENCE {
-
-procedureCode PUA-ELEMENTARY-PROCEDURE.&procedureCode
-({PUA-ELEMENTARY-PROCEDURES}),
-
-criticality PUA-ELEMENTARY-PROCEDURE.&criticality
-({PUA-ELEMENTARY-PROCEDURES}{@procedureCode}),
-
-value PUA-ELEMENTARY-PROCEDURE.&InitiatingMessage
-({PUA-ELEMENTARY-PROCEDURES}{@procedureCode})
-
+	procedureCode	PUA-ELEMENTARY-PROCEDURE.&procedureCode		({PUA-ELEMENTARY-PROCEDURES}),
+	criticality		PUA-ELEMENTARY-PROCEDURE.&criticality		({PUA-ELEMENTARY-PROCEDURES}{@procedureCode}),
+	value			PUA-ELEMENTARY-PROCEDURE.&InitiatingMessage	({PUA-ELEMENTARY-PROCEDURES}{@procedureCode})
 }
 
 SuccessfulOutcome ::= SEQUENCE {
-
-procedureCode PUA-ELEMENTARY-PROCEDURE.&procedureCode
-({PUA-ELEMENTARY-PROCEDURES}),
-
-criticality PUA-ELEMENTARY-PROCEDURE.&criticality
-({PUA-ELEMENTARY-PROCEDURES}{@procedureCode}),
-
-value PUA-ELEMENTARY-PROCEDURE.&SuccessfulOutcome
-({PUA-ELEMENTARY-PROCEDURES}{@procedureCode})
-
+	procedureCode	PUA-ELEMENTARY-PROCEDURE.&procedureCode		({PUA-ELEMENTARY-PROCEDURES}),
+	criticality		PUA-ELEMENTARY-PROCEDURE.&criticality		({PUA-ELEMENTARY-PROCEDURES}{@procedureCode}),
+	value			PUA-ELEMENTARY-PROCEDURE.&SuccessfulOutcome	({PUA-ELEMENTARY-PROCEDURES}{@procedureCode})
 }
 
 UnsuccessfulOutcome ::= SEQUENCE {
-
-procedureCode PUA-ELEMENTARY-PROCEDURE.&procedureCode
-({PUA-ELEMENTARY-PROCEDURES}),
-
-criticality PUA-ELEMENTARY-PROCEDURE.&criticality
-({PUA-ELEMENTARY-PROCEDURES}{@procedureCode}),
-
-value PUA-ELEMENTARY-PROCEDURE.&UnsuccessfulOutcome
-({PUA-ELEMENTARY-PROCEDURES}{@procedureCode})
-
+	procedureCode	PUA-ELEMENTARY-PROCEDURE.&procedureCode			({PUA-ELEMENTARY-PROCEDURES}),
+	criticality		PUA-ELEMENTARY-PROCEDURE.&criticality			({PUA-ELEMENTARY-PROCEDURES}{@procedureCode}),
+	value			PUA-ELEMENTARY-PROCEDURE.&UnsuccessfulOutcome	({PUA-ELEMENTARY-PROCEDURES}{@procedureCode})
 }
 
 -- **************************************************************
-
 --
-
 -- Interface Elementary Procedure List
-
 --
-
 -- **************************************************************
 
 PUA-ELEMENTARY-PROCEDURES PUA-ELEMENTARY-PROCEDURE ::= {
-
-PUA-ELEMENTARY-PROCEDURES-CLASS-1 |
-
-PUA-ELEMENTARY-PROCEDURES-CLASS-2 ,
-
-...
-
+	PUA-ELEMENTARY-PROCEDURES-CLASS-1	|
+	PUA-ELEMENTARY-PROCEDURES-CLASS-2	,
+	...
 }
 
 PUA-ELEMENTARY-PROCEDURES-CLASS-1 PUA-ELEMENTARY-PROCEDURE ::= {
-
-...
-
+	...
 }
+
 
 PUA-ELEMENTARY-PROCEDURES-CLASS-2 PUA-ELEMENTARY-PROCEDURE ::= {
-
-connectionRequest |
-
-directTransfer |
-
-disconnectRequest |
-
-connectionlessTransfer |
-
-errorIndication |
-
-privateMessage,
-
-...
-
+	connectionRequest |
+	directTransfer |
+	disconnectRequest |
+	connectionlessTransfer |	
+	errorIndication |
+	privateMessage,
+	...
 }
 
 -- **************************************************************
-
 --
-
 -- Interface Elementary Procedures
-
 --
-
 -- **************************************************************
 
+
 connectionRequest PUA-ELEMENTARY-PROCEDURE ::= {
-
-INITIATING MESSAGE Connect
-
-PROCEDURE CODE id-Connect
-
-CRITICALITY ignore
-
+	INITIATING MESSAGE		Connect
+	PROCEDURE CODE			id-Connect
+	CRITICALITY				ignore
 }
 
 directTransfer PUA-ELEMENTARY-PROCEDURE ::= {
-
-INITIATING MESSAGE DirectTransfer
-
-PROCEDURE CODE id-DirectTransfer
-
-CRITICALITY ignore
-
+	INITIATING MESSAGE		DirectTransfer
+	PROCEDURE CODE			id-DirectTransfer
+	CRITICALITY				ignore
 }
 
 disconnectRequest PUA-ELEMENTARY-PROCEDURE ::= {
-
-INITIATING MESSAGE Disconnect
-
-PROCEDURE CODE id-Disconnect
-
-CRITICALITY ignore
-
+	INITIATING MESSAGE		Disconnect
+	PROCEDURE CODE			id-Disconnect
+	CRITICALITY				ignore
 }
-
 connectionlessTransfer PUA-ELEMENTARY-PROCEDURE ::= {
-
-INITIATING MESSAGE ConnectionlessTransfer
-
-PROCEDURE CODE id-ConnectionlessTransfer
-
-CRITICALITY ignore
-
+	INITIATING MESSAGE		ConnectionlessTransfer
+	PROCEDURE CODE			id-ConnectionlessTransfer
+	CRITICALITY				ignore
 }
 
 errorIndication PUA-ELEMENTARY-PROCEDURE ::= {
-
-INITIATING MESSAGE ErrorIndication
-
-PROCEDURE CODE id-ErrorIndication
-
-CRITICALITY ignore
-
+	INITIATING MESSAGE		ErrorIndication
+	PROCEDURE CODE			id-ErrorIndication
+	CRITICALITY				ignore
 }
 
 privateMessage PUA-ELEMENTARY-PROCEDURE ::= {
-
-INITIATING MESSAGE PrivateMessage
-
-PROCEDURE CODE id-privateMessage
-
-CRITICALITY ignore
-
+	INITIATING MESSAGE		PrivateMessage
+	PROCEDURE CODE			id-privateMessage
+	CRITICALITY				ignore
 }
+
 
 END

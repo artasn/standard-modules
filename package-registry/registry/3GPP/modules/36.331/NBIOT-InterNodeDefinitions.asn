@@ -3,511 +3,274 @@ NBIOT-InterNodeDefinitions DEFINITIONS AUTOMATIC TAGS ::=
 BEGIN
 
 IMPORTS
-
-C-RNTI,
-
-PhysCellId,
-
-SecurityAlgorithmConfig,
-
-ShortMAC-I
-
+	C-RNTI,
+	PhysCellId,
+	SecurityAlgorithmConfig,
+	ShortMAC-I
 FROM EUTRA-RRC-Definitions
 
-AdditionalReestabInfoList
-
+	AdditionalReestabInfoList
 FROM EUTRA-InterNodeDefinitions
 
-CarrierFreq-NB-r13,
-
-CarrierFreq-NB-v1550,
-
-RadioResourceConfigDedicated-NB-r13,
-
-UECapabilityInformation-NB,
-
-UE-Capability-NB-r13,
-
-UE-Capability-NB-Ext-r14-IEs,
-
-UE-RadioPagingInfo-NB-r13
-
+	CarrierFreq-NB-r13,
+	CarrierFreq-NB-v1550,
+	RadioResourceConfigDedicated-NB-r13,
+	UECapabilityInformation-NB,
+	UE-Capability-NB-r13,
+	UE-Capability-NB-Ext-r14-IEs,
+	UE-RadioPagingInfo-NB-r13
 FROM NBIOT-RRC-Definitions;
 
 -- ASN1STOP
 
-10.6.2 Message definitions
 
-– HandoverPreparationInformation-NB
+10.6.2	Message definitions
 
-This message is used to transfer the UE context from the eNB where the
-RRC connection has been suspended and transfer it to the eNB where the
-RRC Connection has been requested to be resumed.
+–	HandoverPreparationInformation-NB
+
+This message is used to transfer the UE context from the eNB where the RRC connection has been suspended and transfer it to the eNB where the RRC Connection has been requested to be resumed.
 
 Direction: source eNB to target eNB
 
 HandoverPreparationInformation-NB message
-
 -- ASN1START
 
-HandoverPreparationInformation-NB ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-c1 CHOICE{
-
-handoverPreparationInformation-r13
-HandoverPreparationInformation-NB-IEs,
-
-spare3 NULL, spare2 NULL, spare1 NULL
-
-},
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+HandoverPreparationInformation-NB ::=	SEQUENCE {
+	criticalExtensions						CHOICE {
+		c1										CHOICE{
+			handoverPreparationInformation-r13		HandoverPreparationInformation-NB-IEs,
+			spare3 NULL, spare2 NULL, spare1 NULL
+		},
+		criticalExtensionsFuture			SEQUENCE {}
+	}
 }
 
 HandoverPreparationInformation-NB-IEs ::= SEQUENCE {
-
-ue-RadioAccessCapabilityInfo-r13 UE-Capability-NB-r13,
-
-as-Config-r13 AS-Config-NB,
-
-rrm-Config-r13 RRM-Config-NB OPTIONAL,
-
-as-Context-r13 AS-Context-NB OPTIONAL,
-
-nonCriticalExtension HandoverPreparationInformation-NB-v1380-IEs
-OPTIONAL
-
+	ue-RadioAccessCapabilityInfo-r13		UE-Capability-NB-r13,
+	as-Config-r13							AS-Config-NB,
+	rrm-Config-r13							RRM-Config-NB					OPTIONAL,
+	as-Context-r13							AS-Context-NB					OPTIONAL,
+	nonCriticalExtension					HandoverPreparationInformation-NB-v1380-IEs					OPTIONAL
 }
 
 HandoverPreparationInformation-NB-v1380-IEs ::= SEQUENCE {
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension HandoverPreparationInformation-NB-Ext-r14-IEs
-OPTIONAL
-
+	lateNonCriticalExtension			OCTET STRING						OPTIONAL,
+	nonCriticalExtension				HandoverPreparationInformation-NB-Ext-r14-IEs	OPTIONAL
 }
 
 HandoverPreparationInformation-NB-Ext-r14-IEs ::= SEQUENCE {
-
-ue-RadioAccessCapabilityInfoExt-r14 OCTET STRING (CONTAINING
-UE-Capability-NB-Ext-r14-IEs) OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+	ue-RadioAccessCapabilityInfoExt-r14		OCTET STRING (CONTAINING UE-Capability-NB-Ext-r14-IEs)	OPTIONAL,
+	nonCriticalExtension					SEQUENCE {}						OPTIONAL
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| HandoverPreparationInformation-NB field descriptions                  |
-+=======================================================================+
-| as-Config                                                             |
-|                                                                       |
-| The radio resource configuration.                                     |
-+-----------------------------------------------------------------------+
-| as-Context                                                            |
-|                                                                       |
-| The local E-UTRAN context required by the target eNB.                 |
-+-----------------------------------------------------------------------+
-| rrm-Config                                                            |
-|                                                                       |
-| The local E-UTRAN context used depending on the target node's         |
-| implementation, which is mainly used for the RRM purpose.             |
-+-----------------------------------------------------------------------+
-| ue-RadioAccessCapabilityInfo, ue-RadioAccessCapabilityInfoExt         |
-|                                                                       |
-| The NB-IoT UE Radio Access Capability Parameters, see TS 36.306 [5].  |
-+-----------------------------------------------------------------------+
 
-– UEPagingCoverageInformation-NB
 
-This message is used to transfer UE paging coverage information for
-NB-IoT, covering both upload to and download from the EPC/5GC.
+
+–	UEPagingCoverageInformation-NB
+
+This message is used to transfer UE paging coverage information for NB-IoT, covering both upload to and download from the EPC/5GC.
 
 Direction: eNB to/from EPC, ng-eNB to/from 5GC
 
 UEPagingCoverageInformation-NB message
-
 -- ASN1START
 
 UEPagingCoverageInformation-NB ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-c1 CHOICE{
-
-uePagingCoverageInformation-r13 UEPagingCoverageInformation-NB-IEs,
-
-spare3 NULL, spare2 NULL, spare1 NULL
-
-},
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+	criticalExtensions					CHOICE {
+		c1									CHOICE{
+			uePagingCoverageInformation-r13			UEPagingCoverageInformation-NB-IEs,
+			spare3 NULL, spare2 NULL, spare1 NULL
+		},
+		criticalExtensionsFuture			SEQUENCE {}
+	}
 }
 
 UEPagingCoverageInformation-NB-IEs ::= SEQUENCE {
-
--- the possible value(s) can differ from those sent on Uu
-
-npdcch-NumRepetitionPaging-r13 INTEGER (1..2048) OPTIONAL,
-
-nonCriticalExtension UEPagingCoverageInformation-NB-v1700-IEs OPTIONAL
-
+--	the possible value(s) can differ from those sent on Uu
+	npdcch-NumRepetitionPaging-r13			INTEGER (1..2048)	OPTIONAL,
+	nonCriticalExtension					UEPagingCoverageInformation-NB-v1700-IEs	OPTIONAL
 }
 
 UEPagingCoverageInformation-NB-v1700-IEs ::= SEQUENCE {
-
-cbp-Index-r17 INTEGER (1..2) OPTIONAL, -- Cond CBP
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+	cbp-Index-r17				INTEGER (1..2)	OPTIONAL, -- Cond CBP
+	nonCriticalExtension		SEQUENCE {}		OPTIONAL
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| UEPagingCoverageInformation-NB field descriptions                     |
-+=======================================================================+
-| cbp-Index                                                             |
-|                                                                       |
-| Index to the coverage-based paging configuration signalled to the UE  |
-| during RRC connection release. Value 1 corresponds to the first entry |
-| in cbp-ConfigList and value 2, corresponds to the second entry in     |
-| cbp-ConfigList.                                                       |
-+-----------------------------------------------------------------------+
-| npdcch-NumRepetitionPaging                                            |
-|                                                                       |
-| Number of repetitions for NPDCCH, see TS 36.211 [21].This value is an |
-| estimate of the required number of repetitions for NPDCCH.            |
-+-----------------------------------------------------------------------+
 
-  -----------------------------------------------------------------------
-  Conditional      Explanation
-  presence         
-  ---------------- ------------------------------------------------------
-  CBP              This field is mandatory present if cbp-Index has been
-                   provided to UE via dedicated signaling (see
-                   RRCConnectionRelease-NB and RRCEarlyDataComplete-NB).
-                   Otherwise this field is not present.
 
-  -----------------------------------------------------------------------
 
-– UERadioAccessCapabilityInformation-NB
 
-This message is used to transfer UE NB-IoT Radio Access capability
-information, covering both upload to and download from the EPC/5GC.
+
+–	UERadioAccessCapabilityInformation-NB
+
+This message is used to transfer UE NB-IoT Radio Access capability information, covering both upload to and download from the EPC/5GC.
 
 Direction: eNB to/from EPC, ng-eNB to/from 5GC
 
 UERadioAccessCapabilityInformation-NB message
-
 -- ASN1START
 
 UERadioAccessCapabilityInformation-NB ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-c1 CHOICE{
-
-ueRadioAccessCapabilityInformation-r13
-
-UERadioAccessCapabilityInformation-NB-IEs,
-
-spare3 NULL, spare2 NULL, spare1 NULL
-
-},
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+	criticalExtensions						CHOICE {
+		c1										CHOICE{
+			ueRadioAccessCapabilityInformation-r13
+													UERadioAccessCapabilityInformation-NB-IEs,
+			spare3 NULL, spare2 NULL, spare1 NULL
+		},
+		criticalExtensionsFuture				SEQUENCE {}
+	}
 }
 
 UERadioAccessCapabilityInformation-NB-IEs ::= SEQUENCE {
-
-ue-RadioAccessCapabilityInfo-r13 OCTET STRING (CONTAINING
-UE-Capability-NB-r13),
-
-nonCriticalExtension UERadioAccessCapabilityInformation-NB-v1380-IEs
-OPTIONAL
-
+	ue-RadioAccessCapabilityInfo-r13			OCTET STRING (CONTAINING UE-Capability-NB-r13),
+	nonCriticalExtension						UERadioAccessCapabilityInformation-NB-v1380-IEs	OPTIONAL
 }
 
 UERadioAccessCapabilityInformation-NB-v1380-IEs ::= SEQUENCE {
-
-lateNonCriticalExtension OCTET STRING OPTIONAL,
-
-nonCriticalExtension UERadioAccessCapabilityInformation-NB-r14-IEs
-OPTIONAL
-
+	lateNonCriticalExtension				OCTET STRING					OPTIONAL,
+	nonCriticalExtension					UERadioAccessCapabilityInformation-NB-r14-IEs				OPTIONAL
 }
 
 UERadioAccessCapabilityInformation-NB-r14-IEs ::= SEQUENCE {
-
-ue-RadioAccessCapabilityInfo-r14 OCTET STRING (CONTAINING
-UECapabilityInformation-NB) OPTIONAL,
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+	ue-RadioAccessCapabilityInfo-r14		OCTET STRING (CONTAINING UECapabilityInformation-NB)	OPTIONAL,
+	nonCriticalExtension					SEQUENCE {}						OPTIONAL
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| UERadioAccessCapabilityInformation-NB field descriptions              |
-+=======================================================================+
-| ue-RadioAccessCapabilityInfo                                          |
-|                                                                       |
-| The NB-IoT UE Radio Access Capability Parameters, see TS 36.306 [5].  |
-+-----------------------------------------------------------------------+
 
-– UERadioPagingInformation-NB
 
-This message is used to transfer NB-IoT radio paging information,
-covering both upload to and download from the EPC/5GC.
+
+–	UERadioPagingInformation-NB
+
+This message is used to transfer NB-IoT radio paging information, covering both upload to and download from the EPC/5GC.
 
 Direction: eNB to/from EPC, ng-eNB to/from 5GC
 
 UERadioPagingInformation-NB message
-
 -- ASN1START
 
 UERadioPagingInformation-NB ::= SEQUENCE {
-
-criticalExtensions CHOICE {
-
-c1 CHOICE{
-
-ueRadioPagingInformation-r13 UERadioPagingInformation-NB-IEs,
-
-spare3 NULL, spare2 NULL, spare1 NULL
-
-},
-
-criticalExtensionsFuture SEQUENCE {}
-
-}
-
+	criticalExtensions					CHOICE {
+		c1									CHOICE{
+			ueRadioPagingInformation-r13			UERadioPagingInformation-NB-IEs,
+			spare3 NULL, spare2 NULL, spare1 NULL
+		},
+		criticalExtensionsFuture			SEQUENCE {}
+	}
 }
 
 UERadioPagingInformation-NB-IEs ::= SEQUENCE {
-
-ue-RadioPagingInfo-r13 OCTET STRING (CONTAINING
-UE-RadioPagingInfo-NB-r13),
-
-nonCriticalExtension SEQUENCE {} OPTIONAL
-
+	ue-RadioPagingInfo-r13				OCTET STRING (CONTAINING UE-RadioPagingInfo-NB-r13),
+	nonCriticalExtension				SEQUENCE {}									OPTIONAL
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| UERadioPagingInformation-NB field descriptions                        |
-+=======================================================================+
-| ue-RadioPagingInfo                                                    |
-|                                                                       |
-| The field is used to transfer UE NB-IoT capability information used   |
-| for paging. The eNB generates the ue-RadioPagingInfo and the          |
-| contained UE capability information is absent when not supported      |
-| bythe UE.                                                             |
-+-----------------------------------------------------------------------+
 
-10.7 Inter-node NB-IoT RRC information element definitions
 
-– AS-Config-NB
 
-The AS-Config-NB IE contains information about NB-IoT RRC configuration
-information in the source eNB which can be utilized by target eNB.
+10.7	Inter-node NB-IoT RRC information element definitions
+
+–	AS-Config-NB
+
+The AS-Config-NB IE contains information about NB-IoT RRC configuration information in the source eNB which can be utilized by target eNB.
 
 AS-Config-NB information element
-
 -- ASN1START
 
-AS-Config-NB ::= SEQUENCE {
-
-sourceRadioResourceConfig-r13 RadioResourceConfigDedicated-NB-r13,
-
-sourceSecurityAlgorithmConfig-r13 SecurityAlgorithmConfig,
-
-sourceUE-Identity-r13 C-RNTI,
-
-sourceDl-CarrierFreq-r13 CarrierFreq-NB-r13,
-
-...,
-
-[[ sourceDL-CarrierFreq-v1550 CarrierFreq-NB-v1550 OPTIONAL -- Cond TDD
-
-]]
-
+AS-Config-NB ::=					SEQUENCE {
+	sourceRadioResourceConfig-r13			RadioResourceConfigDedicated-NB-r13,
+	sourceSecurityAlgorithmConfig-r13		SecurityAlgorithmConfig,
+	sourceUE-Identity-r13					C-RNTI,
+	sourceDl-CarrierFreq-r13				CarrierFreq-NB-r13,
+	...,
+	[[	sourceDL-CarrierFreq-v1550			CarrierFreq-NB-v1550	OPTIONAL	-- Cond TDD
+	]]
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| AS-Config-NB field descriptions                                       |
-+=======================================================================+
-| sourceDL-CarrierFreq                                                  |
-|                                                                       |
-| Provides the parameter Downlink EARFCN in the source PCell, see TS    |
-| 36.101 [42] and TS 36.102 [113].                                      |
-+-----------------------------------------------------------------------+
-| sourceRadioResourceConfig                                             |
-|                                                                       |
-| Radio configuration in the source PCell. The radio resource           |
-| configuration for all radio bearers existing in the source PCell      |
-| shall be included. See 10.9.                                          |
-+-----------------------------------------------------------------------+
-| sourceSecurityAlgorithmConfig                                         |
-|                                                                       |
-| This field provides the AS integrity protection (SRBs) and AS         |
-| ciphering (SRBs and DRBs) algorithm configuration used in the source  |
-| PCell.                                                                |
-+-----------------------------------------------------------------------+
 
-  -----------------------------------------------------------------------
-  Conditional      Explanation
-  presence         
-  ---------------- ------------------------------------------------------
-  TDD              The field is optionally present in case of TDD;
-                   otherwise the field is not present.
 
-  -----------------------------------------------------------------------
 
-– AS-Context-NB
 
-The IE AS-Context-NB is used to transfer the UE context required by the
-target eNB.
+
+–	AS-Context-NB
+
+The IE AS-Context-NB is used to transfer the UE context required by the target eNB.
 
 AS-Context-NB information element
-
 -- ASN1START
 
-AS-Context-NB ::= SEQUENCE {
-
-reestablishmentInfo-r13 ReestablishmentInfo-NB OPTIONAL,
-
-...
-
+AS-Context-NB ::=						SEQUENCE {
+	reestablishmentInfo-r13					ReestablishmentInfo-NB			OPTIONAL,
+	...
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| AS-Context-NB field descriptions                                      |
-+=======================================================================+
-| reestablishmentInfo                                                   |
-|                                                                       |
-| Including information needed for the RRC connection re-establishment. |
-+-----------------------------------------------------------------------+
 
-– ReestablishmentInfo-NB
 
-The ReestablishmentInfo-NB IE contains information needed for the RRC
-connection re-establishment.
+
+–	ReestablishmentInfo-NB
+
+The ReestablishmentInfo-NB IE contains information needed for the RRC connection re-establishment.
 
 ReestablishmentInfo-NB information element
-
 -- ASN1START
 
-ReestablishmentInfo-NB ::= SEQUENCE {
-
-sourcePhysCellId-r13 PhysCellId,
-
-targetCellShortMAC-I-r13 ShortMAC-I,
-
-additionalReestabInfoList-r13 AdditionalReestabInfoList OPTIONAL,
-
-...
-
+ReestablishmentInfo-NB ::=			SEQUENCE {
+	sourcePhysCellId-r13					PhysCellId,
+	targetCellShortMAC-I-r13				ShortMAC-I,
+	additionalReestabInfoList-r13			AdditionalReestabInfoList				OPTIONAL,
+	...
 }
+
+
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| ReestablishmentInfo-NB field descriptions                             |
-+=======================================================================+
-| additionalReestabInfoList                                             |
-|                                                                       |
-| Contains a list of shortMAC-I and KeNB* for cells under control of    |
-| the target eNB, required for potential re-establishment by the UE in  |
-| these cells to succeed.                                               |
-+-----------------------------------------------------------------------+
-| sourcePhyCellId                                                       |
-|                                                                       |
-| The physical cell identity of the source PCell, used to determine the |
-| UE context in the target eNB at re-establishment.                     |
-+-----------------------------------------------------------------------+
-| targetCellShortMAC-I                                                  |
-|                                                                       |
-| The ShortMAC-I for the target PCell, in order for potential           |
-| re-establishment to succeed.                                          |
-+-----------------------------------------------------------------------+
 
-– RRM-Config-NB
 
-The RRM-Config-NB IE contains information about UE specific RRM
-information which can be utilized by target eNB.
+
+–	RRM-Config-NB
+
+The RRM-Config-NB IE contains information about UE specific RRM information which can be utilized by target eNB.
 
 RRM-Config-NB information element
-
 -- ASN1START
 
-RRM-Config-NB ::= SEQUENCE {
-
-ue-InactiveTime ENUMERATED {
-
-s1, s2, s3, s5, s7, s10, s15, s20,
-
-s25, s30, s40, s50, min1, min1s20, min1s40,
-
-min2, min2s30, min3, min3s30, min4, min5, min6,
-
-min7, min8, min9, min10, min12, min14, min17, min20,
-
-min24, min28, min33, min38, min44, min50, hr1,
-
-hr1min30, hr2, hr2min30, hr3, hr3min30, hr4, hr5, hr6,
-
-hr8, hr10, hr13, hr16, hr20, day1, day1hr12, day2,
-
-day2hr12, day3, day4, day5, day7, day10, day14, day19,
-
-day24, day30, dayMoreThan30} OPTIONAL,
-
-...
-
+RRM-Config-NB ::=				SEQUENCE {
+	ue-InactiveTime				ENUMERATED {
+									s1, s2, s3, s5, s7, s10, s15, s20,
+									s25, s30, s40, s50, min1, min1s20, min1s40,
+									min2, min2s30, min3, min3s30, min4, min5, min6,
+									min7, min8, min9, min10, min12, min14, min17, min20,
+									min24, min28, min33, min38, min44, min50, hr1,
+									hr1min30, hr2, hr2min30, hr3, hr3min30, hr4, hr5, hr6,
+									hr8, hr10, hr13, hr16, hr20, day1, day1hr12, day2,
+									day2hr12, day3, day4, day5, day7, day10, day14, day19,
+									day24, day30, dayMoreThan30}		OPTIONAL,
+	...
 }
 
 -- ASN1STOP
 
-+-----------------------------------------------------------------------+
-| RRM-Config-NB field descriptions                                      |
-+=======================================================================+
-| ue-InactiveTime                                                       |
-|                                                                       |
-| Duration while UE has not received or transmitted any user data.      |
-| Value s1 corresponds to 1 second, s2 corresponds to 2 seconds and so  |
-| on. Value min1 corresponds to 1 minute, value min1s20 corresponds to  |
-| 1 minute and 20 seconds, value min1s40 corresponds to 1 minute and 40 |
-| seconds and so on. Value hr1 corresponds to 1 hour, hr1min30          |
-| corresponds to 1 hour and 30 minutes and so on.                       |
-+-----------------------------------------------------------------------+
 
-10.8 Inter-node RRC multiplicity and type constraint values
 
-– Multiplicity and type constraints definitions
 
-– End of NB-IoT-InterNodeDefinitions
+10.8	Inter-node RRC multiplicity and type constraint values
 
+–	Multiplicity and type constraints definitions
+
+
+
+–	End of NB-IoT-InterNodeDefinitions
 -- ASN1START
 
 END

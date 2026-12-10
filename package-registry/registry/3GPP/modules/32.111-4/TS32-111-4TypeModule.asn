@@ -1,6 +1,4 @@
-TS32-111-4TypeModule {itu-t(0) identified-organization(4) etsi(0)
-mobileDomain(0) umts-Operation-Maintenance(3) ts-32-111(111) part4(4)
-informationModel(0) asn1Module(2) version1(1)}
+TS32-111-4TypeModule {itu-t(0) identified-organization(4) etsi(0) mobileDomain(0) umts-Operation-Maintenance(3) ts-32-111(111) part4(4) informationModel(0) asn1Module(2) version1(1)}
 
 DEFINITIONS IMPLICIT TAGS ::=
 BEGIN
@@ -9,44 +7,29 @@ BEGIN
 
 IMPORTS
 
-NotificationIdentifier, Destination, EventTime, ProbableCause,
-PerceivedSeverity
-   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
-asn1Module(2) 1}
+NotificationIdentifier, Destination, EventTime, ProbableCause, PerceivedSeverity
+   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2) asn1Module(2) 1}
 
 AlarmInfo
-   FROM Notification-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
-asn1Module(2) 2}
+   FROM Notification-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2) asn1Module(2) 2}
 
 CMISFilter, ObjectInstance, ObjectClass, EventTypeId
    FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)};
 
-baseNodeUMTS                  OBJECT IDENTIFIER ::= {itu-t (0) identified-
-organization (4)
-                                                     etsi (0) mobileDomain
-(0)
-                                                     umts-Operation-
-Maintenance (3)}
+baseNodeUMTS                  OBJECT IDENTIFIER ::= {itu-t (0) identified-organization (4)
+                                                     etsi (0) mobileDomain (0)
+                                                     umts-Operation-Maintenance (3)}
 
-ts32-111Prefix                OBJECT IDENTIFIER ::= {baseNodeUMTS ts-32-
-111(111)}
-ts32-111Part4                 OBJECT IDENTIFIER ::= {ts32-111Prefix
-part4(4)}
-ts32-111-4InfoModel           OBJECT IDENTIFIER ::= {ts32-111Part4
-informationModel(0)}
+ts32-111Prefix                OBJECT IDENTIFIER ::= {baseNodeUMTS ts-32-111(111)}
+ts32-111Part4                 OBJECT IDENTIFIER ::= {ts32-111Prefix part4(4)}
+ts32-111-4InfoModel           OBJECT IDENTIFIER ::= {ts32-111Part4 informationModel(0)}
 
-ts32-111AlarmObjectClass      OBJECT IDENTIFIER ::= {ts32-111-4InfoModel
-managedObjectClass(3)}
-ts32-111AlarmPackage          OBJECT IDENTIFIER ::= {ts32-111-4InfoModel
-package(4)}
-ts32-111AlarmParameter        OBJECT IDENTIFIER ::= {ts32-111-4InfoModel
-parameter(5)}
-ts32-111AlarmAttribute        OBJECT IDENTIFIER ::= {ts32-111-4InfoModel
-attribute(7)}
-ts32-111AlarmAction           OBJECT IDENTIFIER ::= {ts32-111-4InfoModel
-action(9)}
-ts32-111AlarmNotification     OBJECT IDENTIFIER ::= {ts32-111-4InfoModel
-notification(10)}
+ts32-111AlarmObjectClass      OBJECT IDENTIFIER ::= {ts32-111-4InfoModel managedObjectClass(3)}
+ts32-111AlarmPackage          OBJECT IDENTIFIER ::= {ts32-111-4InfoModel package(4)}
+ts32-111AlarmParameter        OBJECT IDENTIFIER ::= {ts32-111-4InfoModel parameter(5)}
+ts32-111AlarmAttribute        OBJECT IDENTIFIER ::= {ts32-111-4InfoModel attribute(7)}
+ts32-111AlarmAction           OBJECT IDENTIFIER ::= {ts32-111-4InfoModel action(9)}
+ts32-111AlarmNotification     OBJECT IDENTIFIER ::= {ts32-111-4InfoModel notification(10)}
 
 
 
@@ -68,10 +51,8 @@ AckErrorList ::= SET OF ErrorInfo
 
 AlarmReference ::= SEQUENCE
    {
-   moi                          ObjectInstance OPTIONAL, -- absent if scope
-of uniquness of
-                                                         -- notificationId
-is across IRPAgent
+   moi                          ObjectInstance OPTIONAL, -- absent if scope of uniquness of
+                                                         -- notificationId is across IRPAgent
    notificationIdentifier       NotificationIdentifier
    }
 
@@ -98,13 +79,10 @@ AckTime ::= GeneralizedTime
 
 AlarmAlignmentEndStatus ::= ENUMERATED
    {
-   successfulCompletion  (0),   -- the alarm alignment has been completed
-successfully
-   aborted               (1),   -- the alarm alignment has been aborted via
-the invocation
+   successfulCompletion  (0),   -- the alarm alignment has been completed successfully
+   aborted               (1),   -- the alarm alignment has been aborted via the invocation
                                 -- of the operation abortGetAlarmList
-   error               (255)    -- the alarm alignment has been aborted due
-to an internal error
+   error               (255)    -- the alarm alignment has been aborted due to an internal error
    }
 
 AlarmChoice ::= ENUMERATED
@@ -125,10 +103,8 @@ AlarmRaisedTime ::= GeneralizedTime
 
 AlarmsCountSummary ::= SEQUENCE
    {
-   activeAlarmsCount       INTEGER,   -- this is the sum of criticalCount,
-majorCount,
-                                      -- minorCount, warningCount and
-indeterminateCount
+   activeAlarmsCount       INTEGER,   -- this is the sum of criticalCount, majorCount,
+                                      -- minorCount, warningCount and indeterminateCount
    criticalCount           INTEGER,
    majorCount              INTEGER,
    minorCount              INTEGER,
@@ -166,72 +142,44 @@ CommentTime ::= GeneralizedTime
 
 ErrorCauses ::= ENUMERATED
    {
-   noError                          (0), -- operation / notification
-successfully performed
-   wrongFilter                      (1), -- the value of the filter
-parameter is not valid
-   wrongAlarmAckState               (2), -- the value of the alarmAckState
-parameter (e.g.
+   noError                          (0), -- operation / notification successfully performed
+   wrongFilter                      (1), -- the value of the filter parameter is not valid
+   wrongAlarmAckState               (2), -- the value of the alarmAckState parameter (e.g.
                                          -- getAlarmCount) is not valid
-   ackPartlySuccessful              (3), -- acknowledgment request partly
-successful
-   unackPartlySuccessful            (4), -- unacknowledgment request partly
-successful
-   wrongAlarmReference              (5), -- alarm identifier used in the
-alarm reference list not
-                                         -- found (e.g. in case of
-acknowledgement request)
-   wrongAlarmReferenceList          (6), -- the alarm reference list (e.g.
-in case of
-                                         -- acknowledgement request) is
-empty or completely wrong
-   alarmAlreadyAck                  (7), -- alarm to be acknowledged is
-already in this state
-   alarmAlreadyUnack                (8), -- alarm to be acknowledged is
-already in this state
-   wrongUserId                      (9), -- the user identifier in the
-unacknowledgement operation
-                                         -- is not the same as in the
-previous
+   ackPartlySuccessful              (3), -- acknowledgment request partly successful
+   unackPartlySuccessful            (4), -- unacknowledgment request partly successful
+   wrongAlarmReference              (5), -- alarm identifier used in the alarm reference list not
+                                         -- found (e.g. in case of acknowledgement request)
+   wrongAlarmReferenceList          (6), -- the alarm reference list (e.g. in case of
+                                         -- acknowledgement request) is empty or completely wrong
+   alarmAlreadyAck                  (7), -- alarm to be acknowledged is already in this state
+   alarmAlreadyUnack                (8), -- alarm to be acknowledged is already in this state
+   wrongUserId                      (9), -- the user identifier in the unacknowledgement operation
+                                         -- is not the same as in the previous
                                          -- acknowledgementAlarms request
-   wrongSystemId                   (10), -- the system identifier in the
-unacknowledgement
-                                         -- operation is not the same as in
-the previous
+   wrongSystemId                   (10), -- the system identifier in the unacknowledgement
+                                         -- operation is not the same as in the previous
                                          -- acknowledgementAlarms request
-   alarmAckNotAllowed              (11), -- current management system not
-allowed to acknowledge the
-                                         -- alarm (e.g. due to
-acknowledgement competence rules)
-   setCommentPartlySuccessful      (12), -- the setComment action partly
-successful (e.g. some
-                                         -- alarmId are not in the
-alarmList)
-   clearAlarmsPartlySuccessful     (13), -- only some alarms to be cleared
-could be cleared
-   clearAlarmsNotAllowed           (14), -- current management system not
-allowed to clear the alarm
-   clearAlarmsAlarmAlreadyCleared  (15), -- alarm to be cleared is already
-cleared
-   abortGetAlarmListPartlySuccessful     (16), -- only some alarm alignment
-processes to be aborted
+   alarmAckNotAllowed              (11), -- current management system not allowed to acknowledge the
+                                         -- alarm (e.g. due to acknowledgement competence rules)
+   setCommentPartlySuccessful      (12), -- the setComment action partly successful (e.g. some
+                                         -- alarmId are not in the alarmList)
+   clearAlarmsPartlySuccessful     (13), -- only some alarms to be cleared could be cleared
+   clearAlarmsNotAllowed           (14), -- current management system not allowed to clear the alarm
+   clearAlarmsAlarmAlreadyCleared  (15), -- alarm to be cleared is already cleared
+   abortGetAlarmListPartlySuccessful     (16), -- only some alarm alignment processes to be aborted
                                                -- could be aborted
-   abortGetAlarmListNotAllowed           (17), -- current management system
-not allowed to abort
+   abortGetAlarmListNotAllowed           (17), -- current management system not allowed to abort
                                                -- alarm alignment processes
-   abortGetAlarmListProcessNotExist      (18), -- alarm alignment process
-to be aborted does
+   abortGetAlarmListProcessNotExist      (18), -- alarm alignment process to be aborted does
                                                -- not exist
-   unspecifiedErrorReason         (255)  -- operation failed, specific
-error unknown
+   unspecifiedErrorReason         (255)  -- operation failed, specific error unknown
    }
 
 ErrorInfo ::= SEQUENCE
    {
-   moi                         ObjectInstance OPTIONAL,   -- absent if
-uniqueness of
-                                                          --
-notificationIdentifier is across
+   moi                         ObjectInstance OPTIONAL,   -- absent if uniqueness of
+                                                          -- notificationIdentifier is across
                                                           -- IRPAgent
    notificationIdentifier      NotificationIdentifier,    -- ITU-T X.721
    reason                      ErrorCauses
@@ -305,33 +253,25 @@ NotificationName ::= GraphicString
 
 NotifyAlarmAlignmentEndInfoR0602 ::= SEQUENCE
    {
-   notificationIdentifier      NotificationIdentifier,        -- ITU-T
-X.721
+   notificationIdentifier      NotificationIdentifier,        -- ITU-T X.721
    alignmentId                 AlignmentId,
    alarmAlignmentEndStatus     AlarmAlignmentEndStatus OPTIONAL
    }
 
 NotifyAlarmListRebuiltInfo ::= SEQUENCE
    {
-   notificationIdentifier             NotificationIdentifier,         --
-ITU-T X.721
-   rebuiltObjectClass                 ObjectClass,                    --
-ITU-T X.721
-   rebuiltObjectInstance              ObjectInstance,                 --
-ITU-T X.721
+   notificationIdentifier             NotificationIdentifier,         -- ITU-T X.721
+   rebuiltObjectClass                 ObjectClass,                    -- ITU-T X.721
+   rebuiltObjectInstance              ObjectInstance,                 -- ITU-T X.721
    reason                             ReasonAlarmListRebuilt,
-   alarmListAlignmentRequirement      AlarmListAlignmentRequirement
-OPTIONAL
+   alarmListAlignmentRequirement      AlarmListAlignmentRequirement OPTIONAL
    }
 
 NotifyPotentialFaultyAlarmListInfo ::= SEQUENCE
    {
-   potentialFaultyObjectClass         ObjectClass,                     --
-ITU-T X.711
-   potentialFaultyObjectInstance      ObjectInstance,                  --
-ITU-T X.711
-   notificationIdentifier             NotificationIdentifier,          --
-ITU-T X.721
+   potentialFaultyObjectClass         ObjectClass,                     -- ITU-T X.711
+   potentialFaultyObjectInstance      ObjectInstance,                  -- ITU-T X.711
+   notificationIdentifier             NotificationIdentifier,          -- ITU-T X.721
    reason                             ReasonPotentialFaultyAlarmList
    }
 
@@ -354,10 +294,8 @@ ReasonAlarmListRebuilt ::= ENUMERATED
 
 ReasonPotentialFaultyAlarmList ::= ENUMERATED
    {
-   communicationErrorNEAgent   (0), -- A communication error between a NE
-and the agent has occured.
-   agentRestart                (1), -- The agent has restarted and not yet
-updated its alarm list.
+   communicationErrorNEAgent   (0), -- A communication error between a NE and the agent has occured.
+   agentRestart                (1), -- The agent has restarted and not yet updated its alarm list.
    indeterminate               (2)  -- The reasn could not be determined.
    }
 

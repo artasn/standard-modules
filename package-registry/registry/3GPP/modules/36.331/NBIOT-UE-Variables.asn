@@ -3,131 +3,103 @@ NBIOT-UE-Variables DEFINITIONS AUTOMATIC TAGS ::=
 BEGIN
 
 IMPORTS
-
-CellGlobalIdEUTRA,
-
-maxFreq,
-
-PLMN-IdentityList3-r11
+	CellGlobalIdEUTRA,
+	maxFreq,
+	PLMN-IdentityList3-r11
 
 FROM EUTRA-RRC-Definitions
-
-VarShortMAC-Input,
-
-VarShortResumeMAC-Input-r13
+	VarShortMAC-Input,
+	VarShortResumeMAC-Input-r13
 
 FROM EUTRA-UE-Variables
 
-ANR-CarrierList-NB-r16,
-
-ANR-MeasResult-NB-r16,
-
-maxFreqANR-NB-r16,
-
-MeasResultServCell-NB-r14,
-
-NRSRP-Range-NB-r14,
-
-RLF-Report-NB-r16
+	ANR-CarrierList-NB-r16,
+	ANR-MeasResult-NB-r16,
+	maxFreqANR-NB-r16,
+	MeasResultServCell-NB-r14,
+	NRSRP-Range-NB-r14,
+	RLF-Report-NB-r16
 
 FROM NBIOT-RRC-Definitions;
 
+
 -- ASN1STOP
 
-– VarANR-MeasConfig-NB
 
-The UE variable VarANR-MeasConfig-NB includes the configuration of the
-measurements to be performed by the UE in RRC_IDLE for ANR. The UE
-performs these measurements once while in RRC_IDLE and only in the cell
-where it receives the measurement configuration.
+–	VarANR-MeasConfig-NB
+
+The UE variable VarANR-MeasConfig-NB includes the configuration of the measurements to be performed by the UE in RRC_IDLE for ANR. The UE performs these measurements once while in RRC_IDLE and only in the cell where it receives the measurement configuration.
 
 VarANR-MeasConfig-NB
-
 -- ASN1START
 
-VarANR-MeasConfig-NB-r16::= SEQUENCE {
-
-anr-QualityThreshold-r16 NRSRP-Range-NB-r14,
-
-anr-CarrierList-r16 ANR-CarrierList-NB-r16
-
+VarANR-MeasConfig-NB-r16::=	SEQUENCE {
+	anr-QualityThreshold-r16			NRSRP-Range-NB-r14,
+	anr-CarrierList-r16					ANR-CarrierList-NB-r16
 }
 
 -- ASN1STOP
 
-– VarANR-MeasReport-NB
 
-The UE variable VarANR-MeasReport-NB includes the stored ANR
-measurements information.
+–	VarANR-MeasReport-NB
+
+The UE variable VarANR-MeasReport-NB includes the stored ANR measurements information.
 
 VarANR-MeasReport-NB
-
 -- ASN1START
 
-VarANR-MeasReport-NB-r16::= SEQUENCE {
-
-plmn-IdentityList-r16 PLMN-IdentityList3-r11,
-
-servCellIdentity-r16 CellGlobalIdEUTRA,
-
-measResultServCell-r16 MeasResultServCell-NB-r14,
-
-relativeTimeStamp-r16 INTEGER (0..95),
-
-measResultList-r16 SEQUENCE (SIZE (1..maxFreqANR-NB-r16)) OF
-ANR-MeasResult-NB-r16
-
+VarANR-MeasReport-NB-r16::=	SEQUENCE {
+	plmn-IdentityList-r16			PLMN-IdentityList3-r11,
+	servCellIdentity-r16			CellGlobalIdEUTRA,
+	measResultServCell-r16			MeasResultServCell-NB-r14,
+	relativeTimeStamp-r16			INTEGER (0..95),
+	measResultList-r16				SEQUENCE (SIZE (1..maxFreqANR-NB-r16)) OF ANR-MeasResult-NB-r16
 }
 
 -- ASN1STOP
 
-– VarRLF-Report-NB
 
-The UE variable VarRLF-Report-NB includes the radio link failure
-information.
+–	VarRLF-Report-NB
+
+The UE variable VarRLF-Report-NB includes the radio link failure information.
 
 VarRLF-Report-NB UE variable
-
 -- ASN1START
 
-VarRLF-Report-NB-r16 ::= SEQUENCE {
-
-rlf-Report-r16 RLF-Report-NB-r16,
-
-plmn-IdentityList-r16 PLMN-IdentityList3-r11
+VarRLF-Report-NB-r16 ::=		SEQUENCE {
+	rlf-Report-r16					RLF-Report-NB-r16,
+	plmn-IdentityList-r16			PLMN-IdentityList3-r11
 
 }
 
 -- ASN1STOP
 
-– VarShortMAC-Input-NB
 
-The UE variable VarShortMAC-Input-NB specifies the input used to
-generate the shortMAC-I.
+–	VarShortMAC-Input-NB
+
+The UE variable VarShortMAC-Input-NB specifies the input used to generate the shortMAC-I.
 
 VarShortMAC-Input-NB UE variable
-
 -- ASN1START
 
-VarShortMAC-Input-NB-r13 ::= VarShortMAC-Input
+VarShortMAC-Input-NB-r13	::=		VarShortMAC-Input
 
 -- ASN1STOP
 
-– VarShortResumeMAC-Input-NB
 
-The UE variable VarShortResumeMAC-Input-NB specifies the input used to
-generate the shortResumeMAC-I during RRC Connection Resume procedure.
+–	VarShortResumeMAC-Input-NB
+
+The UE variable VarShortResumeMAC-Input-NB specifies the input used to generate the shortResumeMAC-I during RRC Connection Resume procedure.
 
 VarShortResumeMAC-Input-NB UE variable
-
 -- ASN1START
 
-VarShortResumeMAC-Input-NB-r13 ::= VarShortResumeMAC-Input-r13
+VarShortResumeMAC-Input-NB-r13	::=		VarShortResumeMAC-Input-r13
 
 -- ASN1STOP
 
-– End of NBIOT-UE-Variables
 
+–	End of NBIOT-UE-Variables
 -- ASN1START
 
 END

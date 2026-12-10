@@ -1,25 +1,20 @@
-LLP-Errors
-
--- { LLP-Errors object identifier }
+LLP-Errors 
+-- { LLP-Errors object identifier } 
 
 DEFINITIONS ::=
 
-BEGIN
+BEGIN 
 
 IMPORTS
 
 ERROR FROM
-
 TCAPMessages FROM {
-
-ITU-T recommendation q 773 modules (2) messages (1) version2 (2) }
-
+	ITU-T recommendation q 773 modules (2) messages (1) version2 (2) }
 ;
 
 -- The MAP errors
 
 -- error types definition
-
 UnDefinedError ::=ERROR
 
 END

@@ -4,95 +4,95 @@ BEGIN
 
 IMPORTS
 
-   ActiveSetUpdate,
-   ActiveSetUpdateComplete,
-   ActiveSetUpdateFailure,
-   AssistanceDataDelivery,
-   CellChangeOrderFromUTRAN,
-   CellChangeOrderFromUTRANFailure,
-   CellUpdate,
-   CellUpdateFDD-r11,
-   CellUpdateConfirm-CCCH,
-   CellUpdateConfirm,
-   CounterCheck,
-   CounterCheckResponse,
-   DownlinkDirectTransfer,
-   ETWSPrimaryNotificationWithSecurity,
-   HandoverToUTRANComplete,
-   InitialDirectTransfer,
-   HandoverFromUTRANCommand-EUTRA,
-   HandoverFromUTRANCommand-GERANIu,
-   HandoverFromUTRANCommand-GSM,
-   HandoverFromUTRANCommand-CDMA2000,
-   HandoverFromUTRANFailure,
-   LoggingMeasurementConfiguration,
-   MBMSAccessInformation,
-   MBMSCommonPTMRBInformation,
-   MBMSCurrentCellPTMRBInformation,
-   MBMSGeneralInformation,
-   MBMSModificationRequest,
-   MBMSModifiedServicesInformation,
-   MBMSNeighbouringCellPTMRBInformation,
-   MBMSSchedulingInformation,
-   MBMSUnmodifiedServicesInformation,
-   MeasurementControl,
-   MeasurementControlFailure,
-   MeasurementReport,
-   PagingType1,
-   PagingType2,
-   PhysicalChannelReconfiguration,
-   PhysicalChannelReconfigurationComplete,
-   PhysicalChannelReconfigurationFailure,
-   PhysicalSharedChannelAllocation,
-   PUSCHCapacityRequest,
-   RadioBearerReconfiguration,
-   RadioBearerReconfigurationComplete,
-   RadioBearerReconfigurationFailure,
-   RadioBearerRelease,
-   RadioBearerReleaseComplete,
-   RadioBearerReleaseFailure,
-   RadioBearerSetup,
-   RadioBearerSetupComplete,
-   RadioBearerSetupFailure,
-   RRCConnectionReject,
-   RRCConnectionRelease,
-   RRCConnectionRelease-CCCH,
-   RRCConnectionReleaseComplete,
-   RRCConnectionRequest,
-   RRCConnectionSetup,
-   RRCConnectionSetupComplete,
-   RRCStatus,
-   SecurityModeCommand,
-   SecurityModeComplete,
-   SecurityModeFailure,
-   SignallingConnectionRelease,
-   SignallingConnectionReleaseIndication,
-   SystemInformation-BCH,
-   SystemInformation2-BCH,
-   SystemInformation-FACH,
-   SystemInformationChangeIndication,
-   TransportChannelReconfiguration,
-   TransportChannelReconfigurationComplete,
-   TransportChannelReconfigurationFailure,
-   TransportFormatCombinationControl,
-   TransportFormatCombinationControlFailure,
-   UECapabilityEnquiry,
-   UECapabilityInformation,
-   UECapabilityInformationConfirm,
-   UEInformationRequest,
-   UEInformationResponse,
-   UplinkDirectTransfer,
-   UplinkPhysicalChannelControl,
-   URAUpdate,
-   URAUpdateConfirm,
-   URAUpdateConfirm-CCCH,
-   UTRANMobilityInformation,
-   UTRANMobilityInformationConfirm,
-   UTRANMobilityInformationFailure
+	ActiveSetUpdate,
+	ActiveSetUpdateComplete,
+	ActiveSetUpdateFailure,
+	AssistanceDataDelivery,
+	CellChangeOrderFromUTRAN,
+	CellChangeOrderFromUTRANFailure,
+	CellUpdate,
+	CellUpdateFDD-r11,
+	CellUpdateConfirm-CCCH,
+	CellUpdateConfirm,
+	CounterCheck,
+	CounterCheckResponse,
+	DownlinkDirectTransfer,
+	ETWSPrimaryNotificationWithSecurity,
+	HandoverToUTRANComplete,
+	InitialDirectTransfer,
+	HandoverFromUTRANCommand-EUTRA,
+	HandoverFromUTRANCommand-GERANIu,
+	HandoverFromUTRANCommand-GSM,
+	HandoverFromUTRANCommand-CDMA2000,
+	HandoverFromUTRANFailure,
+	LoggingMeasurementConfiguration,
+	MBMSAccessInformation,
+	MBMSCommonPTMRBInformation,
+	MBMSCurrentCellPTMRBInformation,
+	MBMSGeneralInformation,
+	MBMSModificationRequest,
+	MBMSModifiedServicesInformation,
+	MBMSNeighbouringCellPTMRBInformation,
+	MBMSSchedulingInformation,
+	MBMSUnmodifiedServicesInformation,
+	MeasurementControl,
+	MeasurementControlFailure,
+	MeasurementReport,
+	PagingType1,
+	PagingType2,
+	PhysicalChannelReconfiguration,
+	PhysicalChannelReconfigurationComplete,
+	PhysicalChannelReconfigurationFailure,
+	PhysicalSharedChannelAllocation,
+	PUSCHCapacityRequest,
+	RadioBearerReconfiguration,
+	RadioBearerReconfigurationComplete,
+	RadioBearerReconfigurationFailure,
+	RadioBearerRelease,
+	RadioBearerReleaseComplete,
+	RadioBearerReleaseFailure,
+	RadioBearerSetup,
+	RadioBearerSetupComplete,
+	RadioBearerSetupFailure,
+	RRCConnectionReject,
+	RRCConnectionRelease,
+	RRCConnectionRelease-CCCH,
+	RRCConnectionReleaseComplete,
+	RRCConnectionRequest,
+	RRCConnectionSetup,
+	RRCConnectionSetupComplete,
+	RRCStatus,
+	SecurityModeCommand,
+	SecurityModeComplete,
+	SecurityModeFailure,
+	SignallingConnectionRelease,
+	SignallingConnectionReleaseIndication,
+	SystemInformation-BCH,
+	SystemInformation2-BCH,
+	SystemInformation-FACH,
+	SystemInformationChangeIndication,
+	TransportChannelReconfiguration,
+	TransportChannelReconfigurationComplete,
+	TransportChannelReconfigurationFailure,
+	TransportFormatCombinationControl,
+	TransportFormatCombinationControlFailure,
+	UECapabilityEnquiry,
+	UECapabilityInformation,
+	UECapabilityInformationConfirm,
+	UEInformationRequest,
+	UEInformationResponse,
+	UplinkDirectTransfer,
+	UplinkPhysicalChannelControl,
+	URAUpdate,
+	URAUpdateConfirm,
+	URAUpdateConfirm-CCCH,
+	UTRANMobilityInformation,
+	UTRANMobilityInformationConfirm,
+	UTRANMobilityInformationFailure
 FROM PDU-definitions
 
 -- User Equipment IEs :
-   IntegrityCheckInfo
+	IntegrityCheckInfo
 FROM InformationElements;
 
 --**************************************************************
@@ -102,44 +102,43 @@ FROM InformationElements;
 --**************************************************************
 
 DL-DCCH-Message ::= SEQUENCE {
-   integrityCheckInfo    IntegrityCheckInfo    OPTIONAL,
-   message          DL-DCCH-MessageType
+	integrityCheckInfo		IntegrityCheckInfo		OPTIONAL,
+	message					DL-DCCH-MessageType
 }
 
 DL-DCCH-MessageType ::= CHOICE {
-   activeSetUpdate              ActiveSetUpdate,
-   assistanceDataDelivery         AssistanceDataDelivery,
-   cellChangeOrderFromUTRAN       CellChangeOrderFromUTRAN,
-   cellUpdateConfirm            CellUpdateConfirm,
-   counterCheck            CounterCheck,
-   downlinkDirectTransfer         DownlinkDirectTransfer,
-   handoverFromUTRANCommand-GSM   HandoverFromUTRANCommand-GSM,
-   handoverFromUTRANCommand-CDMA2000  HandoverFromUTRANCommand-CDMA2000,
-   measurementControl           MeasurementControl,
-   pagingType2               PagingType2,
-   physicalChannelReconfiguration   PhysicalChannelReconfiguration,
-   physicalSharedChannelAllocation    PhysicalSharedChannelAllocation,
-   radioBearerReconfiguration       RadioBearerReconfiguration,
-   radioBearerRelease           RadioBearerRelease,
-   radioBearerSetup          RadioBearerSetup,
-   rrcConnectionRelease         RRCConnectionRelease,
-   securityModeCommand          SecurityModeCommand,
-   signallingConnectionRelease      SignallingConnectionRelease,
-   transportChannelReconfiguration    TransportChannelReconfiguration,
-   transportFormatCombinationControl  TransportFormatCombinationControl,
-   ueCapabilityEnquiry          UECapabilityEnquiry,
-   ueCapabilityInformationConfirm   UECapabilityInformationConfirm,
-   uplinkPhysicalChannelControl   UplinkPhysicalChannelControl,
-   uraUpdateConfirm          URAUpdateConfirm,
-   utranMobilityInformation       UTRANMobilityInformation,
-   handoverFromUTRANCommand-GERANIu HandoverFromUTRANCommand-GERANIu,
-   mbmsModifiedServicesInformation    MBMSModifiedServicesInformation,
-   etwsPrimaryNotificationWithSecurity
-ETWSPrimaryNotificationWithSecurity,
-   handoverFromUTRANCommand-EUTRA   HandoverFromUTRANCommand-EUTRA,
-   ueInformationRequest         UEInformationRequest,
-   loggingMeasurementConfiguration    LoggingMeasurementConfiguration,
-   spare1                  NULL
+	activeSetUpdate						ActiveSetUpdate,
+	assistanceDataDelivery				AssistanceDataDelivery,
+	cellChangeOrderFromUTRAN 			CellChangeOrderFromUTRAN,
+	cellUpdateConfirm					CellUpdateConfirm,
+	counterCheck						CounterCheck,
+	downlinkDirectTransfer				DownlinkDirectTransfer,
+	handoverFromUTRANCommand-GSM		HandoverFromUTRANCommand-GSM,
+	handoverFromUTRANCommand-CDMA2000	HandoverFromUTRANCommand-CDMA2000,
+	measurementControl					MeasurementControl,
+	pagingType2							PagingType2,
+	physicalChannelReconfiguration		PhysicalChannelReconfiguration,
+	physicalSharedChannelAllocation		PhysicalSharedChannelAllocation,
+	radioBearerReconfiguration			RadioBearerReconfiguration,
+	radioBearerRelease					RadioBearerRelease,
+	radioBearerSetup					RadioBearerSetup,
+	rrcConnectionRelease				RRCConnectionRelease,
+	securityModeCommand					SecurityModeCommand,
+	signallingConnectionRelease			SignallingConnectionRelease,
+	transportChannelReconfiguration		TransportChannelReconfiguration,
+	transportFormatCombinationControl	TransportFormatCombinationControl,
+	ueCapabilityEnquiry					UECapabilityEnquiry,
+	ueCapabilityInformationConfirm		UECapabilityInformationConfirm,
+	uplinkPhysicalChannelControl		UplinkPhysicalChannelControl,
+	uraUpdateConfirm					URAUpdateConfirm,
+	utranMobilityInformation			UTRANMobilityInformation,
+	handoverFromUTRANCommand-GERANIu	HandoverFromUTRANCommand-GERANIu,
+	mbmsModifiedServicesInformation		MBMSModifiedServicesInformation,
+	etwsPrimaryNotificationWithSecurity	ETWSPrimaryNotificationWithSecurity,
+	handoverFromUTRANCommand-EUTRA		HandoverFromUTRANCommand-EUTRA,
+	ueInformationRequest				UEInformationRequest,
+	loggingMeasurementConfiguration		LoggingMeasurementConfiguration,
+	spare1								NULL
 }
 
 --**************************************************************
@@ -149,68 +148,68 @@ ETWSPrimaryNotificationWithSecurity,
 --**************************************************************
 
 UL-DCCH-Message ::= SEQUENCE {
-   integrityCheckInfo    IntegrityCheckInfo    OPTIONAL,
-   message          UL-DCCH-MessageType
+	integrityCheckInfo		IntegrityCheckInfo		OPTIONAL,
+	message					UL-DCCH-MessageType
 }
 
 UL-DCCH-MessageType ::= CHOICE {
-   activeSetUpdateComplete        ActiveSetUpdateComplete,
-   activeSetUpdateFailure         ActiveSetUpdateFailure,
-   cellChangeOrderFromUTRANFailure  CellChangeOrderFromUTRANFailure,
-   counterCheckResponse         CounterCheckResponse,
-   handoverToUTRANComplete        HandoverToUTRANComplete,
-   initialDirectTransfer        InitialDirectTransfer,
-   handoverFromUTRANFailure       HandoverFromUTRANFailure,
-   measurementControlFailure      MeasurementControlFailure,
-   measurementReport            MeasurementReport,
-   physicalChannelReconfigurationComplete
-                       PhysicalChannelReconfigurationComplete,
-   physicalChannelReconfigurationFailure
-                       PhysicalChannelReconfigurationFailure,
-   radioBearerReconfigurationComplete RadioBearerReconfigurationComplete,
-   radioBearerReconfigurationFailure  RadioBearerReconfigurationFailure,
-   radioBearerReleaseComplete       RadioBearerReleaseComplete,
-   radioBearerReleaseFailure      RadioBearerReleaseFailure,
-   radioBearerSetupComplete       RadioBearerSetupComplete,
-   radioBearerSetupFailure        RadioBearerSetupFailure,
-   rrcConnectionReleaseComplete   RRCConnectionReleaseComplete,
-   rrcConnectionSetupComplete       RRCConnectionSetupComplete,
-   rrcStatus               RRCStatus,
-   securityModeComplete         SecurityModeComplete,
-   securityModeFailure          SecurityModeFailure,
-   signallingConnectionReleaseIndication
-                       SignallingConnectionReleaseIndication,
-   transportChannelReconfigurationComplete
-                       TransportChannelReconfigurationComplete,
-   transportChannelReconfigurationFailure
-                       TransportChannelReconfigurationFailure,
-   transportFormatCombinationControlFailure
-                       TransportFormatCombinationControlFailure,
-   ueCapabilityInformation        UECapabilityInformation,
-   uplinkDirectTransfer         UplinkDirectTransfer,
-   utranMobilityInformationConfirm    UTRANMobilityInformationConfirm,
-   utranMobilityInformationFailure    UTRANMobilityInformationFailure,
-   mbmsModificationRequest        MBMSModificationRequest,
-   ul-DCCH-MessageType-ext        UL-DCCH-MessageType-ext
+	activeSetUpdateComplete				ActiveSetUpdateComplete,
+	activeSetUpdateFailure				ActiveSetUpdateFailure,
+	cellChangeOrderFromUTRANFailure 	CellChangeOrderFromUTRANFailure,
+	counterCheckResponse				CounterCheckResponse,
+	handoverToUTRANComplete				HandoverToUTRANComplete,
+	initialDirectTransfer				InitialDirectTransfer,
+	handoverFromUTRANFailure			HandoverFromUTRANFailure,
+	measurementControlFailure			MeasurementControlFailure,
+	measurementReport					MeasurementReport,
+	physicalChannelReconfigurationComplete
+										PhysicalChannelReconfigurationComplete,
+	physicalChannelReconfigurationFailure
+										PhysicalChannelReconfigurationFailure,
+	radioBearerReconfigurationComplete	RadioBearerReconfigurationComplete,
+	radioBearerReconfigurationFailure	RadioBearerReconfigurationFailure,
+	radioBearerReleaseComplete			RadioBearerReleaseComplete,
+	radioBearerReleaseFailure			RadioBearerReleaseFailure,
+	radioBearerSetupComplete			RadioBearerSetupComplete,
+	radioBearerSetupFailure				RadioBearerSetupFailure,
+	rrcConnectionReleaseComplete		RRCConnectionReleaseComplete,
+	rrcConnectionSetupComplete			RRCConnectionSetupComplete,
+	rrcStatus							RRCStatus,
+	securityModeComplete				SecurityModeComplete,
+	securityModeFailure					SecurityModeFailure,
+	signallingConnectionReleaseIndication
+										SignallingConnectionReleaseIndication,
+	transportChannelReconfigurationComplete
+										TransportChannelReconfigurationComplete,
+	transportChannelReconfigurationFailure
+										TransportChannelReconfigurationFailure,
+	transportFormatCombinationControlFailure
+										TransportFormatCombinationControlFailure,
+	ueCapabilityInformation				UECapabilityInformation,
+	uplinkDirectTransfer				UplinkDirectTransfer,
+	utranMobilityInformationConfirm		UTRANMobilityInformationConfirm,
+	utranMobilityInformationFailure		UTRANMobilityInformationFailure,
+	mbmsModificationRequest				MBMSModificationRequest,
+	ul-DCCH-MessageType-ext				UL-DCCH-MessageType-ext
 }
 
 UL-DCCH-MessageType-ext ::= CHOICE {
-   ueInformationResponse   UEInformationResponse,
-   spare15             NULL,
-   spare14             NULL,
-   spare13             NULL,
-   spare12             NULL,
-   spare11             NULL,
-   spare10             NULL,
-   spare9              NULL,
-   spare8              NULL,
-   spare7              NULL,
-   spare6              NULL,
-   spare5              NULL,
-   spare4              NULL,
-   spare3              NULL,
-   spare2              NULL,
-   spare1              NULL
+	ueInformationResponse		UEInformationResponse,
+	spare15						NULL,
+	spare14						NULL,
+	spare13						NULL,
+	spare12						NULL,
+	spare11						NULL,
+	spare10						NULL,
+	spare9						NULL,
+	spare8						NULL,
+	spare7						NULL,
+	spare6						NULL,
+	spare5						NULL,
+	spare4						NULL,
+	spare3						NULL,
+	spare2						NULL,
+	spare1						NULL
 }
 
 --**************************************************************
@@ -220,23 +219,21 @@ UL-DCCH-MessageType-ext ::= CHOICE {
 --**************************************************************
 
 DL-CCCH-Message ::= SEQUENCE {
-   integrityCheckInfo    IntegrityCheckInfo    OPTIONAL,
-   message          DL-CCCH-MessageType
+	integrityCheckInfo		IntegrityCheckInfo		OPTIONAL,
+	message					DL-CCCH-MessageType
 }
 
 DL-CCCH-MessageType ::= CHOICE {
-   cellUpdateConfirm            CellUpdateConfirm-CCCH,
-   rrcConnectionReject          RRCConnectionReject,
-   rrcConnectionRelease         RRCConnectionRelease-CCCH,
-   rrcConnectionSetup           RRCConnectionSetup,
-   uraUpdateConfirm          URAUpdateConfirm-CCCH,
-   -- dummy is not used in the specification. If received it is ignored by
-the UE.
-   -- See TS 23.041 for handling of warning security information by Cell
-Broadcast Center.
-   dummy               ETWSPrimaryNotificationWithSecurity,
-   spare2                  NULL,
-   spare1                  NULL
+	cellUpdateConfirm					CellUpdateConfirm-CCCH,
+	rrcConnectionReject					RRCConnectionReject,
+	rrcConnectionRelease				RRCConnectionRelease-CCCH,
+	rrcConnectionSetup					RRCConnectionSetup,
+	uraUpdateConfirm					URAUpdateConfirm-CCCH,
+	-- dummy is not used in the specification. If received it is ignored by the UE.
+	-- See TS 23.041 for handling of warning security information by Cell Broadcast Center.
+	dummy							ETWSPrimaryNotificationWithSecurity,
+	spare2								NULL,
+	spare1								NULL
 }
 
 --**************************************************************
@@ -246,22 +243,22 @@ Broadcast Center.
 --**************************************************************
 
 UL-CCCH-Message ::= SEQUENCE {
-   integrityCheckInfo    IntegrityCheckInfo    OPTIONAL,
-   message          UL-CCCH-MessageType
+	integrityCheckInfo		IntegrityCheckInfo		OPTIONAL,
+	message					UL-CCCH-MessageType
 }
 
 UL-CCCH-MessageType ::= CHOICE {
-   cellUpdate              CellUpdate,
-   rrcConnectionRequest         RRCConnectionRequest,
-   uraUpdate               URAUpdate,
-   uL-CCCH-MessageType-r11        UL-CCCH-MessageType-r11
+	cellUpdate							CellUpdate,
+	rrcConnectionRequest				RRCConnectionRequest,
+	uraUpdate							URAUpdate,
+	uL-CCCH-MessageType-r11				UL-CCCH-MessageType-r11
 }
 
 UL-CCCH-MessageType-r11 ::= CHOICE {
-   cellUpdate              CellUpdateFDD-r11,
-   spare3                  NULL,
-   spare2                  NULL,
-   spare1                  NULL
+	cellUpdate							CellUpdateFDD-r11,
+	spare3								NULL,
+	spare2								NULL,
+	spare1								NULL
 }
 
 --**************************************************************
@@ -271,12 +268,12 @@ UL-CCCH-MessageType-r11 ::= CHOICE {
 --**************************************************************
 
 PCCH-Message ::= SEQUENCE {
-   message        PCCH-MessageType
+	message				PCCH-MessageType
 }
 
 PCCH-MessageType ::= CHOICE {
-   pagingType1               PagingType1,
-   spare                 NULL
+	pagingType1							PagingType1,
+	spare								NULL
 }
 
 --**************************************************************
@@ -286,12 +283,12 @@ PCCH-MessageType ::= CHOICE {
 --**************************************************************
 
 DL-SHCCH-Message ::= SEQUENCE {
-   message          DL-SHCCH-MessageType
+	message					DL-SHCCH-MessageType
 }
 
 DL-SHCCH-MessageType ::= CHOICE {
-   physicalSharedChannelAllocation    PhysicalSharedChannelAllocation,
-   spare                 NULL
+	physicalSharedChannelAllocation		PhysicalSharedChannelAllocation,
+	spare								NULL
 }
 
 --**************************************************************
@@ -301,12 +298,12 @@ DL-SHCCH-MessageType ::= CHOICE {
 --**************************************************************
 
 UL-SHCCH-Message ::= SEQUENCE {
-   message          UL-SHCCH-MessageType
+	message					UL-SHCCH-MessageType
 }
 
 UL-SHCCH-MessageType ::= CHOICE {
-   puschCapacityRequest         PUSCHCapacityRequest,
-   spare                 NULL
+	puschCapacityRequest				PUSCHCapacityRequest,
+	spare								NULL
 }
 
 
@@ -317,16 +314,16 @@ UL-SHCCH-MessageType ::= CHOICE {
 --**************************************************************
 
 BCCH-FACH-Message ::= SEQUENCE {
-   message        BCCH-FACH-MessageType
+	message				BCCH-FACH-MessageType
 }
 
 BCCH-FACH-MessageType ::= CHOICE {
 -- dummy is not used in this version of the specification, it should
 -- not be sent and if received UE behaviour is unspecified.
-   dummy                 SystemInformation-FACH,
-   systemInformationChangeIndication  SystemInformationChangeIndication,
-   spare2                  NULL,
-   spare1                  NULL
+	dummy								SystemInformation-FACH,
+	systemInformationChangeIndication	SystemInformationChangeIndication,
+	spare2								NULL,
+	spare1								NULL
 }
 
 --**************************************************************
@@ -336,7 +333,7 @@ BCCH-FACH-MessageType ::= CHOICE {
 --**************************************************************
 
 BCCH-BCH-Message ::= SEQUENCE {
-   message        SystemInformation-BCH
+	message				SystemInformation-BCH
 }
 
 --**************************************************************
@@ -346,7 +343,7 @@ BCCH-BCH-Message ::= SEQUENCE {
 --**************************************************************
 
 BCCH-BCH2-Message ::= SEQUENCE {
-   message        SystemInformation2-BCH
+	message				SystemInformation2-BCH
 }
 
 --**************************************************************
@@ -356,27 +353,27 @@ BCCH-BCH2-Message ::= SEQUENCE {
 --**************************************************************
 
 MCCH-Message ::= SEQUENCE {
-   message        MCCH-MessageType
+	message				MCCH-MessageType
 }
 
 MCCH-MessageType ::= CHOICE {
-   mbmsAccessInformation        MBMSAccessInformation,
-   mbmsCommonPTMRBInformation       MBMSCommonPTMRBInformation,
-   mbmsCurrentCellPTMRBInformation    MBMSCurrentCellPTMRBInformation,
-   mbmsGeneralInformation         MBMSGeneralInformation,
-   mbmsModifiedServicesInformation    MBMSModifiedServicesInformation,
-   mbmsNeighbouringCellPTMRBInformation
-                       MBMSNeighbouringCellPTMRBInformation,
-   mbmsUnmodifiedServicesInformation  MBMSUnmodifiedServicesInformation,
-   spare9                  NULL,
-   spare8                  NULL,
-   spare7                  NULL,
-   spare6                  NULL,
-   spare5                  NULL,
-   spare4                  NULL,
-   spare3                  NULL,
-   spare2                  NULL,
-   spare1                  NULL
+	mbmsAccessInformation				MBMSAccessInformation,
+	mbmsCommonPTMRBInformation			MBMSCommonPTMRBInformation,
+	mbmsCurrentCellPTMRBInformation		MBMSCurrentCellPTMRBInformation,
+	mbmsGeneralInformation				MBMSGeneralInformation,
+	mbmsModifiedServicesInformation		MBMSModifiedServicesInformation,
+	mbmsNeighbouringCellPTMRBInformation
+										MBMSNeighbouringCellPTMRBInformation,
+	mbmsUnmodifiedServicesInformation	MBMSUnmodifiedServicesInformation,
+	spare9								NULL,
+	spare8								NULL,
+	spare7								NULL,
+	spare6								NULL,
+	spare5								NULL,
+	spare4								NULL,
+	spare3								NULL,
+	spare2								NULL,
+	spare1								NULL
 }
 
 --**************************************************************
@@ -386,14 +383,14 @@ MCCH-MessageType ::= CHOICE {
 --**************************************************************
 
 MSCH-Message ::= SEQUENCE {
-   message        MSCH-MessageType
+	message				MSCH-MessageType
 }
 
 MSCH-MessageType ::= CHOICE {
-   mbmsSchedulingInformation      MBMSSchedulingInformation,
-   spare3                  NULL,
-   spare2                  NULL,
-   spare1                  NULL
+	mbmsSchedulingInformation			MBMSSchedulingInformation,
+	spare3								NULL,
+	spare2								NULL,
+	spare1								NULL
 }
 
 END

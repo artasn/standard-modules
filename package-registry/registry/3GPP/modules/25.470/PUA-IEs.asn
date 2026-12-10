@@ -1,195 +1,123 @@
 PUA-IEs {
-
-itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
-
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) 
 umts-Access (20) modules (3) pua(7) version1 (1) pUA-IEs (2) }
 
-DEFINITIONS AUTOMATIC TAGS ::=
+DEFINITIONS AUTOMATIC TAGS ::= 
 
 BEGIN
 
 IMPORTS
-
-maxNrOfErrors
-
+	maxNrOfErrors
 FROM PUA-Constants
 
-Criticality,
-
-ProcedureCode,
-
-ProtocolIE-ID,
-
-TriggeringMessage
-
+	Criticality,
+	ProcedureCode,
+	ProtocolIE-ID,
+	TriggeringMessage
 FROM PUA-CommonDataTypes
 
-ProtocolExtensionContainer{},
-
-PUA-PROTOCOL-EXTENSION
-
+	ProtocolExtensionContainer{},
+	PUA-PROTOCOL-EXTENSION
 FROM PUA-Containers;
 
-PCAP-Context-ID ::= BIT STRING (SIZE(24))
 
-PCAP-Message ::= OCTET STRING
+PCAP-Context-ID	::=	 BIT STRING (SIZE(24))
 
-SAS-Indicator ::= INTEGER(0..255)
 
-TransactionID ::= BIT STRING (SIZE(16))
+PCAP-Message	::=			OCTET STRING
+
+SAS-Indicator	::=			INTEGER(0..255)
+
+
+TransactionID		::= BIT STRING (SIZE(16))
+
+
 
 -- **************************************************************
-
 --
-
 -- Cause IE
-
 --
-
 -- **************************************************************
 
 Cause ::= CHOICE {
-
-radioNetwork CauseRadioNetwork,
-
-transport CauseTransport,
-
-protocol CauseProtocol,
-
-misc CauseMisc,
-
-...
-
+	radioNetwork			CauseRadioNetwork,
+	transport				CauseTransport,
+	protocol				CauseProtocol,
+	misc					CauseMisc,
+	...
 }
-
 CauseRadioNetwork ::= ENUMERATED {
-
-normal,
-
-connect-failed,
-
-hnb-gw-release,
-
-sas-release,
-
-unspecified,
-
-...
-
+	normal,
+	connect-failed,
+	hnb-gw-release,
+	sas-release,
+	unspecified,
+	...
 }
-
 CauseTransport ::= ENUMERATED {
-
-transport-resource-unavailable,
-
-unspecified,
-
-...
-
+	transport-resource-unavailable,
+	unspecified,
+	...
 }
 
 CauseProtocol ::= ENUMERATED {
-
-transfer-syntax-error,
-
-abstract-syntax-error-reject,
-
-abstract-syntax-error-ignore-and-notify,
-
-message-not-compatible-with-receiver-state,
-
-semantic-error,
-
-unspecified,
-
-abstract-syntax-error-falsely-constructed-message,
-
-...
-
+	transfer-syntax-error,
+	abstract-syntax-error-reject,
+	abstract-syntax-error-ignore-and-notify,
+	message-not-compatible-with-receiver-state,
+	semantic-error,
+	unspecified,
+	abstract-syntax-error-falsely-constructed-message,
+	...
 }
 
 CauseMisc ::= ENUMERATED {
-
-processing-overload,
-
-hardware-failure,
-
-o-and-m-intervention,
-
-sas-unavailable,
-
-sas-not-configured,
-
-unspecified,
-
-...
-
+	processing-overload,
+	hardware-failure,
+	o-and-m-intervention,
+	sas-unavailable,
+	sas-not-configured,
+	unspecified,
+	...
 }
 
 -- **************************************************************
-
 --
-
 -- CriticalityDiagnostics
-
 --
-
 -- **************************************************************
 
 CriticalityDiagnostics ::= SEQUENCE {
-
-procedureCode ProcedureCode OPTIONAL,
-
-triggeringMessage TriggeringMessage OPTIONAL,
-
-procedureCriticality Criticality OPTIONAL,
-
-iEsCriticalityDiagnostics CriticalityDiagnostics-IE-List OPTIONAL,
-
-iE-Extensions ProtocolExtensionContainer {
-{CriticalityDiagnostics-ExtIEs} } OPTIONAL,
-
-...
-
+	procedureCode	ProcedureCode	OPTIONAL,
+	triggeringMessage	TriggeringMessage	OPTIONAL,
+	procedureCriticality	Criticality	OPTIONAL,
+	iEsCriticalityDiagnostics	CriticalityDiagnostics-IE-List	OPTIONAL,
+	iE-Extensions	ProtocolExtensionContainer { {CriticalityDiagnostics-ExtIEs} } 	OPTIONAL,
+	...
 }
 
 CriticalityDiagnostics-IE-List ::= SEQUENCE (SIZE (1..maxNrOfErrors)) OF
-
-SEQUENCE {
-
-iECriticality Criticality,
-
-iE-ID ProtocolIE-ID,
-
-typeOfError TypeOfError,
-
-iE-Extensions ProtocolExtensionContainer {
-{CriticalityDiagnostics-IE-List-ExtIEs} } OPTIONAL,
-
-...
-
-}
+	SEQUENCE {
+		iECriticality			Criticality,
+		iE-ID					ProtocolIE-ID,
+		typeOfError				TypeOfError,
+		iE-Extensions			ProtocolExtensionContainer { {CriticalityDiagnostics-IE-List-ExtIEs} }	OPTIONAL,
+		...
+	}
 
 CriticalityDiagnostics-IE-List-ExtIEs PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
 CriticalityDiagnostics-ExtIEs PUA-PROTOCOL-EXTENSION ::= {
-
-...
-
+	...
 }
 
+
 TypeOfError ::= ENUMERATED {
-
-not-understood,
-
-missing,
-
-...
-
+	not-understood,
+	missing,
+	...
 }
 
 END

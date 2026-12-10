@@ -1,358 +1,195 @@
-W1AP-Constants {
+W1AP-Constants { 
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) 
+ngran-access (22) modules (3) w1ap (3) version1 (1) w1ap-Constants (4) } 
 
-itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
-
-ngran-access (22) modules (3) w1ap (3) version1 (1) w1ap-Constants (4) }
-
-DEFINITIONS AUTOMATIC TAGS ::=
+DEFINITIONS AUTOMATIC TAGS ::= 
 
 BEGIN
 
 -- **************************************************************
-
 --
-
 -- IE parameter types from other modules.
-
 --
-
 -- **************************************************************
 
 IMPORTS
-
-ProcedureCode,
-
-ProtocolIE-ID
+	ProcedureCode,
+	ProtocolIE-ID
 
 FROM W1AP-CommonDataTypes;
 
+
 -- **************************************************************
-
 --
-
 -- Elementary Procedures
-
 --
-
 -- **************************************************************
 
-id-Reset ProcedureCode ::= 0
+id-Reset									ProcedureCode ::= 0
+id-W1Setup									ProcedureCode ::= 1
+id-ErrorIndication							ProcedureCode ::= 2
+id-ngeNBDUConfigurationUpdate				ProcedureCode ::= 3
+id-ngeNBCUConfigurationUpdate				ProcedureCode ::= 4
+id-UEContextSetup							ProcedureCode ::= 5
+id-UEContextRelease							ProcedureCode ::= 6
+id-UEContextModification					ProcedureCode ::= 7
+id-UEContextModificationRequired			ProcedureCode ::= 8
+id-UEMobilityCommand						ProcedureCode ::= 9
+id-UEContextReleaseRequest					ProcedureCode ::= 10
+id-InitialULRRCMessageTransfer				ProcedureCode ::= 11
+id-DLRRCMessageTransfer						ProcedureCode ::= 12
+id-ULRRCMessageTransfer						ProcedureCode ::= 13
+id-privateMessage							ProcedureCode ::= 14
+id-UEInactivityNotification					ProcedureCode ::= 15
+id-NGENBDUResourceCoordination				ProcedureCode ::= 16
+id-Paging									ProcedureCode ::= 17
+id-Notify									ProcedureCode ::= 18
+id-WriteReplaceWarning						ProcedureCode ::= 19
+id-PWSCancel								ProcedureCode ::= 20
+id-PWSRestartIndication						ProcedureCode ::= 21
+id-PWSFailureIndication						ProcedureCode ::= 22
+id-NGENBDUStatusIndication 					ProcedureCode ::= 23
 
-id-W1Setup ProcedureCode ::= 1
-
-id-ErrorIndication ProcedureCode ::= 2
-
-id-ngeNBDUConfigurationUpdate ProcedureCode ::= 3
-
-id-ngeNBCUConfigurationUpdate ProcedureCode ::= 4
-
-id-UEContextSetup ProcedureCode ::= 5
-
-id-UEContextRelease ProcedureCode ::= 6
-
-id-UEContextModification ProcedureCode ::= 7
-
-id-UEContextModificationRequired ProcedureCode ::= 8
-
-id-UEMobilityCommand ProcedureCode ::= 9
-
-id-UEContextReleaseRequest ProcedureCode ::= 10
-
-id-InitialULRRCMessageTransfer ProcedureCode ::= 11
-
-id-DLRRCMessageTransfer ProcedureCode ::= 12
-
-id-ULRRCMessageTransfer ProcedureCode ::= 13
-
-id-privateMessage ProcedureCode ::= 14
-
-id-UEInactivityNotification ProcedureCode ::= 15
-
-id-NGENBDUResourceCoordination ProcedureCode ::= 16
-
-id-Paging ProcedureCode ::= 17
-
-id-Notify ProcedureCode ::= 18
-
-id-WriteReplaceWarning ProcedureCode ::= 19
-
-id-PWSCancel ProcedureCode ::= 20
-
-id-PWSRestartIndication ProcedureCode ::= 21
-
-id-PWSFailureIndication ProcedureCode ::= 22
-
-id-NGENBDUStatusIndication ProcedureCode ::= 23
 
 -- **************************************************************
-
 --
-
 -- Extension constants
-
 --
-
 -- **************************************************************
 
-maxPrivateIEs INTEGER ::= 65535
-
-maxProtocolExtensions INTEGER ::= 65535
-
-maxProtocolIEs INTEGER ::= 65535
-
+maxPrivateIEs							INTEGER ::= 65535
+maxProtocolExtensions					INTEGER ::= 65535
+maxProtocolIEs							INTEGER ::= 65535
 -- **************************************************************
-
 --
-
 -- Lists
-
 --
-
 -- **************************************************************
 
-maxEARFCN INTEGER ::= 262143
-
-maxnoofErrors INTEGER ::= 256
-
-maxnoofIndividualW1ConnectionsToReset INTEGER ::= 65536
-
-maxCellinngeNBDU INTEGER ::= 512
-
-maxnoofSCells INTEGER ::= 32
-
-maxnoofSRBs INTEGER ::= 8
-
-maxnoofDRBs INTEGER ::= 64
-
-maxnoofULUPTNLInformation INTEGER ::= 2
-
-maxnoofDLUPTNLInformation INTEGER ::= 2
-
-maxnoofBPLMNs INTEGER ::= 6
-
-maxnoofCandidateSpCells INTEGER ::= 64
-
-maxnoofPotentialSpCells INTEGER ::= 64
-
-maxnoofE-UTRANCellBands INTEGER ::= 8
-
-maxnoofSIBTypes INTEGER ::= 32
-
-maxnoofPagingCells INTEGER ::= 512
-
-maxnoofTNLAssociations INTEGER ::= 32
-
-maxnoofQoSFlows INTEGER ::= 64
-
-maxnoofSliceItems INTEGER ::= 1024
-
-maxCellineNB INTEGER ::= 256
-
-maxnoofExtendedBPLMNs INTEGER ::= 6
-
-maxnoofUEIDs INTEGER ::= 65536
-
-maxBandsEutra INTEGER ::= 256
-
-maxnoofAdditionalSIBs INTEGER ::= 63
+maxEARFCN								INTEGER ::= 262143
+maxnoofErrors							INTEGER ::= 256
+maxnoofIndividualW1ConnectionsToReset	INTEGER ::= 65536
+maxCellinngeNBDU						INTEGER ::= 512
+maxnoofSCells							INTEGER ::= 32
+maxnoofSRBs								INTEGER ::= 8
+maxnoofDRBs								INTEGER ::= 64
+maxnoofULUPTNLInformation				INTEGER ::= 2
+maxnoofDLUPTNLInformation				INTEGER ::= 2
+maxnoofBPLMNs							INTEGER ::= 6
+maxnoofCandidateSpCells					INTEGER ::= 64
+maxnoofPotentialSpCells					INTEGER ::= 64
+maxnoofE-UTRANCellBands					INTEGER ::= 8
+maxnoofSIBTypes							INTEGER ::= 32
+maxnoofPagingCells						INTEGER ::= 512
+maxnoofTNLAssociations					INTEGER ::= 32
+maxnoofQoSFlows							INTEGER ::= 64
+maxnoofSliceItems						INTEGER ::= 1024
+maxCellineNB							INTEGER ::= 256
+maxnoofExtendedBPLMNs					INTEGER ::= 6
+maxnoofUEIDs							INTEGER ::= 65536
+maxBandsEutra							INTEGER ::= 256
+maxnoofAdditionalSIBs					INTEGER ::= 63
 
 -- **************************************************************
-
 --
-
 -- IEs
-
 --
-
 -- **************************************************************
 
-id-Cause ProtocolIE-ID ::= 0
+id-Cause													ProtocolIE-ID ::= 0
+id-Cells-Failed-to-be-Activated-List						ProtocolIE-ID ::= 1
+id-Cells-to-be-Activated-List							ProtocolIE-ID ::= 2
+id-Cells-to-be-Deactivated-List							ProtocolIE-ID ::= 3
+id-CriticalityDiagnostics								ProtocolIE-ID ::= 4
+id-CUtoDURRCInformation									ProtocolIE-ID ::= 5
+id-DRBs-FailedToBeModified-List							ProtocolIE-ID ::= 6
+id-DRBs-FailedToBeSetup-List								ProtocolIE-ID ::= 7
+id-DRBs-FailedToBeSetupMod-List							ProtocolIE-ID ::= 8
+id-DRBs-ModifiedConf-List								ProtocolIE-ID ::= 9
+id-DRBs-Modified-List									ProtocolIE-ID ::= 10
+id-DRBs-Required-ToBeModified-List						ProtocolIE-ID ::= 11
+id-DRBs-Required-ToBeReleased-List						ProtocolIE-ID ::= 12
+id-DRBs-Setup-List										ProtocolIE-ID ::= 13
+id-DRBs-SetupMod-List									ProtocolIE-ID ::= 14
+id-DRBs-ToBeModified-List								ProtocolIE-ID ::= 15
+id-DRBs-ToBeReleased-List								ProtocolIE-ID ::= 16
+id-DRBs-ToBeSetup-List									ProtocolIE-ID ::= 17
+id-DRBs-ToBeSetupMod-List								ProtocolIE-ID ::= 18
+id-DRXCycle												ProtocolIE-ID ::= 19
+id-DUtoCURRCInformation									ProtocolIE-ID ::= 20
+id-ngeNB-CU-UE-W1AP-ID									ProtocolIE-ID ::= 21
+id-ngeNB-DU-UE-W1AP-ID									ProtocolIE-ID ::= 22
+id-ngeNB-DU-ID											ProtocolIE-ID ::= 23
+id-ngeNB-DU-Served-Cells-List							ProtocolIE-ID ::= 24
+id-oldngeNB-DU-UE-W1AP-ID								ProtocolIE-ID ::= 25
+id-RAT-FrequencyPriorityInformation						ProtocolIE-ID ::= 26
+id-ResetType											ProtocolIE-ID ::= 27
+id-ResourceCoordinationTransferContainer				ProtocolIE-ID ::= 28
+id-RRCContainer											ProtocolIE-ID ::= 29
+id-SCell-ToBeRemoved-List								ProtocolIE-ID ::= 30
+id-SCell-ToBeSetup-List									ProtocolIE-ID ::= 31
+id-SCell-ToBeSetupMod-List								ProtocolIE-ID ::= 32
+id-Served-Cells-To-Add-List								ProtocolIE-ID ::= 33
+id-Served-Cells-To-Delete-List							ProtocolIE-ID ::= 34
+id-Served-Cells-To-Modify-List							ProtocolIE-ID ::= 35
+id-SpCell-ID											ProtocolIE-ID ::= 36
+id-SRBID												ProtocolIE-ID ::= 37
+id-SRBs-FailedToBeSetup-List							ProtocolIE-ID ::= 38
+id-SRBs-FailedToBeSetupMod-List							ProtocolIE-ID ::= 39
+id-SRBs-Required-ToBeReleased-List						ProtocolIE-ID ::= 40
+id-SRBs-ToBeReleased-List								ProtocolIE-ID ::= 41
+id-SRBs-ToBeSetup-List									ProtocolIE-ID ::= 42
+id-SRBs-ToBeSetupMod-List								ProtocolIE-ID ::= 43
+id-TransactionID										ProtocolIE-ID ::= 44
+id-TransmissionActionIndicator							ProtocolIE-ID ::= 45
+id-UE-associatedLogicalW1-ConnectionListResAck			ProtocolIE-ID ::= 46
+id-SCell-FailedtoSetup-List								ProtocolIE-ID ::= 47
+id-SCell-FailedtoSetupMod-List							ProtocolIE-ID ::= 48
+id-RRCReconfigurationCompleteIndicator 					ProtocolIE-ID ::= 49
+id-Cells-Status-List									ProtocolIE-ID ::= 50
+id-Candidate-SpCell-List								ProtocolIE-ID ::= 51
+id-Potential-SpCell-List								ProtocolIE-ID ::= 52
+id-C-RNTI												ProtocolIE-ID ::= 53
+id-InactivityMonitoringRequest							ProtocolIE-ID ::= 54
+id-InactivityMonitoringResponse							ProtocolIE-ID ::= 55
+id-DRB-Activity-List									ProtocolIE-ID ::= 56
+id-EUTRA-NR-CellResourceCoordinationReq-Container 		ProtocolIE-ID ::= 57
+id-EUTRA-NR-CellResourceCoordinationReqAck-Container	ProtocolIE-ID ::= 58
+id-RequestType 											ProtocolIE-ID ::= 59
+id-ServCellIndex										ProtocolIE-ID ::= 60
+id-EUTRANCGI											ProtocolIE-ID ::= 61
+id-PagingCell-List										ProtocolIE-ID ::= 62
+id-PagingDRX											ProtocolIE-ID ::= 63
+id-UEIdentityIndexValue									ProtocolIE-ID ::= 64
+id-PagingIdentity										ProtocolIE-ID ::= 65
+id-DUtoCURRCContainer									ProtocolIE-ID ::= 66
+id-DRB-Notify-List										ProtocolIE-ID ::= 67
+id-NotficationControl									ProtocolIE-ID ::= 68
+id-PWSSystemInformation									ProtocolIE-ID ::= 69
+id-RepetitionPeriod										ProtocolIE-ID ::= 70
+id-NumberofBroadcastRequest								ProtocolIE-ID ::= 71
+id-Cells-To-Be-Broadcast-List							ProtocolIE-ID ::= 72
+id-Cells-Broadcast-Completed-List 						ProtocolIE-ID ::= 73
+id-Broadcast-To-Be-Cancelled-List 						ProtocolIE-ID ::= 74
+id-Cells-Broadcast-Cancelled-List 						ProtocolIE-ID ::= 75
+id-E-UTRAN-CGI-List-For-Restart-List 					ProtocolIE-ID ::= 76
+id-PWS-Failed-E-UTRAN-CGI-List 							ProtocolIE-ID ::= 77
+id-ConfirmedUEID										ProtocolIE-ID ::= 78
+id-Cancel-all-Warning-Messages-Indicator				ProtocolIE-ID ::= 79
+id-NGENB-DU-UE-AMBR-UL									ProtocolIE-ID ::= 80
+id-ServingPLMN											ProtocolIE-ID ::= 81
+id-NGENBDUOverloadInformation							ProtocolIE-ID ::= 82
+id-ResourceCoordinationTransferInformation				ProtocolIE-ID ::= 83
+id-SRBs-Setup-List										ProtocolIE-ID ::= 85
+id-SRBs-SetupMod-List									ProtocolIE-ID ::= 86
+id-SRBs-Modified-List									ProtocolIE-ID ::= 87
+id-IgnoreResourceCoordinationRequestContainer			ProtocolIE-ID ::= 88
+id-NotificationInformation								ProtocolIE-ID ::= 89
+id-AdditionalSIBMessageList								ProtocolIE-ID ::= 90
+id-MeasGapSharingConfig									ProtocolIE-ID ::= 91
+id-SCGIndicator											ProtocolIE-ID ::= 92
+id-PagingOrigin											ProtocolIE-ID ::= 93
+id-PDCPTerminatingNodeDLTNLAddrInfo						ProtocolIE-ID ::= 94
 
-id-Cells-Failed-to-be-Activated-List ProtocolIE-ID ::= 1
-
-id-Cells-to-be-Activated-List ProtocolIE-ID ::= 2
-
-id-Cells-to-be-Deactivated-List ProtocolIE-ID ::= 3
-
-id-CriticalityDiagnostics ProtocolIE-ID ::= 4
-
-id-CUtoDURRCInformation ProtocolIE-ID ::= 5
-
-id-DRBs-FailedToBeModified-List ProtocolIE-ID ::= 6
-
-id-DRBs-FailedToBeSetup-List ProtocolIE-ID ::= 7
-
-id-DRBs-FailedToBeSetupMod-List ProtocolIE-ID ::= 8
-
-id-DRBs-ModifiedConf-List ProtocolIE-ID ::= 9
-
-id-DRBs-Modified-List ProtocolIE-ID ::= 10
-
-id-DRBs-Required-ToBeModified-List ProtocolIE-ID ::= 11
-
-id-DRBs-Required-ToBeReleased-List ProtocolIE-ID ::= 12
-
-id-DRBs-Setup-List ProtocolIE-ID ::= 13
-
-id-DRBs-SetupMod-List ProtocolIE-ID ::= 14
-
-id-DRBs-ToBeModified-List ProtocolIE-ID ::= 15
-
-id-DRBs-ToBeReleased-List ProtocolIE-ID ::= 16
-
-id-DRBs-ToBeSetup-List ProtocolIE-ID ::= 17
-
-id-DRBs-ToBeSetupMod-List ProtocolIE-ID ::= 18
-
-id-DRXCycle ProtocolIE-ID ::= 19
-
-id-DUtoCURRCInformation ProtocolIE-ID ::= 20
-
-id-ngeNB-CU-UE-W1AP-ID ProtocolIE-ID ::= 21
-
-id-ngeNB-DU-UE-W1AP-ID ProtocolIE-ID ::= 22
-
-id-ngeNB-DU-ID ProtocolIE-ID ::= 23
-
-id-ngeNB-DU-Served-Cells-List ProtocolIE-ID ::= 24
-
-id-oldngeNB-DU-UE-W1AP-ID ProtocolIE-ID ::= 25
-
-id-RAT-FrequencyPriorityInformation ProtocolIE-ID ::= 26
-
-id-ResetType ProtocolIE-ID ::= 27
-
-id-ResourceCoordinationTransferContainer ProtocolIE-ID ::= 28
-
-id-RRCContainer ProtocolIE-ID ::= 29
-
-id-SCell-ToBeRemoved-List ProtocolIE-ID ::= 30
-
-id-SCell-ToBeSetup-List ProtocolIE-ID ::= 31
-
-id-SCell-ToBeSetupMod-List ProtocolIE-ID ::= 32
-
-id-Served-Cells-To-Add-List ProtocolIE-ID ::= 33
-
-id-Served-Cells-To-Delete-List ProtocolIE-ID ::= 34
-
-id-Served-Cells-To-Modify-List ProtocolIE-ID ::= 35
-
-id-SpCell-ID ProtocolIE-ID ::= 36
-
-id-SRBID ProtocolIE-ID ::= 37
-
-id-SRBs-FailedToBeSetup-List ProtocolIE-ID ::= 38
-
-id-SRBs-FailedToBeSetupMod-List ProtocolIE-ID ::= 39
-
-id-SRBs-Required-ToBeReleased-List ProtocolIE-ID ::= 40
-
-id-SRBs-ToBeReleased-List ProtocolIE-ID ::= 41
-
-id-SRBs-ToBeSetup-List ProtocolIE-ID ::= 42
-
-id-SRBs-ToBeSetupMod-List ProtocolIE-ID ::= 43
-
-id-TransactionID ProtocolIE-ID ::= 44
-
-id-TransmissionActionIndicator ProtocolIE-ID ::= 45
-
-id-UE-associatedLogicalW1-ConnectionListResAck ProtocolIE-ID ::= 46
-
-id-SCell-FailedtoSetup-List ProtocolIE-ID ::= 47
-
-id-SCell-FailedtoSetupMod-List ProtocolIE-ID ::= 48
-
-id-RRCReconfigurationCompleteIndicator ProtocolIE-ID ::= 49
-
-id-Cells-Status-List ProtocolIE-ID ::= 50
-
-id-Candidate-SpCell-List ProtocolIE-ID ::= 51
-
-id-Potential-SpCell-List ProtocolIE-ID ::= 52
-
-id-C-RNTI ProtocolIE-ID ::= 53
-
-id-InactivityMonitoringRequest ProtocolIE-ID ::= 54
-
-id-InactivityMonitoringResponse ProtocolIE-ID ::= 55
-
-id-DRB-Activity-List ProtocolIE-ID ::= 56
-
-id-EUTRA-NR-CellResourceCoordinationReq-Container ProtocolIE-ID ::= 57
-
-id-EUTRA-NR-CellResourceCoordinationReqAck-Container ProtocolIE-ID ::=
-58
-
-id-RequestType ProtocolIE-ID ::= 59
-
-id-ServCellIndex ProtocolIE-ID ::= 60
-
-id-EUTRANCGI ProtocolIE-ID ::= 61
-
-id-PagingCell-List ProtocolIE-ID ::= 62
-
-id-PagingDRX ProtocolIE-ID ::= 63
-
-id-UEIdentityIndexValue ProtocolIE-ID ::= 64
-
-id-PagingIdentity ProtocolIE-ID ::= 65
-
-id-DUtoCURRCContainer ProtocolIE-ID ::= 66
-
-id-DRB-Notify-List ProtocolIE-ID ::= 67
-
-id-NotficationControl ProtocolIE-ID ::= 68
-
-id-PWSSystemInformation ProtocolIE-ID ::= 69
-
-id-RepetitionPeriod ProtocolIE-ID ::= 70
-
-id-NumberofBroadcastRequest ProtocolIE-ID ::= 71
-
-id-Cells-To-Be-Broadcast-List ProtocolIE-ID ::= 72
-
-id-Cells-Broadcast-Completed-List ProtocolIE-ID ::= 73
-
-id-Broadcast-To-Be-Cancelled-List ProtocolIE-ID ::= 74
-
-id-Cells-Broadcast-Cancelled-List ProtocolIE-ID ::= 75
-
-id-E-UTRAN-CGI-List-For-Restart-List ProtocolIE-ID ::= 76
-
-id-PWS-Failed-E-UTRAN-CGI-List ProtocolIE-ID ::= 77
-
-id-ConfirmedUEID ProtocolIE-ID ::= 78
-
-id-Cancel-all-Warning-Messages-Indicator ProtocolIE-ID ::= 79
-
-id-NGENB-DU-UE-AMBR-UL ProtocolIE-ID ::= 80
-
-id-ServingPLMN ProtocolIE-ID ::= 81
-
-id-NGENBDUOverloadInformation ProtocolIE-ID ::= 82
-
-id-ResourceCoordinationTransferInformation ProtocolIE-ID ::= 83
-
-id-SRBs-Setup-List ProtocolIE-ID ::= 85
-
-id-SRBs-SetupMod-List ProtocolIE-ID ::= 86
-
-id-SRBs-Modified-List ProtocolIE-ID ::= 87
-
-id-IgnoreResourceCoordinationRequestContainer ProtocolIE-ID ::= 88
-
-id-NotificationInformation ProtocolIE-ID ::= 89
-
-id-AdditionalSIBMessageList ProtocolIE-ID ::= 90
-
-id-MeasGapSharingConfig ProtocolIE-ID ::= 91
-
-id-SCGIndicator ProtocolIE-ID ::= 92
-
-id-PagingOrigin ProtocolIE-ID ::= 93
-
-id-PDCPTerminatingNodeDLTNLAddrInfo ProtocolIE-ID ::= 94
 
 END

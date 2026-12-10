@@ -1,57 +1,40 @@
 PUA-CommonDataTypes {
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0) 
+umts-Access (20) modules (3) pua(7) version1 (1) pUA-CommonDataTypes (3)  }
 
-itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
-
-umts-Access (20) modules (3) pua(7) version1 (1) pUA-CommonDataTypes (3)
-}
-
-DEFINITIONS AUTOMATIC TAGS ::=
+DEFINITIONS AUTOMATIC TAGS ::= 
 
 BEGIN
 
 -- **************************************************************
-
 --
-
 -- Extension constants
-
 --
-
 -- **************************************************************
 
-maxPrivateIEs INTEGER ::= 65535
-
-maxProtocolExtensions INTEGER ::= 65535
-
-maxProtocolIEs INTEGER ::= 65535
+maxPrivateIEs 									INTEGER ::= 65535
+maxProtocolExtensions 							INTEGER ::= 65535
+maxProtocolIEs									INTEGER ::= 65535
 
 -- **************************************************************
-
 --
-
 -- Common Data Types
-
 --
-
 -- **************************************************************
+Criticality		::= ENUMERATED { reject, ignore, notify }
 
-Criticality ::= ENUMERATED { reject, ignore, notify }
+Presence		::= ENUMERATED { optional, conditional, mandatory }
 
-Presence ::= ENUMERATED { optional, conditional, mandatory }
 
-ProcedureCode ::= INTEGER (0..255)
+ProcedureCode		::= INTEGER (0..255)
 
-PrivateIE-ID ::= CHOICE {
-
-local INTEGER (0..65535),
-
-global OBJECT IDENTIFIER
-
+PrivateIE-ID	::= CHOICE {
+	local				INTEGER (0..65535),
+	global				OBJECT IDENTIFIER
 }
 
-ProtocolIE-ID ::= INTEGER (0..maxProtocolIEs)
+ProtocolIE-ID		::= INTEGER (0..maxProtocolIEs)
 
-TriggeringMessage ::= ENUMERATED { initiating-message,
-successful-outcome, unsuccessful-outcome }
+TriggeringMessage	::= ENUMERATED { initiating-message, successful-outcome, unsuccessful-outcome }
 
 END

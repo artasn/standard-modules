@@ -1,0 +1,304 @@
+LPP-Broadcast-Definitions
+
+DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+
+OTDOA-ReferenceCellInfo,
+
+OTDOA-NeighbourCellInfoList,
+
+NR-TRP-LocationInfo-r16,
+
+NR-DL-PRS-BeamInfo-r16,
+
+NR-RTD-Info-r16,
+
+NR-IntegrityParametersTRP-LocationInfo-r18,
+
+NR-IntegrityParametersDL-PRS-BeamInfo-r18,
+
+NR-IntegrityParametersRTD-Info-r18,
+
+NR-IntegrityParametersTRP-BeamAntennaInfo-r18
+
+FROM LPP-PDU-Definitions;
+
+-- ASN1STOP
+
+7.4.2 Element definitions
+
+– AssistanceDataSIBelement
+
+The IE AssistanceDataSIBelement is used in the IE
+SystemInformationBlockPos as specified in TS 36.331 [12] and IE SIBpos
+as specified in TS 38.331 [35].
+
+-- ASN1START
+
+AssistanceDataSIBelement-r15 ::= SEQUENCE {
+
+valueTag-r15 INTEGER (0..63) OPTIONAL, -- Need OP
+
+expirationTime-r15 UTCTime OPTIONAL, -- Need OP
+
+cipheringKeyData-r15 CipheringKeyData-r15 OPTIONAL, -- Need OP
+
+segmentationInfo-r15 SegmentationInfo-r15 OPTIONAL, -- Need OP
+
+assistanceDataElement-r15 OCTET STRING,
+
+...
+
+}
+
+CipheringKeyData-r15 ::= SEQUENCE {
+
+cipherSetID-r15 INTEGER (0..65535),
+
+d0-r15 BIT STRING (SIZE (1..128)),
+
+...
+
+}
+
+SegmentationInfo-r15 ::= SEQUENCE {
+
+segmentationOption-r15 ENUMERATED {pseudo-seg, octet-string-seg},
+
+assistanceDataSegmentType-r15 ENUMERATED {notLastSegment, lastSegment},
+
+assistanceDataSegmentNumber-r15 INTEGER (0..63),
+
+...
+
+}
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| AssistanceDataSIBelement field descriptions                           |
++=======================================================================+
+| valueTag                                                              |
+|                                                                       |
+| This field is used to indicate to the target device any changes in    |
+| the broadcast assistance data content. The valueTag is incremented by |
+| one, by the location server, every time a modified assistance data    |
+| content is provided. This field is not included if the broadcast      |
+| assistance data changes too frequently. If valueTag and               |
+| expirationTime are absent, the UE assumes that the broadcast          |
+| assistance data content changes at every broadcast interval.          |
++-----------------------------------------------------------------------+
+| expirationTime                                                        |
+|                                                                       |
+| This field indicates how long the broadcast assistance data content   |
+| is valid. It is specified as UTC time and indicates when the          |
+| broadcast assistance data content will expire.                        |
++-----------------------------------------------------------------------+
+| cipheringKeyData                                                      |
+|                                                                       |
+| If present, indicates that the assistanceDataElement octet string is  |
+| ciphered.                                                             |
++-----------------------------------------------------------------------+
+| segmentationInfo                                                      |
+|                                                                       |
+| If present, indicates that the assistanceDataElement is one of many   |
+| segments.                                                             |
++-----------------------------------------------------------------------+
+| assistanceDataElement                                                 |
+|                                                                       |
+| The assistanceDataElement OCTET STRING depends on the posSibType and  |
+| is specified in Table 7.2-1. NOTE.                                    |
++-----------------------------------------------------------------------+
+| cipherSetID                                                           |
+|                                                                       |
+| This field identifies a cipher set comprising a cipher key value and  |
+| the first component C₀ of the initial counter C_(1.)                  |
++-----------------------------------------------------------------------+
+| d0                                                                    |
+|                                                                       |
+| This field provides the second component for the initial ciphering    |
+| counter C₁. This field is defined as a bit string with a length of 1  |
+| to 128 bits. A target device first pads out the bit string if less    |
+| than 128 bits with zeroes in least significant bit positions to       |
+| achieve 128 bits. C₁ is then obtained from D₀ and C₀ (defined by the  |
+| cipherSetID) as:                                                      |
+|                                                                       |
+| C₁ = (D₀ + C₀) mod 2¹²⁸ (with all values treated as non-negative      |
+| integers).                                                            |
++-----------------------------------------------------------------------+
+| segmentationOption                                                    |
+|                                                                       |
+| Indicates the used segmentation option.                               |
++-----------------------------------------------------------------------+
+| assistanceDataSegmentType                                             |
+|                                                                       |
+| Indicates whether the included assistanceDataElement segment is the   |
+| last segment or not.                                                  |
++-----------------------------------------------------------------------+
+| assistanceDataSegmentNumber                                           |
+|                                                                       |
+| Segment number of the assistanceDataElement segment. A segment number |
+| of zero corresponds to the first segment, one corresponds to the      |
+| second segment, and so on. Segments numbers wraparound should there   |
+| be more than 64 segments                                              |
++-----------------------------------------------------------------------+
+
+NOTE: For example, if the posSibType in IE PosSIB-Type defined in TS
+36.331 [12] and TS 38.331 [35] indicates 'posSibType1-7', the
+assistanceDataElement OCTET STRING includes the LPP IE
+GNSS‑RTK‑AuxiliaryStationData.
+
+– OTDOA-UE-Assisted
+
+The IE OTDOA-UE-Assisted is used in the assistanceDataElement if the
+posSibType in IE PosSIB-Type defined in TS 36.331 [12] indicates
+'posSibType3-1'.
+
+-- ASN1START
+
+OTDOA-UE-Assisted-r15 ::= SEQUENCE {
+
+otdoa-ReferenceCellInfo-r15 OTDOA-ReferenceCellInfo,
+
+otdoa-NeighbourCellInfo-r15 OTDOA-NeighbourCellInfoList,
+
+...
+
+}
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| OTDOA-UE-Assisted field descriptions                                  |
++=======================================================================+
+| otdoa-ReferenceCellInfo                                               |
+|                                                                       |
+| LPP IE OTDOA-ReferenceCellInfo as defined in clause 6.5.1.2.          |
++-----------------------------------------------------------------------+
+| otdoa-NeighbourCellInfo                                               |
+|                                                                       |
+| LPP IE OTDOA-NeighbourCellInfoList as defined in clause 6.5.1.2.      |
++-----------------------------------------------------------------------+
+
+– NR-UEB-TRP-LocationData
+
+The IE NR-UEB-TRP-LocationData is used in the assistanceDataElement if
+the posSibType in IE PosSIB-Type defined in TS 38.331 [35] indicates
+'posSibType6-2'.
+
+-- ASN1START
+
+NR-UEB-TRP-LocationData-r16 ::= SEQUENCE {
+
+nr-trp-LocationInfo-r16 NR-TRP-LocationInfo-r16,
+
+nr-dl-prs-BeamInfo-r16 NR-DL-PRS-BeamInfo-r16 OPTIONAL, -- Need ON
+
+...
+
+}
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| NR-UEB-TRP-LocationData field descriptions                            |
++=======================================================================+
+| nr-trp-LocationInfo                                                   |
+|                                                                       |
+| LPP IE NR-TRP-LocationInfo as defined in clause 6.4.2.1.              |
++-----------------------------------------------------------------------+
+| nr-dl-prs-BeamInfo                                                    |
+|                                                                       |
+| LPP IE NR-DL-PRS-Beam-Info as defined in clause 6.4.2.1.              |
++-----------------------------------------------------------------------+
+
+– NR-UEB-TRP-RTD-Info
+
+The IE NR-UEB-TRP-RTD-Info is used in the assistanceDataElement if the
+posSibType in IE PosSIB-Type defined in TS 38.331 [35] indicates
+'posSibType6-3'.
+
+-- ASN1START
+
+NR-UEB-TRP-RTD-Info-r16 ::= SEQUENCE {
+
+nr-rtd-Info-r16 NR-RTD-Info-r16,
+
+...
+
+}
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| NR-UEB-TRP-RTD-Info field descriptions                                |
++=======================================================================+
+| nr-rtd-Info                                                           |
+|                                                                       |
+| LPP IE NR-RTD-Info as defined in clause 6.4.2.1.                      |
++-----------------------------------------------------------------------+
+
+– NR-IntegrityParameters
+
+The IE NR-IntegrityParameters is used in the assistanceDataElement if
+the posSibType in IE SIB-TypeInfo-v1700 defined in TS 38.331 [35]
+indicates 'posSibType7-4'.
+
+-- ASN1START
+
+NR-IntegrityParameters-r18 ::= SEQUENCE {
+
+nr-IntegrityParametersTRP-LocationInfo-r18
+
+NR-IntegrityParametersTRP-LocationInfo-r18 OPTIONAL, -- Need OR
+
+nr-IntegrityParametersDL-PRS-BeamInfo-r18
+
+NR-IntegrityParametersDL-PRS-BeamInfo-r18 OPTIONAL, -- Need OR
+
+nr-IntegrityParametersRTD-Info-r18
+
+NR-IntegrityParametersRTD-Info-r18 OPTIONAL, -- Need OR
+
+nr-IntegrityParametersTRP-BeamAntennaInfo-r18
+
+NR-IntegrityParametersTRP-BeamAntennaInfo-r18 OPTIONAL, -- Need OR
+
+...
+
+}
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| NR-IntegrityParameters field descriptions                             |
++=======================================================================+
+| nr-IntegrityParametersTRP-LocationInfo                                |
+|                                                                       |
+| LPP IE NR-IntegrityParametersTRP-LocationInfo as defined in IE        |
+| NR-PositionCalculationAssistance in clause 6.4.3.                     |
++-----------------------------------------------------------------------+
+| nr-IntegrityParametersDL-PRS-BeamInfo                                 |
+|                                                                       |
+| LPP IE NR-IntegrityParametersDL-PRS-BeamInfo as defined in IE         |
+| NR-PositionCalculationAssistance in clause 6.4.3.                     |
++-----------------------------------------------------------------------+
+| nr-IntegrityParametersRTD-Info                                        |
+|                                                                       |
+| LPP IE NR-IntegrityParametersRTD-Info as defined in IE                |
+| NR-PositionCalculationAssistance in clause 6.4.3.                     |
++-----------------------------------------------------------------------+
+| nr-IntegrityParametersTRP-BeamAntennaInfo                             |
+|                                                                       |
+| LPP IE NR-IntegrityParametersTRP-BeamAntennaInfo as defined in IE     |
+| NR-PositionCalculationAssistance in clause 6.4.3.                     |
++-----------------------------------------------------------------------+
+
+– End of LPP-Broadcast-Definitions
+
+-- ASN1START
+
+END

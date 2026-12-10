@@ -1,0 +1,52 @@
+V2X-local-service-information-definitions DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+V2X-local-service-information ::= SEQUENCE {
+
+v2x-as-info-list ListOfV2X-as-info,
+
+v2x-MBMS-configuration-list ListOfV2X-MBMS-configuration OPTIONAL,
+
+...
+
+}
+
+ListOfV2X-as-info ::= SEQUENCE OF V2X-as-info
+
+ListOfV2X-MBMS-configuration ::= SEQUENCE OF V2X-MBMS-configuration
+
+V2X-as-info ::= SEQUENCE {
+
+v2x-service-identifier OCTET STRING (SIZE (1..4)),
+
+v2x-as-address VisibleString,
+
+udp-port INTEGER,
+
+...
+
+}
+
+V2X-MBMS-configuration ::= SEQUENCE {
+
+v2x-service-identifier OCTET STRING (SIZE (1..4)),
+
+tmgi OCTET STRING (SIZE (8)),
+
+sai-list ListOfSAIs,
+
+frequency INTEGER (0..262143) OPTIONAL,
+
+ip-multicast-address VisibleString,
+
+udp-port INTEGER,
+
+...
+
+}
+
+ListOfSAIs ::= SEQUENCE OF SAI
+
+SAI ::= INTEGER (0..65535)
+
+END

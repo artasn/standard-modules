@@ -1,0 +1,374 @@
+TS32-414TypeModule {itu-t(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts-32-414(414)
+informationModel(0) asn1Module(2) version10600(10600)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+
+IMPORTS
+
+NotificationIdentifier, EventType, EventTime
+   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
+asn1Module(2) 1}
+
+
+CMISFilter, ObjectInstance, ObjectClass, EventTypeId
+   FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)};
+
+baseNodeUMTS                  OBJECT IDENTIFIER ::= {itu-t (0) identified-
+organization (4)
+                                                     etsi (0) mobileDomain
+(0)
+                                                     umts-Operation-
+Maintenance (3)}
+
+ts32-414Prefix                OBJECT IDENTIFIER ::= {baseNodeUMTS ts-32-
+414(414)}
+ts32-414                      OBJECT IDENTIFIER ::= {ts32-414}
+ts32-414InfoModel             OBJECT IDENTIFIER ::= {ts32-414
+informationModel(0)}
+
+ts32-414ObjectClass      OBJECT IDENTIFIER ::= {ts32-414
+managedObjectClass(3)}
+ts32-414Package          OBJECT IDENTIFIER ::= {ts32-414InfoModel
+package(4)}
+ts32-414Parameter        OBJECT IDENTIFIER ::= {ts32-414InfoModel
+parameter(5)}
+ts32-414Attribute        OBJECT IDENTIFIER ::= {ts32-414InfoModel
+attribute(7)}
+ts32-414Action           OBJECT IDENTIFIER ::= {ts32-414InfoModel
+action(9)}
+ts32-414Notification     OBJECT IDENTIFIER ::= {ts32-414InfoModel
+notification(10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+Counter ::= INTEGER
+
+CreateMeasurementJobInfo ::= SEQUENCE OF JobInfo
+
+CreateMeasurementJobReply ::= SEQUENCE
+   {
+   jobId                JobId,
+   unsupportedList      UnsupportedList,
+   status               ErrorCauses
+   }
+
+CreateThresholdMonitorInfo ::= SEQUENCE OF ThresholdMonitorInfo
+
+CreateThresholdMonitorReply ::= SEQUENCE
+   {
+   monitorId            MonitorId,
+   unsupportedList      UnsupportedList,
+   status               ErrorCauses
+   }
+
+DailyOrWeekly ::= ENUMERATED
+        {
+         daily        (0),
+         weekly       (1),
+         notScheduled (2)
+        }
+
+DaysOfTheWeek ::= BITSTRING
+        {
+         sunday    (0),
+         monday    (1),
+         tuesday   (2),
+         wednesday (3),
+         thursday  (4),
+         friday    (5),
+         saturday  (6)
+        } (SIZE (0..7)
+
+DeleteThresholdMonitorInfo ::= MonitorId
+
+DeleteThresholdMonitorReply ::= ErrorCauses
+
+ErrorCauses ::= ENUMERATED
+   {
+   success                                (0),  -- operation / notification
+successfully performed
+   partialSuccess                         (1),
+
+   -- from createMeasurementJob (3GPP TS32.412 [7])
+   invalidStartTime                       (2),
+   invalidStopTime                        (3),
+   invalidSchedule                        (4),
+   invalidGranularityPeriod               (5),
+   invalidReportingPeriod                 (6),
+   highWorkLoad                           (7),
+   invalidPriority                        (8),
+
+   --from stopMeasurementJob (3GPP TS32.412 [7])
+   jobCannotBeStopped                     (9),
+   unknownJob                             (10),
+
+   --from suspendMeasurementJob (3GPP TS32.412 [7])
+   jobAlreadySuspended                    (11),
+
+   --from resumeMeasurementJob (3GPP TS32.412 [7])
+   jobIsNotSuspended                      (12),
+   hysteresisIsOverlapped                 (13),
+   invalidClassOrInstances                (14),
+   invalidGranularityPeriod               (15),
+   noValidMeasurementType                 (16),
+   invalidNumberOfThresholdPackElements   (17),
+   invalidOrderOfThresholdPackElements    (18),
+   invalidDirection                       (19),
+
+   --from suspendThresholdMonitor (3GPP TS32.412 [7])
+   unknownThresholdMonitor                (20),
+   thresholdMonitorAlreadySuspended       (21),
+
+   --from resumeThresholdMonitor (3GPP TS32.412 [7])
+   thresholdMonitorIsNotSuspended          (22),
+
+   --from notifyMeasurementJobStatusChanged (3GPP TS32.412 [7])
+   failToReadMeasurementTypesForExtendedProlongPeriod    (23),
+   internalProblem                                       (24),
+   stopMeasurementJob                                    (25),
+   stopTimeReached                                       (26),
+   resumeMeasurementJob                                  (27),
+   suspendMeasurementJob                                 (28),
+   startTimeReached                                      (29),
+   suspendMeasurementJobBySystem                         (30),
+
+   --from notifyThresholdMonitorStatusChanged (3GPP TS32.412 [7])
+   resumeThresholdMonitor                   (31),
+   suspendThresholdMonitor                  (32),
+
+   failure                                  (255)    -- operation failed,
+specific error unknown
+   }
+
+Gauge ::= REAL
+
+GranularityPeriod ::= INTEGER(15|30|45|60|720|1440) --minutes
+
+JobId ::= ObjectInstance
+
+JobInfo ::= SEQUENCE
+   {
+   mOCName                      GraphicString,
+   mOCInstanceList              SEQUENCE OF ObjectInstance,    --MOI to be
+monitored
+   measurementCategoryList      SEQUENCE OF ObjectClass,
+   granularityPeriod            GranularityPeriod,
+   reportingPeriod              INTEGER,     -- must be an integer multiple
+of GranularityPeriod
+   startTime                    GeneralizedTime,
+   stopTime                     GeneralizedTime,
+   schedule                     JobMeasurementSchedule
+   }
+
+JobList ::=  SEQUENCE OF JobId
+
+JobListId ::= INTEGER
+
+JobMeasurementSchedule ::= SEQUENCE
+   {
+   startTime       GeneralizedTime,
+   stopTime        GeneralizedTime,
+   scheduled       Timetable
+   }
+
+JobStatus ::= ENUMERATED
+   {
+   active         (0),
+   scheduled      (1),
+   suspended      (2),
+   stopped        (3)
+   }
+
+ListMeasurementJobsInfo ::= JobList
+
+ListMeasurementJobsReply ::= SEQUENCE
+   {
+   jobInfoList      SEQUENCE OF JobInfo,
+   status           ErrorCauses
+    }
+
+ListThresholdMonitorsInfo ::= SEQUENCE OF MonitorId
+
+ListThresholdMonitorsReply ::= SEQUENCE
+   {
+   monitorInfoList      SEQUENCE OF MonitorInfo,
+   status               ErrorCauses
+   }
+
+MonitorId ::= ObjectInstance
+
+MonitorInfo ::= SEQUENCE
+   {
+    mOCName                       GraphicString,
+    mOCInstanceList               SEQUENCE OF ObjectInstance,
+    thresholdInfoList             ThresholdInfoList,
+    monitorGranularityPeriod      TimeInterval
+   }
+
+MonitorListId ::= INTEGER
+
+NotifyMeasurementJobStatusChangedInfo ::= SEQUENCE
+   {
+    notificationId        NotificationIdentifier,  --ITU-T X.721
+    jobId                 JobId,
+    jobStatus             JobStatus,
+    reason                ErrorCauses
+   }
+
+NotifyThresholdMonitorStatusChangedInfo ::= SEQUENCE
+   {
+    notificationId         NotificationIdentifier,  --ITU-T X.721
+    monitorId              MonitorId,
+    monitorStatus          ThresholdMonitorStatus,
+    reason                 ErrorCauses
+   }
+
+NotifyThresholdMonitorObjectCreationInfo ::= SEQUENCE
+   {
+    notificationId                  NotificationIdentifier,  --ITU-T X.721
+    monitorId                       MonitorId,
+    monitorStatus                   ThresholMonitorStatus,
+    monitorGranularityPeriod        TimeInteval,
+    probableCause                   GraphicString,
+    specificProblem                 GraphicString,
+    direction                       INTEGER
+   }
+
+NotifyThresholdMonitorObjectDeletionInfo ::= SEQUENCE
+   {
+    notificationId                  NotificationIdentifier,  --ITU-T X.721
+    monitorId                       MonitorId
+   }
+
+ResumeMeasurementJobInfo ::= JobId
+
+ResumeMeasurementJobReply ::= ErrorCauses
+
+ResumeThresholdMonitorInfo ::= SEQUENCE OF MonitorId
+
+ResumeThresholdMonitorReply ::= ErrorCauses
+
+
+StopMeasurementJobInfo ::= SEQUENCE OF JobId
+
+StopMeasurementJobReply ::= ErrorCauses
+
+
+SuspendMeasurementJobInfo ::= SEQUENCE OF JobId
+
+SuspendMeasurementJobReply ::= ErrorCauses
+
+SuspendThresholdMonitorInfo ::= SEQUENCE OF MonitorId
+
+SuspendThresholdMonitorReply ::= ErrorCauses
+
+ThresholdInfo ::= SEQUENCE
+   {
+   measurementTypeName      GraphicString,
+   probableCause            GraphicString,
+   specificProblem          GraphicString,
+   direction                INTEGER,
+   thresholdPack            ThresholdPack
+    }
+
+ThresholdInfoList ::= SEQUENCE OF ThresholdInfo
+
+ThresholdMonitorInfo ::= SEQUENCE
+   {
+   mOCName                       GraphicString,
+   mOCInstanceList               SEQUENCE OF ObjectInstance,
+   thresholdInfoList             SEQUENCE OF ThresholdInfo,
+   monitorGranularityPeriod      TimeInterval
+   }
+
+ThresholdMonitorStatus ::= ENUMERATED
+   {
+    active         (0),
+    suspended      (1)
+    }
+
+ThresholdPack ::= SEQUENCE
+   {
+   thresholdValue         ThresholdValue,
+   thresholdSeverity      ThresholdSeverity,
+   hysteresis             INTEGER
+   }
+
+ThresholdSeverity ::= ENUMERATED
+   {
+   warning       (0),
+   minor         (1),
+   major         (2),
+   critical      (3)
+   }
+
+ThresholdValue ::= ENUMERATED
+   {
+   gauge        (0),
+   counter      (1)
+   }
+
+TimeInterval ::= INTEGER
+
+Timetable ::= SEQUENCE
+   {
+    dailyOrWeekly           DailyOrWeekly
+    scheduledDaysOfTheWeek  DaysOfTheWeek   --may be any combination of the
+bits of DaysOfTheWeek
+   }
+
+UnsupportedList ::= SEQUENCE
+   {
+   mOCName                  GraphicString,
+   mOCInstanceList          SEQUENCE OF ObjectInstance,
+   measurementTypeName      GraphicString,
+   reason                   UnsupportedListReason
+   }
+
+UnsupportedListReason ::= ENUMERATED
+  {
+   -- from createMeasurementJob (3GPP TS32.412 [7])
+   measurementTypeNameIsUnknownToThePMIRP                              (0),
+
+   measurementTypeNameIsInvalid                                        (1),
+
+   measurementTypeNameIsNotSupportedInTheSpecificImplementation        (2),
+
+   theRelatedIOCInstanceIsUnknownToThePMIRP                            (3),
+
+   --for the ErrorCause highWorkload any of the following reasons may occur
+in UnsupportedList:
+   insufficientCapacityToMonitorTheRelatedIOCInstances                 (4),
+   emCpuBusy                                                           (5),
+   emHDShortage                                                        (6),
+
+   emLowMemory                                                         (7),
+
+   neCpuBusyNeObjectInstList             (8), -- neObjectInstList=list of
+affected network elements
+   neHDShortageNeObjectInstList          (9),
+   neLowMemoryNeObjectInstList          (10),
+   maxJobReached                        (11),
+
+measurementTypeNameIsAlreadyMonitoredForTheIOCInstanceWithTheSameOrAnotherGr
+anularityPeriod (12),
+
+   -- from createThresholdMonitor (3GPP TS32.412 [7])
+   thePMIRPHasTroubleStartingMonitoringTheThresholdOfThisMeasurementType
+        (13),
+   theMeasurementTypeIsIllegal
+        (14),
+
+theMeasurementTypeExistsButItIsNotCurrentlyUnderMonitoringByAnyMeasurementJo
+b    (15),
+
+   otherReason                                                        (255)
+   }
+
+
+END -- of module TS32-414TypeModule

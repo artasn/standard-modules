@@ -1,0 +1,76 @@
+TS32-624TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts32-624(624)
+informationModel(0) asn1Module(2) version1(1)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+
+IMPORTS
+
+ObjectInstance
+   FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)}
+
+MobileCountryCode
+   FROM GSM1220TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0)
+   gsm-Operation-Maintenance(3) gsm-12-20(20) informationModel(0)
+asn1Module(2)
+   asn1TypeModule(0)};
+
+
+-- 3GPP TS 32.624 related Object Identifiers
+
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4)
+                                              etsi(0) mobileDomain(0)
+                                              umts-Operation-
+Maintenance(3)}
+
+ts32-624               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-624(624)}
+ts32-624InfoModel      OBJECT IDENTIFIER ::= {ts32-624 informationModel(0)}
+
+ts32-624ObjectClass    OBJECT IDENTIFIER ::= {ts32-624InfoModel
+managedObjectClass(3)}
+ts32-624Package        OBJECT IDENTIFIER ::= {ts32-624InfoModel package(4)}
+ts32-624Parameter      OBJECT IDENTIFIER ::= {ts32-624InfoModel
+parameter(5)}
+ts32-624NameBinding    OBJECT IDENTIFIER ::= {ts32-624InfoModel
+nameBinding(6)}
+ts32-624Attribute      OBJECT IDENTIFIER ::= {ts32-624InfoModel
+attribute(7)}
+ts32-624Action         OBJECT IDENTIFIER ::= {ts32-624InfoModel action(9)}
+ts32-624Notification   OBJECT IDENTIFIER ::= {ts32-624InfoModel
+notification(10)}
+
+-- Start of 3GPP SA5 own definitions
+
+GeneralObjectId ::= INTEGER
+
+GeneralObjectPointer ::= ObjectInstance
+
+GeneralObjectPointerList ::= SEQUENCE OF ObjectInstance
+
+LinkType::= SET OF INTEGER {
+                signalling (0),
+                bearer     (1),
+                oAMP       (2),
+                other      (3)
+                }
+
+ManagedElementType::= GraphicString
+
+ProtocolName ::= GraphicString
+
+ProtocolVersion ::= GraphicString
+
+SetOfMcc ::= SET OF MobileCountryCode
+
+SwVersion ::= GraphicString
+
+UserDefinedNetworkType ::= GraphicString
+
+UserDefinedState ::= GraphicString
+
+END -- of TS32-624TypeModule

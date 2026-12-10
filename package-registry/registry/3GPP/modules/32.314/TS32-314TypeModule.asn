@@ -1,0 +1,95 @@
+TS32-314TypeModule {itu-t(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts-32-314(314)
+informationModel(0) asn1Module(2) version10600(10600)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+
+--IMPORTS nothing
+
+-- 3GPP TS 32.314 related Object Identifiers
+
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4)
+                                              etsi(0) mobileDomain(0)
+                                              umts-Operation-
+Maintenance(3)}
+
+ts32-314               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-314(314)}
+ts32-314InfoModel      OBJECT IDENTIFIER ::= {ts32-314 informationModel(0)}
+
+ts32-314ObjectClass    OBJECT IDENTIFIER ::= {ts32-314InfoModel
+managedObjectClass(3)}
+ts32-314Package        OBJECT IDENTIFIER ::= {ts32-314InfoModel package(4)}
+ts32-314Parameter      OBJECT IDENTIFIER ::= {ts32-314InfoModel
+parameter(5)}
+ts32-314NameBinding    OBJECT IDENTIFIER ::= {ts32-314InfoModel
+nameBinding(6)}
+ts32-314Attribute      OBJECT IDENTIFIER ::= {ts32-314InfoModel
+attribute(7)}
+ts32-314Action         OBJECT IDENTIFIER ::= {ts32-314InfoModel action(9)}
+ts32-314Notification   OBJECT IDENTIFIER ::= {ts32-314InfoModel
+notification(10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+ErrorCauses ::= ENUMERATED
+   {
+   success      (0),     -- operation successfully performed
+   failure    (255)      -- operation failed, specific error unknown
+   }
+
+GetNotificationProfileInfo ::=  IRPVersion
+
+GetNotificationProfileReply ::=  SEQUENCE
+   {
+   notificationProfile      NotificationProfile,
+   status                   ErrorCauses
+   }
+
+GetOperationProfileInfo ::=  IRPVersion
+
+GetOperationProfileReply ::= SEQUENCE
+   {
+    operationProfile      OperationProfile,
+    status                ErrorCauses
+   }
+
+GetIRPVersionReply ::= SEQUENCE
+   {
+    iRPVersions      IRPVersions,
+    status           ErrorCauses
+   }
+
+IRPVersion ::=  GraphicString
+
+IRPVersions ::= SEQUENCE OF IRPVersion
+
+NotificationName ::=  GraphicString
+
+NotificationProfile ::= SEQUENCE OF SingleNotificationProfile
+
+OperationName ::= GraphicString
+
+OperationProfile ::= SEQUENCE OF SingleOperationProfile
+
+ParameterName ::=  GraphicString
+
+ParameterNameList ::= SEQUENCE OF ParameterName
+
+SingleNotificationProfile ::= SEQUENCE
+   {
+    notificationName       NotificationName,
+    parameterNameList      ParameterNameList
+   }
+
+SingleOperationProfile ::= SEQUENCE
+   {
+    operationName          OperationName,
+    parameterNameList      ParameterNameList
+   }
+
+END -- of module TS32-314TypeModule

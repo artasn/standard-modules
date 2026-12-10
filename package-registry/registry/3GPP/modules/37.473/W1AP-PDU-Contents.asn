@@ -1,0 +1,2352 @@
+W1AP-PDU-Contents {
+
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
+
+ngran-access (22) modules (3) w1ap (3) version1 (1) w1ap-PDU-Contents
+(1) }
+
+DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+-- **************************************************************
+
+--
+
+-- IE parameter types from other modules.
+
+--
+
+-- **************************************************************
+
+IMPORTS
+
+Candidate-SpCell-Item,
+
+Cause,
+
+Cells-Failed-to-be-Activated-List-Item,
+
+Cells-Status-Item,
+
+Cells-to-be-Activated-List-Item,
+
+Cells-to-be-Deactivated-List-Item,
+
+C-RNTI,
+
+CriticalityDiagnostics,
+
+CUtoDURRCInformation,
+
+DRB-Activity-Item,
+
+DRBID,
+
+DRBs-FailedToBeModified-Item,
+
+DRBs-FailedToBeSetup-Item,
+
+DRBs-FailedToBeSetupMod-Item,
+
+DRB-Notify-Item,
+
+DRBs-ModifiedConf-Item,
+
+DRBs-Modified-Item,
+
+DRBs-Required-ToBeModified-Item,
+
+DRBs-Required-ToBeReleased-Item,
+
+DRBs-Setup-Item,
+
+DRBs-SetupMod-Item,
+
+DRBs-ToBeModified-Item,
+
+DRBs-ToBeReleased-Item,
+
+DRBs-ToBeSetup-Item,
+
+DRBs-ToBeSetupMod-Item,
+
+DRXCycle,
+
+DUtoCURRCInformation,
+
+EUTRANQoS,
+
+NGENB-CU-UE-W1AP-ID,
+
+NGENB-DU-UE-W1AP-ID,
+
+NGENB-DU-ID,
+
+NGENB-DU-Served-Cells-Item,
+
+NGENB-DU-System-Information,
+
+InactivityMonitoringRequest,
+
+InactivityMonitoringResponse,
+
+NotificationControl,
+
+EUTRANCGI,
+
+EUTRANPCI,
+
+Potential-SpCell-Item,
+
+RAT-FrequencyPriorityInformation,
+
+ResourceCoordinationTransferContainer,
+
+RRCContainer,
+
+RRCReconfigurationCompleteIndicator,
+
+SCellIndex,
+
+SCell-ToBeRemoved-Item,
+
+SCell-ToBeSetup-Item,
+
+SCell-ToBeSetupMod-Item,
+
+SCell-FailedtoSetup-Item,
+
+SCell-FailedtoSetupMod-Item,
+
+ServCellIndex,
+
+Served-Cell-Information,
+
+Served-Cells-To-Add-Item,
+
+Served-Cells-To-Delete-Item,
+
+Served-Cells-To-Modify-Item,
+
+SRBID,
+
+SRBs-FailedToBeSetup-Item,
+
+SRBs-FailedToBeSetupMod-Item,
+
+SRBs-Required-ToBeReleased-Item,
+
+SRBs-ToBeReleased-Item,
+
+SRBs-ToBeSetup-Item,
+
+SRBs-ToBeSetupMod-Item,
+
+SRBs-Modified-Item,
+
+SRBs-Setup-Item,
+
+SRBs-SetupMod-Item,
+
+TransactionID,
+
+TransmissionActionIndicator,
+
+DUtoCURRCContainer,
+
+PagingCell-Item,
+
+UEIdentityIndexValue,
+
+UE-associatedLogicalW1-ConnectionItem,
+
+PagingDRX,
+
+PagingIdentity,
+
+PagingOrigin,
+
+PWSSystemInformation,
+
+Broadcast-To-Be-Cancelled-Item,
+
+Cells-Broadcast-Cancelled-Item,
+
+E-UTRAN-CGI-List-For-Restart-Item,
+
+PWS-Failed-E-UTRAN-CGI-Item,
+
+RepetitionPeriod,
+
+NumberofBroadcastRequest,
+
+Cells-To-Be-Broadcast-Item,
+
+Cells-Broadcast-Completed-Item,
+
+Cancel-all-Warning-Messages-Indicator,
+
+NotificationInformation,
+
+EUTRA-NR-CellResourceCoordinationReq-Container,
+
+EUTRA-NR-CellResourceCoordinationReqAck-Container,
+
+RequestType,
+
+PLMN-Identity,
+
+BitRate,
+
+NGENBDUOverloadInformation,
+
+ResourceCoordinationTransferInformation,
+
+IgnoreResourceCoordinationRequestContainer,
+
+SCGIndicator
+
+FROM W1AP-IEs
+
+PrivateIE-Container{},
+
+ProtocolExtensionContainer{},
+
+ProtocolIE-Container{},
+
+ProtocolIE-ContainerPair{},
+
+ProtocolIE-SingleContainer{},
+
+W1AP-PRIVATE-IES,
+
+W1AP-PROTOCOL-EXTENSION,
+
+W1AP-PROTOCOL-IES,
+
+W1AP-PROTOCOL-IES-PAIR
+
+FROM W1AP-Containers
+
+id-Candidate-SpCell-List,
+
+id-Cause,
+
+id-Cancel-all-Warning-Messages-Indicator,
+
+id-NotificationInformation,
+
+id-Cells-Failed-to-be-Activated-List,
+
+id-Cells-Status-List,
+
+id-Cells-to-be-Activated-List,
+
+id-Cells-to-be-Deactivated-List,
+
+id-ConfirmedUEID,
+
+id-C-RNTI,
+
+id-CUtoDURRCInformation,
+
+id-CriticalityDiagnostics,
+
+id-DRB-Activity-List,
+
+id-DRBs-FailedToBeModified-List,
+
+id-DRBs-FailedToBeSetup-List,
+
+id-DRBs-FailedToBeSetupMod-List,
+
+id-DRBs-ModifiedConf-List,
+
+id-DRBs-Modified-List,
+
+id-DRB-Notify-List,
+
+id-DRBs-Required-ToBeModified-List,
+
+id-DRBs-Required-ToBeReleased-List,
+
+id-DRBs-Setup-List,
+
+id-DRBs-SetupMod-List,
+
+id-DRBs-ToBeModified-List,
+
+id-DRBs-ToBeReleased-List,
+
+id-DRBs-ToBeSetup-List,
+
+id-DRBs-ToBeSetupMod-List,
+
+id-DRXCycle,
+
+id-DUtoCURRCInformation,
+
+id-ngeNB-CU-UE-W1AP-ID,
+
+id-ngeNB-DU-UE-W1AP-ID,
+
+id-ngeNB-DU-ID,
+
+id-ngeNB-DU-Served-Cells-List,
+
+id-InactivityMonitoringRequest,
+
+id-InactivityMonitoringResponse,
+
+id-oldngeNB-DU-UE-W1AP-ID,
+
+id-Potential-SpCell-List,
+
+id-RAT-FrequencyPriorityInformation,
+
+id-ResetType,
+
+id-ResourceCoordinationTransferContainer,
+
+id-RRCContainer,
+
+id-RRCReconfigurationCompleteIndicator,
+
+id-SCell-FailedtoSetup-List,
+
+id-SCell-FailedtoSetupMod-List,
+
+id-SCell-ToBeRemoved-List,
+
+id-SCell-ToBeSetup-List,
+
+id-SCell-ToBeSetupMod-List,
+
+id-Served-Cells-To-Add-List,
+
+id-Served-Cells-To-Delete-List,
+
+id-Served-Cells-To-Modify-List,
+
+id-ServCellIndex,
+
+id-SpCell-ID,
+
+id-SRBID,
+
+id-SRBs-FailedToBeSetup-List,
+
+id-SRBs-FailedToBeSetupMod-List,
+
+id-SRBs-Required-ToBeReleased-List,
+
+id-SRBs-ToBeReleased-List,
+
+id-SRBs-ToBeSetup-List,
+
+id-SRBs-ToBeSetupMod-List,
+
+id-SRBs-Modified-List,
+
+id-SRBs-Setup-List,
+
+id-SRBs-SetupMod-List,
+
+id-TransactionID,
+
+id-TransmissionActionIndicator,
+
+id-UE-associatedLogicalW1-ConnectionListResAck,
+
+id-DUtoCURRCContainer,
+
+id-EUTRANCGI,
+
+id-PagingCell-List,
+
+id-PagingDRX,
+
+id-UEIdentityIndexValue,
+
+id-PagingIdentity,
+
+id-PagingOrigin,
+
+id-PWSSystemInformation,
+
+id-RepetitionPeriod,
+
+id-NumberofBroadcastRequest,
+
+id-Cells-To-Be-Broadcast-List,
+
+id-Cells-Broadcast-Completed-List,
+
+id-Broadcast-To-Be-Cancelled-List,
+
+id-Cells-Broadcast-Cancelled-List,
+
+id-E-UTRAN-CGI-List-For-Restart-List,
+
+id-PWS-Failed-E-UTRAN-CGI-List,
+
+id-EUTRA-NR-CellResourceCoordinationReq-Container,
+
+id-EUTRA-NR-CellResourceCoordinationReqAck-Container,
+
+id-RequestType,
+
+id-ServingPLMN,
+
+id-NGENB-DU-UE-AMBR-UL,
+
+id-NGENBDUOverloadInformation,
+
+id-ResourceCoordinationTransferInformation,
+
+id-IgnoreResourceCoordinationRequestContainer,
+
+id-SCGIndicator,
+
+maxCellinngeNBDU,
+
+maxnoofCandidateSpCells,
+
+maxnoofDRBs,
+
+maxnoofErrors,
+
+maxnoofIndividualW1ConnectionsToReset,
+
+maxnoofPotentialSpCells,
+
+maxnoofSCells,
+
+maxnoofSRBs,
+
+maxnoofPagingCells,
+
+maxnoofTNLAssociations,
+
+maxCellineNB,
+
+maxnoofUEIDs
+
+FROM W1AP-Constants;
+
+-- **************************************************************
+
+--
+
+-- RESET ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- Reset
+
+--
+
+-- **************************************************************
+
+Reset ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {ResetIEs} },
+
+...
+
+}
+
+ResetIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-ResetType CRITICALITY reject TYPE ResetType PRESENCE mandatory
+},
+
+...
+
+}
+
+ResetType ::= CHOICE {
+
+w1-Interface ResetAll,
+
+partOfW1-Interface UE-associatedLogicalW1-ConnectionListRes,
+
+choice-extension ProtocolIE-SingleContainer { { ResetType-ExtIEs} }
+
+}
+
+ResetType-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+ResetAll ::= ENUMERATED {
+
+reset-all,
+
+...
+
+}
+
+UE-associatedLogicalW1-ConnectionListRes ::= SEQUENCE (SIZE(1..
+maxnoofIndividualW1ConnectionsToReset)) OF
+UE-associatedLogicalW1-ConnectionItem
+
+-- **************************************************************
+
+--
+
+-- Reset Acknowledge
+
+--
+
+-- **************************************************************
+
+ResetAcknowledge ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {ResetAcknowledgeIEs} },
+
+...
+
+}
+
+ResetAcknowledgeIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-UE-associatedLogicalW1-ConnectionListResAck CRITICALITY ignore
+TYPE UE-associatedLogicalW1-ConnectionListResAck PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+UE-associatedLogicalW1-ConnectionListResAck ::= SEQUENCE (SIZE(1..
+maxnoofIndividualW1ConnectionsToReset)) OF
+UE-associatedLogicalW1-ConnectionItem
+
+-- **************************************************************
+
+--
+
+-- ERROR INDICATION ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- Error Indication
+
+--
+
+-- **************************************************************
+
+ErrorIndication ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ErrorIndicationIEs}},
+
+...
+
+}
+
+ErrorIndicationIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory}|
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY ignore TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE optional }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY ignore TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE optional }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- W1 SETUP ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- W1 Setup Request
+
+--
+
+-- **************************************************************
+
+W1SetupRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {W1SetupRequestIEs} },
+
+...
+
+}
+
+W1SetupRequestIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-ngeNB-DU-ID CRITICALITY reject TYPE NGENB-DU-ID PRESENCE
+mandatory }|
+
+{ ID id-ngeNB-DU-Served-Cells-List CRITICALITY reject TYPE
+NGENB-DU-Served-Cells-List PRESENCE optional },
+
+...
+
+}
+
+NGENB-DU-Served-Cells-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+NGENB-DU-Served-Cells-Item
+
+-- **************************************************************
+
+--
+
+-- W1 Setup Response
+
+--
+
+-- **************************************************************
+
+W1SetupResponse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {W1SetupResponseIEs} },
+
+...
+
+}
+
+W1SetupResponseIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cells-to-be-Activated-List CRITICALITY reject TYPE
+Cells-to-be-Activated-List PRESENCE optional },
+
+...
+
+}
+
+Cells-to-be-Activated-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+Cells-to-be-Activated-List-Item
+
+-- **************************************************************
+
+--
+
+-- W1 Setup Failure
+
+--
+
+-- **************************************************************
+
+W1SetupFailure ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {W1SetupFailureIEs} },
+
+...
+
+}
+
+W1SetupFailureIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- NGENB-DU CONFIGURATION UPDATE ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- NGENB-DU CONFIGURATION UPDATE
+
+--
+
+-- **************************************************************
+
+NGENBDUConfigurationUpdate::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {NGENBDUConfigurationUpdateIEs} },
+
+...
+
+}
+
+NGENBDUConfigurationUpdateIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Served-Cells-To-Add-List CRITICALITY reject TYPE
+Served-Cells-To-Add-List PRESENCE optional }|
+
+{ ID id-Served-Cells-To-Modify-List CRITICALITY reject TYPE
+Served-Cells-To-Modify-List PRESENCE optional }|
+
+{ ID id-Served-Cells-To-Delete-List CRITICALITY reject TYPE
+Served-Cells-To-Delete-List PRESENCE optional }|
+
+{ ID id-Cells-Status-List CRITICALITY reject TYPE Cells-Status-List
+PRESENCE optional }|
+
+{ ID id-ngeNB-DU-ID CRITICALITY reject TYPE NGENB-DU-ID PRESENCE
+optional },
+
+...
+
+}
+
+Served-Cells-To-Add-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+Served-Cells-To-Add-Item
+
+Served-Cells-To-Modify-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+Served-Cells-To-Modify-Item
+
+Served-Cells-To-Delete-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+Served-Cells-To-Delete-Item
+
+Cells-Status-List ::= SEQUENCE (SIZE(0.. maxCellinngeNBDU)) OF
+Cells-Status-Item
+
+-- **************************************************************
+
+--
+
+-- NGENB-DU CONFIGURATION UPDATE ACKNOWLEDGE
+
+--
+
+-- **************************************************************
+
+NGENBDUConfigurationUpdateAcknowledge ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {
+{NGENBDUConfigurationUpdateAcknowledgeIEs} },
+
+...
+
+}
+
+NGENBDUConfigurationUpdateAcknowledgeIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cells-to-be-Activated-List CRITICALITY reject TYPE
+Cells-to-be-Activated-List PRESENCE optional }|
+
+{ ID id-Cells-to-be-Deactivated-List CRITICALITY reject TYPE
+Cells-to-be-Deactivated-List PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- NGENB-DU CONFIGURATION UPDATE FAILURE
+
+--
+
+-- **************************************************************
+
+NGENBDUConfigurationUpdateFailure ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {
+{NGENBDUConfigurationUpdateFailureIEs} },
+
+...
+
+}
+
+NGENBDUConfigurationUpdateFailureIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- NGENB-CU CONFIGURATION UPDATE ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- NGENB-CU CONFIGURATION UPDATE
+
+--
+
+-- **************************************************************
+
+NGENBCUConfigurationUpdate ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { NGENBCUConfigurationUpdateIEs} },
+
+...
+
+}
+
+NGENBCUConfigurationUpdateIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cells-to-be-Activated-List CRITICALITY reject TYPE
+Cells-to-be-Activated-List PRESENCE optional }|
+
+{ ID id-Cells-to-be-Deactivated-List CRITICALITY reject TYPE
+Cells-to-be-Deactivated-List PRESENCE optional },
+
+...
+
+}
+
+Cells-to-be-Deactivated-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU))
+OF Cells-to-be-Deactivated-List-Item
+
+-- **************************************************************
+
+--
+
+-- NGENB-CU CONFIGURATION UPDATE ACKNOWLEDGE
+
+--
+
+-- **************************************************************
+
+NGENBCUConfigurationUpdateAcknowledge ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {
+NGENBCUConfigurationUpdateAcknowledgeIEs} },
+
+...
+
+}
+
+NGENBCUConfigurationUpdateAcknowledgeIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cells-Failed-to-be-Activated-List CRITICALITY reject TYPE
+Cells-Failed-to-be-Activated-List PRESENCE optional}|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+Cells-Failed-to-be-Activated-List ::= SEQUENCE (SIZE(1..
+maxCellinngeNBDU)) OF Cells-Failed-to-be-Activated-List-Item
+
+-- **************************************************************
+
+--
+
+-- NGENB-CU CONFIGURATION UPDATE FAILURE
+
+--
+
+-- **************************************************************
+
+NGENBCUConfigurationUpdateFailure ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {
+NGENBCUConfigurationUpdateFailureIEs} },
+
+...
+
+}
+
+NGENBCUConfigurationUpdateFailureIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- NGENB-DU RESOURCE COORDINATION REQUEST
+
+--
+
+-- **************************************************************
+
+NGENBDUResourceCoordinationRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container
+{{NGENBDUResourceCoordinationRequest-IEs}},
+
+...
+
+}
+
+NGENBDUResourceCoordinationRequest-IEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-RequestType CRITICALITY reject TYPE RequestType PRESENCE
+mandatory }|
+
+{ ID id-EUTRA-NR-CellResourceCoordinationReq-Container CRITICALITY
+reject TYPE EUTRA-NR-CellResourceCoordinationReq-Container PRESENCE
+mandatory}|
+
+{ ID id-IgnoreResourceCoordinationRequestContainer CRITICALITY reject
+TYPE IgnoreResourceCoordinationRequestContainer PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- NGENBDU RESOURCE COORDINATION RESPONSE
+
+--
+
+-- **************************************************************
+
+NGENBDUResourceCoordinationResponse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container
+{{NGENBDUResourceCoordinationResponse-IEs}},
+
+...
+
+}
+
+NGENBDUResourceCoordinationResponse-IEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-EUTRA-NR-CellResourceCoordinationReqAck-Container CRITICALITY
+reject TYPE EUTRA-NR-CellResourceCoordinationReqAck-Container PRESENCE
+mandatory},
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- UE Context Setup ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT SETUP REQUEST
+
+--
+
+-- **************************************************************
+
+UEContextSetupRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextSetupRequestIEs} },
+
+...
+
+}
+
+UEContextSetupRequestIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY ignore TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE optional }|
+
+{ ID id-SpCell-ID CRITICALITY reject TYPE EUTRANCGI PRESENCE mandatory
+}|
+
+{ ID id-ServCellIndex CRITICALITY reject TYPE ServCellIndex PRESENCE
+mandatory }|
+
+{ ID id-CUtoDURRCInformation CRITICALITY reject TYPE
+CUtoDURRCInformation PRESENCE mandatory}|
+
+{ ID id-Candidate-SpCell-List CRITICALITY ignore TYPE
+Candidate-SpCell-List PRESENCE optional }|
+
+{ ID id-DRXCycle CRITICALITY ignore TYPE DRXCycle PRESENCE optional }|
+
+{ ID id-SCell-ToBeSetup-List CRITICALITY ignore TYPE
+SCell-ToBeSetup-List PRESENCE optional }|
+
+{ ID id-SRBs-ToBeSetup-List CRITICALITY reject TYPE SRBs-ToBeSetup-List
+PRESENCE optional }|
+
+{ ID id-DRBs-ToBeSetup-List CRITICALITY reject TYPE DRBs-ToBeSetup-List
+PRESENCE optional }|
+
+{ ID id-InactivityMonitoringRequest CRITICALITY reject TYPE
+InactivityMonitoringRequest PRESENCE optional }|
+
+{ ID id-RAT-FrequencyPriorityInformation CRITICALITY reject TYPE
+RAT-FrequencyPriorityInformation PRESENCE optional }|
+
+{ ID id-RRCContainer CRITICALITY ignore TYPE RRCContainer PRESENCE
+optional }|
+
+{ ID id-ServingPLMN CRITICALITY ignore TYPE PLMN-Identity PRESENCE
+optional }|
+
+{ ID id-NGENB-DU-UE-AMBR-UL CRITICALITY ignore TYPE BitRate PRESENCE
+conditional }|
+
+{ ID id-ResourceCoordinationTransferInformation CRITICALITY ignore TYPE
+ResourceCoordinationTransferInformation PRESENCE optional },
+
+...
+
+}
+
+Candidate-SpCell-List::= SEQUENCE (SIZE(1..maxnoofCandidateSpCells)) OF
+Candidate-SpCell-Item
+
+SCell-ToBeSetup-List::= SEQUENCE (SIZE(1..maxnoofSCells)) OF
+SCell-ToBeSetup-Item
+
+SRBs-ToBeSetup-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-ToBeSetup-Item
+
+DRBs-ToBeSetup-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-ToBeSetup-Item
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT SETUP RESPONSE
+
+--
+
+-- **************************************************************
+
+UEContextSetupResponse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextSetupResponseIEs} },
+
+...
+
+}
+
+UEContextSetupResponseIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-DUtoCURRCInformation CRITICALITY reject TYPE
+DUtoCURRCInformation PRESENCE mandatory }|
+
+{ ID id-C-RNTI CRITICALITY ignore TYPE C-RNTI PRESENCE optional }|
+
+{ ID id-ResourceCoordinationTransferContainer CRITICALITY ignore TYPE
+ResourceCoordinationTransferContainer PRESENCE optional }|
+
+{ ID id-DRBs-Setup-List CRITICALITY ignore TYPE DRBs-Setup-List PRESENCE
+optional }|
+
+{ ID id-SRBs-FailedToBeSetup-List CRITICALITY ignore TYPE
+SRBs-FailedToBeSetup-List PRESENCE optional }|
+
+{ ID id-DRBs-FailedToBeSetup-List CRITICALITY ignore TYPE
+DRBs-FailedToBeSetup-List PRESENCE optional }|
+
+{ ID id-SCell-FailedtoSetup-List CRITICALITY ignore TYPE
+SCell-FailedtoSetup-List PRESENCE optional }|
+
+{ ID id-InactivityMonitoringResponse CRITICALITY reject TYPE
+InactivityMonitoringResponse PRESENCE optional }|
+
+{ ID id-SRBs-Setup-List CRITICALITY ignore TYPE SRBs-Setup-List PRESENCE
+optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+DRBs-Setup-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF DRBs-Setup-Item
+
+SRBs-FailedToBeSetup-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-FailedToBeSetup-Item
+
+DRBs-FailedToBeSetup-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-FailedToBeSetup-Item
+
+SCell-FailedtoSetup-List ::= SEQUENCE (SIZE(1..maxnoofSCells)) OF
+SCell-FailedtoSetup-Item
+
+SRBs-Setup-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF SRBs-Setup-Item
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT SETUP FAILURE
+
+--
+
+-- **************************************************************
+
+UEContextSetupFailure ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextSetupFailureIEs} },
+
+...
+
+}
+
+UEContextSetupFailureIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY ignore TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE optional }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-Potential-SpCell-List CRITICALITY ignore TYPE
+Potential-SpCell-List PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+Potential-SpCell-List::= SEQUENCE (SIZE(0..maxnoofPotentialSpCells)) OF
+Potential-SpCell-Item
+
+-- **************************************************************
+
+--
+
+-- UE Context Release Request ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UE Context Release Request
+
+--
+
+-- **************************************************************
+
+UEContextReleaseRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ UEContextReleaseRequestIEs}},
+
+...
+
+}
+
+UEContextReleaseRequestIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- UE Context Release (ngeNB-CU initiated) ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT RELEASE COMMAND
+
+--
+
+-- **************************************************************
+
+UEContextReleaseCommand ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextReleaseCommandIEs} },
+
+...
+
+}
+
+UEContextReleaseCommandIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-RRCContainer CRITICALITY ignore TYPE RRCContainer PRESENCE
+optional }|
+
+{ ID id-SRBID CRITICALITY ignore TYPE SRBID PRESENCE optional }|
+
+{ ID id-oldngeNB-DU-UE-W1AP-ID CRITICALITY ignore TYPE
+NGENB-DU-UE-W1AP-ID PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT RELEASE COMPLETE
+
+--
+
+-- **************************************************************
+
+UEContextReleaseComplete ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextReleaseCompleteIEs} },
+
+...
+
+}
+
+UEContextReleaseCompleteIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- UE Context Modification ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT MODIFICATION REQUEST
+
+--
+
+-- **************************************************************
+
+UEContextModificationRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextModificationRequestIEs} },
+
+...
+
+}
+
+UEContextModificationRequestIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-SpCell-ID CRITICALITY ignore TYPE EUTRANCGI PRESENCE optional }|
+
+{ ID id-ServCellIndex CRITICALITY reject TYPE ServCellIndex PRESENCE
+optional }|
+
+{ ID id-DRXCycle CRITICALITY ignore TYPE DRXCycle PRESENCE optional }|
+
+{ ID id-CUtoDURRCInformation CRITICALITY reject TYPE
+CUtoDURRCInformation PRESENCE optional }|
+
+{ ID id-TransmissionActionIndicator CRITICALITY ignore TYPE
+TransmissionActionIndicator PRESENCE optional }|
+
+{ ID id-ResourceCoordinationTransferContainer CRITICALITY ignore TYPE
+ResourceCoordinationTransferContainer PRESENCE optional }|
+
+{ ID id-RRCReconfigurationCompleteIndicator CRITICALITY ignore TYPE
+RRCReconfigurationCompleteIndicator PRESENCE optional }|
+
+{ ID id-RRCContainer CRITICALITY reject TYPE RRCContainer PRESENCE
+optional }|
+
+{ ID id-SCell-ToBeSetupMod-List CRITICALITY ignore TYPE
+SCell-ToBeSetupMod-List PRESENCE optional }|
+
+{ ID id-SCell-ToBeRemoved-List CRITICALITY ignore TYPE
+SCell-ToBeRemoved-List PRESENCE optional }|
+
+{ ID id-SRBs-ToBeSetupMod-List CRITICALITY reject TYPE
+SRBs-ToBeSetupMod-List PRESENCE optional }|
+
+{ ID id-DRBs-ToBeSetupMod-List CRITICALITY reject TYPE
+DRBs-ToBeSetupMod-List PRESENCE optional }|
+
+{ ID id-DRBs-ToBeModified-List CRITICALITY reject TYPE
+DRBs-ToBeModified-List PRESENCE optional }|
+
+{ ID id-SRBs-ToBeReleased-List CRITICALITY reject TYPE
+SRBs-ToBeReleased-List PRESENCE optional }|
+
+{ ID id-DRBs-ToBeReleased-List CRITICALITY reject TYPE
+DRBs-ToBeReleased-List PRESENCE optional }|
+
+{ ID id-InactivityMonitoringRequest CRITICALITY reject TYPE
+InactivityMonitoringRequest PRESENCE optional }|
+
+{ ID id-NGENB-DU-UE-AMBR-UL CRITICALITY ignore TYPE BitRate PRESENCE
+optional }|
+
+{ ID id-RAT-FrequencyPriorityInformation CRITICALITY reject TYPE
+RAT-FrequencyPriorityInformation PRESENCE optional }|
+
+{ ID id-ResourceCoordinationTransferInformation CRITICALITY ignore TYPE
+ResourceCoordinationTransferInformation PRESENCE optional }|
+
+{ ID id-SCGIndicator CRITICALITY ignore TYPE SCGIndicator PRESENCE
+optional },
+
+...
+
+}
+
+SCell-ToBeSetupMod-List::= SEQUENCE (SIZE(1..maxnoofSCells)) OF
+SCell-ToBeSetupMod-Item
+
+SCell-ToBeRemoved-List::= SEQUENCE (SIZE(1..maxnoofSCells)) OF
+SCell-ToBeRemoved-Item
+
+SRBs-ToBeSetupMod-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-ToBeSetupMod-Item
+
+DRBs-ToBeSetupMod-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-ToBeSetupMod-Item
+
+DRBs-ToBeModified-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-ToBeModified-Item
+
+SRBs-ToBeReleased-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-ToBeReleased-Item
+
+DRBs-ToBeReleased-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-ToBeReleased-Item
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT MODIFICATION RESPONSE
+
+--
+
+-- **************************************************************
+
+UEContextModificationResponse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextModificationResponseIEs}
+},
+
+...
+
+}
+
+UEContextModificationResponseIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ResourceCoordinationTransferContainer CRITICALITY ignore TYPE
+ResourceCoordinationTransferContainer PRESENCE optional }|
+
+{ ID id-DUtoCURRCInformation CRITICALITY reject TYPE
+DUtoCURRCInformation PRESENCE optional}|
+
+{ ID id-DRBs-SetupMod-List CRITICALITY ignore TYPE DRBs-SetupMod-List
+PRESENCE optional}|
+
+{ ID id-DRBs-Modified-List CRITICALITY ignore TYPE DRBs-Modified-List
+PRESENCE optional}|
+
+{ ID id-SRBs-FailedToBeSetupMod-List CRITICALITY ignore TYPE
+SRBs-FailedToBeSetupMod-List PRESENCE optional }|
+
+{ ID id-DRBs-FailedToBeSetupMod-List CRITICALITY ignore TYPE
+DRBs-FailedToBeSetupMod-List PRESENCE optional }|
+
+{ ID id-SCell-FailedtoSetupMod-List CRITICALITY ignore TYPE
+SCell-FailedtoSetupMod-List PRESENCE optional }|
+
+{ ID id-DRBs-FailedToBeModified-List CRITICALITY ignore TYPE
+DRBs-FailedToBeModified-List PRESENCE optional }|
+
+{ ID id-InactivityMonitoringResponse CRITICALITY reject TYPE
+InactivityMonitoringResponse PRESENCE optional }|
+
+{ ID id-C-RNTI CRITICALITY ignore TYPE C-RNTI PRESENCE optional }|
+
+{ ID id-SRBs-SetupMod-List CRITICALITY ignore TYPE SRBs-SetupMod-List
+PRESENCE optional }|
+
+{ ID id-SRBs-Modified-List CRITICALITY ignore TYPE SRBs-Modified-List
+PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+DRBs-SetupMod-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-SetupMod-Item
+
+DRBs-Modified-List::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-Modified-Item
+
+SRBs-SetupMod-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-SetupMod-Item
+
+SRBs-Modified-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-Modified-Item
+
+DRBs-FailedToBeModified-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-FailedToBeModified-Item
+
+SRBs-FailedToBeSetupMod-List ::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-FailedToBeSetupMod-Item
+
+DRBs-FailedToBeSetupMod-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-FailedToBeSetupMod-Item
+
+SCell-FailedtoSetupMod-List ::= SEQUENCE (SIZE(1..maxnoofSCells)) OF
+SCell-FailedtoSetupMod-Item
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT MODIFICATION FAILURE
+
+--
+
+-- **************************************************************
+
+UEContextModificationFailure ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextModificationFailureIEs} },
+
+...
+
+}
+
+UEContextModificationFailureIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- UE Context Modification Required (ngeNB-DU initiated) ELEMENTARY
+PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT MODIFICATION REQUIRED
+
+--
+
+-- **************************************************************
+
+UEContextModificationRequired ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextModificationRequiredIEs}
+},
+
+...
+
+}
+
+UEContextModificationRequiredIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ResourceCoordinationTransferContainer CRITICALITY ignore TYPE
+ResourceCoordinationTransferContainer PRESENCE optional }|
+
+{ ID id-DUtoCURRCInformation CRITICALITY reject TYPE
+DUtoCURRCInformation PRESENCE optional}|
+
+{ ID id-DRBs-Required-ToBeModified-List CRITICALITY reject TYPE
+DRBs-Required-ToBeModified-List PRESENCE optional}|
+
+{ ID id-SRBs-Required-ToBeReleased-List CRITICALITY reject TYPE
+SRBs-Required-ToBeReleased-List PRESENCE optional}|
+
+{ ID id-DRBs-Required-ToBeReleased-List CRITICALITY reject TYPE
+DRBs-Required-ToBeReleased-List PRESENCE optional}|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory },
+
+...
+
+}
+
+DRBs-Required-ToBeModified-List::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-Required-ToBeModified-Item
+
+DRBs-Required-ToBeReleased-List::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-Required-ToBeReleased-Item
+
+SRBs-Required-ToBeReleased-List::= SEQUENCE (SIZE(1..maxnoofSRBs)) OF
+SRBs-Required-ToBeReleased-Item
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT MODIFICATION CONFIRM
+
+--
+
+-- **************************************************************
+
+UEContextModificationConfirm::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextModificationConfirmIEs} },
+
+...
+
+}
+
+UEContextModificationConfirmIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ResourceCoordinationTransferContainer CRITICALITY ignore TYPE
+ResourceCoordinationTransferContainer PRESENCE optional }|
+
+{ ID id-DRBs-ModifiedConf-List CRITICALITY ignore TYPE
+DRBs-ModifiedConf-List PRESENCE optional}|
+
+{ ID id-RRCContainer CRITICALITY ignore TYPE RRCContainer PRESENCE
+optional }|
+
+{ ID id-ResourceCoordinationTransferInformation CRITICALITY ignore TYPE
+ResourceCoordinationTransferInformation PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+DRBs-ModifiedConf-List ::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRBs-ModifiedConf-Item
+
+-- **************************************************************
+
+--
+
+-- UE CONTEXT MODIFICATION REFUSE
+
+--
+
+-- **************************************************************
+
+UEContextModificationRefuse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { UEContextModificationRefuseIEs} },
+
+...
+
+}
+
+UEContextModificationRefuseIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-Cause CRITICALITY ignore TYPE Cause PRESENCE mandatory }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- WRITE-REPLACE WARNING ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- Write-Replace Warning Request
+
+--
+
+-- **************************************************************
+
+WriteReplaceWarningRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {WriteReplaceWarningRequestIEs} },
+
+...
+
+}
+
+WriteReplaceWarningRequestIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-PWSSystemInformation CRITICALITY reject TYPE
+PWSSystemInformation PRESENCE mandatory }|
+
+{ ID id-RepetitionPeriod CRITICALITY reject TYPE RepetitionPeriod
+PRESENCE mandatory }|
+
+{ ID id-NumberofBroadcastRequest CRITICALITY reject TYPE
+NumberofBroadcastRequest PRESENCE mandatory }|
+
+{ ID id-Cells-To-Be-Broadcast-List CRITICALITY reject TYPE
+Cells-To-Be-Broadcast-List PRESENCE optional },
+
+...
+
+}
+
+Cells-To-Be-Broadcast-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+Cells-To-Be-Broadcast-Item
+
+-- **************************************************************
+
+--
+
+-- Write-Replace Warning Response
+
+--
+
+-- **************************************************************
+
+WriteReplaceWarningResponse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {WriteReplaceWarningResponseIEs} },
+
+...
+
+}
+
+WriteReplaceWarningResponseIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cells-Broadcast-Completed-List CRITICALITY reject TYPE
+Cells-Broadcast-Completed-List PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+Cells-Broadcast-Completed-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU))
+OF Cells-Broadcast-Completed-Item
+
+-- **************************************************************
+
+--
+
+-- PWS CANCEL ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- PWS Cancel Request
+
+--
+
+-- **************************************************************
+
+PWSCancelRequest ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {PWSCancelRequestIEs} },
+
+...
+
+}
+
+PWSCancelRequestIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Broadcast-To-Be-Cancelled-List CRITICALITY reject TYPE
+Broadcast-To-Be-Cancelled-List PRESENCE optional }|
+
+{ ID id-Cancel-all-Warning-Messages-Indicator CRITICALITY reject TYPE
+Cancel-all-Warning-Messages-Indicator PRESENCE optional }|
+
+{ ID id-NotificationInformation CRITICALITY reject TYPE
+NotificationInformation PRESENCE mandatory },
+
+...
+
+}
+
+Broadcast-To-Be-Cancelled-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU))
+OF Broadcast-To-Be-Cancelled-Item
+
+-- **************************************************************
+
+--
+
+-- PWS Cancel Response
+
+--
+
+-- **************************************************************
+
+PWSCancelResponse ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {PWSCancelResponseIEs} },
+
+...
+
+}
+
+PWSCancelResponseIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-Cells-Broadcast-Cancelled-List CRITICALITY reject TYPE
+Cells-Broadcast-Cancelled-List PRESENCE optional }|
+
+{ ID id-CriticalityDiagnostics CRITICALITY ignore TYPE
+CriticalityDiagnostics PRESENCE optional },
+
+...
+
+}
+
+Cells-Broadcast-Cancelled-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU))
+OF Cells-Broadcast-Cancelled-Item
+
+-- **************************************************************
+
+--
+
+-- UE Inactivity Notification ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UE Inactivity Notification
+
+--
+
+-- **************************************************************
+
+UEInactivityNotification ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ UEInactivityNotificationIEs}},
+
+...
+
+}
+
+UEInactivityNotificationIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-DRB-Activity-List CRITICALITY reject TYPE DRB-Activity-List
+PRESENCE mandatory },
+
+...
+
+}
+
+DRB-Activity-List::= SEQUENCE (SIZE(1..maxnoofDRBs)) OF
+DRB-Activity-Item
+
+-- **************************************************************
+
+--
+
+-- Initial UL RRC Message Transfer ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- INITIAL UL RRC Message Transfer
+
+--
+
+-- **************************************************************
+
+InitialULRRCMessageTransfer ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ InitialULRRCMessageTransferIEs}},
+
+...
+
+}
+
+InitialULRRCMessageTransferIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-EUTRANCGI CRITICALITY reject TYPE EUTRANCGI PRESENCE mandatory
+}|
+
+{ ID id-C-RNTI CRITICALITY reject TYPE C-RNTI PRESENCE mandatory }|
+
+{ ID id-RRCContainer CRITICALITY reject TYPE RRCContainer PRESENCE
+mandatory }|
+
+{ ID id-DUtoCURRCContainer CRITICALITY reject TYPE DUtoCURRCContainer
+PRESENCE optional }|
+
+{ ID id-TransactionID CRITICALITY ignore TYPE TransactionID PRESENCE
+mandatory },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- DL RRC Message Transfer ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- DL RRC Message Transfer
+
+--
+
+-- **************************************************************
+
+DLRRCMessageTransfer ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ DLRRCMessageTransferIEs}},
+
+...
+
+}
+
+DLRRCMessageTransferIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-oldngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE
+NGENB-DU-UE-W1AP-ID PRESENCE optional }|
+
+{ ID id-SRBID CRITICALITY reject TYPE SRBID PRESENCE mandatory }|
+
+{ ID id-RRCContainer CRITICALITY reject TYPE RRCContainer PRESENCE
+mandatory },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- UL RRC Message Transfer ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- UL RRC Message Transfer
+
+--
+
+-- **************************************************************
+
+ULRRCMessageTransfer ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ ULRRCMessageTransferIEs}},
+
+...
+
+}
+
+ULRRCMessageTransferIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-SRBID CRITICALITY reject TYPE SRBID PRESENCE mandatory }|
+
+{ ID id-RRCContainer CRITICALITY reject TYPE RRCContainer PRESENCE
+mandatory },
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- PRIVATE MESSAGE
+
+--
+
+-- **************************************************************
+
+PrivateMessage ::= SEQUENCE {
+
+privateIEs PrivateIE-Container {{PrivateMessage-IEs}},
+
+...
+
+}
+
+PrivateMessage-IEs W1AP-PRIVATE-IES ::= {
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- Paging PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- Paging
+
+--
+
+-- **************************************************************
+
+Paging ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ PagingIEs}},
+
+...
+
+}
+
+PagingIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-UEIdentityIndexValue CRITICALITY reject TYPE
+UEIdentityIndexValue PRESENCE mandatory }|
+
+{ ID id-PagingIdentity CRITICALITY reject TYPE PagingIdentity PRESENCE
+mandatory }|
+
+{ ID id-PagingDRX CRITICALITY ignore TYPE PagingDRX PRESENCE optional }|
+
+{ ID id-PagingCell-List CRITICALITY ignore TYPE PagingCell-list PRESENCE
+mandatory }|
+
+{ ID id-PagingOrigin CRITICALITY ignore TYPE PagingOrigin PRESENCE
+optional },
+
+...
+
+}
+
+PagingCell-list::= SEQUENCE (SIZE(1.. maxnoofPagingCells)) OF
+PagingCell-Item
+
+-- **************************************************************
+
+--
+
+-- Notify
+
+--
+
+-- **************************************************************
+
+Notify ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container {{ NotifyIEs}},
+
+...
+
+}
+
+NotifyIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-ngeNB-CU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-CU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-ngeNB-DU-UE-W1AP-ID CRITICALITY reject TYPE NGENB-DU-UE-W1AP-ID
+PRESENCE mandatory }|
+
+{ ID id-DRB-Notify-List CRITICALITY reject TYPE DRB-Notify-List PRESENCE
+mandatory },
+
+...
+
+}
+
+DRB-Notify-List::= SEQUENCE (SIZE(1.. maxnoofDRBs)) OF DRB-Notify-Item
+
+-- **************************************************************
+
+--
+
+-- PWS RESTART INDICATION ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- PWS Restart Indication
+
+--
+
+-- **************************************************************
+
+PWSRestartIndication ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { PWSRestartIndicationIEs} },
+
+...
+
+}
+
+PWSRestartIndicationIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-E-UTRAN-CGI-List-For-Restart-List CRITICALITY reject TYPE
+E-UTRAN-CGI-List-For-Restart-List PRESENCE mandatory },
+
+...
+
+}
+
+E-UTRAN-CGI-List-For-Restart-List ::= SEQUENCE (SIZE(1..
+maxCellinngeNBDU)) OF E-UTRAN-CGI-List-For-Restart-Item
+
+-- **************************************************************
+
+--
+
+-- PWS FAILURE INDICATION ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- PWS Failure Indication
+
+--
+
+-- **************************************************************
+
+PWSFailureIndication ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { { PWSFailureIndicationIEs} },
+
+...
+
+}
+
+PWSFailureIndicationIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-PWS-Failed-E-UTRAN-CGI-List CRITICALITY reject TYPE
+PWS-Failed-E-UTRAN-CGI-List PRESENCE optional },
+
+...
+
+}
+
+PWS-Failed-E-UTRAN-CGI-List ::= SEQUENCE (SIZE(1.. maxCellinngeNBDU)) OF
+PWS-Failed-E-UTRAN-CGI-Item
+
+-- **************************************************************
+
+--
+
+-- ngeNB-DU STATUS INDICATION ELEMENTARY PROCEDURE
+
+--
+
+-- **************************************************************
+
+-- **************************************************************
+
+--
+
+-- ngeNB-DU Status Indication
+
+--
+
+-- **************************************************************
+
+NGENBDUStatusIndication ::= SEQUENCE {
+
+protocolIEs ProtocolIE-Container { {NGENBDUStatusIndicationIEs} },
+
+...
+
+}
+
+NGENBDUStatusIndicationIEs W1AP-PROTOCOL-IES ::= {
+
+{ ID id-TransactionID CRITICALITY reject TYPE TransactionID PRESENCE
+mandatory }|
+
+{ ID id-NGENBDUOverloadInformation CRITICALITY reject TYPE
+NGENBDUOverloadInformation PRESENCE mandatory },
+
+...
+
+}
+
+END

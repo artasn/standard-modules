@@ -1,0 +1,289 @@
+InformationElements DEFINITIONS AUTOMATIC TAGS ::=
+
+-- ***************************************************
+--
+-- CORE NETWORK INFORMATION ELEMENTS (9.3)
+--
+-- ***************************************************
+
+BEGIN
+
+IMPORTS
+   maxCNdomains,
+   maxRBallRABs,
+   maxRB
+
+FROM Constant-definitions;
+
+
+-- NOTE : for ActivationTime, value 'now' always appear as default, and is
+encoded
+-- by absence of the field
+
+ActivationTime ::=       BIT STRING (SIZE (22))
+
+CN-DomainIdentity ::=    ENUMERATED {
+            cs-domain,
+            ps-domain }
+
+CN-InformationInfo ::=   SEQUENCE {
+   plmn-Identity       PLMN-Identity       OPTIONAL,
+   cn-DomainGSM-MAP-NAS-SysInfo NAS-SystemInformationGSM-MAP   OPTIONAL,
+   cn-DomainRelInfo    CN-DomainRelInfo    OPTIONAL
+}
+
+CN-DomainRelInfo ::=     SEQUENCE {
+   cn-DomainIdentity       CN-DomainIdentity,
+   cn-DomainGSM-MAP-NAS-SysInfo       NAS-SystemInformationGSM-MAP
+   }
+
+
+CellUpdateCause ::=      ENUMERATED {
+            cellReselection,
+            periodicalCellUpdate,
+            uplinkDataTransmission,
+            geran-pagingResponse,
+            radiolinkFailure,
+            rlc-unrecoverableError,
+            invalidRLC-MACcontrolmessage,
+            spare1 }
+
+CipheringModeInfo ::=    SEQUENCE {
+   -- NOTE: The ciphering algorithm is included in the
+CipheringModeCommand.
+   cipheringModeCommand    CipheringModeCommand,
+   cipheringActivationTimeforDBPSCH   ActivationTime      OPTIONAL,
+   rb-DL-CiphActivationTimeInfo RB-ActivationTimeInfoList   OPTIONAL
+}
+
+CipheringModeCommand ::=   CHOICE {
+   startRestart     CipheringAlgorithm,
+   spare      NULL
+}
+
+CipheringAlgorithm ::=   BIT STRING {
+-- For each bit value "0" means false/ not supported
+              spare15(0),
+              spare14(1),
+              spare13(2),
+              spare12(3),
+              spare11(4),
+              spare10(5),
+              spare9(6),
+              spare8(7),
+              spare7(8),
+              spare6(9),
+              spare5(10),
+              spare4(11),
+              spare3(12),
+              spare2(13),
+              uea1(14),
+              uea0(15)
+              } (SIZE (16))
+
+
+DL-CounterSynchronisationInfo ::= SEQUENCE {
+   rb-WithPDCP-InfoList      RB-WithPDCP-InfoList     OPTIONAL,
+   rb-PDCPContextRelocationList   RB-PDCPContextRelocationList OPTIONAL
+}
+
+Digit ::=         INTEGER (0..9)
+
+FailureCauseWithProtErrTrId ::= SEQUENCE {
+   rrc-TransactionIdentifier RRC-TransactionIdentifier,
+   failureCause     FailureCauseWithProtErr
+}
+
+FailureCauseWithProtErr ::=     CHOICE {
+   configurationUnsupported     NULL,
+   physicalChannelFailure    NULL,
+   incompatibleSimultaneousReconfiguration
+            NULL,
+   protocolError       ProtocolErrorInformation,
+   cellUpdateOccurred      NULL,
+   invalidConfiguration    NULL,
+   configurationIncomplete   NULL,
+   spare7         NULL,
+   spare6         NULL,
+   spare5         NULL,
+   spare4         NULL,
+   spare3         NULL,
+   spare2         NULL,
+   spare1         NULL
+}
+
+GRA-Identity ::=       BIT STRING (SIZE (16))
+
+GRA-UpdateCause ::=      ENUMERATED {
+            changeOfGRA,
+            periodicGRAUpdate,
+            spare2,
+            spare1 }
+
+GERAN-DRX-CycleLengthCoefficient ::=  INTEGER (3..9)
+
+G-RNTI ::=        SEQUENCE {
+   sbsc-Identity       SBSC-Identity,
+   s-RNTI         S-RNTI
+}
+
+IntegrityCheckInfo ::=   SEQUENCE {
+-- RRC-MessageSequenceNumberList includes RRC-MessageSequenceNumber.
+   messageAuthenticationCode    MessageAuthenticationCode,
+   rrc-MessageSequenceNumberList    RRC-MessageSequenceNumberList
+}
+
+IntegrityProtActivationInfo ::= SEQUENCE {
+-- RRC-MessageSequenceNumberList includes RRC-MessageSequenceNumber
+   rrc-MessageSequenceNumberList  RRC-MessageSequenceNumberList
+}
+
+IntegrityProtectionAlgorithm ::=        ENUMERATED {
+            -- For each NULL means false/ not supported
+   uia1  BIT STRING (SIZE (16)),
+   spare1   NULL,
+   spare2   NULL,
+   spare3   NULL,
+   spare4   NULL,
+   spare5   NULL,
+   spare6   NULL,
+   spare7   NULL,
+   spare8   NULL,
+   spare9   NULL,
+   spare10  NULL,
+   spare11  NULL,
+   spare12  NULL,
+   spare13  NULL,
+   spare14  NULL,
+   spare15  NULL
+   }
+
+IntegrityProtectionModeCommand ::=  CHOICE {
+   startIntegrityProtection     SEQUENCE {
+   integrityProtInitNumber   IntegrityProtInitNumber
+   },
+   modify         SEQUENCE {
+   dl-IntegrityProtActivationInfo IntegrityProtActivationInfo
+   }
+}
+
+IntegrityProtInitNumber ::=     BIT STRING (SIZE (32))
+
+IntegrityProtectionModeInfo ::= SEQUENCE {
+   -- NOTE: DL integrity protection activation info and Integrity
+   -- protection intialisation number have been nested inside
+   -- IntegrityProtectionModeCommand.
+   integrityProtectionModeCommand IntegrityProtectionModeCommand,
+   integrityProtectionAlgorithm IntegrityProtectionAlgorithm   OPTIONAL
+}
+
+MessageAuthenticationCode ::=   BIT STRING (SIZE (32))
+
+MCC ::=         SEQUENCE (SIZE (3)) OF
+            Digit
+
+MNC ::=         SEQUENCE (SIZE (2..3)) OF
+            Digit
+
+NAS-SystemInformationGSM-MAP ::=  OCTET STRING (SIZE (1..8))
+
+PLMN-Identity ::=      SEQUENCE {
+   mcc          MCC,
+   mnc          MNC
+}
+
+PDCP-SN-Info ::=       INTEGER (0..65535)
+
+RB-PDCPContextRelocation ::=    SEQUENCE {
+   dl-RFC3095-Context-Relocation    BOOLEAN,
+   ul-RFC3095-Context-Relocation    BOOLEAN
+}
+
+RB-PDCPContextRelocationList ::=    SEQUENCE (SIZE (1..maxRBallRABs)) OF
+              RB-PDCPContextRelocation
+
+ProtocolErrorCause ::=   ENUMERATED {
+            csn1-ViolationOrEncodingError,
+            messageTypeNonexistent,
+            messageNotCompatibleWithReceiverState,
+            ie-ValueNotComprehended,
+            informationElementMissing,
+            messageContentPartError,
+            messageExtensionNotComprehended,
+            spare2, spare1 }
+
+ProtocolErrorIndicator ::=
+            CHOICE {
+   noError        NULL,
+   errorOccurred       SEQUENCE {
+   rrc-TransactionIdentifier    RRC-TransactionIdentifier,
+   protocolErrorInformation     ProtocolErrorInformation
+   }
+}
+
+ProtocolErrorInformation ::= SEQUENCE {
+   diagnosticsType       CHOICE {
+   type1        SEQUENCE {
+     protocolErrorCause      ProtocolErrorCause
+   },
+   spare        NULL
+   }
+}
+
+Rb-timer-indicator ::=   SEQUENCE {
+   t314-expired     BOOLEAN,
+   t315-expired     BOOLEAN }
+
+RB-ActivationTimeInfoList ::=   SEQUENCE (SIZE (1..maxRB)) OF
+            RB-ActivationTimeInfo
+
+RB-ActivationTimeInfo ::=    SEQUENCE {
+   rb-Identity         RB-Identity,
+   rlc-SequenceNumber      RLC-SequenceNumber }
+
+
+RLC-SequenceNumber :: =      CHOICE {
+   rlc-GPRS-SequenceNumber      BIT STRING (SIZE (7)),
+   rlc-EGPRS-SequenceNumber     BIT STRING (SIZE (11)),
+   rlc-DCCH-TBFMode-SequenceNumber    BIT STRING (SIZE (4)),
+   rlc-TCH-TBF-SequenceNumber     BIT STRING (SIZE (8))
+}
+
+RB-Identity ::=     INTEGER (1..32)
+
+RB-WithPDCP-Info ::=     SEQUENCE {
+   rb-Identity         RB-Identity,
+   pdcp-SN-Info     PDCP-SN-Info
+}
+
+RB-WithPDCP-InfoList ::=   SEQUENCE (SIZE (1..maxRBallRABs)) OF
+            RB-WithPDCP-Info
+
+RRC-MessageSequenceNumber ::=   INTEGER (0..15)
+
+
+RRC-MessageSequenceNumberList ::= SEQUENCE (SIZE (4..5)) OF
+            RRC-MessageSequenceNumber
+
+
+RRC-TransactionIdentifier ::=   INTEGER (0..3)
+
+RRC-StateIndicator ::=   ENUMERATED {
+            rrc-Cell-Dedicated, rrc-Cell-Shared, rrc-GRA-PCH}
+
+SBSC-Identity ::=      BIT STRING (SIZE (12))
+
+S-RNTI ::=        BIT STRING (SIZE (20))
+
+
+START-Value ::=     BIT STRING (SIZE (20))
+
+STARTList ::=     SEQUENCE (SIZE (1..maxCNdomains)) OF
+            STARTSingle
+
+STARTSingle ::=     SEQUENCE {
+   cn-DomainIdentity       CN-DomainIdentity,
+   start-Value         START-Value
+}
+
+END

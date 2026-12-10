@@ -1,0 +1,644 @@
+PDU-definitions DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+--**************************************************************
+--
+-- IE parameter types from other modules
+--
+--**************************************************************
+
+IMPORTS
+
+   ActivationTime,
+   CN-DomainIdentity,
+   CN-InformationInfo,
+   CellUpdateCause,
+   CipheringModeInfo,
+   FailureCauseWithProtErrTrId,
+   G-RNTI,
+   GRA-Identity,
+   GERAN-DRX-CycleLengthCoefficient,
+   GRA-UpdateCause,
+   DL-CounterSynchronisationInfo,
+   IntegrityProtectionModeInfo,
+   NAS-SystemInformationGSM-MAP,
+   ProtocolErrorIndicator,
+   PLMN-Identity,
+   PDCP-SN-Info,
+   RRC-StateIndicator,
+   RRC-TransactionIdentifier,
+   Rb-timer-indicator,
+   RB-WithPDCP-InfoList,
+   RB-PDCPContextRelocationList,
+   RB-Identity,
+   RB-PDCPContextRelocation,
+   START-Value,
+   STARTList
+FROM InformationElements;
+
+
+9.2.2  CELL UPDATE
+
+This message is used by the MS to initiate a cell update procedure.
+
+  Radio Bearer :  SRB2
+
+  Direction : MS(GERAN
+
+-- ***************************************************
+--
+-- CELL UPDATE
+--
+-- ***************************************************
+
+
+CellUpdate ::= SEQUENCE {
+   -- User equipment IEs
+   g-RNTI         G-RNTI,
+   startList  STARTList,
+   am-RLC-ErrorIndicationRb2-3or4 BOOLEAN,
+   am-RLC-ErrorIndicationRb5orAbove BOOLEAN,
+   cellUpdateCause       CellUpdateCause,
+   -- NOTE: RRC transaction identifier is nested in
+FailureCauseWithProtErrTrId,
+   failureCause     FailureCauseWithProtErrTrId     OPTIONAL,
+   rb-timer-indicator    Rb-timer-indicator,
+   laterNonCriticalExtensions   SEQUENCE {
+     -- Container for additional R5 extensions
+     cellUpdate-r5-add-ext BIT STRING OPTIONAL,
+     nonCriticalExtensions   SEQUENCE {}   OPTIONAL } OPTIONAL
+}
+
+-- ***************************************************
+
+
+
+9.2.3  CELL UPDATE CONFIRM
+
+This message confirms the cell update procedure and can be used to
+reallocate new G-RNTI information for the MS valid in the new cell.
+
+  Radio Bearer :  SRB2
+
+  Direction : GERAN(MS
+
+           Table 9.2.3.1: CELL UPDATE CONFIRM information elements
+
+|< CELL UPDATE CONFIRM message content > ::=                                 |
+|{ 0 -- Critical extension escape available                                  |
+|{                                                                           |
+|-- MS Information Elements                                                  |
+|< RRC Transaction Identifier : < RRC Transaction Identifier IE > >          |
+|< Activation Time : < Activation Time IE > >                                |
+|< RRC State Indicator : < RRC State Indicator IE > >                        |
+|< GERAN DRX Cycle Length Coefficient : < GERAN DRX Cycle Length Coefficient |
+|IE > >                                                                      |
+|{ 0 | 1 < Integrity Check Info : < Integrity Check Info IE > > }            |
+|{ 0 | 1 < Integrity Protection Mode Info : < Integrity Protection Mode Info |
+|IE > > }                                                                    |
+|{ 0 | 1 < Ciphering Mode Info : < Ciphering Mode Info IE > > }              |
+|{ 0 | 1 < New G-RNTI : < G-RNTI IE > > }                                    |
+|< RLC re-establishment indicator SRB2-4 : bit(1) >                          |
+|< RLC re-establishment indicator RB5+ : bit(1) >                            |
+|-- CN Information Elements                                                  |
+|{ 0 | 1 < CN Information Info : < CN Information Info IE > > }              |
+|-- GERAN Information Elements                                               |
+|{ 0 | 1 < GRA Identity : < GRA Identity IE > > }                            |
+|-- RB Information Elements                                                  |
+|{ 0 | 1 < RB Information to Release list : bit (5) >                        |
+|{ < RB Information to Release : < RB Information to Release IE > >          |
+|{ 0 | 1 < DBPSCH Description : < DBPSCH Description IE > > }                |
+|0 | 1 < NETWORK_RESPONSE_TIMES : < Network Response Times struct >> }       |
+|}*(1 + val(RB Information to Release list) ) }                              |
+|{ 0 | 1 < RB Information to Reconfigure list : bit (5) >                    |
+|{ < RB Information to Reconfigure : < RB Information to Reconfigure IE > >  |
+|{ 0 | 1 < DBPSCH Description : < DBPSCH Description IE > > }                |
+|0 | 1 < NETWORK_RESPONSE_TIMES : < Network Response Times struct >> }       |
+|}*(1 + val(RB Information to Reconfigure list) )                            |
+|{ 0 | 1 < RB Information to Be Affected list : bit (5) >                    |
+|{ < RB Information to Be Affected : < RB Information to Be Affected IE > >  |
+|{ 0 | 1 < DBPSCH Description : < DBPSCH Description IE > > }                |
+|0 | 1 < NETWORK_RESPONSE_TIMES : < Network Response Times struct >> }       |
+|}*(1 + val(RB Information to Be Affected list) ) }                          |
+|{ 0 | 1 < Downlink Counter Synchronisation Info : < Downlink Counter        |
+|Synchronisation info struct > > }                                           |
+|! < Content part error : bit (*) = < no string > > }                        |
+|! < Message escape critical extensions : 1 bit (*) = < no string > >} ;     |
+|< Downlink Counter Synchronisation Info struct> ::=                         |
+|< RB with PDCP Information List : bit (5) >                                 |
+|{ { 0 | 1 < RB with PDCP Information : < RB with PDCP Information IE > > }  |
+|{ 0 | 1 < PDCP context relocation info : < PDCP context relocation info IE >|
+|> } } * (1 + val(RB with PDCP Information List) );                          |
+|< Network Response Times struct > ::=                                       |
+|{ 0 -- Network's response times on SDCCH                                    |
+|< RESPONSE_TIME_SDCCH : < Response Time SDCCH struct > >                    |
+|| 1 -- Network's reponse times on the assigned DBPSCH                       |
+|< RESPONSE_TIME_SACCH : < Response Time SACCH struct >> -- Network's        |
+|response time on SACCH                                                      |
+|{ 00 -- Network's response time on FACCH/F                                  |
+|-- i.e. between a request sent on TCH/F or FACCH/F and the corresponding    |
+|response sent on FACCH/F                                                    |
+|< RESPONSE_TIME_FACCH_F : < Response Time struct >>                         |
+|| 01 < RESPONSE_TIME_FACCH_H : < Response Time struct >> -- Network's       |
+|reponse time on FACCH/H                                                     |
+|| 10 < RESPONSE_TIME_FLO: < Response Time FLO struct > > } -- Network's     |
+|response times with FLO                                                     |
+|} ;                                                                         |
+|< Response Time SDCCH struct > ::=                                          |
+|< TRMIN_SDCCH : bit (1) > -- Network's minimum response time on SDCCH       |
+|< TRESP_SDCCH: bit (1) >; -- Network's maximum response time on SDCCH       |
+|< Response Time SACCH struct > ::=                                          |
+|< TRMIN_SACCH : bit (1) > -- Network's minimum response time on SACCH       |
+|< TRESP_SACCH: bit (1) >; -- Network's maximum response time on SACCH       |
+|< Response Time struct > ::=                                                |
+|< TRMIN : bit (6) >                                                         |
+|< TRESP_MAC_DTM : bit (7) >                                                 |
+|< TRESP_MAC_Dedicated : bit (7) >;                                          |
+|< Response Time FLO struct > ::= -- Response times when FLO is used         |
+|< TRMIN_DCH : bit (6) >                                                     |
+|< TRES_DCH_MAC_DTM : bit (7) >                                              |
+|< TRESP_DCH_MAC_Dedicated : bit (7) >;                                      |
+
+
+       Table 9.2.3.2: CELL UPDATE CONFIRM information element details
+
+|RRC Transaction Identifier                                                  |
+|This IE is defined in sub-clause 9.3.98.                                    |
+|Activation Time                                                             |
+|This IE is defined in sub-clause 9.3.1.                                     |
+|RRC State Indicator                                                         |
+|This IE is defined in sub-clause 9.3.97.                                    |
+|GERAN DRX cycle length coefficient                                          |
+|This IE is defined in sub-clause 9.3.29.                                    |
+|Integrity Check Info                                                        |
+|This IE is defined in sub-clause 9.3.36. The integrity Check Info IE is     |
+|included when integrity protection is applied                               |
+|Integrity Protection Mode Info                                              |
+|This IE is defined in sub-clause 9.3.39. The GERAN does not include this IE |
+|unless it is performing an SBSS relocation                                  |
+|Ciphering Mode Info                                                         |
+|This IE is defined in sub-clause 9.3.14. The GERAN does not include this IE |
+|unless it is performing an SBSS relocation and a change in ciphering        |
+|algorithm.                                                                  |
+|New G-RNTI                                                                  |
+|This IE assigns a new G-RNTI to the MS. This IE is coded as the G-RNTI IE   |
+|defined in sub-clause 9.3.32.                                               |
+|CN Information Info                                                         |
+|This IE is defined in sub-clause 9.3.17.                                    |
+|RLC Re-establishment indicator SRB2-4 (1 bit field)                         |
+|This field indicates to the MS to re-establish the RLC instances for SRB2-4 |
+|(see 3GPP TS 44.160).                                                       |
+|bit                                                                         |
+|1                                                                           |
+|0 Do not re-establish the RLC instances for SRB2-4                          |
+|1 Re-esatblish the RLC instances for SRB2-4                                 |
+|It shall not be set to 1 if struct "Downlink counter synchronisation info"  |
+|is included.                                                                |
+|RLC Re-establishment indicator RB5+ (1 bit field)                           |
+|This field indicates to the MS to re-establish the RLC instances for RB5+   |
+|(see 3GPP TS 44.160).                                                       |
+|bit                                                                         |
+|1                                                                           |
+|0 Do not re-establish the RLC instances for RB5+                            |
+|1 Re-esatblish the RLC instances for RB5+                                   |
+|It shall not be set to 1 if struct "Downlink counter synchronisation info"  |
+|is included.                                                                |
+|GRA Identity                                                                |
+|This field is defined in sub-clause 9.3.30.                                 |
+|DBPSCH Description                                                          |
+|This IE is defined in sub-clause 9.3.19.                                    |
+|RB Information to Release list (5 bit field)                                |
+|This field is used to repeat information on each RB to be released, where 0 |
+|enables one RB to be described. Range : 0 to maxRB-1.                       |
+|RB Information to Release                                                   |
+|This IE is defined in sub-clause 9.3.83.                                    |
+|RB Information to Reconfigure list (5 bit field)                            |
+|This field is used to repeat information on each RB to be reconfigured,     |
+|where 0 enables one RB to be described. Range: 0 to maxRB-1.                |
+|RB Information to Reconfigure                                               |
+|This IE is defined in sub-clause 9.3.82.                                    |
+|RB Information to Be Affected list (5 bit field)                            |
+|This field is used to repeat information on each RB to be affected, where 0 |
+|enables one RB to be described. Range: 0 to maxRB-1.                        |
+|RB Information to Be Affected                                               |
+|This IE is defined in sub-clause 9.3.81.                                    |
+|RB with PDCP Information list (5 bit field)                                 |
+|This field is used to repeat information on each RB with PDCP Information,  |
+|where 0 enables one RB to be described. . Range: 0 to maxRBallRABs-1.       |
+|RB with PDCP Information                                                    |
+|This IE is defined in sub-clause 9.3.86.                                    |
+|PDCP context relocation info                                                |
+|This IE is defined in sub-clause 9.3.116.                                   |
+|Downlink Counter Synchronisation Info struct                                |
+|This structure contains information about PDCP synchronisation.             |
+|Network Response Times struct                                               |
+|This structure contains information about network response times.           |
+|TRMIN_SDCCH (1 bit field)                                                   |
+|This field indicates the minimum response time of the network on SDCCH,     |
+|expressed as a number of TDMA frames. See 3GPP TS 44.060.                   |
+|TRESP_SDCCH (1 bit field)                                                   |
+|This field indicates the maximum response time of the network on SDCCH,     |
+|expressed as a number of TDMA frames. See 3GPP TS 44.060.                   |
+|TRMIN_SACCH (1 bit field)                                                   |
+|This field indicates the minimum response time of the network on SACCH,     |
+|expressed as a number of TDMA frames. See 3GPP TS 44.060.                   |
+|TRESP_SACCH (1 bit field)                                                   |
+|This field indicates the maximum response time of the network on SACCH,     |
+|expressed as a number of TDMA frames. See 3GPP TS 44.060.                   |
+|TRMIN (6 bit field)                                                         |
+|This field indicates the minimum response time of the network, expressed as |
+|a number of TDMA frames. See 3GPP TS 44.060.                                |
+|TRESP_MAC_DTM (7 bit field)                                                 |
+|TRESP_MAC_Dedicated (7 bit field)                                           |
+|These fields indicate for a given MAC state the maximum response time of the|
+|network expressed as a number of TDMA frames. See 3GPP TS 44.060.           |
+|TRMIN_DCH (6 bit field)                                                     |
+|This field indicates the minimum response time of the network when FLO is   |
+|used, expressed as a number of TDMA frames. See 3GPP TS 44.160.             |
+|TRES_DCH_MAC_DTM (7 bit field)                                              |
+|TRES_DCH_MAC_Dedicated (7 bit field)                                        |
+|These fields indicate for a given MAC state the maximum response time of the|
+|network when FLO is used, expressed as a number of TDMA frames. See         |
+|3GPP TS 44.160.                                                             |
+
+
+
+9.2.4  DEDICATED PAGING REQUEST
+
+In RRC-Cell_Dedicated state, GERAN sends this message to signal a core-
+network-originated page.
+
+  Radio Bearer :  SRB2
+
+  Direction : GERAN ( MS
+
+        Table 9.2.4.1: DEDICATED PAGING REQUEST information elements
+
+|< DEDICATED PAGING REQUEST message content > ::=                            |
+|{ 0 -- critical extension escape available                                  |
+|{                                                                           |
+|< RRC Transaction Identifier : < RRC Transaction Identifier IE > >          |
+|{ 0 | 1 < Integrity Check Info : < Integrity Check Info IE > > }            |
+|< Paging Cause : < Paging Cause IE > >                                      |
+|< CN Domain Identity : < CN Domain Identity IE > >                          |
+|< Paging Record Type Identifier : < Paging Record Type Identifier IE> >     |
+|! < Content part error : bit (*) = < no string > > }                        |
+|! < Message escape critical extension : 1 bit (*) = < no string > >} ;      |
+
+
+     Table 9.2.4.2: DEDICATED PAGING REQUEST information element details
+
+|RRC Transaction Identifier                                                  |
+|This IE is defined in sub-clause 9.3.98.                                    |
+|Integrity Check Info                                                        |
+|This IE is defined in sub-clause 9.3.36.                                    |
+|Paging Cause                                                                |
+|This IE is defined in sub-clause 9.3.57.                                    |
+|CN Domain Identity                                                          |
+|This IE is defined in sub-clause 9.3.15.                                    |
+|Paging Record Type Identifier                                               |
+|This IE is defined in sub-clause 9.3.58.                                    |
+
+
+
+9.2.5  DOWNLINK DIRECT TRANSFER
+
+This message is sent by GERAN to transfer higher layer messages.
+
+  Radio Bearer :  SRB3 and SRB4
+
+  Direction : GERAN ( MS
+
+        Table 9.2.5.1: DOWNLINK DIRECT TRANSFER information elements
+
+|< DOWNLINK DIRECT TRANSFER message content > ::=                            |
+|{ 0 -- critical extension escape available                                  |
+|{                                                                           |
+|-- MS Information Elements                                                  |
+|< RRC Transaction Identifier : < RRC Transaction Identifier IE > >          |
+|{ 0 | 1 < Integrity Check Info : < Integrity Check Info IE > > }            |
+|-- CN Information Elements                                                  |
+|< CN Domain Identity : < CN Domain Identity IE > >                          |
+|< NAS Message : < NAS Message IE > >                                        |
+|! < Content part error : bit (*) = < no string > > }                        |
+|! < Message escape critical extensions : 1 bit (*) = < no string > >} ;     |
+
+
+     Table 9.2.5.2: DOWNLINK DIRECT TRANSFER information element details
+
+|RRC Transaction Identifier                                                  |
+|The RRC Transaction Identifier IE is defined in sub-clause 9.3.98.          |
+|Integrity Check Info                                                        |
+|The Integrity Check Info IE is defined in sub-clause 9.3.36.                |
+|The Integrity Check Info IE is included if integrity protection is applied. |
+|CN Domain Identity                                                          |
+|The CN Domain Identity IE is defined in sub-clause 9.3.15.                  |
+|NAS Message                                                                 |
+|The NAS Message IE is defined in sub-clause 9.3.54.                         |
+
+
+
+9.2.6  EXTENDED MEASUREMENT ORDER
+
+This message is the same as the EXTENDED MEASUREMENT ORDER message defined
+in 3GPP TS 44.018 but shall not contain:
+
+  -  RR management Protocol Discriminator IE.
+
+  -  Skip Indicator IE.
+
+  -  L2 pseudo length IE.
+
+  -  Extended Measurement Order IE.
+
+  Radio Bearer :  SRB1
+
+  Direction : GERAN ( MS
+
+
+9.2.7  EXTENDED MEASUREMENT REPORT
+
+This message is the same as the EXTENDED MEASUREMENT REPORT message defined
+in 3GPP TS 44.018 but shall not contain:
+
+  -  RR management Protocol Discriminator IE.
+
+  -  Skip Indicator IE.
+
+  -  Extended Measurement Report Message Type IE.
+
+  Radio Bearer :  SRB1
+
+  Direction : MS ( GERAN
+
+
+9.2.7a ENHANCED MEASUREMENT REPORT
+
+This message is the same as the ENHANCED MEASUREMENT REPORT message defined
+in 3GPP TS 44.018 but shall not contain:
+
+  -  RR short PD field.
+
+  -  Message type field.
+
+  -  Short layer 2 header field.
+
+  Radio Bearer :  SRB1
+
+  Direction : MS ( GERAN
+
+
+9.2.8  GERAN MOBILITY INFORMATION
+
+This message is used by GERAN to allocate a new G-RNTI and to convey other
+GERAN mobility related information to a MS.
+
+  Radio Bearer :  SRB2
+
+  Direction : GERAN(MS
+
+       Table 9.2.8.1: GERAN MOBILITY INFORMATION information elements
+
+|< GERAN MOBILITY INFORMATION message content > ::=                          |
+|{ 0 -- Critical extension escape available                                  |
+|{                                                                           |
+|-- MS Information Elements                                                  |
+|< RRC Transaction Identifier : < RRC Transaction Identifier IE > >          |
+|< MS Timers and Constants in Connected Mode : < MS Timers and Constants in  |
+|Connected Mode IE > >                                                       |
+|{ 0 | 1 < Integrity Check Info : < Integrity Check Info IE > > }            |
+|{ 0 | 1 < Integrity protection mode info : < Integrity Protection Mode Info |
+|IE > > }                                                                    |
+|{ 0 | 1 < Ciphering Mode Info : < Ciphering Mode Info IE > > }              |
+|{ 0 | 1 < New G-RNTI : < G-RNTI IE > > }                                    |
+|-- CN Information Elements                                                  |
+|{ 0 | 1 < CN Information Info : < CN Information Info Full IE > > }         |
+|-- GERAN Information Elements                                               |
+|{ 0 | 1 < GRA Identity : < GRA Identity IE > > }                            |
+|{ 0 | 1 < Downlink Counter Synchronisation Info : < Downlink Counter        |
+|Synchronisation Info struct > > }                                           |
+|! < Content part error : bit (*) = < no string > > }                        |
+|! < Message escape critical extensions : 1 bit (*) = < no string > >} ;     |
+|< Downlink Counter Synchronisation Info struct> ::=                         |
+|< RB with PDCP Information List : bit (5) >                                 |
+|{ { 0 | 1 < RB with PDCP Information : < RB with PDCP Information IE > > }  |
+|{ 0 | 1 < PDCP context relocation info : < PDCP context relocation info IE >|
+|> } } * (1 + val(RB with PDCP Information List) );                          |
+
+
+    Table 9.2.8.2: GERAN MOBILITY INFORMATION information element details
+
+|RRC Transaction Identifier                                                  |
+|This IE is defined in sub-clause 9.3.98.                                    |
+|MS Timers and Constants in connected mode                                   |
+|This IE is defined in sub-clause 9.3.51.                                    |
+|Integrity Check Info                                                        |
+|This IE is defined in sub-clause sub-clause 9.3.36. The Integrity Check Info|
+|IE is included when integrity protection is applied                         |
+|Integrity Protection Mode Info                                              |
+|This IE is defined in sub-clause 9.3.39. The GERAN does not include this IE |
+|unless it is performing an SBSS relocation                                  |
+|Ciphering mode info                                                         |
+|This IE is defined in sub-clause 9.3.14. The GERAN does not include this IE |
+|unless it is performing an SBSS relocation and a change in ciphering        |
+|algorithm                                                                   |
+|New G-RNTI                                                                  |
+|This IE assigns a new G-RNTI to the MS. The G-RNTI IE is defined in         |
+|sub-clause 9.3.32.                                                          |
+|CN Information Info Full                                                    |
+|This IE is defined in sub-clause 9.3.18.                                    |
+|GRA Identity                                                                |
+|This IE is defined in sub-clause 9.3.30.                                    |
+|Downlink Counter Synchronisation info                                       |
+|This structure contains information about PDCP synchronisation.             |
+|RB with PDCP Information List (5 bit field)                                 |
+|This field is used to repeat information on each RB with PDCP Information,  |
+|where 0 enables one RB to be described.. Range: 0 to maxRBallRABs-1. Other  |
+|values are reserved.                                                        |
+|RB with PDCP Information                                                    |
+|This IE is defined in sub-clause 9.3.86.                                    |
+|PDCP context relocation info                                                |
+|This IE is defined in sub-clause 9.3.116                                    |
+
+
+
+9.2.9  GERAN MOBILITY INFORMATION CONFIRM
+
+This message is used to confirm the new GERAN mobility information for the
+MS.
+
+  Radio Bearer :  SRB2
+
+  Direction : MS(GERAN
+
+   Table 9.2.9.1: GERAN MOBILITY INFORMATION CONFIRM information elements
+
+|< GERAN MOBILITY INFORMATION CONFIRM message content > ::=                  |
+|{                                                                           |
+|-- MS Information Elements                                                  |
+|< RRC Transaction Identifier : < RRC Transaction Identifier IE > >          |
+|{ 0 | 1 < Integrity Check Info : < Integrity Check Info IE > > }            |
+|{ 0 | 1 < Uplink Integrity Protection Activation Info : < Integrity         |
+|Protection Activation Info IE > > }                                         |
+|-- RB Information Elements                                                  |
+|{ 0 | 1 < COUNT-C Activation Time : < Activation Time IE > > }              |
+|{ 0 | 1 < Radio Bearer Uplink Ciphering Activation Time Info : < RB         |
+|Activation Time Info IE> >}                                                 |
+|{ 0 | 1 < Uplink Counter Synchronisation Info : < Uplink Counter            |
+|Synchronisation Info struct > > }                                           |
+|! < Content part error : bit (*) = < no string > > };                       |
+|                                                                            |
+|< Uplink Counter Synchronisation Info struct > ::=                          |
+|{                                                                           |
+|< START List: bit (2) >                                                     |
+|{ < START : < START IE > >                                                  |
+|< CN Domain Identity : < CN Domain Identity IE > > } *(1+val(START list))   |
+|{ 0 | 1 < RB with PDCP Information list : bit (5) >                         |
+|< RB with PDCP Information : < RB with PDCP Information IE > > *(1 + val(RB |
+|with PDCP Information list) )}                                              |
+|}                                                                           |
+
+
+    Table 9.2.9.2: GERAN MOBILITY INFORMATION CONFIRM information element
+                                   details
+
+|RRC Transaction Identifier                                                  |
+|This IE is defined in sub-clause 9.3.98.                                    |
+|Integrity Check Info                                                        |
+|This IE is defined in sub-clause 9.3.36. The Integrity Check Info IE is     |
+|included when integrity protection is applied.                              |
+|Uplink Integrity Protection Activation Info                                 |
+|The Integrity Protection Activation Info IE is defined in sub-clause 9.3.37.|
+|COUNT-C Activation Time                                                     |
+|Thie IE is used for radio bearers mapped on RLC-TM when the MS is moving to |
+|RRC-Cell_Dedicated state. The Activation Time IE is defined in sub-clause   |
+|9.3.1.                                                                      |
+|Radio Bearer Activation Time Info                                           |
+|The RB Activation Time Info IE is defined in sub-clause 9.3.77.             |
+|Uplink Counter Synchronisation info                                         |
+|This structure contains information about PDCP synchronisation.             |
+|START List (2 bit field)                                                    |
+|This field is the binary representation of the number of CN domain START    |
+|struct. Range : 0 to maxCNdomains-1.                                        |
+|START                                                                       |
+|This field is defined in sub-clause 9.3.102.                                |
+|CN Domain Identity                                                          |
+|The CN Domain Identity IE identifies the type of core network domain. This  |
+|IE is defined in sub-clause 9.3.15.                                         |
+|RB with PDCP Information List (5 bit field)                                 |
+|This field is used to repeat information on each RB with PDCP Information,  |
+|where 0 enables one RB to be described.. Range: 0 to maxRBallRABs-1.        |
+|RB with PDCP Information                                                    |
+|This IE is defined in sub-clause 9.3.86.                                    |
+
+
+
+9.2.10 GERAN MOBILITY INFORMATION FAILURE
+
+This message is sent to indicate a failure to act on a received GERAN
+MOBILITY INFORMATION message.
+
+  Radio Bearer :  SRB2
+
+  Direction : MS(GERAN
+
+   Table 9.2.10.1: GERAN MOBILITY INFORMATION FAILURE information elements
+
+|< GERAN MOBILITY INFORMATION FAILURE message content > ::=                  |
+|{                                                                           |
+|< RRC Transaction Identifier : < RRC Transaction Identifier IE > >          |
+|< Failure Cause : < Failure Cause and Error Information IE > >              |
+|{ 0 | 1 < Integrity Check Info : < Integrity Check Info IE > > }            |
+|! < Content part error : bit (*) = < no string > > };                       |
+
+
+   Table 9.2.10.2: GERAN MOBILITY INFORMATION FAILURE information element
+                                   details
+
+|RRC Transaction Identifier                                                  |
+|This IE is defined in sub-clause 9.3.98.                                    |
+|Failure Cause and Error Information                                         |
+|The Failure Cause And Error Information IE is defined in sub-clause 9.3.25. |
+|Integrity Check Info                                                        |
+|This IE is defined in sub-clause 9.3.36. The Integrity Check Info IE is     |
+|included when integrity protection is applied.                              |
+
+
+
+9.2.11 GRA UPDATE
+
+This message is used by the MS to initiate a GRA Update procedure.
+
+  Radio Bearer :  SRB2
+
+  Direction : MS(GERAN
+
+-- ***************************************************
+--
+-- GRA UPDATE
+--
+-- ***************************************************
+
+GRAUpdate ::= SEQUENCE {
+   -- User equipment IEs
+   g-RNTI         G-RNTI,
+   gra-UpdateCause       GRA-UpdateCause,
+   protocolErrorIndicator    ProtocolErrorIndicator,
+   laterNonCriticalExtensions     SEQUENCE {
+     -- Container for additional R5 extensions
+     graUpdate-r5-add-ext  BIT STRING OPTIONAL,
+     nonCriticalExtensions   SEQUENCE {}   OPTIONAL
+   } OPTIONAL
+}
+
+
+9.2.12 GRA UPDATE CONFIRM
+
+This message confirms the GRA update procedure and can be used to
+reallocate new G-RNTI information for the MS valid after the GRA update.
+
+  Radio Bearer :  SRB2
+
+  Direction : GERAN(MS
+
+
+- ***************************************************
+--
+-- GRA UPDATE CONFIRM
+--
+-- ***************************************************
+
+GRAUpdateConfirm ::= CHOICE {
+   r5         SEQUENCE {
+   graUpdateConfirm-r5   GRAUpdateConfirm-r5-IEs,
+   laterNonCriticalExtensions     SEQUENCE {
+     -- Container for additional R5 extensions
+     graUpdateConfirm-r5-add-ext  BIT STRING OPTIONAL,
+     nonCriticalExtensions   SEQUENCE {}   OPTIONAL
+   } OPTIONAL
+   },
+   later-than-r5       SEQUENCE {
+   rrc-TransactionIdentifier RRC-TransactionIdentifier,
+   criticalExtensions    SEQUENCE {}
+   }
+}
+
+
+GRAUpdateConfirm-r5-IEs ::= SEQUENCE {
+   rrc-TransactionIdentifier RRC-TransactionIdentifier,
+   integrityProtectionModeInfo  IntegrityProtectionModeInfo    OPTIONAL,
+   cipheringModeInfo     CipheringModeInfo     OPTIONAL,
+   new-G-RNTI     G-RNTI        OPTIONAL,
+   rrc-StateIndicator    RRC-StateIndicator,
+   geran-DRX-CycleLengthCoeff   GERAN-DRX-CycleLengthCoefficient
+OPTIONAL,
+   -- CN information elements
+   cn-InformationInfo    CN-InformationInfo      OPTIONAL,
+   -- GERAN mobility IEs
+   gra-Identity     GRA-Identity      OPTIONAL,
+   -- Radio bearer IEs
+   dl-CounterSynchronisationInfo  DL-CounterSynchronisationInfo  OPTIONAL
+}
+
+END

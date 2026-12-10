@@ -1,0 +1,246 @@
+TS32-614TypeModule  { ccitt (0) identified-organization (4) etsi (0)
+      mobileDomain (0) umts-Operation-Maintenance (3) ts-32-614 (614)
+            informationModel (0) asn1Module (2) version2 (2)}
+
+
+  DEFINITIONS IMPLICIT TAGS ::=
+  BEGIN
+
+
+  --EXPORTS everything
+  IMPORTS
+  NotificationIdentifier, SourceIndicator
+  FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
+  asn1Module(2) 1}
+  CMISFilter, ObjectInstance, Scope
+  FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)};
+
+
+  -- 3GPP TS 32.614 related Object Identifiers
+
+  baseNodeUMTS  OBJECT IDENTIFIER ::= {itu-t(0) identified-organization(4)
+etsi(0) mobileDomain(0)                        umts-Operation-
+Maintenance(3)}
+  ts32-614 OBJECT IDENTIFIER ::= { baseNodeUMTS ts32-614(614)}
+  ts32-614InfoModel OBJECT IDENTIFIER ::= { ts32-614 informationModel(0)}
+
+
+
+
+  ts32-614ObjectClass    OBJECT IDENTIFIER ::= { ts32-614InfoModel
+  managedObjectClass(3)}
+  ts32-614Package   OBJECT IDENTIFIER ::= { ts32-614InfoModel package(4)}
+  ts32-614Parameter   OBJECT IDENTIFIER ::= { ts32-614InfoModel
+  parameter(5)}
+  ts32-614NameBinding    OBJECT IDENTIFIER ::= { ts32-614InfoModel
+  nameBinding(6)}
+  ts32-614Attribute   OBJECT IDENTIFIER ::= { ts32-614InfoModel
+  attribute(7)}
+  ts32-614Action           OBJECT IDENTIFIER ::= {ts32-614InfoModel action
+(9)}
+  ts32-614Notification              OBJECT IDENTIFIER ::= {ts32-
+614InfoModel notification (10)}
+
+
+  -- Start of 3GPP SA5 own definitions
+
+
+  ErrorCauses ::= ENUMERATED
+    {
+    noError (0),  -- operation / notification successfully performed
+    wrongSessionId (1), -- the value of the parameter SessionId is not
+                            known for the Agent
+    unspecifiedErrorReason (255) -- operation failed, specific error
+                            unknown
+    }
+
+
+  SaveFallback ::= ENUMERATED
+    {
+    enable (0),   -- enable the fallback option
+    disable (1) -- disable the fallback option
+    }
+
+
+      SessionId ::= GraphicString
+
+  Version ::= GraphicString
+  SessionState ::= ENUMERATED
+    {
+    idle(0),
+    uploadInProgress  (1),
+    uploadCompleted   (2),
+    uploadFailed  (3),
+    downloadInProgress  (4),
+    downloadCompleted   (5),
+    downloadFailed  (6),
+    activationInProgress   (7),
+    activationCompleted    (8),
+    activationFailed  (9),
+    activationPartlyRealised   (10),
+    fallbackInProgress   (11),
+    fallbackCompleted   (12),
+    fallbackFailed  (13),
+    fallbackPartlyRealised   (14),
+    validationInProgress   (15),
+    validationFailed  (16),
+    validationCompleted    (17),
+    preactivationInProgress  (18),
+    preactivationFailed    (19),
+    preactivationPartlyRealised  (20),
+    preactivationCompleted   (21)}
+
+  SessionLogStatus ::= ENUMERATED
+    {
+    getLogFailed      (0),
+    getLogCompleted (1)
+    }
+
+
+
+
+  ContentType ::= ENUMERATED
+    {
+    completeLog (0),  -- complete log including errors
+    errorLog (1)  -- only error log
+  }
+
+
+  FileReference ::= GraphicString
+
+
+  ActivationMode ::= ENUMERATED
+    {
+    notSupported (0), -- the optional parameter is not supported
+    leastServiceImpact (1),  -- the IRPAgent shall optimise the execution
+                            of the activation in a way that minimises
+                            disruption to network services. Elapse time to
+                            complete the activation is of secondary
+                            importance
+    leastElapseTime (2) -- the IRPAgent shall optimise the execution of the
+                            activation in a way that minimises the elapse
+                            time for completing the execution of the
+                            activation. During the execution, disruption of
+                            network services is of secondary importance
+    }
+
+
+  VerificationMode ::= ENUMERATED
+    {
+    notSupported (0), -- the optional parameter is not supported
+    fullChecking (1), -- the checking should be as complete as possible
+                            with the intent of achieving the greatest
+                            assurance that the subsequent activation
+                            operation will be successful
+    limitedChecking (2) -- checking that can be performed by the IRPAgent
+                            rapidly is still performed, but further checking
+                            that may cause significant delays to execute
+                            should be omitted
+    }
+
+
+  Common ::= SEQUENCE
+     {
+     sessionId      SessionId
+     }
+
+
+  CommonReply ::= SEQUENCE
+     {
+     status         ErrorCauses
+     }
+
+
+  Download ::= SEQUENCE
+     {
+     sessionId                 SessionId,
+     downloadDataFileReference    FileReference
+     }
+
+
+
+
+  Upload ::= SEQUENCE
+     {
+     sessionId                 SessionId,
+     uploadDataFileReference        FileReference,
+     baseObjectInstance           ObjectInstance,  -- ITU-T X.711
+     scope                   Scope,     -- ITU-T X.711
+     filter                    CMISFilter -- ITU-T X.711
+     }
+
+
+  Validate ::= SEQUENCE
+     {
+     sessionId        SessionId,
+        activationMode     ActivationMode
+     }
+
+
+  Preactivate ::= SEQUENCE
+     {
+     sessionId        SessionId,
+        verificationMode   VerificationMode,
+        activationMode     ActivationMode,
+     saveFallback     SaveFallback
+     }
+
+
+  Activate ::= SEQUENCE
+     {
+     sessionId        SessionId,
+        saveFallback       SaveFallback,
+     activationMode   ActivationMode
+     }
+
+
+  GetSessionIdsReply ::= SEQUENCE
+     {
+     sessionIdList       SEQUENCE OF sessionId SessionId,
+     status           ErrorCauses
+     }
+
+
+  GetSessionStatusReply ::= SEQUENCE
+     {
+     sessionState   SessionState,
+     status         ErrorCauses
+     }
+
+
+  GetSessionLog ::= SEQUENCE
+     {
+     sessionId        SessionId,
+     logFileReference    FileReference,
+     contentType      ContentType,
+     status           ErrorCauses
+     }
+
+
+  GetBulkCmIRPVersionReply ::= SEQUENCE
+     {
+     versionList         SEQUENCE OF Version ,
+     status              ErrorCauses
+     }
+
+   SessionStateChangedInfo ::= SEQUENCE
+     {
+     notificationIdentifier         NotificationIdentifier OPTIONAL,   --
+  ITU-T X.721
+     sessionId           SessionId,
+     sourceIndicator       SourceIndicator,   -- ITU-T X.721
+     sessionState        SessionState
+     }
+
+   GetSessionLogEndedInfo ::= SEQUENCE
+     {
+     notificationIdentifier         NotificationIdentifier OPTIONAL,   --
+  ITU-T X.721
+     sessionId           SessionId,
+     sourceIndicator       SourceIndicator,   -- ITU-T X.721
+     sessionLogStatus        SessionLogStatus
+     }
+
+
+
+  END -- of module TS32-614TypeModule

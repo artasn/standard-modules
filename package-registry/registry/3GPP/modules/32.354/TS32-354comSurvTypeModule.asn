@@ -1,0 +1,90 @@
+TS32-354comSurvTypeModule {
+   itu-t(0)
+   identified-organization(4)
+   etsi(0)
+   mobileDomain(0)
+   umts-Operation-Maintenance(3)
+   ts32-354(354)
+   informationModel(0)
+   asn1Module(2)
+   version10600(10600)
+   }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+--EXPORTS everything
+
+IMPORTS
+NotificationIdentifier
+   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
+asn1Module(2) 1}; –-X.721
+
+
+-- 3GPP TS 32.354 related Object Identifiers
+
+baseNodeUMTS                OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4)
+                                              etsi(0) mobileDomain(0)
+                                              umts-Operation-
+Maintenance(3)}
+ts32-354comSurvPrefix       OBJECT IDENTIFIER ::= {baseNodeUMTS
+                                       ts32-354           (354)}
+ts32-354comSurvInfoModel    OBJECT IDENTIFIER ::= {ts32-354comSurvPrefix
+                                       informationModel   (  0)}
+ts32-354comSurvObjectClass  OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+                                       managedObjectClass (  3)}
+ts32-354comSurvPackage      OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+
+                                       package            (  4)}
+ts32-354comSurvParameter    OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+                                       parameter          (  5)}
+ts32-354comSurvNameBinding  OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+                                       nameBinding        (  6)}
+ts32-354comSurvAttribute    OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+
+                                       attribute          (  7)}
+ts32-354comSurvAction       OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+
+                                       action             (  9)}
+ts32-354comSurvNotification OBJECT IDENTIFIER ::= {ts32-354comSurvInfoModel
+
+                                       notification       ( 10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+ErrorCauses ::= ENUMERATED
+   {
+   noError                  (0),     -- operation / notification
+successfully performed
+   unspecifiedErrorReason (255)      -- operation failed, specific error
+unknown
+   }
+
+HeartBeatPeriod ::= INTEGER (0..60)
+
+ManagerIdentifier ::= GraphicString
+
+NotifyHeartbeatInfo ::= SEQUENCE
+   {
+   notificationIdentifier   NotificationIdentifier,
+   heartBeatPeriod          HeartBeatPeriod,
+   managerIdentifier        ManagerIdentifier,
+   triggerFlag              TriggerFlag
+   }
+
+TriggerFlag ::= ENUMERATED {
+   irpManager  (0),
+   irpAgent    (1)
+   }
+
+TriggerHeartbeatInfo ::= SEQUENCE
+   {
+   managerIdentifier    ManagerIdentifier,
+   status               ErrorCauses
+   }
+
+TriggerHeartbeatReply ::= ErrorCauses
+
+
+END –- of module TS32-354ComSurvTypeModule

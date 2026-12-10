@@ -1,0 +1,114 @@
+TS32-304TypeModule {itu-t(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts-32-304(304)
+informationModel(0) asn1Module(2) version1(1)}
+
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+
+IMPORTS
+Destination, DiscriminatorConstruct
+FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
+asn1Module(2) 1}
+
+CMISFilter
+FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)};
+
+
+baseNodeUMTS                        OBJECT IDENTIFIER ::= { itu-t (0)
+identified-organization (4)
+                                       etsi (0) mobileDomain (0) umts-
+Operation-Maintenance (3) }
+ts32-304Prefix                      OBJECT IDENTIFIER ::= { baseNodeUMTS ts-
+32-304(304)}
+ts32-304InfoModel                   OBJECT IDENTIFIER ::= { ts32-304Prefix
+informationModel(0)}
+
+ts32-304NotificationsObjectClass    OBJECT IDENTIFIER ::= { ts32-
+304InfoModel managedObjectClass(3)}
+ts32-304NotificationsPackage        OBJECT IDENTIFIER ::= { ts32-
+304InfoModel package(4)}
+ts32-304NotificationsAttribute      OBJECT IDENTIFIER ::= { ts32-
+304InfoModel attribute(7)}
+ts32-304NotificationsAction         OBJECT IDENTIFIER ::= { ts32-
+304InfoModel action(9)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+ErrorCauses ::= ENUMERATED
+   {
+   noError (0),                       -- operation / notification
+successfully performed
+   notificationIRPVersionNotSupported (3),
+      -- Notification IRP version requested by NM not supported by IRPAgent
+   wrongFilter (4),                   -- the value of the filter parameter
+is not valid
+   wrongDestination (5),              -- the value of the destination
+parameter is not valid
+   unspecifiedErrorReason (255)       -- operation failed, specific error
+unknown
+   }
+
+
+GeneralObjectId ::= INTEGER
+
+GetNotificationCategoriesReply ::= SEQUENCE
+   {
+   notificationCategoryList   NotificationCategoryList,
+   status                     ErrorCauses
+   }
+
+GetNotificationIRPVersionReply ::= SEQUENCE
+   {
+   versionNumbersList         SupportedNotificationIRPVersions,
+   status                     ErrorCauses
+   }
+
+GetNotificationProfileReply ::= SEQUENCE
+   {
+   notificationNameProfile        NotificationList,
+   notificationParameterProfile   ParameterListOfList,
+   status                         ErrorCauses
+   }
+
+GetOperationProfileReply ::= SEQUENCE
+   {
+   operationNameProfile         OperationList,
+   operationParameterProfile    ParameterListOfList,
+   status                       ErrorCauses
+   }
+
+IRPVersionNumber ::= GraphicString
+
+NotificationCategory ::= ENUMERATED
+   {
+   alarm                    (1),   --the notification category defined in
+the alarm IRP
+   basicCM                  (2),   --the notification category defined in
+the basic CM IRP
+   bulkCM                   (3),   --the notification category defined in
+the bulk CM IRP
+   }
+
+NotificationCategoryList ::= SET OF NotificationCategory
+
+NotificationList ::= SET OF NotificationName
+
+NotificationName ::= GraphicString
+
+OperationList ::= SET OF OperationName
+
+OperationName ::= GraphicString
+
+ParameterList ::= SET OF ParameterName
+
+ParameterListOfList ::= SET OF ParameterList
+
+ParameterName ::= GraphicString
+
+SupportedNotificationIRPVersions ::= SET OF IRPVersionNumber
+
+END -- of TS32-304TypeModule

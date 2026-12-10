@@ -1,0 +1,74 @@
+TS32-634TypeModule {ccitt (0) identified-organization (4) etsi (0)
+mobileDomain (0) umts-Operation-Maintenance (3) ts32-634 (634)
+informationModel (0) asn1Module (2) version1 (1)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+
+BEGIN
+
+--EXPORTS everything
+
+
+IMPORTS
+
+GeneralObjectId, GeneralObjectPointer
+   FROM TS32-624TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0)
+   umts-Operation-Maintenance(3) ts32-624(624) informationModel(0)
+asn1Module(2) version1(1)}
+
+MobileCountryCode, MobileNetworkCode, LocationAreaCode
+   FROM GSM1220TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0)
+   gsm-Operation-Maintenance(3) gsm-12-20(20) informationModel(0)
+asn1Module(2)
+   asn1TypeModule(0)};
+
+
+
+-- 3GPP TS 32.634 related Object Identifiers
+
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4) etsi(0)
+                                              mobileDomain(0) umts-
+Operation-Maintenance(3)}
+
+ts32-634               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-634(634)}
+ts32-634InfoModel      OBJECT IDENTIFIER ::= {ts32-634 informationModel(0)}
+
+ts32-634ObjectClass    OBJECT IDENTIFIER ::= {ts32-634InfoModel
+managedObjectClass(3)}
+ts32-634Package        OBJECT IDENTIFIER ::= {ts32-634InfoModel package(4)}
+ts32-634Parameter      OBJECT IDENTIFIER ::= {ts32-634InfoModel
+parameter(5)}
+ts32-634NameBinding    OBJECT IDENTIFIER ::= {ts32-634InfoModel
+nameBinding(6)}
+ts32-634Attribute      OBJECT IDENTIFIER ::= {ts32-634InfoModel
+attribute(7)}
+ts32-634Action         OBJECT IDENTIFIER ::= {ts32-634InfoModel action(9)}
+ts32-634Notification   OBJECT IDENTIFIER ::= {ts32-634InfoModel
+notification(10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+MccList ::= SET OF MobileCountryCode
+
+MncList ::= SET OF MobileNetworkCode
+
+LacList ::= SET OF LocationAreaCode
+
+
+Rac ::= INTEGER
+
+RacList ::= SET OF Rac
+
+Sac ::= INTEGER
+
+SacList ::= SET OF Sac
+
+Cga ::= INTEGER
+
+CgaList ::= SET OF Cga
+
+END -- of TS32-634TypeModule

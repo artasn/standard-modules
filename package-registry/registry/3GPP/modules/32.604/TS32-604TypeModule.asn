@@ -1,0 +1,85 @@
+TS32-604TypeModule {ccitt (0) identified-organization (4) etsi (0)
+mobileDomain (0) umts-Operation-Maintenance (3) ts32-604 (604)
+informationModel (0) asn1Module (2) version1 (1)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+--IMPORTS nothing
+
+-- 3GPP TS 32.604 related Object Identifiers
+
+baseNodeUMTS        OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4) etsi(0)
+                                    mobileDomain(0) umts-Operation-
+Maintenance(3)}
+ts32-604            OBJECT IDENTIFIER ::= { baseNodeUMTS ts32-604
+   (604)}
+ts32-604InfoModel      OBJECT IDENTIFIER ::= { ts32-604 informationModel
+       (  0)}
+ts32-604ObjectClass    OBJECT IDENTIFIER ::= { ts32-604InfoModel
+managedObjectClass  (  3)}
+ts32-604Package     OBJECT IDENTIFIER ::= { ts32-604InfoModel package
+     (  4)}
+ts32-604Parameter      OBJECT IDENTIFIER ::= { ts32-604InfoModel parameter
+       (  5)}
+ts32-604NameBinding    OBJECT IDENTIFIER ::= { ts32-604InfoModel
+nameBinding       (  6)}
+ts32-604Attribute      OBJECT IDENTIFIER ::= { ts32-604InfoModel attribute
+       (  7)}
+ts32-604Action         OBJECT IDENTIFIER ::= { ts32-604InfoModel action
+       (  9)}
+ts32-604Notification     OBJECT IDENTIFIER ::= { ts32-604InfoModel
+notification      ( 10)}
+
+-- Start of 3GPP SA5 own definitions
+
+ErrorCauses ::= ENUMERATED
+{
+noError (0),             -- operation / notification successfully performed
+unspecifiedErrorReason (255) -- operation failed, specific error unknown
+}
+
+GetBasicCmIRPVersionReply ::= SEQUENCE
+{
+versionNumberList          SupportedBasicCmIRPVersions,
+status                 ErrorCauses
+}
+
+GetBasicCmIRPNotificationProfileReply ::= SEQUENCE
+{
+notificationNameProfile      NotificationList,
+notificationParameterProfile ParameterListOfList,
+status                 ErrorCauses
+}
+
+GetBasicCmIRPOperationProfileReply ::= SEQUENCE
+{
+operationNameProfile         OperationList,
+operationParameterProfile    ParameterListOfList,
+status                 ErrorCauses
+}
+
+GeneralObjectId ::= INTEGER
+
+SupportedBasicCmIRPVersions ::= SET OF IRPVersionNumber
+
+IRPVersionNumber ::= GraphicString
+
+NotificationList ::= SET OF NotificationName
+
+NotificationName ::= GraphicString
+
+OperationList ::= SET OF OperationName
+
+OperationName ::= GraphicString
+
+ParameterListOfList ::= SET OF ParameterList
+
+ParameterList ::= SET OF ParameterName
+
+ParameterName ::= GraphicString
+
+
+END  -- of TS32-604TypeModule

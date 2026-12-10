@@ -1,0 +1,77 @@
+NR-DiscoveryMessageMetaDataContents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+-- TAG-NR-DISCOVERYMESSAGEMETADATACONTENTS-STOP
+
+-- ASN1STOP
+
+– RSPP-Metadata
+
+The IE RSPP-Metadata includes the UE information included in Discovery
+Message for ranging and sidelink positioning.
+
+-- ASN1START
+
+-- TAG-RSPP-METADATA-START
+
+RSPP-Metadata ::= SEQUENCE {
+
+ue-RoleList BIT STRING { sl-anchorUE(0), sl-ServerUE(1), sl-TargetUE(2)
+} (SIZE (1..8)),
+
+knownLocationAvailable ENUMERATED {true} OPTIONAL,
+
+...
+
+}
+
+-- TAG-RSPP-METADATA-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| RSPP-Metadata field descriptions                                      |
++=======================================================================+
+| ue-RoleList                                                           |
+|                                                                       |
+| This field indicates the UE role associate with the discovery         |
+| message. This is represented by a bit string, with a one value at the |
+| bit position means the particular UE role associate with the          |
+| discovery message.                                                    |
+|                                                                       |
+| In the case of solicitation message, this bit string is interpreted   |
+| as:                                                                   |
+|                                                                       |
+| - bit 0 indicates whether the UE role as an SL Anchor UE is requested |
+| or not;                                                               |
+|                                                                       |
+| - bit 1 indicates whether the UE role as an SL Server UE is requested |
+| or not;                                                               |
+|                                                                       |
+| - bit 2 indicates whether the UE role as an SL Target UE is requested |
+| or not.                                                               |
+|                                                                       |
+| Otherwise, the bit string is interpreted as:                          |
+|                                                                       |
+| - bit 0 indicates whether the UE supports UE role as an SL Anchor UE  |
+| or not;                                                               |
+|                                                                       |
+| - bit 1 indicates whether the UE supports UE role as an SL Server UE  |
+| or not;                                                               |
+|                                                                       |
+| - bit 2 indicates whether the UE supports UE role as an SL Target UE  |
+| or not.                                                               |
++-----------------------------------------------------------------------+
+| knownLocationAvailable                                                |
+|                                                                       |
+| This field indicates whether the location of an SL Anchor UE is known |
+| or is able to be known, e.g., via Uu based positioning. The field can |
+| only be present if the bit 0 of ue-RoleList is set.                   |
++-----------------------------------------------------------------------+
+
+– End of NR-DiscoveryMessageMetaDataContents
+
+-- ASN1START
+
+END

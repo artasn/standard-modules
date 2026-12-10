@@ -1,0 +1,581 @@
+SLPP-PDU-SL-RTT-Contents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+
+LOS-NLOS-Indicator,
+
+PositioningModes,
+
+SL-TimeStamp,
+
+SL-TimingQuality,
+
+maxNrOfUEs,
+
+ScheduledLocationTimeSupportPerMode,
+
+nrMaxBands
+
+FROM
+
+SLPP-PDU-Definitions
+
+LocationCoordinateTypes,
+
+VelocityTypes
+
+FROM
+
+SLPP-PDU-CommonContents;
+
+-- TAG-SLPP-PDU-SL-RTT-CONTENTS-STOP
+
+-- ASN1STOP
+
+– SL-RTT-RequestCapabilities
+
+-- ASN1START
+
+-- TAG-SL-RTT-REQUESTCAPABILITIES-START
+
+SL-RTT-RequestCapabilities ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-SL-RTT-REQUESTCAPABILITIES-STOP
+
+-- ASN1STOP
+
+– SL-RTT-ProvideCapabilities
+
+The IE SL-RTT-ProvideCapabilities is used to indicate the support of
+SL-RTT and to provide SL-RTT positioning capabilities.
+
+-- ASN1START
+
+-- TAG-SL-RTT-PROVIDECAPABILITIES-START
+
+SL-RTT-ProvideCapabilities ::= SEQUENCE {
+
+positioningModes PositioningModes,
+
+tenMsUnitResponseTime PositioningModes OPTIONAL,
+
+periodicalReporting PositioningModes OPTIONAL,
+
+scheduledLocationRequestSupported ScheduledLocationTimeSupportPerMode
+OPTIONAL,
+
+locationCoordinateTypes LocationCoordinateTypes OPTIONAL,
+
+velocityTypes VelocityTypes OPTIONAL,
+
+sl-RTT-CapabilityBandList SEQUENCE (SIZE (1..nrMaxBands)) OF
+SL-RTT-CapabilityPerBand,
+
+...
+
+}
+
+SL-RTT-CapabilityPerBand ::= SEQUENCE {
+
+--R1 41-1-7c SL PRS measurement for UE Rx–Tx time difference without Tx
+time stamp
+
+sl-PRS-RxTxTimeDiffWithoutTxTimeStamp ENUMERATED {n1,n2,n3,n4} OPTIONAL,
+
+--R1 41-1-7d SL PRS measurement for UE Rx–Tx time difference with Tx
+time stamp
+
+sl-PRS-RxTxTimeDiffWithTxTimeStamp SEQUENCE {
+
+numOfMeasForSameSL-PRS ENUMERATED {n1,n2,n3,n4},
+
+maxMeasReportingForDiffSL-PRS ENUMERATED {n1,n2,n3,n4}
+
+} OPTIONAL,
+
+dummy ENUMERATED { supported } OPTIONAL,
+
+...,
+
+[[
+
+--R1 41-1-19a Report of Rx ARP-ID with SL positioning measurements
+
+measurementsForMultipleARP-IDs-Rx ENUMERATED {n2, n3, n4} OPTIONAL
+
+]],
+
+[[
+
+freqBandIndicatorNR INTEGER (1..1024) OPTIONAL
+
+]]
+
+}
+
+-- TAG-SL-RTT-PROVIDECAPABILITIES-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| SL-RTT-ProvideCapabilities field descriptions                         |
++=======================================================================+
+| dummy                                                                 |
+|                                                                       |
+| The field is not used in the specification. If received it shall be   |
+| ignored by the receiving endpoint.                                    |
++-----------------------------------------------------------------------+
+| locationCoordinateTypes                                               |
+|                                                                       |
+| This parameter identifies the geographical location coordinate types  |
+| that a target UE supports for SL-RTT. TRUE indicates that a location  |
+| coordinate type is supported and FALSE that it is not.                |
++-----------------------------------------------------------------------+
+| measurementsForMultipleARP-IDs-Rx                                     |
+|                                                                       |
+| This field, if present, indicates the maximum number of Rx ARP-IDs    |
+| with SL-RTT measurements that the UE supports.                        |
++-----------------------------------------------------------------------+
+| periodicalReporting                                                   |
+|                                                                       |
+| This field, if present, specifies the positioning modes for which the |
+| UE supports periodicalReporting. This is represented by a bit string, |
+| with a one value at the bit position means periodicalReporting for    |
+| the positioning mode is supported; a zero value means not supported.  |
+| If this field is absent, the UE does not support periodicalReporting  |
+| in IE CommonIEsRequestLocationInformation.                            |
++-----------------------------------------------------------------------+
+| positioningModes                                                      |
+|                                                                       |
+| This field specifies the SL-RTT mode(s) supported by the UE.          |
++-----------------------------------------------------------------------+
+| scheduledLocationRequestSupported                                     |
+|                                                                       |
+| This field, if present, specifies the positioning modes for which the |
+| UE supports scheduled location requests, i.e., supports the IE        |
+| ScheduledLocationTime in IE CommonIEsRequestLocationInformation and   |
+| the time base(s) supported for the scheduled location time for each   |
+| positioning mode. If this field is absent, the UE does not support    |
+| scheduled location requests.                                          |
++-----------------------------------------------------------------------+
+| sl-PRS-RxTxTimeDiffWithoutTxTimeStamp                                 |
+|                                                                       |
+| Indicates whether UE supports SL PRS measurement for UE Rx–Tx time    |
+| difference without Tx time stamp, and is comprised of the following   |
+| functional components:                                                |
+|                                                                       |
+| - Support UE Rx–Tx time difference measurement based on SL PRS;       |
+|                                                                       |
+| - Support UE Rx–Tx time difference measurement reporting without Tx   |
+| time stamp.                                                           |
+|                                                                       |
+| The value indicates the supported maximum number of Rx-Tx measurement |
+| reporting for different SL-PRS reception for the same pair of UEs.    |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand, and at least one of               |
+| sl-PRS-TxInSharedResourcePool,                                        |
+| sl-PRS-TxScheme1InDedicatedResourcePool or                            |
+| sl-PRS-TxScheme2InDedicatedResourcePool.                              |
++-----------------------------------------------------------------------+
+| sl-PRS-RxTxTimeDiffWithTxTimeStamp                                    |
+|                                                                       |
+| Indicates whether UE supports SL PRS measurement for UE Rx–Tx time    |
+| difference with Tx time stamp, and is comprised of the following      |
+| functional components:                                                |
+|                                                                       |
+| - Support UE Rx–Tx time difference measurement based on SL PRS;       |
+|                                                                       |
+| - Support UE Rx–Tx time difference measurement reporting with Tx time |
+| stamp;                                                                |
+|                                                                       |
+| This field comprises the following sub-fields:                        |
+|                                                                       |
+| - numOfMeasForSameSL-PRS: indicates the reported number of Rx-Tx      |
+| measurements for the same SL-PRS transmission (or reception) and      |
+| different SL-PRS reception (or transmission) for the same pair of     |
+| UEs;                                                                  |
+|                                                                       |
+| - maxMeasReportingForDiffSL-PRS: indicates the supported maximum      |
+| number of Rx-Tx measurement reporting for different SL-PRS reception  |
+| for the same pair of UEs.                                             |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand, and at least one of               |
+| sl-PRS-TxInSharedResourcePool,                                        |
+| sl-PRS-TxScheme1InDedicatedResourcePool or                            |
+| sl-PRS-TxScheme2InDedicatedResourcePool.                              |
++-----------------------------------------------------------------------+
+| tenMsUnitResponseTime                                                 |
+|                                                                       |
+| This field, if present, specifies the positioning modes for which the |
+| UE supports the enumerated value 'tenMilliSeconds' in the IE          |
+| ResponseTime in IE CommonIEsRequestLocationInformation. This is       |
+| represented by a bit string, with a one value at the bit position     |
+| means 'tenMilliSeconds' response time unit for the positioning mode   |
+| is supported; a zero value means not supported. If this field is      |
+| absent, the UE does not support 'tenMilliSeconds' response time unit  |
+| in CommonIEsRequestLocationInformation.                               |
++-----------------------------------------------------------------------+
+| velocityTypes                                                         |
+|                                                                       |
+| This parameter identifies the velocity types that a target UE         |
+| supports for SL-RTT. TRUE indicates that a velocity type is supported |
+| and FALSE that it is not. If this field is absent, velocity reporting |
+| is not supported.                                                     |
++-----------------------------------------------------------------------+
+
+– SL-RTT-RequestAssistanceData
+
+-- ASN1START
+
+-- TAG-SL-RTT-REQUESTASSISTANCEDATA-START
+
+SL-RTT-RequestAssistanceData ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-SL-RTT-REQUESTASSISTANCEDATA-STOP
+
+-- ASN1STOP
+
+– SL-RTT-ProvideAssistanceData
+
+-- ASN1START
+
+-- TAG-SL-RTT-PROVIDEASSISTANCEDATA-START
+
+SL-RTT-ProvideAssistanceData ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-SL-RTT-PROVIDEASSISTANCEDATA-STOP
+
+-- ASN1STOP
+
+– SL-RTT-RequestLocationInformation
+
+-- ASN1START
+
+-- TAG-SL-RTT-REQUESTLOCATIONINFORMATION-START
+
+SL-RTT-RequestLocationInformation ::= SEQUENCE {
+
+sl-ARP-InfoRequest ENUMERATED { true } OPTIONAL,
+
+sl-LOS-NLOS-IndicatorRequest ENUMERATED { true } OPTIONAL,
+
+sl-PRS-RSRP-Request ENUMERATED { true } OPTIONAL,
+
+sl-RSRPP-Request ENUMERATED { true } OPTIONAL,
+
+sl-AdditionalPathsRequest ENUMERATED { true } OPTIONAL,
+
+dummy ENUMERATED { true } OPTIONAL,
+
+multipleSL-PRS-RxTxTimeDiffRequest SEQUENCE {
+
+diffSL-PRS-Receptions ENUMERATED { n2, n3, n4 } OPTIONAL,
+
+diffSL-PRS-Transmissions ENUMERATED { n2, n3, n4 } OPTIONAL
+
+} OPTIONAL,
+
+measurementsForMultipleARP-IDs-Rx SEQUENCE {
+
+requestedARP-IDs-Rx BIT STRING (SIZE (4)) OPTIONAL
+
+} OPTIONAL,
+
+associatedSL-PRS-TxTimeStampRequest ENUMERATED { true } OPTIONAL,
+
+...
+
+}
+
+-- TAG-SL-RTT-REQUESTLOCATIONINFORMATION-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| SL-RTT-RequestLocationInformation field descriptions                  |
++=======================================================================+
+| associatedSL-PRS-TxTimeStampRequest                                   |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| tx-TimeInfo.                                                          |
++-----------------------------------------------------------------------+
+| dummy                                                                 |
+|                                                                       |
+| This field is not used in the specification. If received it shall be  |
+| ignored by the UE.                                                    |
++-----------------------------------------------------------------------+
+| measurementsForMultipleARP-IDs-Rx                                     |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| the requested SL-RTT measurements for multiple SL-PRS Rx ARP-IDs.     |
++-----------------------------------------------------------------------+
+| multipleSL-PRS-RxTxTimeDiffRequest                                    |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| multiple Rx-Tx measurements for the same SL PRS transmission (resp.   |
+| reception) and up to N different SL PRS receptions (resp.             |
+| transmissions) for the same pair of UE(s). Fields are as follows:     |
+|                                                                       |
+| - diffSL-PRS-Receptions indicates that the UE is requested to provide |
+| multiple Rx-Tx measurements for the same SL PRS transmission and up   |
+| to N different SL PRS receptions.                                     |
+|                                                                       |
+| - diffSL-PRS-Transmissions indicates that the UE is requested to      |
+| provide multiple Rx-Tx measurements for the same SL PRS reception and |
+| up to N different SL PRS transmissions.                               |
++-----------------------------------------------------------------------+
+| requestedARP-IDs-Rx                                                   |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| the requested SL-RTT measurements for indicated SL-PRS Rx ARP-IDs.    |
+| Bit 1 in the bit string indicates ARP-ID = 1, bit 2 indicates ARP-ID  |
+| = 2, and so on.                                                       |
++-----------------------------------------------------------------------+
+| sl-AdditionalPathsRequest                                             |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| sl-RTT-AdditionalPathList.                                            |
++-----------------------------------------------------------------------+
+| sl-ARP-InfoRequest                                                    |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| sl-POS-ARP-ID-Rx.                                                     |
++-----------------------------------------------------------------------+
+| sl-LOS-NLOS-IndicatorRequest                                          |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| the estimated los-NLOS-Indicator.                                     |
++-----------------------------------------------------------------------+
+| sl-RSRPP-Request                                                      |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| sl-RSRPP.                                                             |
++-----------------------------------------------------------------------+
+| sl-PRS-RSRP-Request                                                   |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to provide |
+| sl-PRS-RSRP-Result.                                                   |
++-----------------------------------------------------------------------+
+
+– SL-RTT-ProvideLocationInformation
+
+-- ASN1START
+
+-- TAG-SL-RTT-PROVIDELOCATIONINFORMATION-START
+
+SL-RTT-ProvideLocationInformation ::= SEQUENCE {
+
+sl-RTT-SignalMeasurementInformation SL-RTT-SignalMeasurementInformation
+OPTIONAL,
+
+sl-RTT-Error SL-RTT-LocationInformationError OPTIONAL,
+
+...
+
+}
+
+SL-RTT-MeasElementPerARP-ID-Rx ::= SEQUENCE (SIZE(1..4)) OF
+SL-RTT-MeasElement
+
+SL-RTT-SignalMeasurementInformation ::= SEQUENCE {
+
+sl-RTT-MeasList SEQUENCE (SIZE(1..maxNrOfUEs)) OF
+SL-RTT-MeasElementPerARP-ID-Rx,
+
+...
+
+}
+
+SL-RTT-MeasElement ::= SEQUENCE {
+
+applicationLayerID OCTET STRING OPTIONAL, -- Cond FirstElement
+
+los-NLOS-Indicator LOS-NLOS-Indicator OPTIONAL, -- sl-losNlosIndicator
+
+sl-POS-ARP-ID-Rx INTEGER (1..4) OPTIONAL, -- sl-pos-arpID-Rx
+
+sl-PRS-RxTxTimeDiffMeasResult SL-PRS-RxTxTimeDiffMeasResult,
+
+...
+
+}
+
+SL-PRS-RxTxTimeDiffMeasResult ::= CHOICE {
+
+single-SL-PRS-RxTxTimeDiff SL-PRS-RxTxTimeDiffResult,
+
+multiple-SL-PRS-RxTxTimeDiff SEQUENCE {
+
+sameSL-PRS-TxAndDiffSL-PRS-Rx SEQUENCE (SIZE (2..4)) OF
+SL-PRS-RxTxTimeDiffResult OPTIONAL,
+
+sameSL-PRS-RxAndDiffSL-PRS-Tx SEQUENCE (SIZE (2..4)) OF
+SL-PRS-RxTxTimeDiffResult OPTIONAL
+
+},
+
+...
+
+}
+
+SL-PRS-RxTxTimeDiffResult ::= SEQUENCE {
+
+sl-PRS-ResourceId INTEGER (0..16) OPTIONAL, -- sl-PRS-ResourceId
+
+sl-PRS-RxTxTimeDiffResult CHOICE {
+
+k0 INTEGER (0..1970049),
+
+k1 INTEGER (0..985025),
+
+k2 INTEGER (0..492513),
+
+k3 INTEGER (0..246257),
+
+k4 INTEGER (0..123129),
+
+k5 INTEGER (0..61565)
+
+} OPTIONAL, -- sl-PRS-RxTxTimeDiff
+
+sl-PRS-RSRP-Result INTEGER (0..126) OPTIONAL, -- sl-PRS-RSRP
+
+sl-PRS-RSRPP-Result INTEGER (0..126) OPTIONAL, -- sl-PRS-RSRPP
+
+sl-RTT-AdditionalPathList SL-RTT-AdditionalPathList OPTIONAL,
+
+sl-TimeStamp SL-TimeStamp OPTIONAL, -- sl-Timestamp
+
+sl-TimingQuality SL-TimingQuality OPTIONAL, -- sl-TimingQuality
+
+tx-TimeInfo SL-TimeStamp OPTIONAL, -- tx-Time-Info
+
+...
+
+}
+
+SL-RTT-AdditionalPathList ::= SEQUENCE (SIZE(1..8)) OF
+SL-RTT-AdditionalPath
+
+SL-RTT-AdditionalPath ::= SEQUENCE {
+
+sl-PRS-RxTxTimeDiffAdditionalPathResult CHOICE {
+
+k0 INTEGER (0..8191),
+
+k1 INTEGER (0..4095),
+
+k2 INTEGER (0..2047),
+
+k3 INTEGER (0..1023),
+
+k4 INTEGER (0..511),
+
+k5 INTEGER (0..255)
+
+} OPTIONAL, -- additionalPath-SL-PRS-Rx-Tx-TimeDiff
+
+sl-PRS-AdditionalPathRSRPP-Result INTEGER (0..126) OPTIONAL, --
+additionalPath-SL-PRS-RSRPP
+
+sl-TimingQuality SL-TimingQuality OPTIONAL, -- sl-TimingQuality
+
+...
+
+}
+
+SL-RTT-LocationInformationError ::= ENUMERATED { undefined,
+assistanceDataMissing, notAllRequestedMeasurementsPossible, ... }
+
+-- TAG-SL-RTT-PROVIDELOCATIONINFORMATION-STOP
+
+-- ASN1STOP
+
+  -----------------------------------------------------------------------
+  Conditional      Explanation
+  presence         
+  ---------------- ------------------------------------------------------
+  FirstElement     The field is mandatory present in the first
+                   SL-RTT-MeasElement in IE
+                   SL-RTT-MeasElementPerARP-ID-Rx. Otherwise, it is not
+                   present.
+
+  -----------------------------------------------------------------------
+
++-----------------------------------------------------------------------+
+| SL-RTT-ProvideLocationInformation field descriptions                  |
++=======================================================================+
+| los-NLOS-Indicator                                                    |
+|                                                                       |
+| This field specifies the UE's best estimate of the LOS or NLOS of the |
+| UE measurements (including RSTD, RTOA, RSRP, RSRPP, AoA and UE Rx-Tx  |
+| time difference).                                                     |
++-----------------------------------------------------------------------+
+| sl-POS-ARP-ID-Rx                                                      |
+|                                                                       |
+| This field indicates ARP ID of an ARP used for reception for per-ARP  |
+| measurement reporting. The ARP ID is used to uniquely identify an ARP |
+| associated with a UE.                                                 |
++-----------------------------------------------------------------------+
+| sl-PRS-ResourceId                                                     |
+|                                                                       |
+| This field specifies the sidelink PRS resource ID used for SL         |
+| positioning measurements.                                             |
++-----------------------------------------------------------------------+
+| sl-PRS-RSRP-Result                                                    |
+|                                                                       |
+| This field specifies the sidelink PRS reference signal received power |
+| (RSRP) measurement.                                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-RSRPP-Result                                                   |
+|                                                                       |
+| This field specifies the SL-RSRPP measurement based on first path of  |
+| arrival.                                                              |
++-----------------------------------------------------------------------+
+| sl-PRS-RxTxTimeDiffResult                                             |
+|                                                                       |
+| This field specifies SL Rx-Tx time difference measurement based on    |
+| first path of arrival. The mapping of the field is defined in TS      |
+| 38.133 [13].                                                          |
++-----------------------------------------------------------------------+
+| sl-RTT-AdditionalPathList                                             |
+|                                                                       |
+| This field specifies the sidelink PRS measurements based on           |
+| additional path of arrival.                                           |
++-----------------------------------------------------------------------+
+| sl-RTT-Error                                                          |
+|                                                                       |
+| This field provides SL-RTT error reasons.                             |
++-----------------------------------------------------------------------+
+| sl-TimeStamp                                                          |
+|                                                                       |
+| This field specifies the time instance at which the SL Rx-Tx time     |
+| difference and SL-PRS RSRP (if included) measurement is performed.    |
++-----------------------------------------------------------------------+
+| tx-TimeInfo                                                           |
+|                                                                       |
+| This field specifies the transmission timestamp of the SL-PRS,        |
+| referred to as T_(UE-TX) in clause 5.1.40 in TS 38.215 [16].          |
++-----------------------------------------------------------------------+
+
+– End of SLPP-PDU-SL-RTT-Contents
+
+-- ASN1START
+
+END

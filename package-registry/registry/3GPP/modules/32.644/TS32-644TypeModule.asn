@@ -1,0 +1,164 @@
+TS32-644TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts32-644(644)
+informationModel(0) asn1Module(2) version10610(10610)}
+
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+
+IMPORTS
+
+GeneralObjectId, GeneralObjectPointer, GeneralObjectPointerList
+   FROM TS32-624TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0)
+   umts-Operation-Maintenance(3) ts32-624(624) informationModel(0)
+asn1Module(2) version1(1)}
+
+MobileCountryCode, MobileNetworkCode, LocationAreaCode
+   FROM GSM1220TypeModule {ccitt(0) identified-organization(4) etsi(0)
+mobileDomain(0)
+   gsm-Operation-Maintenance(3) gsm-12-20(20) informationModel(0)
+asn1Module(2)
+   asn1TypeModule(0)};
+
+
+-- 3GPP TS 32.644 related Object Identifiers
+
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4) etsi(0)
+                                              mobileDomain(0) umts-
+Operation-Maintenance(3)}
+
+ts32-644               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-644(644)}
+ts32-644InfoModel      OBJECT IDENTIFIER ::= {ts32-644 informationModel(0)}
+
+ts32-644ObjectClass    OBJECT IDENTIFIER ::= {ts32-644InfoModel
+managedObjectClass(3)}
+ts32-644Package        OBJECT IDENTIFIER ::= {ts32-644InfoModel package(4)}
+ts32-644Parameter      OBJECT IDENTIFIER ::= {ts32-644InfoModel
+parameter(5)}
+ts32-644NameBinding    OBJECT IDENTIFIER ::= {ts32-644InfoModel
+nameBinding(6)}
+ts32-644Attribute      OBJECT IDENTIFIER ::= {ts32-644InfoModel
+attribute(7)}
+ts32-644Action         OBJECT IDENTIFIER ::= {ts32-644InfoModel action(9)}
+ts32-644Notification   OBJECT IDENTIFIER ::= {ts32-644InfoModel
+notification(10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+Angle ::= INTEGER (0..3599)             --unit is 0.1 degrees
+
+BaseElevation ::= INTEGER
+
+BchPowerR630 ::= INTEGER (-350..150)   --unit is 0.1 dB
+
+Bearing ::= Angle
+
+CellMode ::= ENUMERATED
+   {
+   fddMode                  (0),
+   one-28McpsTDDMode        (1),
+   three-84McpsTDDMode      (2)
+   }
+
+CellParameterId ::= INTEGER (0..127)
+
+CId ::= INTEGER
+
+ControlledCellList ::= GeneralObjectPointerList
+
+ControllingRnc ::= GeneralObjectPointer
+
+DwPchPower ::= INTEGER (-150..400)    --unit is 0.1 dB
+
+Height ::= INTEGER
+
+HorizBeamwidth ::= Angle
+
+LacR630 ::= INTEGER (1..65535)
+
+Latitude ::= INTEGER
+
+LocalCellId ::= INTEGER
+
+Longitude ::= INTEGER
+
+MaxAzimuthValue ::= Angle             --unit is 0.1 degrees
+
+MaxTiltValue ::= Angle                --unit is 0.1 degrees
+
+MaximumTransmissionPowerR630 ::= INTEGER (0..500)       --unit is 0.1dB
+
+MechanicalOffset ::= Angle
+
+MinAzimuthValue ::= Angle             --unit is 0.1 degrees
+
+MinTiltValue ::= Angle                --unit is 0.1 degrees
+
+PatternLabel ::= GraphicString
+
+PrimaryCcpchPower ::= INTEGER (-150..400)       --unit is 0.1dB
+
+PrimaryCpichPowerR630 ::= INTEGER (-100..500)   --unit is 0.1dB
+
+PrimarySchPowerR630 ::= INTEGER (-350..150)     --unit is 0.1dB
+
+PrimaryScramblingCodeR630 ::= INTEGER (0..511)
+
+RacR630 ::= INTEGER (0..255)
+
+RetGroupNameR630 ::= GraphicString (80)
+
+RetTiltValue ::= Angle                --unit is 0.1 degrees
+
+RncId ::= INTEGER
+
+SacR630 ::= INTEGER (0..65535)
+
+SchPower ::= INTEGER (-350..150)                --unit is 0.1dB
+
+SecondarySchPowerR630 ::= INTEGER (-350..150)   --unit is 0.1dB
+
+TimeSlotDirection ::= ENUMERATED
+   {
+   ul      (0),
+   dl      (1)
+   }
+
+TimeSlotId ::= INTEGER
+
+TimeSlotList ::= SET OF SEQUENCE
+   {
+   timeSlotId             TimeSlotId,    -- range of timeSlotId:
+                                         -- (0..6) when applied to 1.28Mcps
+TDD Mode Cell
+                                         -- (0..14) when applied to
+3.84Mcps TDD Mode Cell
+
+   timeSlotDirection      TimeSlotDirection,
+   timeSlotStatus         TimeSlotStatus
+   }
+
+TimeSlotStatus ::= ENUMERATED
+   {
+   active        (0),
+   not-active    (1)
+   }
+
+UarfcnR630 ::= INTEGER (0..16383)
+
+UarfcnDlR630 ::= INTEGER (0..16383)
+
+UarfcnUlR630 ::= INTEGER (0..16383)
+
+Ura ::= INTEGER (0..65535)
+
+UraListR630 ::= SET OF URA
+
+VertBeamwidth ::= INTEGER (0..1800)      --unit is 0.1 degrees
+
+END -- of TS32-644TypeModule

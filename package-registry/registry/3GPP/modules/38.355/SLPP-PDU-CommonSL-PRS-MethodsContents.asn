@@ -1,0 +1,829 @@
+SLPP-PDU-CommonSL-PRS-MethodsContents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+
+EllipsoidPoint,
+
+EllipsoidPointWithUncertaintyEllipse,
+
+EllipsoidPointWithAltitude,
+
+EllipsoidPointWithAltitudeAndUncertaintyEllipsoid
+
+FROM
+
+SLPP-PDU-CommonContents
+
+SL-TimeStamp,
+
+maxNrOfUEs,
+
+nrMaxBands
+
+FROM
+
+SLPP-PDU-Definitions;
+
+-- TAG-SLPP-PDU-COMMONSL-PRS-METHODSCONTENTS-STOP
+
+-- ASN1STOP
+
+– CommonSL-PRS-MethodsIEsRequestCapabilities
+
+-- ASN1START
+
+-- TAG-COMMONSL-PRS-METHODSIESREQUESTCAPABILITIES-START
+
+CommonSL-PRS-MethodsIEsRequestCapabilities ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-COMMONSL-PRS-METHODSIESREQUESTCAPABILITIES-STOP
+
+-- ASN1STOP
+
+– CommonSL-PRS-MethodsIEsProvideCapabilities
+
+-- ASN1START
+
+-- TAG-COMMONSL-PRS-METHODSIESPROVIDECAPABILITIES-START
+
+CommonSL-PRS-MethodsIEsProvideCapabilities ::= SEQUENCE {
+
+--R1 41-1-1a Common SL-PRS processing capability per UE
+
+sl-PRS-CommonProcCapabilityPerUE SL-PRS-CommonProcCapabilityPerUE
+OPTIONAL,
+
+sl-PRS-CapabilityBandList SEQUENCE (SIZE (1..nrMaxBands)) OF
+SL-PRS-CapabilityPerBand,
+
+...
+
+}
+
+SL-PRS-CapabilityPerBand ::= SEQUENCE {
+
+freqBandIndicatorNR INTEGER (1..1024),
+
+--R1 41-1-1 Common SL-PRS processing capability in an SL BWP
+
+sl-PRS-CommonProcCapabilityPerBand SL-PRS-CommonProcCapabilityPerBand
+OPTIONAL,
+
+--R1 41-1-19 ARP location provision for sidelink as assistance data
+
+sl-PositioningARP-LocationProvision ENUMERATED {supported} OPTIONAL,
+
+dummy1 ENUMERATED {supported} OPTIONAL,
+
+dummy2 ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-2 Receiving SL-PRS in a shared resource pool
+
+sl-PRS-RxInSharedResourcePool ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-3 Receiving SL-PRS in a dedicated resource pool
+
+sl-PRS-RxInDedicatedResourcePool SL-PRS-RxInDedicatedResourcePool
+OPTIONAL,
+
+--R1 41-1-4a Transmitting SL-PRS in a shared resource pool
+
+sl-PRS-TxInSharedResourcePool ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-4b Transmitting SL-PRS mode 1 in a dedicated resource pool
+
+sl-PRS-TxScheme1InDedicatedResourcePool ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-4c Transmitting SL-PRS mode 2 in a dedicated resource pool
+
+sl-PRS-TxScheme2InDedicatedResourcePool ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-7e SL PRS measurement for SL PRS-RSRP
+
+sl-PRS-RSRP-Meas ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-7f SL PRS measurement for SL PRS-RSRPP
+
+sl-PRS-RSRPP-Meas ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-11 TDM-based multiplexing of SL-PRS reception from different
+UEs in the same slot in dedicated resource pool
+
+sl-PRS-TDM-Multiplexing ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-12 Comb-based multiplexing for SL-PRS reception from different
+UEs in the same slot in dedicated resource pool
+
+sl-PRS-RxCombMultiplexing ENUMERATED {supported} OPTIONAL,
+
+--R1 41-1-13 Reporting the additional paths for SL positioning
+
+sl-PRS-AdditionalPathsReport ENUMERATED {n1,n2,n4,n6,n8} OPTIONAL,
+
+--R1 41-1-14 LoS/NLoS indicator for SL positioning per measurement
+
+sl-PRS-LOS-NLOS-Indication ENUMERATED {hard, hard-soft} OPTIONAL,
+
+-- R1 41-1-20: Supports SL PRS Rx for a band configured with SL CA
+
+sl-PRS-RxForBandWithSL-CA ENUMERATED {supported} OPTIONAL,
+
+-- R1 41-1-21: Supports SL PRS Tx for a band configured with SL CA
+
+sl-PRS-TxForBandWithSL-CA ENUMERATED {supported} OPTIONAL,
+
+...,
+
+[[
+
+--R1 41-1-19b Report of Tx ARP-ID to LMF or another UE for the
+transmitted SL PRS
+
+sl-PRS-ReportTxARP-ID ENUMERATED {n2, n3, n4} OPTIONAL
+
+]]
+
+}
+
+SL-PRS-CommonProcCapabilityPerUE ::= SEQUENCE {
+
+--R1 41-1-1a Common SL-PRS processing capability
+
+maxNumOfActiveSL-PRS-Resources SEQUENCE {
+
+fr1 ENUMERATED {n1, n2, n4, n6, n8, n12, n16, n24} OPTIONAL,
+
+fr2 ENUMERATED {n1, n2, n4, n6, n8, n12, n16, n24, n32, n48, n64, n128}
+OPTIONAL
+
+},
+
+maxNumOfSlotswithActiveSL-PRS-Resources SEQUENCE {
+
+fr1 ENUMERATED {n1, n2, n3, n4, n6, n8} OPTIONAL,
+
+fr2 ENUMERATED {n1, n2, n4, n8, n12, n16, n24, n32, n48, n64} OPTIONAL
+
+}
+
+}
+
+SL-PRS-CommonProcCapabilityPerBand ::= SEQUENCE {
+
+maxSL-PRS-Bandwidth CHOICE {
+
+fr1 ENUMERATED {mhz5, mhz10, mhz20, mhz40, mhz50, mhz80, mhz100},
+
+fr2 ENUMERATED {mhz50, mhz100, mhz200, mhz400}
+
+},
+
+maxNumOfActiveSL-PRS-ResourcesInOneSlot CHOICE {
+
+fr1 ENUMERATED {n1, n2, n4, n6, n8, n12, n16, n24},
+
+fr2 ENUMERATED {n1, n2, n4, n6, n8, n12, n16, n24, n32, n48, n64, n128}
+
+},
+
+maxNumOfSlotsWithActiveSL-PRS-Resources CHOICE {
+
+fr1 ENUMERATED {n1, n2, n3, n4, n6, n8},
+
+fr2 ENUMERATED {n1, n2, n4, n8, n12, n16, n24, n32, n48, n64}
+
+},
+
+minTimeAfterEndofSlotCarryActiveSL-PRS-Resources ENUMERATED {ms20, ms30,
+ms40, ms50, ms80, ms100, ms160}
+
+}
+
+SL-PRS-RxInDedicatedResourcePool ::= SEQUENCE {
+
+numOfSupportedRxPSCCH-PerSlot ENUMERATED {value1, value2},
+
+supportedCP-TypeFor60kHzSCS ENUMERATED {ncp, ncpAndECP}
+
+}
+
+-- TAG-COMMONSL-PRS-METHODSIESPROVIDECAPABILITIES-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| CommonSL-PRS-MethodsIEsProvideCapabilities field descriptions         |
++=======================================================================+
+| dummy1, dummy2                                                        |
+|                                                                       |
+| The fields are not used in the specification. If received it shall be |
+| ignored by the receiving endpoint.                                    |
++-----------------------------------------------------------------------+
+| sl-PositioningARP-LocationProvision                                   |
+|                                                                       |
+| Indicates whether UE supports provisioning of ARP location for        |
+| sidelink as assistance data.                                          |
++-----------------------------------------------------------------------+
+| sl-PRS-AdditionalPathsReport                                          |
+|                                                                       |
+| Indicates whether UE supports RSRPP reporting for additional paths.   |
+|                                                                       |
+| The value indicates the maximum number of additional detected path    |
+| timing reporting for K additional paths for SL positioning.           |
+|                                                                       |
+| UE supporting this feature shall also support at least one of         |
+| sl-PRS-RSTD-Meas, sl-RTOA-Meas,                                       |
+| sl-PRS-RxTxTimeDiffWithoutTxTimeStamp,                                |
+| sl-PRS-RxTxTimeDiffWithTxTimeStamp, sl-PRS-RSRPP-Meas, or             |
+| sl-AoA-Meas.                                                          |
++-----------------------------------------------------------------------+
+| sl-PRS-CommonProcCapabilityPerBand                                    |
+|                                                                       |
+| Indicates the common SL-PRS processing capability per band, and       |
+| comprises the following sub-fields:                                   |
+|                                                                       |
+| - maxSL-PRS-Bandwidth: Maximum SL PRS bandwidth in MHz in a resource  |
+| pool for positioning, which is supported and reported by UE for       |
+| SL-PRS measurement.                                                   |
+|                                                                       |
+| - maxNumOfActiveSL-PRS-ResourcesInOneSlot: Maximum number of active   |
+| SL PRS resources across all configured RPs in a slot assuming maximum |
+| SL PRS bandwidth in MHz, which is supported and reported by UE.       |
+|                                                                       |
+| - maxNumOfSlotsWithActiveSL-PRS-Resources: Maximum number of slots    |
+| with active SL PRS resources across all configured RPs assuming       |
+| maximum SL PRS bandwidth in MHz, which is supported and reported by   |
+| UE.                                                                   |
+|                                                                       |
+| - minTimeAfterEndofSlotCarryActiveSL-PRS-Resources: Minimum time      |
+| after the end of a slot carrying the active SL-PRS resource(s)        |
+| assuming maximum number of symbols and maximum bandwidth for a UE to  |
+| finish the SL-PRS resource and the associated PSCCH processing which  |
+| is supported and reported by UE.                                      |
+|                                                                       |
+| NOTE 1: An SL PRS resource is considered as active starting at the    |
+| end of the last symbol of the PSCCH carrying the SCI trigger and the  |
+| occupancy is released at the end of timeline indicated in             |
+| minTimeAfterEndofSlotCarryActiveSL-PRS-Resources.                     |
++-----------------------------------------------------------------------+
+| sl-PRS-CommonProcCapabilityPerUE                                      |
+|                                                                       |
+| Indicates the common SL-PRS processing capability, and comprises the  |
+| following sub-fields:                                                 |
+|                                                                       |
+| - maxNumOfActiveSL-PRS-Resources: Maximum number of active SL PRS     |
+| resources across all configured RPs across all bands in a slot        |
+| assuming maximum SL PRS bandwidth in MHz, which is supported and      |
+| reported by UE.                                                       |
+|                                                                       |
+| - maxNumOfSlotswithActiveSL-PRS-Resources: Maximum number of slots    |
+| with active SL PRS resources across all configured RPs across all     |
+| bands assuming maximum SL PRS bandwidth in MHz, which is supported    |
+| and reported by UE.                                                   |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand.                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-LOS-NLOS-Indication                                            |
+|                                                                       |
+| Indicates whether UE supports LoS/NLoS indicator for SL positioning   |
+| per measurement.                                                      |
+|                                                                       |
+| The value indicates whether the indicator is hard value or hard+soft  |
+| value.                                                                |
+|                                                                       |
+| UE supporting this feature shall also support at least one of         |
+| sl-PRS-RSTD-Meas, sl-RTOA-Meas,                                       |
+| sl-PRS-RxTxTimeDiffWithoutTxTimeStamp,                                |
+| sl-PRS-RxTxTimeDiffWithTxTimeStamp, or sl-AoA-Meas.                   |
++-----------------------------------------------------------------------+
+| sl-PRS-ReportTxARP-ID                                                 |
+|                                                                       |
+| Indicates the maximum number of Tx ARP-IDs that the UE supports for   |
+| the transmitted SL PRS.                                               |
++-----------------------------------------------------------------------+
+| sl-PRS-RSRP-Meas                                                      |
+|                                                                       |
+| Indicates whether UE supports SL PRS measurement for SL PRS-RSRP, and |
+| is comprised of the following functional components:                  |
+|                                                                       |
+| - Support SL PRS-RSRP measurement based on SL-PRS;                    |
+|                                                                       |
+| - Support SL PRS-RSRP measurement reporting.                          |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand.                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-RSRPP-Meas                                                     |
+|                                                                       |
+| Indicates whether UE supports SL PRS measurement for SL PRS-RSRPP,    |
+| and is comprised of the following functional components:              |
+|                                                                       |
+| - Support SL PRS-RSRPP measurement based on SL-PRS;                   |
+|                                                                       |
+| - Support SL PRS-RSRPP measurement reporting.                         |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand.                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-RxCombMultiplexing                                             |
+|                                                                       |
+| Indicates whether UE supports comb-based multiplexing for SL-PRS      |
+| reception from different UEs in the same slot in dedicated resource   |
+| pool.                                                                 |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-RxInDedicatedResourcePool.                                     |
++-----------------------------------------------------------------------+
+| sl-PRS-RxForBandWithSL-CA                                             |
+|                                                                       |
+| Indicates whether UE supports SL PRS reception in a single carrier    |
+| for a shared SL PRS resource pool and/or a dedicated SL PRS resource  |
+| pool for a band configured with SL CA.                                |
+|                                                                       |
+| A UE that supports this feature shall also support                    |
+| sl-CA-Communication-r18, defined in TS 38.331 [2] and one of          |
+| sl-PRS-RxInSharedResourcePool or sl-PRS-RxInDedicatedResourcePool.    |
+|                                                                       |
+| NOTE 1: In a shared SL PRS resource pool in a single SL carrier: Tx   |
+| power control follows the rule defined for SL CA in NR Rel-18.        |
+|                                                                       |
+| NOTE 2: In a dedicated SL PRS resource pool in a single SL carrier    |
+| when the slots (pre)configured for the dedicated SL PRS resource pool |
+| do not collide with the slots (pre)configured for any other resource  |
+| pool or S-SSB resource(s) in other carriers.                          |
++-----------------------------------------------------------------------+
+| sl-PRS-RxInDedicatedResourcePool                                      |
+|                                                                       |
+| Indicates whether UE supports receiving SL-PRS in dedicated resource  |
+| pool and receiving SCI format 1B.                                     |
+|                                                                       |
+| This field comprises the following sub-fields:                        |
+|                                                                       |
+| - numOfSupportedRxPSCCH-PerSlot: Indicates the number of PSCCH UE can |
+| receive in a slot. value1 corresponds to floor (N_(RB) /10 RBs),      |
+| value2 corresponds to 2*floor (N_(RB) /10 RBs). N_(RB) is the number  |
+| of RBs defined per channel bandwidth in TS 38.101-1 [11] Table        |
+| 5.3.2-1 for FR1 and TS 38.101-2 [10] Table 5.3.2-1 for FR2.           |
+|                                                                       |
+| - supportedCP-TypeFor60kHzSCS: Indicates the supported CP type for 60 |
+| kHz SCS.                                                              |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand.                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-RxInSharedResourcePool                                         |
+|                                                                       |
+| Indicates whether UE supports receiving SL-PRS in shared resource     |
+| pool and receiving SCI format 2D.                                     |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-CommonProcCapabilityPerBand and sl-Reception-r16 defined in TS |
+| 38.331 [2].                                                           |
++-----------------------------------------------------------------------+
+| sl-PRS-TDM-Multiplexing                                               |
+|                                                                       |
+| Indicates whether UE supports TDM-based multiplexing of SL-PRS        |
+| reception from different UEs in the same slot in dedicated resource   |
+| pool.                                                                 |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-RxInDedicatedResourcePool.                                     |
++-----------------------------------------------------------------------+
+| sl-PRS-TxForBandWithSL-CA                                             |
+|                                                                       |
+| Indicates whether UE supports SL PRS transmission in a single carrier |
+| for a shared SL PRS resource pool and/or a dedicated SL PRS resource  |
+| pool for a band configured with SL CA.                                |
+|                                                                       |
+| A UE that supports this feature shall also support                    |
+| sl-CA-Communication-r18, defined in TS 38.331 [2] and one of          |
+| sl-PRS-TxInSharedResourcePool,                                        |
+| sl-PRS-TxScheme1InDedicatedResourcePool, or                           |
+| sl-PRS-TxScheme2InDedicatedResourcePool.                              |
+|                                                                       |
+| NOTE 1: In a shared SL PRS resource pool in a single SL carrier: Tx   |
+| power control follows the rule defined for SL CA in NR Rel-18.        |
+|                                                                       |
+| NOTE 2: In a dedicated SL PRS resource pool in a single SL carrier    |
+| when the slots (pre)configured for the dedicated SL PRS resource pool |
+| do not collide with the slots (pre)configured for any other resource  |
+| pool or S-SSB resource(s) in other carriers.                          |
++-----------------------------------------------------------------------+
+| sl-PRS-TxInSharedResourcePool                                         |
+|                                                                       |
+| Indicates whether UE supports transmitting SL-PRS in a shared         |
+| resource pool, and is comprised of the following functional           |
+| components:                                                           |
+|                                                                       |
+| - Support transmitting SL-PRS in shared resource pool;                |
+|                                                                       |
+| - Support transmitting SCI format 2D;                                 |
+|                                                                       |
+| - Support downlink pathloss based open loop power control.            |
+|                                                                       |
+| The supported resource allocation modes are the same as for           |
+| communication and signaled in sl-TransmissionMode1-r16 and            |
+| sl-TransmissionMode2-r16 defined in TS 38.331 [2].                    |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-TransmissionMode1-r16 or sl-TransmissionMode2-r16 defined in TS    |
+| 38.331 [2], and sl-PRS-RxInSharedResourcePool.                        |
++-----------------------------------------------------------------------+
+| sl-PRS-TxScheme1InDedicatedResourcePool                               |
+|                                                                       |
+| Indicates whether UE supports transmitting SL-PRS scheme 1 in a       |
+| dedicated resource pool, and is comprised of the following functional |
+| components:                                                           |
+|                                                                       |
+| - Support transmitting SL-PRS and PSCCH within a slot without PSSCH   |
+| in dedicated resource pool;                                           |
+|                                                                       |
+| - Support transmitting SL-PRS according to the mapping rule between   |
+| PSCCH and SL-PRS;                                                     |
+|                                                                       |
+| - Support transmitting SCI format 1B;                                 |
+|                                                                       |
+| - Support receiving DCI format 3_2;                                   |
+|                                                                       |
+| - Support downlink pathloss based open loop power control of SL-PRS   |
+| (NOTE 1).                                                             |
+|                                                                       |
+| UE supporting this feature shall also support                         |
+| sl-PRS-RxInDedicatedResourcePool.                                     |
+|                                                                       |
+| NOTE 1: It is not required to be supported in a band indicated with   |
+| only the PC5 interface in TS 38.101-1 [11] Table 5.2E.1-1.            |
++-----------------------------------------------------------------------+
+| sl-PRS-TxScheme2InDedicatedResourcePool                               |
+|                                                                       |
+| Indicates whether UE supports transmitting SL-PRS scheme 2 in a       |
+| dedicated resource pool, and is comprised of the following functional |
+| components:                                                           |
+|                                                                       |
+| - Support transmitting SL-PRS and PSCCH within a slot without PSSCH   |
+| in dedicated resource pool;                                           |
+|                                                                       |
+| - Support transmitting SL-PRS according to the mapping rule between   |
+| PSCCH and SL-PRS;                                                     |
+|                                                                       |
+| - Support transmitting SCI format 1B.                                 |
+|                                                                       |
+| UE supporting this feature shall also support at least one of         |
+| sl-PRS-TxRandomSelection-r18 or sl-PRS-TxUsingFullSensing-r18 defined |
+| in TS 38.331 [2].                                                     |
++-----------------------------------------------------------------------+
+
+– CommonSL-PRS-MethodsIEsRequestAssistanceData
+
+-- ASN1START
+
+-- TAG-COMMONSL-PRS-METHODSIESREQUESTASSISTANCEDATA-START
+
+CommonSL-PRS-MethodsIEsRequestAssistanceData ::= SEQUENCE {
+
+sl-PRS-AssistanceDataInfoReq BIT STRING { sl-PRS-SequenceID-Req (0),
+
+anchorUE-LocationInfoReq (1),
+
+arp-LocationInfoReq (2),
+
+sl-POS-ARP-ID-Tx-Req (3)
+
+} (SIZE (1..8)) OPTIONAL,
+
+...
+
+}
+
+-- TAG-COMMONSL-PRS-METHODSIESREQUESTASSISTANCEDATA-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| CommonSL-PRS-MethodsIEsRequestAssistanceData field descriptions       |
++=======================================================================+
+| sl-PRS-AssistanceDataInfoReq                                          |
+|                                                                       |
+| This field indicates the SL PRS Assistance Data requested.            |
+|                                                                       |
+| - bit 0 indicates whether the field sl-PRS-SequenceID in IE           |
+| CommonSL-PRS-MethodsIEsProvideAssistanceData is requested or not;     |
+|                                                                       |
+| - bit 1 indicates whether the field anchorUE-LocationInformation in   |
+| IE CommonSL-PRS-MethodsIEsProvideAssistanceData is requested or not;  |
+|                                                                       |
+| - bit 2 indicates whether the field arp-LocationInfo in IE            |
+| CommonSL-PRS-MethodsIEsProvideAssistanceData is requested or not;     |
+|                                                                       |
+| - bit 3 indicates whether the field sl-POS-ARP-ID-Tx in IE            |
+| CommonSL-PRS-MethodsIEsProvideAssistanceData is requested or not.     |
++-----------------------------------------------------------------------+
+
+– CommonSL-PRS-MethodsIEsProvideAssistanceData
+
+-- ASN1START
+
+-- TAG-COMMONSL-PRS-METHODSIESPROVIDEASSISTANCEDDATA-START
+
+CommonSL-PRS-MethodsIEsProvideAssistanceData ::= SEQUENCE {
+
+sl-PRS-AssistanceDataInfo SEQUENCE (SIZE (1..maxNrOfUEs)) OF
+SL-PRS-AssistanceData OPTIONAL,
+
+sl-PRS-Error SL-PRS-AssistanceDataError OPTIONAL,
+
+...
+
+}
+
+SL-PRS-AssistanceData ::= SEQUENCE {
+
+applicationLayerID OCTET STRING,
+
+sl-PRS-SequenceID INTEGER(0..4095) OPTIONAL, -- SL PRS sequence ID for
+transmitting SL-PRS
+
+anchorUE-LocationInformation AnchorLocationCoordinates OPTIONAL,
+
+arp-LocationInfo ARP-LocationInfo OPTIONAL,
+
+sl-PRS-TxInfo SL-PRS-TxInfo OPTIONAL,
+
+sl-POS-ARP-ID-Tx SL-POS-ARP-ID-Tx-InfoList OPTIONAL,
+
+...
+
+}
+
+AnchorLocationCoordinates ::= CHOICE {
+
+ellipsoidPoint EllipsoidPoint,
+
+ellipsoidPointWithUncertaintyEllipse
+EllipsoidPointWithUncertaintyEllipse,
+
+ellipsoidPointWithAltitude EllipsoidPointWithAltitude,
+
+ellipsoidPointWithAltitudeAndUncertaintyEllipsoid
+EllipsoidPointWithAltitudeAndUncertaintyEllipsoid
+
+}
+
+ARP-LocationInfo ::= SEQUENCE {
+
+referencePoint ReferencePoint OPTIONAL,
+
+arp-LocationInfoList SEQUENCE (SIZE (1..4)) OF ARP-LocationInfoElement
+
+}
+
+ReferencePoint ::= CHOICE {
+
+location2D EllipsoidPointWithUncertaintyEllipse,
+
+location3D EllipsoidPointWithAltitudeAndUncertaintyEllipsoid
+
+}
+
+ARP-LocationInfoElement ::= SEQUENCE {
+
+sl-PRS-ARP-ID INTEGER (1..4),
+
+arp-LocationInfo RelativeLocation
+
+}
+
+RelativeLocation ::= SEQUENCE {
+
+milliArcSecondUnits ENUMERATED { mas0-03, mas0-3, mas3, mas30},
+
+heightUnits ENUMERATED { mm, cm, m, spare1},
+
+deltaLatitude DeltaLatitude,
+
+deltaLongitude DeltaLongitude,
+
+deltaHeight DeltaHeight,
+
+locationUNC LocationUncertainty OPTIONAL
+
+}
+
+DeltaLatitude ::= SEQUENCE {
+
+deltaLatitude INTEGER (-1024..1023),
+
+coarseDeltaLatitude INTEGER (0..4095) OPTIONAL
+
+}
+
+DeltaLongitude ::= SEQUENCE {
+
+deltaLongitude INTEGER (-1024..1023),
+
+coarseDeltaLongitude INTEGER (0..4095) OPTIONAL
+
+}
+
+DeltaHeight ::= SEQUENCE {
+
+deltaHeight INTEGER (-1024..1023),
+
+coarseDeltaHeight INTEGER (0..4095) OPTIONAL
+
+}
+
+LocationUncertainty ::= SEQUENCE {
+
+horizontalUncertainty INTEGER (0..255),
+
+horizontalConfidence INTEGER (0..100),
+
+verticalUncertainty INTEGER (0..255),
+
+verticalConfidence INTEGER (0..100)
+
+}
+
+SL-PRS-AssistanceDataError ::= ENUMERATED { undefined,
+assistanceDataNotAvailable, ... }
+
+SL-PRS-TxInfo ::= SEQUENCE {
+
+sl-PRS-Priority INTEGER (1..8) OPTIONAL,
+
+sl-PRS-DelayBudget INTEGER (0..1023) OPTIONAL,
+
+sl-PRS-Bandwidth ENUMERATED {mhz5, mhz10, mhz15, mhz20, mhz25, mhz30,
+mhz35, mhz40,
+
+mhz45, mhz50, mhz60, mhz70, mhz80, mhz90, mhz100, mhz200, mhz400,
+
+spare15, spare14, spare13, spare12, spare11, spare10, spare9, spare8,
+
+spare7, spare6, spare5, spare4, spare3, spare2, spare1} OPTIONAL,
+
+sl-PRS-Periodicity ENUMERATED {ms100, ms200, ms300, ms400, ms500, ms600,
+ms700, ms800,
+
+ms900, ms1000, spare6, spare5, spare4, spare3, spare2, spare1} OPTIONAL,
+
+sl-PRS-Transmission ENUMERATED {true} OPTIONAL
+
+}
+
+-- TAG-COMMONSL-PRS-METHODSIESPROVIDEASSISTANCEDDATA-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| CommonSL-PRS-MethodsIEsProvideAssistanceData field descriptions       |
++=======================================================================+
+| anchorUE-LocationInformation                                          |
+|                                                                       |
+| This field provides the location coordinates of an SL Anchor UE       |
+| identified by applicationLayerID.                                     |
++-----------------------------------------------------------------------+
+| arp-LocationInfo                                                      |
+|                                                                       |
+| This field provides the location coordinates of the ARPs of the UE    |
+| identified by applicationLayerID.                                     |
++-----------------------------------------------------------------------+
+| applicationLayerID                                                    |
+|                                                                       |
+| This field provides the application layer ID as defined in TS 23.287  |
+| [9] for which the SL-PRS-AssistanceData is applicable.                |
++-----------------------------------------------------------------------+
+| referencePoint                                                        |
+|                                                                       |
+| This field provides the reference point used to define the location   |
+| of ARPs provided in the arp-LocationInfoList. If this field is        |
+| absent, the reference point is the same as in the previous entry of   |
+| the sl-PRS-AssistanceDataInfo list.                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-ARP-ID                                                         |
+|                                                                       |
+| This field provides the ARP ID of an ARP. The ARP ID is used to       |
+| uniquely identify an ARP associated with the UE identified by         |
+| applicationLayerID.                                                   |
++-----------------------------------------------------------------------+
+| sl-PRS-Bandwidth                                                      |
+|                                                                       |
+| This field provides the bandwidth of SL-PRS transmission which is     |
+| used in UEAssistanceInformation message as defined in TS 38.331 [2]   |
+| and the SL-PRS resource request MAC CE as defined in TS 38.321 [15].  |
+| Value mhz5 corresponds to 5 MHz, value mhz10 corresponds to 10 MHz,   |
+| and so on.                                                            |
++-----------------------------------------------------------------------+
+| sl-PRS-DelayBudget                                                    |
+|                                                                       |
+| This field provides the SL-PRS delay budget which is used in          |
+| UEAssistanceInformation message as defined in TS 38.331 [2] and the   |
+| resource selection as defined in TS 38.321 [15].                      |
++-----------------------------------------------------------------------+
+| sl-PRS-Error                                                          |
+|                                                                       |
+| This field provides SL-PRS error reasons.                             |
++-----------------------------------------------------------------------+
+| sl-PRS-Periodicity                                                    |
+|                                                                       |
+| This field provides the periodicity of SL-PRS which is used in        |
+| UEAssistanceInformation message as defined in TS 38.331 [2]. Value    |
+| ms100 corresponds to 100 ms, value ms200 corresponds to 200 ms, and   |
+| so on.                                                                |
++-----------------------------------------------------------------------+
+| sl-PRS-Priority                                                       |
+|                                                                       |
+| This field provides the priority of SL-PRS which is used in           |
+| UEAssistanceInformation message as defined in TS 38.331 [2] and the   |
+| resource selection as defined in TS 38.321 [15]. Value 1 is the       |
+| highest priority whereas value 8 is the lowest priority.              |
++-----------------------------------------------------------------------+
+| sl-PRS-SequenceID                                                     |
+|                                                                       |
+| This field specifies the sequence ID used to initialize cinit value   |
+| used in pseudo random generator for generation of SL PRS sequence for |
+| transmission on a given SL PRS Resource, as specified in TS 38.211    |
+| [6] for a UE identified by applicationLayerID. If a UE does not       |
+| receive a sequence ID via this SLPP message, the sequence ID is based |
+| on the 12 LSB bits CRC of PSCCH associated with the SL PRS.           |
++-----------------------------------------------------------------------+
+| sl-PRS-Transmission                                                   |
+|                                                                       |
+| This field, if present, indicates that the UE is requested to start   |
+| the SL-PRS transmission once the resource is available. If this field |
+| is absent, the UE can store the SL-PRS-TxInfo for future SL-PRS       |
+| transmission (e.g., triggered by SCI from a peer UE).                 |
++-----------------------------------------------------------------------+
+
+– CommonSL-PRS-MethodsIEsRequestLocationInformation
+
+-- ASN1START
+
+-- TAG-COMMONSL-PRS-METHODSIESREQUESTLOCATIONINFORMATION-START
+
+CommonSL-PRS-MethodsIEsRequestLocationInformation ::= SEQUENCE {
+
+sl-POS-ARP-ID-Tx-Req ENUMERATED { true } OPTIONAL,
+
+...
+
+}
+
+-- TAG-COMMONSL-PRS-METHODSIESREQUESTLOCATIONINFORMATION-STOP
+
+-- ASN1STOP
+
+– CommonSL-PRS-MethodsIEsProvideLocationInformation
+
+-- ASN1START
+
+-- TAG-COMMONSL-PRS-METHODSIESPROVIDELOCATIONINFORMATION-START
+
+CommonSL-PRS-MethodsIEsProvideLocationInformation ::= SEQUENCE {
+
+sl-POS-ARP-ID-Tx SL-POS-ARP-ID-Tx-InfoList OPTIONAL,
+
+sl-PRS-Error SL-PRS-LocationInformationError OPTIONAL,
+
+...
+
+}
+
+SL-POS-ARP-ID-Tx-InfoList ::= SEQUENCE (SIZE (1..4)) OF
+SL-POS-ARP-ID-Tx-Info
+
+SL-POS-ARP-ID-Tx-Info ::= SEQUENCE {
+
+sl-POS-ARP-ID INTEGER (1..4),
+
+sl-PRS-ResourceIdList-Tx SEQUENCE (SIZE(1..16)) OF SL-PRS-ResourceId-Tx
+
+}
+
+SL-PRS-LocationInformationError ::= ENUMERATED { undefined, ... }
+
+SL-PRS-ResourceId-Tx ::= SEQUENCE {
+
+sl-PRS-ResourceId INTEGER (0..16) OPTIONAL,
+
+tx-TimeStamp SL-TimeStamp
+
+}
+
+-- TAG-COMMONSL-PRS-METHODSIESPROVIDELOCATIONINFORMATION-STOP
+
+-- ASN1STOP
+
+– End of SLPP-PDU-CommonSL-PRS-MethodsContents
+
+-- ASN1START
+
+END

@@ -1,0 +1,109 @@
+TS32-334NotificationLogTypeModule {
+   itu-t(0)
+   identified-organization(4)
+   etsi(0)
+   mobileDomain(0)
+   umts-Operation-Maintenance(3)
+   ts32-334(334)
+   informationModel(0)
+   asn1Module(2)
+   version10600(10600)
+   }
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+--EXPORTS everything
+
+IMPORTS
+
+SimpleNameType
+   FROM Attribute-ASN1Module {joint-iso-ccitt ms(9) smi(3) part2(2)
+asn1Module(2) 1} –-X.721
+
+
+NotificationCategoryList
+   FROM TS32-304TypeModule {itu-t(0) identified-organization(4) etsi(0)
+mobileDomain(0)
+        umts-Operation-Maintenance(3) ts-32-304(304) informationModel(0)
+asn1Module(2) version1(1)}
+
+
+CMISFilter
+   FROM CMIP-1 {joint-iso-ccitt ms(9) cmip(1) modules(0) protocol(3)} –-
+X.711
+;
+
+
+-- 3GPP TS 32.354 related Object Identifiers
+
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4)
+                                              etsi(0) mobileDomain(0)
+                                              umts-Operation-
+Maintenance(3)}
+
+ts32-334NotificationLogPrefix       OBJECT IDENTIFIER ::=
+                                          {baseNodeUMTS
+                                           ts32-334           (334)}
+ts32-334NotificationLogInfoModel    OBJECT IDENTIFIER ::=
+                                           {ts32-334NotificationLogPrefix
+                                           informationModel   (  0)}
+ts32-334NotificationLogObjectClass  OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+                                           managedObjectClass (  3)}
+ts32-334NotificationLogPackage      OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+
+                                           package            (  4)}
+ts32-334NotificationLogParameter    OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+                                           parameter          (  5)}
+ts32-334NotificationLogNameBinding  OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+                                           nameBinding        (  6)}
+ts32-334NotificationLogAttribute    OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+
+                                           attribute          (  7)}
+ts32-334NotificationLogAction       OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+
+                                           action             (  9)}
+ts32-334NotificationLogNotification OBJECT IDENTIFIER ::=
+                                          {ts32-334NotificationLogInfoModel
+
+                                           notification       ( 10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+
+ErrorCausesExportLogRecord ::= ENUMERATED
+{
+noError                        (  0),  -- operation / notification
+successfully performed
+noMatchingLogRecordFound       (  1),  -- operation successful, but no
+matching logRecord was found
+unspecifiedErrorReason         (255)   -- operation failed, specific error
+unknown
+}
+
+
+ExportLogRecordInfo ::= SEQUENCE
+                           {
+                           logSusbcriptionId      [1]  SimpleNameType,
+                           notificationCategories [2]
+NotificationCategoryList OPTIONAL,
+                           filter                 [3]  CMISFilter OPTIONAL
+                           }
+
+ExportLogRecordReply ::= SEQUENCE
+                           {
+                           invocationId               [1]  SimpleNameType,
+                           errorCausesExportLogRecord [2]
+ErrorCausesExportLogRecord
+                           }
+
+MaxLog ::= INTEGER
+
+END –- of module TS32-334NotificationLogTypeModule

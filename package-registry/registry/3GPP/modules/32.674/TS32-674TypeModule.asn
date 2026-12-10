@@ -1,0 +1,38 @@
+TS32-674TypeModule {itu-t(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts-32-674(674)
+informationModel(0) asn1Module(2) version1(1)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+--IMPORTS nothing
+
+
+-- 3GPP TS 32.674 related Object Identifiers
+
+baseNodeUMTS             OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4) etsi(0)
+                                                mobileDomain(0) umts-
+Operation-Maintenance(3) }
+
+ts32-674Prefix           OBJECT IDENTIFIER ::= {baseNodeUMTS ts-32-674(674)
+                  }
+ts32-674InfoModel        OBJECT IDENTIFIER ::= {ts32-674Prefix
+informationModel(0)            }
+
+ts32-674ObjectClass      OBJECT IDENTIFIER ::= {ts32-674InfoModel
+managedObjectClass(3)       }
+ts32-674Package          OBJECT IDENTIFIER ::= {ts32-674InfoModel
+package(4)                  }
+ts32-674Parameter        OBJECT IDENTIFIER ::= {ts32-674InfoModel
+parameter(5)                }
+ts32-674Attribute        OBJECT IDENTIFIER ::= {ts32-674InfoModel
+attribute(7)                }
+ts32-674Action           OBJECT IDENTIFIER ::= {ts32-674InfoModel action(9)
+                  }
+ts32-674Notification     OBJECT IDENTIFIER ::= {ts32-674InfoModel
+notification(10)            }
+
+
+END -- of module TS32-674TypeModule

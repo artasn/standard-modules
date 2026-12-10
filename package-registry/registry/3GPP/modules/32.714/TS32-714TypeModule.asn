@@ -1,0 +1,133 @@
+TS32-714TypeModule {itu-t(0) identified-organization(4) etsi(0)
+mobileDomain(0) umts-Operation-Maintenance(3) ts-32-714(714)
+informationModel(0) asn1Module(2) version10600(10600)}
+
+DEFINITIONS IMPLICIT TAGS ::=
+BEGIN
+
+--EXPORTS everything
+
+--IMPORTS nothing
+
+-- 3GPP TS 32.714 related Object Identifiers
+
+baseNodeUMTS           OBJECT IDENTIFIER ::= {itu-t(0) identified-
+organization(4)
+                                              etsi(0) mobileDomain(0)
+                                              umts-Operation-
+Maintenance(3)}
+
+ts32-714               OBJECT IDENTIFIER ::= {baseNodeUMTS ts32-714(714)}
+ts32-714InfoModel      OBJECT IDENTIFIER ::= {ts32-714 informationModel(0)}
+
+ts32-714ObjectClass    OBJECT IDENTIFIER ::= {ts32-714InfoModel
+managedObjectClass(3)}
+ts32-714Package        OBJECT IDENTIFIER ::= {ts32-714InfoModel package(4)}
+ts32-714Parameter      OBJECT IDENTIFIER ::= {ts32-714InfoModel
+parameter(5)}
+ts32-714NameBinding    OBJECT IDENTIFIER ::= {ts32-714InfoModel
+nameBinding(6)}
+ts32-714Attribute      OBJECT IDENTIFIER ::= {ts32-714InfoModel
+attribute(7)}
+ts32-714Action         OBJECT IDENTIFIER ::= {ts32-714InfoModel action(9)}
+ts32-714Notification   OBJECT IDENTIFIER ::= {ts32-714InfoModel
+notification(10)}
+
+
+-- Start of 3GPP SA5 own definitions
+
+ATMChannelTerminationPointId ::= INTEGER
+
+ATMChannelTerminationPoint-aTMPathTerminationPoint ::= GraphicString
+
+ATMChannelTerminationPoint-iubLink ::= GraphicString
+
+ATMPathTerminationPointId ::= INTEGER
+
+ATMPathTerminationPoint-aTMChannelTerminationPoint ::= GraphicString
+
+MaximumBurstSizeIn ::= INTEGER
+
+MaximumBurstSizeEg ::= INTEGER
+
+MinimumCellRateIn ::= INTEGER
+
+MinimumCellRateEg ::= INTEGER
+
+MinimumDesiredCellRateIn ::= INTEGER
+
+MinimumDesiredCellRateEg ::= INTEGER
+
+PeakCellRateIn ::= INTEGER
+
+PeakCellRateEg ::= INTEGER
+
+PhysicalInterfaceType ::= ENUMERATED
+   {
+   e1         (0),
+   e3         (1),
+   stm1       (2),
+   stm4       (3),
+   stm16      (4),
+   stm64      (5),
+   other      (255)
+   }
+
+PhysicalLinkType ::= GraphicString               --same as
+physicalInterfaceType
+
+PhysicalPortId ::= GraphicalString
+
+PhysicalPortIdList ::= SEQUENCE OF GraphicString
+
+ServiceCategoryIn ::= ENUMERATED
+   {
+   cbr          (0),
+   rt-vbr       (1),
+   nrt-vbr      (2),
+   abr          (3),
+   ubr          (4),
+   gfr          (5)
+   }
+
+ServiceCategoryEg ::= ENUMERATED
+   {
+   cbr          (0),
+   rt-vbr       (1),
+   nrt-vbr      (2),
+   abr          (3),
+   ubr          (4),
+   gfr          (5)
+   }
+
+SustainableCellRateIn ::= INTEGER
+
+SustainableCellRateEg ::= INTEGER
+
+TransportNetworkInterfaceId ::= INTEGER
+
+TransportNetworkType ::= ENUMERATED
+   {
+   atm      (0),
+   ip       (1)
+   }
+
+UsageChannel ::= GraphicString     --e.g. NBAP, ALCAP, …
+
+UsedAAL ::= ENUMERATED
+   {
+   aal0       (0),
+   aal1       (1),
+   aal2       (2),
+   aal34      (3),
+   aal5       (4)
+   }
+
+UserLabel ::= GraphicString
+
+VirtualPathId ::= INTEGER
+
+VirtualChannelId ::= INTEGER
+
+
+END -- of module TS32-714TypeModule

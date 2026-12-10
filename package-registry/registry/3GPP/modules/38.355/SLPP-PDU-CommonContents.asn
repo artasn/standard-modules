@@ -1,0 +1,1085 @@
+SLPP-PDU-CommonContents DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+
+ARFCN-ValueNR,
+
+NCGI,
+
+NR-PhysCellID,
+
+SL-TimeStamp
+
+FROM
+
+SLPP-PDU-Definitions;
+
+-- TAG-SLPP-PDU-COMMON-CONTENTS-STOP
+
+-- ASN1STOP
+
+– CommonIEsRequestCapabilities
+
+-- ASN1START
+
+-- TAG-COMMONIESREQUESTCAPABILITIES-START
+
+CommonIEsRequestCapabilities ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-COMMONIESREQUESTCAPABILITIES-STOP
+
+-- ASN1STOP
+
+– CommonIEsProvideCapabilities
+
+-- ASN1START
+
+-- TAG-COMMONIESPROVIDECAPABILITIES-START
+
+CommonIEsProvideCapabilities ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-COMMONIESPROVIDECAPABILITIES-STOP
+
+-- ASN1STOP
+
+– CommonIEsRequestAssistanceData
+
+-- ASN1START
+
+-- TAG-COMMONIESREQUESTASSISTANCEDATA-START
+
+CommonIEsRequestAssistanceData ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-COMMONIESREQUESTASSISTANCEDATA-STOP
+
+-- ASN1STOP
+
+– CommonIEsProvideAssistanceData
+
+-- ASN1START
+
+-- TAG-COMMONIESPROVIDEASSISTANCEDATA-START
+
+CommonIEsProvideAssistanceData ::= SEQUENCE {
+
+...
+
+}
+
+-- TAG-COMMONIESPROVIDEASSISTANCEDATA-STOP
+
+-- ASN1STOP
+
+– CommonIEsRequestLocationInformation
+
+The IE CommonIEsRequestLocationInformation carries common IEs for a
+Request Location Information SLPP message Type.
+
+-- ASN1START
+
+-- TAG-COMMONIESREQUESTLOCATIONINFORMATION-START
+
+CommonIEsRequestLocationInformation ::= SEQUENCE {
+
+locationInformationType LocationInformationType,
+
+periodicalReporting PeriodicalReportingCriteria OPTIONAL,
+
+additionalInformation AdditionalInformation OPTIONAL,
+
+qos QoS OPTIONAL,
+
+environment Environment OPTIONAL,
+
+scheduledLocationTime ScheduledLocationTime OPTIONAL,
+
+locationCoordinateTypes LocationCoordinateTypes OPTIONAL,
+
+velocityTypes VelocityTypes OPTIONAL,
+
+...
+
+}
+
+LocationInformationType ::= ENUMERATED { locationEstimateRequired,
+locationMeasurementsRequired, locationEstimatePreferred,
+
+locationMeasurementsPreferred, rangeEstimateRequired,
+rangeMeasurementsRequired,
+
+rangeEstimatePreferred, rangeMeasurementsPreferred,
+directionEstimateRequired,
+
+directionMeasurementsRequired, directionEstimatePreferred,
+directionMeasurementsPreferred,
+
+rangeDirectionEstimateRequired, rangeDirectionMeasurementsRequired,
+
+rangeDirectionEstimatePreferred, rangeDirectionMeasurementsPreferred,
+
+relativeLocationEstimateRequired, relativeLocationMeasurementsRequired,
+
+relativeLocationEstimatePreferred,
+relativeLocationMeasurementsPreferred, spare12, spare11,
+
+spare10, spare9, spare8, spare7, spare6, spare5, spare4, spare3, spare2,
+spare1 }
+
+PeriodicalReportingCriteria ::= SEQUENCE {
+
+reportingAmount ENUMERATED { ra2, ra4, ra8, ra16, ra32, ra64,
+ra-Infinity },
+
+reportingInterval ENUMERATED { ri1, ri2, ri4, ri8, ri10, ri16, ri20,
+ri32, ri64}
+
+}
+
+AdditionalInformation ::= ENUMERATED { onlyReturnInformationRequested,
+mayReturnAdditionalInformation}
+
+QoS ::= SEQUENCE {
+
+horizontalAccuracy HorizontalAccuracy OPTIONAL,
+
+verticalCoordinateRequest BOOLEAN,
+
+verticalAccuracy VerticalAccuracy OPTIONAL,
+
+rangeAccuracy RangeAccuracy OPTIONAL,
+
+azimuthAccuracy AzimuthAccuracy OPTIONAL,
+
+elevationAccuracy ElevationAccuracy OPTIONAL,
+
+responseTime ResponseTime OPTIONAL,
+
+velocityRequest BOOLEAN
+
+}
+
+HorizontalAccuracy ::= SEQUENCE {
+
+accuracy INTEGER(0..255),
+
+confidence INTEGER(0..100)
+
+}
+
+VerticalAccuracy ::= SEQUENCE {
+
+accuracy INTEGER(0..255),
+
+confidence INTEGER(0..100)
+
+}
+
+RangeAccuracy ::= SEQUENCE {
+
+accuracy INTEGER(0..127),
+
+confidence INTEGER(0..100)
+
+}
+
+AzimuthAccuracy ::= SEQUENCE {
+
+accuracy INTEGER(0..127),
+
+confidence INTEGER(0..100)
+
+}
+
+ElevationAccuracy ::= SEQUENCE {
+
+accuracy INTEGER(0..127),
+
+confidence INTEGER(0..100)
+
+}
+
+ResponseTime ::= SEQUENCE {
+
+time INTEGER (1..128),
+
+tenMilliSeconds ENUMERATED { true} OPTIONAL
+
+}
+
+Environment ::= ENUMERATED { badArea, notBadArea, mixedArea}
+
+ScheduledLocationTime ::= SEQUENCE {
+
+utc-Time UTCTime OPTIONAL,
+
+gnss-Time SEQUENCE {
+
+gnss-TOD-Msec INTEGER (0..3599999),
+
+gnss-TimeID GNSS-ID
+
+} OPTIONAL,
+
+nr-Time SEQUENCE {
+
+nr-PhysCellID NR-PhysCellID,
+
+nr-ARFCN ARFCN-ValueNR,
+
+nr-CellGlobalID NCGI OPTIONAL,
+
+nr-SFN INTEGER (0..1023),
+
+nr-Slot CHOICE {
+
+scs15 INTEGER (0..9),
+
+scs30 INTEGER (0..19),
+
+scs60 INTEGER (0..39),
+
+scs120 INTEGER (0..79)
+
+} OPTIONAL
+
+} OPTIONAL,
+
+relativeTime INTEGER (1..1024) OPTIONAL
+
+}
+
+GNSS-ID ::= ENUMERATED{ gps, sbas, qzss, galileo, glonass, bds, navic,
+spare1}
+
+LocationCoordinateTypes ::= SEQUENCE {
+
+ellipsoidPoint BOOLEAN,
+
+ellipsoidPointWithUncertaintyCircle BOOLEAN,
+
+ellipsoidPointWithUncertaintyEllipse BOOLEAN,
+
+polygon BOOLEAN,
+
+ellipsoidPointWithAltitude BOOLEAN,
+
+ellipsoidPointWithAltitudeAndUncertaintyEllipsoid BOOLEAN,
+
+ellipsoidArc BOOLEAN,
+
+relative2D-LocationWithUncertaintyEllipse BOOLEAN,
+
+relative3D-LocationWithUncertaintyEllipsoid BOOLEAN,
+
+rangeAndDirection-range BOOLEAN,
+
+rangeAndDirection-azimuth BOOLEAN,
+
+rangeAndDirection-elevation BOOLEAN,
+
+...
+
+}
+
+VelocityTypes ::= SEQUENCE {
+
+horizontalVelocity BOOLEAN,
+
+horizontalWithVerticalVelocity BOOLEAN,
+
+horizontalVelocityWithUncertainty BOOLEAN,
+
+horizontalWithVerticalVelocityAndUncertainty BOOLEAN,
+
+relativeVelocityWithUncertainty BOOLEAN,
+
+...
+
+}
+
+-- TAG-COMMONIESREQUESTLOCATIONINFORMATION-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| CommonIEsRequestLocationInformation field descriptions                |
++=======================================================================+
+| additionalInformation                                                 |
+|                                                                       |
+| This field indicates whether the UE is allowed to return additional   |
+| information to that requested. If this field indicates                |
+| 'onlyReturnInformationRequested' then the UE shall not return any     |
+| additional information. If this field indicates                       |
+| 'mayReturnAdditionalInformation' then the UE may return additional    |
+| information. If a location estimate is returned, any additional       |
+| information is restricted to that associated with a location estimate |
+| (e.g. might include velocity if velocity was not requested but cannot |
+| include measurements). If measurements are returned, any additional   |
+| information is restricted to additional measurements (e.g. might      |
+| include SL-AoA measurements if SL-TDOA measurements were requested    |
+| but not SL-AoA measurements).                                         |
++-----------------------------------------------------------------------+
+| environment                                                           |
+|                                                                       |
+| This field provides the UE with information about expected multipath  |
+| and non line of sight (NLOS) in the current area. The following       |
+| values are defined:                                                   |
+|                                                                       |
+| - badArea: possibly heavy multipath and NLOS conditions (e.g. bad     |
+| urban or urban).                                                      |
+|                                                                       |
+| - notBadArea: no or light multipath and usually LOS conditions (e.g.  |
+| suburban or rural).                                                   |
+|                                                                       |
+| - mixedArea: environment that is mixed or not defined.                |
+|                                                                       |
+| If this field is absent, a default value of 'mixedArea' applies.      |
++-----------------------------------------------------------------------+
+| locationCoordinateTypes                                               |
+|                                                                       |
+| This field provides a list of the types of location estimate that an  |
+| endpoint may return when a location estimate is obtained by the       |
+| endpoint.                                                             |
++-----------------------------------------------------------------------+
+| locationInformationType                                               |
+|                                                                       |
+| This field indicates whether an endpoint requires a location estimate |
+| or measurements. For 'locationEstimateRequired',                      |
+| 'rangeEstimateRequired' or 'relativeLocationEstimateRequired', the UE |
+| shall return a location or range estimate if possible, or indicate a  |
+| location error if not possible. For 'locationMeasurementsRequired',   |
+| 'rangeMeasurementsRequired' or                                        |
+| 'relativeLocationMeasurementsRequired', the UE shall return           |
+| measurements if possible, or indicate a location error if not         |
+| possible. For 'locationEstimatePreferred', 'rangeEstimatePreferred'   |
+| or 'relativeLocationEstimatePreferred', the UE shall return a         |
+| location or range estimate if possible, but may also or instead       |
+| return measurements for any requested position methods for which a    |
+| location or range estimate is not possible. For                       |
+| 'locationMeasurementsPreferred, 'rangeMeasurementsPreferred' or       |
+| 'relativeLocationMeasurementsPreferred', the UE shall return location |
+| or range measurements if possible, but may also or instead return a   |
+| location estimate for any requested position methods for which return |
+| of location measurements is not possible.                             |
++-----------------------------------------------------------------------+
+| periodicalReporting                                                   |
+|                                                                       |
+| This field indicates that periodic reporting is requested and         |
+| comprises the following subfields:                                    |
+|                                                                       |
+| - reportingAmount indicates the number of periodic location           |
+| information reports requested. Enumerated values correspond to 2, 4,  |
+| 8, 16, 32, 64, or infinite/indefinite number of reports. If the       |
+| reportingAmount is set to 'ra-Infinity', the UE should continue       |
+| periodic reporting until an SLPP Abort message is received.           |
+|                                                                       |
+| - reportingInterval indicates the interval between location           |
+| information reports and the response time requirement for the first   |
+| location information report. Enumerated values correspond to          |
+| reporting intervals of 1, 2, 4, 8, 10, 16, 20, 32, and 64 seconds,    |
+| respectively. Measurement reports containing no measurements or no    |
+| location estimate are required when a reportingInterval expires       |
+| before a UE is able to obtain new measurements or obtain a new        |
+| location estimate.                                                    |
++-----------------------------------------------------------------------+
+| qos                                                                   |
+|                                                                       |
+| This field indicates the quality of service and comprises a number of |
+| sub-fields. In the case of measurements, some of the sub-fields apply |
+| to the location estimate that could be obtained by the endpoint from  |
+| the measurements provided by the UE assuming that the measurements    |
+| are the only sources of error. This field comprises the following     |
+| subfields:                                                            |
+|                                                                       |
+| - azimuthAccuracy indicates the maximum (single-sided) horizontal     |
+| direction error at an indicated confidence level. Scale factor of     |
+| accuracy is 1 degree; range 0 to 127 degrees. 'confidence'            |
+| corresponds to confidence as defined in TS 23.032 [7].                |
+|                                                                       |
+| - elevationAccuracy indicates the maximum (single-sided) vertical     |
+| direction error at an indicated confidence level. Scale factor of     |
+| accuracy is 1 degree; range 0 to 63 degrees. 'confidence' corresponds |
+| to confidence as defined in TS 23.032 [7].                            |
+|                                                                       |
+| - horizontalAccuracy indicates the maximum horizontal error in the    |
+| location estimate at an indicated confidence level. The 'accuracy'    |
+| corresponds to the encoded high accuracy extended uncertainty as      |
+| defined in TS 23.032 [7] and 'confidence' corresponds to confidence   |
+| as defined in TS 23.032 [7].                                          |
+|                                                                       |
+| - verticalCoordinateRequest indicates whether a vertical coordinate   |
+| is required (TRUE) or not (FALSE).                                    |
+|                                                                       |
+| - verticalAccuracy indicates the maximum vertical error in the        |
+| location estimate at an indicated confidence level and is only        |
+| applicable when a vertical coordinate is requested. The 'accuracy'    |
+| corresponds to the encoded high accuracy extended uncertainty as      |
+| defined in TS 23.032 [7] and 'confidence' corresponds to confidence   |
+| as defined in TS 23.032 [7].                                          |
+|                                                                       |
+| - rangeAccuracy indicates the maximum range error at an indicated     |
+| confidence level. The 'accuracy' corresponds to the encoded high      |
+| accuracy extended uncertainty as defined in TS 23.032 [7] and         |
+| 'confidence' corresponds to confidence as defined in TS 23.032 [7].   |
+|                                                                       |
+| - responseTime                                                        |
+|                                                                       |
+| - time indicates the maximum response time as measured between        |
+| receipt of the RequestLocationInformation and transmission of a       |
+| ProvideLocationInformation.                                           |
+|                                                                       |
+| - tenMilliSeconds indicates the unit of the time field. If this field |
+| is present, the unit/resolution is 0.01 seconds. If this field is     |
+| absent, the unit/resolution is 1 second.                              |
+|                                                                       |
+| - velocityRequest indicates whether velocity (or measurements related |
+| to velocity) is requested (TRUE) or not (FALSE).                      |
+|                                                                       |
+| All QoS requirements shall be obtained by the UE to the degree        |
+| possible but it is permitted to return a response that does not       |
+| fulfill all QoS requirements if some were not attainable.             |
++-----------------------------------------------------------------------+
+| scheduledLocationTime                                                 |
+|                                                                       |
+| This field indicates that the UE is requested to obtain location      |
+| measurements or location estimate valid at the scheduledLocationTime  |
+| T and comprises the following subfields:                              |
+|                                                                       |
+| - utc-Time provides T in UTC in the form of YYMMDDhhmmssZ.            |
+|                                                                       |
+| - gnss-Time provides T in GNSS system time of the GNSS indicated by   |
+| gnss-TimeID.                                                          |
+|                                                                       |
+| - gnss-TOD-Msec specifies the GNSS TOD in 1-milli-second resolution   |
+| rounded down to the nearest millisecond unit.                         |
+|                                                                       |
+| - nr-Time provides T in NR network time.                              |
+|                                                                       |
+| - nr-PhysCellID, nr-ARFCN, nr-CellGlobalID identifies the reference   |
+| cell (NR) that is used for the network time.                          |
+|                                                                       |
+| - nr-SFN specifies the system frame number in NR.                     |
+|                                                                       |
+| - nr-Slot specifies the slot number in NR for the indicated           |
+| subcarrier spacing (SCS). The total NR network time is given by       |
+| nr-SFN + nr-Slot.                                                     |
+|                                                                       |
+| - relativeTime provides T in seconds from current time, where current |
+| time is defined as the time the IE                                    |
+| CommonIEsRequestLocationInformation was received.                     |
+|                                                                       |
+| NOTE 1: A location estimate returned to an LCS Client, AF or UE for a |
+| scheduled location time can be treated by the LCS Client, AF or UE as |
+| an estimate of the location of the UE at the scheduled location time  |
+| (see TS 23.273 [5]).                                                  |
+|                                                                       |
+| NOTE 2: If this field is present, at least one of utc-Time,           |
+| gnss-Time, nr-Time, or relativeTime shall be present.                 |
++-----------------------------------------------------------------------+
+| velocityTypes                                                         |
+|                                                                       |
+| This fields provides a list of the types of velocity estimate that an |
+| endpoint may return when a velocity estimate is obtained by the       |
+| endpoint.                                                             |
++-----------------------------------------------------------------------+
+
+– CommonIEsProvideLocationInformation
+
+The IE CommonIEsProvideLocationInformation carries common IEs for a
+Provide Location Information SLPP message Type.
+
+-- ASN1START
+
+-- TAG-COMMONIESPROVIDELOCATIONINFORMATION-START
+
+CommonIEsProvideLocationInformation ::= SEQUENCE {
+
+locationEstimate LocationCoordinates OPTIONAL, --
+locationTargetUe-sl-pos
+
+rangeAndOrDirection RangeAndOrDirection OPTIONAL,
+
+velocityEstimate Velocity OPTIONAL,
+
+relativeLocationEstimate RelativeLocationCoordinates OPTIONAL,
+
+locationError LocationError OPTIONAL,
+
+...,
+
+[[
+
+locationTimeStamp SL-TimeStamp OPTIONAL
+
+]]
+
+}
+
+LocationCoordinates ::= CHOICE {
+
+ellipsoidPoint EllipsoidPoint,
+
+ellipsoidPointWithUncertaintyCircle EllipsoidPointWithUncertaintyCircle,
+
+ellipsoidPointWithUncertaintyEllipse
+EllipsoidPointWithUncertaintyEllipse,
+
+polygon Polygon,
+
+ellipsoidPointWithAltitude EllipsoidPointWithAltitude,
+
+ellipsoidPointWithAltitudeAndUncertaintyEllipsoid
+EllipsoidPointWithAltitudeAndUncertaintyEllipsoid,
+
+ellipsoidArc EllipsoidArc
+
+}
+
+RelativeLocationCoordinates ::= CHOICE {
+
+relative2D-LocationWithUncertaintyEllipse
+Relative2D-LocationWithUncertaintyEllipse,
+
+relative3D-LocationWithUncertaintyEllipsoid
+Relative3D-LocationWithUncertaintyEllipsoid,
+
+...
+
+}
+
+Relative2D-LocationWithUncertaintyEllipse ::= SEQUENCE {
+
+x INTEGER (-134217728..134217727), -- 28 bit field
+
+y INTEGER (-134217728..134217727), -- 28 bit field
+
+uncertaintySemiMajor INTEGER (0..255),
+
+uncertaintySemiMinor INTEGER (0..255),
+
+orientationMajorAxis INTEGER (0..179),
+
+confidence INTEGER (0..100)
+
+}
+
+Relative3D-LocationWithUncertaintyEllipsoid ::= SEQUENCE {
+
+x INTEGER (-134217728..134217727), -- 28 bit field
+
+y INTEGER (-134217728..134217727), -- 28 bit field
+
+z INTEGER (-16777216..16777215), -- 25 bit field
+
+uncertaintySemiMajor INTEGER (0..255),
+
+uncertaintySemiMinor INTEGER (0..255),
+
+orientationMajorAxis INTEGER (0..179),
+
+uncertaintyAltitude INTEGER (0..255),
+
+confidence INTEGER (0..100)
+
+}
+
+Velocity ::= CHOICE {
+
+horizontalVelocity HorizontalVelocity,
+
+horizontalWithVerticalVelocity HorizontalWithVerticalVelocity,
+
+horizontalVelocityWithUncertainty HorizontalVelocityWithUncertainty,
+
+horizontalWithVerticalVelocityAndUncertainty
+HorizontalWithVerticalVelocityAndUncertainty,
+
+relativeVelocityWithUncertainty RelativeVelocityWithUncertainty
+
+}
+
+LocationError ::= SEQUENCE {
+
+locationfailurecause LocationFailureCause
+
+}
+
+LocationFailureCause ::= ENUMERATED { undefined,
+requestedMethodNotSupported, positionMethodFailure,
+periodicLocationMeasurementsNotAvailable}
+
+EllipsoidPoint ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607) -- 24 bit field
+
+}
+
+EllipsoidPointWithUncertaintyCircle ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607), -- 24 bit field
+
+uncertainty INTEGER (0..127)
+
+}
+
+EllipsoidPointWithUncertaintyEllipse ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607), -- 24 bit field
+
+uncertaintySemiMajor INTEGER (0..127),
+
+uncertaintySemiMinor INTEGER (0..127),
+
+orientationMajorAxis INTEGER (0..179),
+
+confidence INTEGER (0..100)
+
+}
+
+EllipsoidPointWithAltitude ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607), -- 24 bit field
+
+altitudeDirection ENUMERATED {height, depth},
+
+altitude INTEGER (0..32767) -- 15 bit field
+
+}
+
+EllipsoidPointWithAltitudeAndUncertaintyEllipsoid ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607), -- 24 bit field
+
+altitudeDirection ENUMERATED {height, depth},
+
+altitude INTEGER (0..32767), -- 15 bit field
+
+uncertaintySemiMajor INTEGER (0..127),
+
+uncertaintySemiMinor INTEGER (0..127),
+
+orientationMajorAxis INTEGER (0..179),
+
+uncertaintyAltitude INTEGER (0..127),
+
+confidence INTEGER (0..100)
+
+}
+
+EllipsoidArc ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607), -- 24 bit field
+
+innerRadius INTEGER (0..65535), -- 16 bit field,
+
+uncertaintyRadius INTEGER (0..127),
+
+offsetAngle INTEGER (0..179),
+
+includedAngle INTEGER (0..179),
+
+confidence INTEGER (0..100)
+
+}
+
+RangeAndOrDirection ::= SEQUENCE {
+
+range Range OPTIONAL,
+
+azimuth Azimuth OPTIONAL,
+
+elevation Elevation OPTIONAL
+
+}
+
+Range ::= SEQUENCE {
+
+rangeResult INTEGER (0..134217727),
+
+uncertainty INTEGER (0..255),
+
+confidence INTEGER (0..100) OPTIONAL
+
+}
+
+Azimuth ::= SEQUENCE {
+
+azimuthResult INTEGER (0..3599),
+
+uncertainty INTEGER (0..127),
+
+confidence INTEGER (0..100) OPTIONAL
+
+}
+
+Elevation ::= SEQUENCE {
+
+elevationResult INTEGER (0..1800),
+
+uncertainty INTEGER (0..63),
+
+confidence INTEGER (0..100) OPTIONAL
+
+}
+
+HorizontalVelocity ::= SEQUENCE {
+
+bearing INTEGER(0..359),
+
+horizontalSpeed INTEGER(0..2047)
+
+}
+
+HorizontalWithVerticalVelocity ::= SEQUENCE {
+
+bearing INTEGER(0..359),
+
+horizontalSpeed INTEGER(0..2047),
+
+verticalDirection ENUMERATED{upward, downward},
+
+verticalSpeed INTEGER(0..255)
+
+}
+
+HorizontalVelocityWithUncertainty ::= SEQUENCE {
+
+bearing INTEGER(0..359),
+
+horizontalSpeed INTEGER(0..2047),
+
+uncertaintySpeed INTEGER(0..255)
+
+}
+
+HorizontalWithVerticalVelocityAndUncertainty ::= SEQUENCE {
+
+bearing INTEGER(0..359),
+
+horizontalSpeed INTEGER(0..2047),
+
+verticalDirection ENUMERATED{upward, downward},
+
+verticalSpeed INTEGER(0..255),
+
+horizontalUncertaintySpeed INTEGER(0..255),
+
+verticalUncertaintySpeed INTEGER(0..255)
+
+}
+
+Polygon ::= SEQUENCE (SIZE (3..15)) OF PolygonPoints
+
+PolygonPoints ::= SEQUENCE {
+
+latitudeSign ENUMERATED {north, south},
+
+degreesLatitude INTEGER (0..8388607), -- 23 bit field
+
+degreesLongitude INTEGER (-8388608..8388607) -- 24 bit field
+
+}
+
+RelativeVelocityWithUncertainty ::= SEQUENCE {
+
+radialVelocityComponent SEQUENCE {
+
+unitsRadialVelocity ENUMERATED { mPerS, cmPerS, ... },
+
+radialVelocity INTEGER (-2048..2047),
+
+uncertaintyRadialVelocity INTEGER (0..255),
+
+confidenceUncertaintyRadialVelocity INTEGER (0..100)
+
+} OPTIONAL,
+
+transverseVelocityComponent SEQUENCE {
+
+unitsTransverseVelocity ENUMERATED { degPerSec1, degPerSec0-1, ... },
+
+azimuth SEQUENCE {
+
+azimuthRateOfChange INTEGER (0..1023),
+
+uncertaintyAzimuthRateOfChange INTEGER (0..255),
+
+confidenceUncertaintyAzimuthRateOfChange INTEGER (0..100)
+
+} OPTIONAL,
+
+elevation SEQUENCE {
+
+elevationRateOfChange INTEGER (0..1023),
+
+uncertaintyElevationRateOfChange INTEGER (0..255),
+
+confidenceUncertaintyElevationRateOfChange INTEGER (0..100)
+
+} OPTIONAL
+
+} OPTIONAL,
+
+...,
+
+[[
+
+azimuthRateOfChangeDirection ENUMERATED {anticlockwise} OPTIONAL,
+
+elevationRateOfChangeDirection ENUMERATED {downward} OPTIONAL
+
+]]
+
+}
+
+-- TAG-COMMONIESPROVIDELOCATIONINFORMATION-STOP
+
+-- ASN1STOP
+
++-----------------------------------------------------------------------+
+| CommonIEsProvideLocationInformation field descriptions                |
++=======================================================================+
+| locationError                                                         |
+|                                                                       |
+| This field shall be included if and only if a location estimate and   |
+| measurements are not included in the SLPP PDU. The field includes     |
+| information concerning the reason for the lack of location            |
+| information. The enumerated value                                     |
+| 'periodicLocationMeasurementsNotAvailable' shall be used by the UE if |
+| periodic location reporting was requested, but no measurements or     |
+| location estimate are available when the reportingInterval expired.   |
++-----------------------------------------------------------------------+
+| locationEstimate                                                      |
+|                                                                       |
+| This field provides a location estimate using one of the geographic   |
+| shapes defined in TS 23.032 [7]. Coding of the values of the various  |
+| fields internal to each geographic shape follows the rules in TS      |
+| 23.032 [7]. The conditions for including this field are defined for   |
+| the locationInformationType field in a Request Location Information   |
+| message.                                                              |
++-----------------------------------------------------------------------+
+| locationTimeStamp                                                     |
+|                                                                       |
+| This field provides the time instance when the location information   |
+| (e.g., locationEstimate and/or rangeAndOrDirection and/or             |
+| velocityEstimate) is valid.                                           |
++-----------------------------------------------------------------------+
+| rangeAndOrDirection                                                   |
+|                                                                       |
+| This field provides a range and/or direction estimate as defined in   |
+| TS 23.032 [7] for the "Range and Direction".                          |
+|                                                                       |
+| - range provides the range component and comprises the following      |
+| subfields:                                                            |
+|                                                                       |
+| - rangeResult provides the range estimate in units of milli-metres,   |
+| as defined in TS 23.032 [7] for the "Range and Direction".            |
+|                                                                       |
+| - uncertainty provides the uncertainty of the rangeResult and         |
+| corresponds to the encoded high accuracy extended uncertainty as      |
+| defined in TS 23.032 [7].                                             |
+|                                                                       |
+| - confidence provides the confidence level for the uncertainty and    |
+| corresponds to confidence as defined in TS 23.032 [7].                |
+|                                                                       |
+| - azimuth provides the horizontal direction component and comprises   |
+| the following subfields:                                              |
+|                                                                       |
+| - azimuthResult provides the horizontal direction (azimuth) as        |
+| defined in TS 23.032 [7] for the "Range and Direction". Scale factor  |
+| 0.1 degree; range 0 to 359.9 degrees.                                 |
+|                                                                       |
+| - uncertainty provides the single-sided uncertainty of the            |
+| azimuthResult. Scale factor 1 degree; range 0 to 127 degrees.         |
+|                                                                       |
+| - confidence provides the confidence level for the uncertainty and    |
+| corresponds to confidence as defined in TS 23.032 [7].                |
+|                                                                       |
+| - elevation provides the vertical direction component and comprises   |
+| the following subfields:                                              |
+|                                                                       |
+| - elevationResult provides the vertical direction (elevation) as      |
+| defined in TS 23.032 [7] for the "Range and Direction". Scale factor  |
+| 0.1 degree; range 0 to 180.0 degrees.                                 |
+|                                                                       |
+| - uncertainty provides the single-sided uncertainty of the            |
+| elevationResult. Scale factor 1 degree; range 0 to 63 degrees.        |
+|                                                                       |
+| - confidence provides the confidence level for the uncertainty and    |
+| corresponds to confidence as defined in TS 23.032 [7].                |
++-----------------------------------------------------------------------+
+| relativeLocationEstimate                                              |
+|                                                                       |
+| This field provides a relative location estimate.                     |
+|                                                                       |
+| - relative2D-LocationWithUncertaintyEllipse provides the "relative 2D |
+| location with uncertainty ellipse" as defined in TS 23.032 [7] and    |
+| comprises the following subfields:                                    |
+|                                                                       |
+| - x, y provides the value (in the unit of milli-metres) on x-axis and |
+| y-axis, respectively, of the relative location in the local cartesian |
+| system, as defined in TS 23.032 [7]. The origin of the cartesian      |
+| system is the reference location of the relative positioning.         |
+|                                                                       |
+| - uncertaintySemiMajor provides the semi-major axis of the            |
+| uncertainty ellipse. The value corresponds to the encoded high        |
+| accuracy extended uncertainty as defined in TS 23.032 [7].            |
+|                                                                       |
+| - uncertaintySemiMinor provides the semi-minor axis of the            |
+| uncertainty ellipse. The value corresponds to the encoded high        |
+| accuracy extended uncertainty as defined in TS 23.032 [7].            |
+|                                                                       |
+| - orientationMajorAxis provides the orientation angle of the major    |
+| axis as defined in TS 23.032 [7].                                     |
+|                                                                       |
+| - confidence provides the confidence level for the uncertainty        |
+| ellipse and corresponds to confidence as defined in TS 23.032 [7].    |
+|                                                                       |
+| - relative3D-LocationWithUncertaintyEllipsoid provides the "relative  |
+| 3D location with uncertainty ellipsoid" as defined in TS 23.032 [7]   |
+| and comprises the following subfields:                                |
+|                                                                       |
+| - x, y, z provides the value (in the unit of milli-meters) on x-axis, |
+| y-axis and z-axis, respectively, of the relative location in the      |
+| local cartesian system, as defined in TS 23.032 [7]. The origin of    |
+| the cartesian system is the reference location of the relative        |
+| positioning.                                                          |
+|                                                                       |
+| - uncertaintySemiMajor provides the semi-major axis of the            |
+| uncertainty ellipsoid. The value corresponds to the encoded high      |
+| accuracy extended uncertainty as defined in TS 23.032 [7].            |
+|                                                                       |
+| - uncertaintySemiMinor provides the semi-minor axis of the            |
+| uncertainty ellipsoid. The value corresponds to the encoded high      |
+| accuracy extended uncertainty as defined in TS 23.032 [7].            |
+|                                                                       |
+| - orientationMajorAxis provides the orientation angle of the major    |
+| axis as defined in TS 23.032 [7].                                     |
+|                                                                       |
+| - uncertaintyAltitude provides uncertainty altitude. The value        |
+| corresponds to the encoded high accuracy extended uncertainty as      |
+| defined in TS 23.032 [7].                                             |
+|                                                                       |
+| - confidence provides the confidence level for the uncertainty        |
+| ellipsoid and corresponds to confidence as defined in TS 23.032 [7].  |
++-----------------------------------------------------------------------+
+| relativeVelocityWithUncertainty                                       |
+|                                                                       |
+| This field provides the relative velocity with uncertainty as defined |
+| in TS 23.032 [7] and comprises the following subfields:               |
+|                                                                       |
+| - radialVelocityComponent provides the radial velocity component      |
+| characterised by a rate of change of range between the endpoint A and |
+| endpoint B:                                                           |
+|                                                                       |
+| - unitsRadialVelocity provides the unit for the radialVelocity.       |
+| Enumerated values 'mPerS' and 'cmPerS' indicate units m/s and cm/s,   |
+| respectively.                                                         |
+|                                                                       |
+| - radialVelocity provides the radial velocity as defined in TS 23.032 |
+| [7] in units given in the unitsRadialVelocity field. Positive values  |
+| indicate increasing range between endpoint A and B; negative values   |
+| indicate decreasing range between endpoint A and B.                   |
+|                                                                       |
+| - uncertaintyRadialVelocity provides the (single-sided) uncertainty   |
+| of the radialVelocity in increments of 1 the unit given in the        |
+| unitsRadialVelocity field.                                            |
+|                                                                       |
+| - confidenceUncertaintyRadialVelocity provides the confidence of the  |
+| uncertaintyRadialVelocity, as defined in TS 23.032 [7] for the        |
+| "Confidence".                                                         |
+|                                                                       |
+| - transverseVelocityComponent provides the transverse velocity        |
+| component characterised by a rate of change of direction to the       |
+| endpoint B from the endpoint A:                                       |
+|                                                                       |
+| - unitsTransverseVelocity provides the unit for the azimuth and       |
+| elevation components. Enumerated values 'degPerSec1' and              |
+| 'degPerSec0-1' indicate units 1-degree per second and 0.1 degree per  |
+| second, respectively.                                                 |
+|                                                                       |
+| - azimuthRateOfChange provides the rate of change of azimuth measured |
+| clockwise from North in a horizontal plane through the endpoint A as  |
+| defined in TS 23.032 [7] in units given in the                        |
+| unitsTransverseVelocity field.                                        |
+|                                                                       |
+| - uncertaintyAzimuthRateOfChange provides the (single-sided)          |
+| uncertainty of the azimuthRateOfChange in increments of 1 units given |
+| in the unitsTransverseVelocity field.                                 |
+|                                                                       |
+| - confidenceUncertaintyAzimuthRateOfChange provides the confidence of |
+| the uncertaintyAzimuthRateOfChange, as defined in TS 23.032 [7] for   |
+| the "Confidence".                                                     |
+|                                                                       |
+| - elevationRateOfChange provides the rate of change of elevation      |
+| measured from Zenith in a vertical plane through the endpoint A and   |
+| B, as defined in TS 23.032 [7] in units given in the                  |
+| unitsTransverseVelocity field.                                        |
+|                                                                       |
+| - uncertaintyElevationRateOfChange provides the (single-sided)        |
+| uncertainty of the elevationRateOfChange in increments of 1 in units  |
+| given in the unitsTransverseVelocity field.                           |
+|                                                                       |
+| - confidenceUncertaintyElevationRateOfChange provides the confidence  |
+| of the uncertaintyElevationRateOfChange, as defined in TS 23.032 [7]  |
+| for the "Confidence".                                                 |
+|                                                                       |
+| - azimuthRateOfChangeDirection provides the direction of the          |
+| azimuthRateOfChange. If this field is absent, the direction of        |
+| azimuthRateOfChange is clockwise.                                     |
+|                                                                       |
+| - elevationRateOfChangeDirection provides the direction of the        |
+| elevationRateOfChange. If this field is absent, the direction of      |
+| elevationRateOfChange is upward.                                      |
++-----------------------------------------------------------------------+
+| velocityEstimate                                                      |
+|                                                                       |
+| This field provides a velocity estimate using one of the velocity     |
+| shapes defined in TS 23.032 [7]. Coding of the values of the various  |
+| fields internal to each velocity shape (except for                    |
+| relativeVelocityWithUncertainty) follows the rules in TS 23.032 [7].  |
++-----------------------------------------------------------------------+
+
+– End of SLPP-PDU-CommonContents
+
+-- ASN1START
+
+END

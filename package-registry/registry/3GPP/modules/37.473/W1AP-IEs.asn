@@ -1,0 +1,2675 @@
+W1AP-IEs {
+
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
+
+ngran-access (22) modules (3) w1ap (3) version1 (1) w1ap-IEs (2) }
+
+DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+IMPORTS
+
+id-NotificationInformation,
+
+id-AdditionalSIBMessageList,
+
+id-PDCPTerminatingNodeDLTNLAddrInfo,
+
+maxEARFCN,
+
+maxnoofAdditionalSIBs,
+
+maxnoofErrors,
+
+maxnoofBPLMNs,
+
+maxnoofDLUPTNLInformation,
+
+maxnoofE-UTRANCellBands,
+
+maxnoofULUPTNLInformation,
+
+maxnoofQoSFlows,
+
+maxnoofSliceItems,
+
+maxnoofSIBTypes,
+
+maxCellineNB,
+
+maxnoofExtendedBPLMNs,
+
+maxBandsEutra
+
+FROM W1AP-Constants
+
+Criticality,
+
+ProcedureCode,
+
+ProtocolIE-ID,
+
+TriggeringMessage
+
+FROM W1AP-CommonDataTypes
+
+ProtocolExtensionContainer{},
+
+W1AP-PROTOCOL-EXTENSION,
+
+ProtocolIE-SingleContainer{},
+
+W1AP-PROTOCOL-IES
+
+FROM W1AP-Containers;
+
+-- A
+
+AdditionalSIBMessageList ::= SEQUENCE (SIZE(1..maxnoofAdditionalSIBs))
+OF AdditionalSIBMessageList-Item
+
+AdditionalSIBMessageList-Item ::= SEQUENCE {
+
+additionalSIB OCTET STRING,
+
+iE-Extensions ProtocolExtensionContainer { {
+AdditionalSIBMessageList-Item-ExtIEs} } OPTIONAL
+
+}
+
+AdditionalSIBMessageList-Item-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+AllocationAndRetentionPriority ::= SEQUENCE {
+
+priorityLevel PriorityLevel,
+
+pre-emptionCapability Pre-emptionCapability,
+
+pre-emptionVulnerability Pre-emptionVulnerability,
+
+iE-Extensions ProtocolExtensionContainer {
+{AllocationAndRetentionPriority-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+AllocationAndRetentionPriority-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+AvailablePLMNList ::= SEQUENCE (SIZE(1..maxnoofBPLMNs)) OF
+AvailablePLMNList-Item
+
+AvailablePLMNList-Item ::= SEQUENCE {
+
+pLMNIdentity PLMN-Identity,
+
+iE-Extensions ProtocolExtensionContainer { {
+AvailablePLMNList-Item-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+AvailablePLMNList-Item-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+AveragingWindow ::= INTEGER (0..4095, ...)
+
+-- B
+
+BitRate ::= INTEGER (0..4000000000000,...)
+
+BearerTypeChange ::= ENUMERATED {true, ...}
+
+BPLMN-ID-Info-List ::= SEQUENCE (SIZE(1..maxnoofBPLMNs)) OF
+BPLMN-ID-Info-Item
+
+BPLMN-ID-Info-Item ::= SEQUENCE {
+
+pLMN-Identity-List AvailablePLMNList,
+
+fiveGS-TAC FiveGS-TAC OPTIONAL,
+
+eUTRA-Cell-ID EUTRA-Cell-ID,
+
+ranac RANAC OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { BPLMN-ID-Info-ItemExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+BPLMN-ID-Info-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Broadcast-To-Be-Cancelled-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+Broadcast-To-Be-Cancelled-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Broadcast-To-Be-Cancelled-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+-- C
+
+Cancel-all-Warning-Messages-Indicator ::= ENUMERATED {true, ...}
+
+Candidate-SpCell-Item ::= SEQUENCE {
+
+candidate-SpCell-ID EUTRANCGI ,
+
+iE-Extensions ProtocolExtensionContainer { { Candidate-SpCell-ItemExtIEs
+} } OPTIONAL,
+
+...
+
+}
+
+Candidate-SpCell-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cause ::= CHOICE {
+
+radioNetwork CauseRadioNetwork,
+
+transport CauseTransport,
+
+protocol CauseProtocol,
+
+misc CauseMisc,
+
+choice-extension ProtocolIE-SingleContainer { { Cause-ExtIEs} }
+
+}
+
+Cause-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+CauseMisc ::= ENUMERATED {
+
+control-processing-overload,
+
+not-enough-user-plane-processing-resources,
+
+hardware-failure,
+
+om-intervention,
+
+unspecified,
+
+...
+
+}
+
+CauseProtocol ::= ENUMERATED {
+
+transfer-syntax-error,
+
+abstract-syntax-error-reject,
+
+abstract-syntax-error-ignore-and-notify,
+
+message-not-compatible-with-receiver-state,
+
+semantic-error,
+
+abstract-syntax-error-falsely-constructed-message,
+
+unspecified,
+
+...
+
+}
+
+CauseRadioNetwork ::= ENUMERATED {
+
+unspecified,
+
+rl-failure-rlc,
+
+unknown-or-already-allocated-enb-cu-ue-w1ap-id,
+
+unknown-or-already-allocated-enb-du-ue-w1ap-id,
+
+unknown-or-inconsistent-pair-of-ue-w1ap-id,
+
+interaction-with-other-procedure,
+
+not-supported-qci-Value,
+
+action-desirable-for-radio-reasons,
+
+no-radio-resources-available,
+
+procedure-cancelled,
+
+normal-release,
+
+cell-not-available,
+
+rl-failure-others,
+
+ue-rejection,
+
+resources-not-available-for-the-slice,
+
+amf-initiated-abnormal-release,
+
+release-due-to-pre-emption,
+
+multiple-drb-id-instances,
+
+unknown-drb-id,
+
+...
+
+}
+
+CauseTransport ::= ENUMERATED {
+
+unspecified,
+
+transport-resource-unavailable,
+
+...
+
+}
+
+Cells-Failed-to-be-Activated-List-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+cause Cause,
+
+iE-Extensions ProtocolExtensionContainer { {
+Cells-Failed-to-be-Activated-List-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Cells-Failed-to-be-Activated-List-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::=
+{
+
+...
+
+}
+
+Cells-Status-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+service-status Service-Status,
+
+iE-Extensions ProtocolExtensionContainer { { Cells-Status-ItemExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+Cells-Status-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cells-To-Be-Broadcast-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+Cells-To-Be-Broadcast-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Cells-To-Be-Broadcast-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cells-Broadcast-Completed-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+Cells-Broadcast-Completed-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Cells-Broadcast-Completed-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cells-Broadcast-Cancelled-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+numberOfBroadcasts NumberOfBroadcasts,
+
+iE-Extensions ProtocolExtensionContainer { {
+Cells-Broadcast-Cancelled-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Cells-Broadcast-Cancelled-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cells-to-be-Activated-List-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+eUTRANPCI EUTRANPCI OPTIONAL,
+
+ngeNB-CUSystemInformation NGENB-CUSystemInformation OPTIONAL,
+
+availablePLMNList AvailablePLMNList OPTIONAL,
+
+extendedAvailablePLMN-List ExtendedAvailablePLMN-List OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+Cells-to-be-Activated-List-ItemExtIEs} } OPTIONAL,
+
+...
+
+}
+
+Cells-to-be-Activated-List-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cells-to-be-Deactivated-List-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+Cells-to-be-Deactivated-List-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Cells-to-be-Deactivated-List-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Cell-Type ::= ENUMERATED {
+
+verysmall,
+
+small,
+
+medium,
+
+large,
+
+...
+
+}
+
+CNUEPagingIdentity ::= CHOICE {
+
+fiveG-S-TMSI BIT STRING (SIZE(48)),
+
+choice-extension ProtocolIE-SingleContainer { {
+CNUEPagingIdentity-ExtIEs } }
+
+}
+
+CNUEPagingIdentity-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+CriticalityDiagnostics ::= SEQUENCE {
+
+procedureCode ProcedureCode OPTIONAL,
+
+triggeringMessage TriggeringMessage OPTIONAL,
+
+procedureCriticality Criticality OPTIONAL,
+
+transactionID TransactionID OPTIONAL,
+
+iEsCriticalityDiagnostics CriticalityDiagnostics-IE-List OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer
+{{CriticalityDiagnostics-ExtIEs}} OPTIONAL,
+
+...
+
+}
+
+CriticalityDiagnostics-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+CriticalityDiagnostics-IE-List ::= SEQUENCE (SIZE (1.. maxnoofErrors))
+OF CriticalityDiagnostics-IE-Item
+
+CriticalityDiagnostics-IE-Item ::= SEQUENCE {
+
+iECriticality Criticality,
+
+iE-ID ProtocolIE-ID,
+
+typeOfError TypeOfError,
+
+iE-Extensions ProtocolExtensionContainer
+{{CriticalityDiagnostics-IE-Item-ExtIEs}} OPTIONAL,
+
+...
+
+}
+
+CriticalityDiagnostics-IE-Item-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+C-RNTI ::= INTEGER (0..65535, ...)
+
+CUtoDURRCInformation ::= SEQUENCE {
+
+cG-ConfigInfo CG-ConfigInfo OPTIONAL,
+
+uE-CapabilityRAT-ContainerList UE-CapabilityRAT-ContainerList OPTIONAL,
+
+measConfig MeasConfig OPTIONAL,
+
+handoverPreparationInformation HandoverPreparationInformation OPTIONAL,
+
+radioResourceConfigDedicated RadioResourceConfigDedicated OPTIONAL,
+
+measurementTimingConfiguration MeasurementTimingConfiguration OPTIONAL,
+
+uEAssistanceInformation UEAssistanceInformation OPTIONAL,
+
+requestedP-MaxFR1 OCTET STRING OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+CUtoDURRCInformation-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+CUtoDURRCInformation-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+-- D
+
+DLUPTNLInformation-ToBeSetup-List ::= SEQUENCE
+(SIZE(1..maxnoofDLUPTNLInformation)) OF
+DLUPTNLInformation-ToBeSetup-Item
+
+DLUPTNLInformation-ToBeSetup-Item ::= SEQUENCE {
+
+dLUPTNLInformation UPTransportLayerInformation ,
+
+iE-Extensions ProtocolExtensionContainer { {
+DLUPTNLInformation-ToBeSetup-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DLUPTNLInformation-ToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRB-Activity-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+dRB-Activity DRB-Activity OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { DRB-Activity-ItemExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+DRB-Activity-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRB-Activity ::= ENUMERATED {active, not-active}
+
+DRBID ::= INTEGER (1..32, ...)
+
+DRBs-FailedToBeModified-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+cause Cause OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-FailedToBeModified-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-FailedToBeModified-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-FailedToBeSetup-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+cause Cause OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-FailedToBeSetup-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-FailedToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-FailedToBeSetupMod-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+cause Cause OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-FailedToBeSetupMod-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-FailedToBeSetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRB-Information ::= SEQUENCE {
+
+dRB-QoS QoSFlowLevelQoSParameters,
+
+sNSSAI SNSSAI,
+
+notificationControl NotificationControl OPTIONAL,
+
+flows-Mapped-To-DRB-List Flows-Mapped-To-DRB-List,
+
+iE-Extensions ProtocolExtensionContainer { { DRB-Information-ItemExtIEs
+} } OPTIONAL
+
+}
+
+DRB-Information-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-Modified-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+dLUPTNLInformation-ToBeSetup-List DLUPTNLInformation-ToBeSetup-List,
+
+rLC-Status RLC-Status OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { DRBs-Modified-ItemExtIEs }
+} OPTIONAL,
+
+...
+
+}
+
+DRBs-Modified-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-ModifiedConf-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+uLUPTNLInformation-ToBeSetup-List ULUPTNLInformation-ToBeSetup-List,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-ModifiedConf-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-ModifiedConf-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRB-Notify-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+notification-Cause Notification-Cause,
+
+iE-Extensions ProtocolExtensionContainer { { DRB-Notify-ItemExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+DRB-Notify-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-Required-ToBeModified-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+dLUPTNLInformation-ToBeSetup-List DLUPTNLInformation-ToBeSetup-List,
+
+rLC-Status RLC-Status OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-Required-ToBeModified-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-Required-ToBeModified-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-Required-ToBeReleased-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-Required-ToBeReleased-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-Required-ToBeReleased-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-Setup-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+dLUPTNLInformation-ToBeSetup-List DLUPTNLInformation-ToBeSetup-List,
+
+iE-Extensions ProtocolExtensionContainer { { DRBs-Setup-ItemExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+DRBs-Setup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-SetupMod-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+dLUPTNLInformation-ToBeSetup-List DLUPTNLInformation-ToBeSetup-List,
+
+iE-Extensions ProtocolExtensionContainer { { DRBs-SetupMod-ItemExtIEs }
+} OPTIONAL,
+
+...
+
+}
+
+DRBs-SetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-ToBeModified-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+qoSInformation QoSInformation OPTIONAL,
+
+uLUPTNLInformation-ToBeSetup-List ULUPTNLInformation-ToBeSetup-List,
+
+dLPDCPSNLength PDCPSNLength OPTIONAL,
+
+uLPDCPSNLength PDCPSNLength OPTIONAL,
+
+bearerTypeChange BearerTypeChange OPTIONAL,
+
+rLCMode RLCMode OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-ToBeModified-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-ToBeModified-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-ToBeReleased-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-ToBeReleased-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-ToBeReleased-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-ToBeSetup-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+qoSInformation QoSInformation,
+
+uLUPTNLInformation-ToBeSetup-List ULUPTNLInformation-ToBeSetup-List,
+
+rLCMode RLCMode,
+
+dLPDCPSNLength PDCPSNLength,
+
+uLPDCPSNLength PDCPSNLength OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { DRBs-ToBeSetup-ItemExtIEs }
+} OPTIONAL,
+
+...
+
+}
+
+DRBs-ToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRBs-ToBeSetupMod-Item ::= SEQUENCE {
+
+dRBID DRBID,
+
+qoSInformation QoSInformation,
+
+uLUPTNLInformation-ToBeSetup-List ULUPTNLInformation-ToBeSetup-List,
+
+rLCMode RLCMode,
+
+dLPDCPSNLength PDCPSNLength OPTIONAL,
+
+uLPDCPSNLength PDCPSNLength OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DRBs-ToBeSetupMod-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+DRBs-ToBeSetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRXCycle ::= SEQUENCE {
+
+longDRXCycleLength LongDRXCycleLength,
+
+shortDRXCycleLength ShortDRXCycleLength OPTIONAL,
+
+shortDRXCycleTimer ShortDRXCycleTimer OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { DRXCycle-ExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+DRXCycle-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+DRX-Config ::= OCTET STRING
+
+DRX-LongCycleStartOffset ::= INTEGER (0..10239)
+
+DUtoCURRCContainer ::= OCTET STRING
+
+DUtoCURRCInformation ::= SEQUENCE {
+
+radioResourceConfigDedicated RadioResourceConfigDedicated,
+
+measGapConfig MeasGapConfig OPTIONAL,
+
+requestedP-MaxFR1 OCTET STRING OPTIONAL,
+
+dRX-LongCycleStartOffset DRX-LongCycleStartOffset OPTIONAL,
+
+selectedBandCombinationIndex SelectedBandCombinationIndex OPTIONAL,
+
+selectedFeatureSetEntryIndex SelectedFeatureSetEntryIndex OPTIONAL,
+
+ph-InfoSCG Ph-InfoSCG OPTIONAL,
+
+requestedBandCombinationIndex RequestedBandCombinationIndex OPTIONAL,
+
+requestedFeatureSetEntryIndex RequestedFeatureSetEntryIndex OPTIONAL,
+
+dRX-Config DRX-Config OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+DUtoCURRCInformation-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+DUtoCURRCInformation-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+{ID id-MeasGapSharingConfig CRITICALITY ignore EXTENSION
+MeasGapSharingConfig PRESENCE optional},
+
+...
+
+}
+
+Dynamic5QIDescriptor ::= SEQUENCE {
+
+qoSPriorityLevel INTEGER (1..127),
+
+packetDelayBudget PacketDelayBudget,
+
+packetErrorRate PacketErrorRate,
+
+fiveQI INTEGER (0..255, ...) OPTIONAL,
+
+delayCritical ENUMERATED {delay-critical, non-delay-critical} OPTIONAL,
+
+averagingWindow AveragingWindow OPTIONAL,
+
+maxDataBurstVolume MaxDataBurstVolume OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { Dynamic5QIDescriptor-ExtIEs
+} } OPTIONAL,
+
+...
+
+}
+
+Dynamic5QIDescriptor-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+-- E
+
+Endpoint-IP-address-and-port ::=SEQUENCE {
+
+endpointIPAddress TransportLayerAddress,
+
+iE-Extensions ProtocolExtensionContainer { {
+Endpoint-IP-address-and-port-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+Endpoint-IP-address-and-port-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+EUTRA-Cell-ID ::= BIT STRING (SIZE(28))
+
+EUTRA-Coex-FDD-Info ::= SEQUENCE {
+
+uL-EUTRAARFCN ExtendedEARFCN OPTIONAL,
+
+dL-EUTRAARFCN ExtendedEARFCN,
+
+uL-Transmission-Bandwidth EUTRA-Transmission-Bandwidth OPTIONAL,
+
+dL-Transmission-Bandwidth EUTRA-Transmission-Bandwidth,
+
+iE-Extensions ProtocolExtensionContainer { {EUTRA-Coex-FDD-Info-ExtIEs}
+} OPTIONAL,
+
+...
+
+}
+
+EUTRA-Coex-FDD-Info-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+EUTRA-Coex-Mode-Info ::= CHOICE {
+
+fDD EUTRA-Coex-FDD-Info,
+
+tDD EUTRA-Coex-TDD-Info,
+
+...
+
+}
+
+EUTRA-Coex-TDD-Info ::= SEQUENCE {
+
+eARFCN ExtendedEARFCN,
+
+transmission-Bandwidth EUTRA-Transmission-Bandwidth,
+
+subframeAssignment EUTRA-SubframeAssignment,
+
+specialSubframe-Info EUTRA-SpecialSubframe-Info,
+
+iE-Extensions ProtocolExtensionContainer { {EUTRA-Coex-TDD-Info-ExtIEs}
+} OPTIONAL,
+
+...
+
+}
+
+EUTRA-Coex-TDD-Info-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+EUTRA-CyclicPrefixDL ::= ENUMERATED {
+
+normal,
+
+extended,
+
+...
+
+}
+
+EUTRA-CyclicPrefixUL ::= ENUMERATED {
+
+normal,
+
+extended,
+
+...
+
+}
+
+EUTRA-PRACH-Configuration ::= SEQUENCE {
+
+rootSequenceIndex INTEGER (0..837),
+
+zeroCorrelationIndex INTEGER (0..15),
+
+highSpeedFlag BOOLEAN,
+
+prach-FreqOffset INTEGER (0..94),
+
+prach-ConfigIndex INTEGER (0..63) OPTIONAL, -- present for TDD --
+
+iE-Extensions ProtocolExtensionContainer {
+{EUTRA-PRACH-Configuration-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+EUTRA-PRACH-Configuration-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+EUTRA-SpecialSubframe-Info ::= SEQUENCE {
+
+specialSubframePatterns EUTRA-SpecialSubframePatterns,
+
+cyclicPrefixDL EUTRA-CyclicPrefixDL,
+
+cyclicPrefixUL EUTRA-CyclicPrefixUL,
+
+iE-Extensions ProtocolExtensionContainer { {
+EUTRA-SpecialSubframe-Info-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+EUTRA-SpecialSubframe-Info-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+EUTRA-SpecialSubframePatterns ::= ENUMERATED {
+
+ssp0,
+
+ssp1,
+
+ssp2,
+
+ssp3,
+
+ssp4,
+
+ssp5,
+
+ssp6,
+
+ssp7,
+
+ssp8,
+
+ssp9,
+
+ssp10,
+
+...
+
+}
+
+EUTRA-SubframeAssignment ::= ENUMERATED {
+
+sa0,
+
+sa1,
+
+sa2,
+
+sa3,
+
+sa4,
+
+sa5,
+
+sa6,
+
+...
+
+}
+
+EUTRA-Transmission-Bandwidth ::= ENUMERATED {
+
+bw1,
+
+bw6,
+
+bw15,
+
+bw25,
+
+bw50,
+
+bw75,
+
+bw100,
+
+...
+
+}
+
+EUTRANQoS ::= SEQUENCE {
+
+qCI QCI,
+
+allocationAndRetentionPriority AllocationAndRetentionPriority,
+
+gbrQosInformation GBR-QosInformation OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { EUTRANQoS-ExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+EUTRANQoS-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+ExtendedEARFCN ::= INTEGER (0..maxEARFCN)
+
+EUTRA-NR-CellResourceCoordinationReq-Container ::= OCTET STRING
+
+EUTRA-NR-CellResourceCoordinationReqAck-Container ::= OCTET STRING
+
+EUTRAFreqInfo ::= SEQUENCE {
+
+eARFCN INTEGER (0..maxEARFCN),
+
+freqBandListEutra SEQUENCE (SIZE(1.. maxnoofE-UTRANCellBands)) OF
+FreqBandEutraItem,
+
+iE-Extensions ProtocolExtensionContainer { { EUTRAFreqInfoExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+EUTRAFreqInfoExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+EUTRANCGI ::= SEQUENCE {
+
+pLMN-Identity PLMN-Identity,
+
+eUTRACellIdentity E-UTRACellIdentity,
+
+iE-Extensions ProtocolExtensionContainer { {EUTRANCGI-ExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+EUTRANCGI-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+E-UTRAN-Mode-Info ::= CHOICE {
+
+fDD FDD-Info,
+
+tDD TDD-Info,
+
+choice-extension ProtocolIE-SingleContainer { {
+E-UTRAN-Mode-Info-ExtIEs} }
+
+}
+
+E-UTRAN-Mode-Info-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+E-UTRACellIdentity ::= BIT STRING (SIZE(28))
+
+EUTRANPCI ::= INTEGER (0..503)
+
+E-UTRAN-CGI-List-For-Restart-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+E-UTRAN-CGI-List-For-Restart-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+E-UTRAN-CGI-List-For-Restart-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+ExtendedAvailablePLMN-List ::= SEQUENCE (SIZE(1..maxnoofExtendedBPLMNs))
+OF ExtendedAvailablePLMN-Item
+
+ExtendedAvailablePLMN-Item ::= SEQUENCE {
+
+pLMNIdentity PLMN-Identity,
+
+iE-Extensions ProtocolExtensionContainer { {
+ExtendedAvailablePLMN-Item-ExtIEs} } OPTIONAL
+
+}
+
+ExtendedAvailablePLMN-Item-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+-- F
+
+FDD-Info ::= SEQUENCE {
+
+uL-EUTRAFreqInfo EUTRAFreqInfo,
+
+dL-EUTRAFreqInfo EUTRAFreqInfo,
+
+uL-Transmission-Bandwidth Transmission-Bandwidth,
+
+dL-Transmission-Bandwidth Transmission-Bandwidth,
+
+iE-Extensions ProtocolExtensionContainer { {FDD-Info-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+FDD-Info-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Flows-Mapped-To-DRB-List ::= SEQUENCE (SIZE(1.. maxnoofQoSFlows)) OF
+Flows-Mapped-To-DRB-Item
+
+Flows-Mapped-To-DRB-Item ::= SEQUENCE {
+
+qoSFlowIdentifier QoSFlowIdentifier,
+
+qoSFlowLevelQoSParameters QoSFlowLevelQoSParameters,
+
+qoSFlowMappingIndication QoSFlowMappingIndication OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+Flows-Mapped-To-DRB-ItemExtIEs} } OPTIONAL,
+
+...
+
+}
+
+Flows-Mapped-To-DRB-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+FreqBandEutraItem ::= SEQUENCE {
+
+freqBandIndicatorEutra INTEGER (1.. maxBandsEutra),
+
+iE-Extensions ProtocolExtensionContainer { {FreqBandEutraItem-ExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+FreqBandEutraItem-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+-- G
+
+GBR-QosInformation ::= SEQUENCE {
+
+e-RAB-MaximumBitrateDL BitRate,
+
+e-RAB-MaximumBitrateUL BitRate,
+
+e-RAB-GuaranteedBitrateDL BitRate,
+
+e-RAB-GuaranteedBitrateUL BitRate,
+
+iE-Extensions ProtocolExtensionContainer { { GBR-QosInformation-ExtIEs}
+} OPTIONAL,
+
+...
+
+}
+
+GBR-QosInformation-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+GBR-QoSFlowInformation::= SEQUENCE {
+
+maxFlowBitRateDownlink BitRate,
+
+maxFlowBitRateUplink BitRate,
+
+guaranteedFlowBitRateDownlink BitRate,
+
+guaranteedFlowBitRateUplink BitRate,
+
+maxPacketLossRateDownlink MaxPacketLossRate OPTIONAL,
+
+maxPacketLossRateUplink MaxPacketLossRate OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+GBR-QosFlowInformation-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+GBR-QosFlowInformation-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+NGENB-CUSystemInformation::= SEQUENCE {
+
+sibtypetobeupdatedlist SEQUENCE (SIZE(1.. maxnoofSIBTypes)) OF
+SibtypetobeupdatedListItem,
+
+iE-Extensions ProtocolExtensionContainer { {
+NGENB-CUSystemInformation-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+NGENB-CUSystemInformation-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+NGENB-CU-UE-W1AP-ID ::= INTEGER (0..4294967295)
+
+NGENB-DU-UE-W1AP-ID ::= INTEGER (0..4294967295)
+
+NGENB-DU-ID ::= INTEGER (0..68719476735)
+
+NGENB-DU-Served-Cells-Item ::= SEQUENCE {
+
+served-Cell-Information Served-Cell-Information,
+
+ngeNB-DU-System-Information NGENB-DU-System-Information OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+NGENB-DU-Served-Cells-ItemExtIEs} } OPTIONAL,
+
+...
+
+}
+
+NGENB-DU-Served-Cells-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+NGENB-DU-System-Information ::= SEQUENCE {
+
+mIB-message MIB-message,
+
+sIB1-message SIB1-message,
+
+sIB2-message SIB2-message,
+
+sIB3-message SIB3-message,
+
+sIB8-message SIB8-message,
+
+sIB16-message SIB16-message,
+
+iE-Extensions ProtocolExtensionContainer { {
+NGENB-DU-System-Information-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+NGENB-DU-System-Information-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+NGENBDUOverloadInformation ::= ENUMERATED {overloaded, not-overloaded}
+
+GTP-TEID ::= OCTET STRING (SIZE (4))
+
+GTPTunnel ::= SEQUENCE {
+
+transportLayerAddress TransportLayerAddress,
+
+gTP-TEID GTP-TEID,
+
+iE-Extensions ProtocolExtensionContainer { { GTPTunnel-ExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+GTPTunnel-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+-- H
+
+HandoverPreparationInformation ::= OCTET STRING
+
+-- I
+
+IgnoreResourceCoordinationRequestContainer ::= ENUMERATED { true,...}
+
+InactivityMonitoringRequest ::= ENUMERATED { true,...}
+
+InactivityMonitoringResponse ::= ENUMERATED { not-supported,...}
+
+-- J
+
+-- K
+
+-- L
+
+LongDRXCycleLength ::= ENUMERATED
+
+{ms10, ms20, ms32, ms40, ms60, ms64, ms80, ms128, ms160, ms256, ms320,
+ms512, ms640, ms1024, ms1280, ms2048, ms2560,...}
+
+-- M
+
+MaxDataBurstVolume ::= INTEGER (0..4095,...)
+
+MaxPacketLossRate ::= INTEGER (0..1000)
+
+MIB-message ::= OCTET STRING
+
+MeasConfig ::= OCTET STRING
+
+MeasGapConfig ::= OCTET STRING
+
+MeasGapSharingConfig ::= OCTET STRING
+
+MeasurementTimingConfiguration ::= OCTET STRING
+
+MessageIdentifier ::= BIT STRING (SIZE (16))
+
+-- N
+
+NGRANAllocationAndRetentionPriority ::= SEQUENCE {
+
+priorityLevel PriorityLevel,
+
+pre-emptionCapability Pre-emptionCapability,
+
+pre-emptionVulnerability Pre-emptionVulnerability,
+
+iE-Extensions ProtocolExtensionContainer {
+{NGRANAllocationAndRetentionPriority-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+NGRANAllocationAndRetentionPriority-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+NonDynamic5QIDescriptor ::= SEQUENCE {
+
+fiveQI INTEGER (0..255,...),
+
+qoSPriorityLevel INTEGER (1..127) OPTIONAL,
+
+averagingWindow AveragingWindow OPTIONAL,
+
+maxDataBurstVolume MaxDataBurstVolume OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+NonDynamic5QIDescriptor-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+NonDynamic5QIDescriptor-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Notification-Cause ::= ENUMERATED {fulfilled, not-fulfilled,...}
+
+NotificationControl ::= ENUMERATED {active, not-active,...}
+
+NotificationInformation ::= SEQUENCE {
+
+message-Identifier MessageIdentifier,
+
+serialNumber SerialNumber,
+
+iE-Extensions ProtocolExtensionContainer { {
+NotificationInformationExtIEs} } OPTIONAL,
+
+...
+
+}
+
+NotificationInformationExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+NumberOfBroadcasts ::= INTEGER (0..65535)
+
+NumberofBroadcastRequest ::= INTEGER (0..65535)
+
+-- O
+
+-- P
+
+PacketDelayBudget ::= INTEGER (0..1023,...)
+
+PacketErrorRate ::= SEQUENCE {
+
+pER-Scalar PER-Scalar,
+
+pER-Exponent PER-Exponent,
+
+iE-Extensions ProtocolExtensionContainer { {PacketErrorRate-ExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+PacketErrorRate-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+PER-Scalar ::= INTEGER (0..9,...)
+
+PER-Exponent ::= INTEGER (0..9,...)
+
+PagingCell-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { { PagingCell-ItemExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+PagingCell-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+PagingDRX ::= ENUMERATED {
+
+v32,
+
+v64,
+
+v128,
+
+v256,
+
+...
+
+}
+
+PagingIdentity ::= CHOICE {
+
+rANUEPagingIdentity RANUEPagingIdentity,
+
+cNUEPagingIdentity CNUEPagingIdentity,
+
+choice-extension ProtocolIE-SingleContainer { { PagingIdentity-ExtIEs }
+}
+
+}
+
+PagingIdentity-ExtIEs W1AP-PROTOCOL-IES::= {
+
+...
+
+}
+
+PagingOrigin ::= ENUMERATED { non-3gpp, ...}
+
+PDCP-SN ::= INTEGER (0..4095)
+
+PDCPSNLength ::= ENUMERATED { twelve-bits,eighteen-bits,...}
+
+PDUSessionID ::= INTEGER (0..255)
+
+Ph-InfoSCG ::= OCTET STRING
+
+PLMN-Identity ::= OCTET STRING (SIZE(3))
+
+Pre-emptionCapability ::= ENUMERATED {
+
+shall-not-trigger-pre-emption,
+
+may-trigger-pre-emption
+
+}
+
+Pre-emptionVulnerability ::= ENUMERATED {
+
+not-pre-emptable,
+
+pre-emptable
+
+}
+
+PriorityLevel ::= INTEGER { spare (0), highest (1), lowest (14),
+no-priority (15) } (0..15)
+
+Potential-SpCell-Item ::= SEQUENCE {
+
+potential-SpCell-ID EUTRANCGI ,
+
+iE-Extensions ProtocolExtensionContainer { { Potential-SpCell-ItemExtIEs
+} } OPTIONAL,
+
+...
+
+}
+
+Potential-SpCell-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+PWS-Failed-E-UTRAN-CGI-Item ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+PWS-Failed-E-UTRAN-CGI-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+PWS-Failed-E-UTRAN-CGI-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+PWSSystemInformation ::= SEQUENCE {
+
+sIBtype SIBType-PWS,
+
+sIBmessage OCTET STRING,
+
+iE-Extensions ProtocolExtensionContainer { { PWSSystemInformationExtIEs
+} } OPTIONAL,
+
+...
+
+}
+
+PWSSystemInformationExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+{ID id-NotificationInformation CRITICALITY ignore EXTENSION
+NotificationInformation PRESENCE mandatory}|
+
+{ID id-AdditionalSIBMessageList CRITICALITY reject EXTENSION
+AdditionalSIBMessageList PRESENCE optional},
+
+...
+
+}
+
+-- Q
+
+QCI ::= INTEGER (0..255)
+
+QoS-Characteristics ::= CHOICE {
+
+non-Dynamic-5QI NonDynamic5QIDescriptor,
+
+dynamic-5QI Dynamic5QIDescriptor,
+
+choice-extension ProtocolIE-SingleContainer { {
+QoS-Characteristics-ExtIEs } }
+
+}
+
+QoS-Characteristics-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+QoSFlowIdentifier ::= INTEGER (0..63)
+
+QoSFlowLevelQoSParameters ::= SEQUENCE {
+
+qoS-Characteristics QoS-Characteristics,
+
+nGRANallocationRetentionPriority NGRANAllocationAndRetentionPriority,
+
+gBR-QoS-Flow-Information GBR-QoSFlowInformation OPTIONAL,
+
+reflective-QoS-Attribute ENUMERATED {subject-to, ...} OPTIONAL,
+
+pDUSessionID PDUSessionID OPTIONAL,
+
+uLPDUSessionAggregateMaximumBitRate BitRate OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+QoSFlowLevelQoSParameters-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+QoSFlowLevelQoSParameters-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+{ ID id-PDCPTerminatingNodeDLTNLAddrInfo CRITICALITY ignore EXTENSION
+TransportLayerAddress PRESENCE optional },
+
+...
+
+}
+
+QoSFlowMappingIndication ::= ENUMERATED {ul,dl,...}
+
+QoSInformation ::= CHOICE {
+
+eUTRANQoS EUTRANQoS,
+
+dRB-Information DRB-Information,
+
+choice-extension ProtocolIE-SingleContainer { { QoSInformation-ExtIEs} }
+
+}
+
+QoSInformation-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+-- R
+
+RadioResourceConfigDedicated ::= OCTET STRING
+
+RANAC ::= INTEGER (0..255)
+
+RANUEPagingIdentity ::= SEQUENCE {
+
+iRNTI BIT STRING (SIZE(40)),
+
+iE-Extensions ProtocolExtensionContainer { { RANUEPagingIdentity-ExtIEs
+} } OPTIONAL,
+
+...
+
+}
+
+RANUEPagingIdentity-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+RAT-FrequencyPriorityInformation::= CHOICE {
+
+eNDC SubscriberProfileIDforRFP,
+
+nGRAN RAT-FrequencySelectionPriority,
+
+choice-extension ProtocolIE-SingleContainer { {
+RAT-FrequencyPriorityInformation-ExtIEs} }
+
+}
+
+RAT-FrequencyPriorityInformation-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+RAT-FrequencySelectionPriority::= INTEGER (1.. 256, ...)
+
+Reestablishment-Indication ::= ENUMERATED {
+
+reestablished,
+
+...
+
+}
+
+RequestedBandCombinationIndex ::= OCTET STRING
+
+RequestedFeatureSetEntryIndex ::= OCTET STRING
+
+RequestType ::= ENUMERATED {offer, execution, ...}
+
+ResourceCoordinationEUTRACellInfo ::= SEQUENCE {
+
+eUTRA-Mode-Info EUTRA-Coex-Mode-Info,
+
+eUTRA-PRACH-Configuration EUTRA-PRACH-Configuration,
+
+iE-Extensions ProtocolExtensionContainer { {
+ResourceCoordinationEUTRACellInfo-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+ResourceCoordinationEUTRACellInfo-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+ResourceCoordinationTransferInformation ::= SEQUENCE {
+
+meNB-Cell-ID EUTRA-Cell-ID,
+
+resourceCoordinationEUTRACellInfo ResourceCoordinationEUTRACellInfo
+OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+ResourceCoordinationTransferInformation-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+ResourceCoordinationTransferInformation-ExtIEs W1AP-PROTOCOL-EXTENSION
+::= {
+
+...
+
+}
+
+ResourceCoordinationTransferContainer ::= OCTET STRING
+
+RepetitionPeriod ::= INTEGER (0..131071, ...)
+
+RLCMode ::= ENUMERATED {
+
+rlc-am,
+
+rlc-um-bidirectional,
+
+rlc-um-unidirectional-ul,
+
+rlc-um-unidirectional-dl,
+
+...
+
+}
+
+RLC-Status ::= SEQUENCE {
+
+reestablishment-Indication Reestablishment-Indication,
+
+iE-Extensions ProtocolExtensionContainer { { RLC-Status-ExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+RLC-Status-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+RRCContainer ::= OCTET STRING
+
+RRCReconfigurationCompleteIndicator ::= ENUMERATED {
+
+true,
+
+failure,
+
+...
+
+}
+
+-- S
+
+SCell-FailedtoSetup-Item ::= SEQUENCE {
+
+sCell-ID EUTRANCGI,
+
+cause Cause OPTIONAL ,
+
+iE-Extensions ProtocolExtensionContainer { {
+SCell-FailedtoSetup-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SCell-FailedtoSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SCell-FailedtoSetupMod-Item ::= SEQUENCE {
+
+sCell-ID EUTRANCGI,
+
+cause Cause OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+SCell-FailedtoSetupMod-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SCell-FailedtoSetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SCell-ToBeRemoved-Item ::= SEQUENCE {
+
+sCell-ID EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+SCell-ToBeRemoved-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SCell-ToBeRemoved-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SCell-ToBeSetup-Item ::= SEQUENCE {
+
+sCell-ID EUTRANCGI,
+
+sCellIndex SCellIndex,
+
+iE-Extensions ProtocolExtensionContainer { { SCell-ToBeSetup-ItemExtIEs
+} } OPTIONAL,
+
+...
+
+}
+
+SCell-ToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SCell-ToBeSetupMod-Item ::= SEQUENCE {
+
+sCell-ID EUTRANCGI,
+
+sCellIndex SCellIndex,
+
+iE-Extensions ProtocolExtensionContainer { {
+SCell-ToBeSetupMod-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SCell-ToBeSetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SCellIndex ::=INTEGER (1..31, ...)
+
+SCGIndicator ::= ENUMERATED {released, ...}
+
+SIBType-PWS ::=INTEGER (6..8,...)
+
+SelectedBandCombinationIndex ::= OCTET STRING
+
+SelectedFeatureSetEntryIndex ::= OCTET STRING
+
+SerialNumber ::= BIT STRING (SIZE (16))
+
+CG-ConfigInfo ::= OCTET STRING
+
+ServCellIndex ::= INTEGER (0..31,...)
+
+Served-Cell-Information ::= SEQUENCE {
+
+eUTRANCGI EUTRANCGI,
+
+eUTRANPCI EUTRANPCI,
+
+fiveGS-TAC FiveGS-TAC OPTIONAL,
+
+servedPLMNs ServedPLMNs-List,
+
+eUTRAN-Mode-Info E-UTRAN-Mode-Info,
+
+measurementTimingConfiguration OCTET STRING,
+
+rANAC RANAC OPTIONAL,
+
+cell-Type Cell-Type OPTIONAL,
+
+bPLMN-ID-Info-List BPLMN-ID-Info-List OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer {
+{Served-Cell-Information-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+Served-Cell-Information-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Served-Cells-To-Add-Item ::= SEQUENCE {
+
+served-Cell-Information Served-Cell-Information,
+
+ngeNB-DU-System-Information NGENB-DU-System-Information OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+Served-Cells-To-Add-ItemExtIEs} } OPTIONAL,
+
+...
+
+}
+
+Served-Cells-To-Add-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Served-Cells-To-Delete-Item ::= SEQUENCE {
+
+oldEUTRANCGI EUTRANCGI,
+
+iE-Extensions ProtocolExtensionContainer { {
+Served-Cells-To-Delete-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Served-Cells-To-Delete-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Served-Cells-To-Modify-Item ::= SEQUENCE {
+
+oldEUTRANCGI EUTRANCGI,
+
+served-Cell-Information Served-Cell-Information,
+
+ngeNB-DU-System-Information NGENB-DU-System-Information OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+Served-Cells-To-Modify-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+Served-Cells-To-Modify-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+Service-State ::= ENUMERATED {
+
+in-service,
+
+out-of-service,
+
+...
+
+}
+
+Service-Status ::= SEQUENCE {
+
+service-state Service-State,
+
+switchingOffOngoing ENUMERATED {true, ...} OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { Service-Status-ExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+Service-Status-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+ServedPLMNs-List ::= SEQUENCE (SIZE(1..maxnoofBPLMNs)) OF
+ServedPLMNs-Item
+
+ServedPLMNs-Item ::= SEQUENCE {
+
+pLMN-Identity PLMN-Identity,
+
+tAISliceSupportList SliceSupportList OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { ServedPLMNs-ItemExtIEs} }
+OPTIONAL,
+
+...
+
+}
+
+ServedPLMNs-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+ShortDRXCycleLength ::= ENUMERATED {ms2, ms5, ms8, ms10, ms16, ms20,
+ms32, ms40, ms64, ms80, ms128, ms160, ms256, ms320, ms512, ms640, ...}
+
+ShortDRXCycleTimer ::= INTEGER (1..16)
+
+SIB1-message ::= OCTET STRING
+
+SIB2-message ::= OCTET STRING
+
+SIB3-message ::= OCTET STRING
+
+SIB8-message ::= OCTET STRING
+
+SIB16-message ::= OCTET STRING
+
+SibtypetobeupdatedListItem ::= SEQUENCE {
+
+sIBtype INTEGER (2..32,...),
+
+sIBmessage OCTET STRING,
+
+valueTag INTEGER (0..31,...),
+
+iE-Extensions ProtocolExtensionContainer { {
+SibtypetobeupdatedListItem-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SibtypetobeupdatedListItem-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SliceSupportList ::= SEQUENCE (SIZE(1.. maxnoofSliceItems)) OF
+SliceSupportItem
+
+SliceSupportItem ::= SEQUENCE {
+
+sNSSAI SNSSAI,
+
+iE-Extensions ProtocolExtensionContainer { { SliceSupportItem-ExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+SliceSupportItem-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SNSSAI ::= SEQUENCE {
+
+sST OCTET STRING (SIZE(1)),
+
+sD OCTET STRING (SIZE(3)) OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { { SNSSAI-ExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SNSSAI-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBID ::= INTEGER (0..3, ...)
+
+SRBs-FailedToBeSetup-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+cause Cause OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+SRBs-FailedToBeSetup-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SRBs-FailedToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-FailedToBeSetupMod-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+cause Cause OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+SRBs-FailedToBeSetupMod-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SRBs-FailedToBeSetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-Modified-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { { SRBs-Modified-ItemExtIEs }
+} OPTIONAL,
+
+...
+
+}
+
+SRBs-Modified-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-Required-ToBeReleased-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { {
+SRBs-Required-ToBeReleased-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SRBs-Required-ToBeReleased-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-Setup-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { { SRBs-Setup-ItemExtIEs } }
+OPTIONAL,
+
+...
+
+}
+
+SRBs-Setup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-SetupMod-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { { SRBs-SetupMod-ItemExtIEs }
+} OPTIONAL,
+
+...
+
+}
+
+SRBs-SetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-ToBeReleased-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { {
+SRBs-ToBeReleased-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SRBs-ToBeReleased-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-ToBeSetup-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { { SRBs-ToBeSetup-ItemExtIEs }
+} OPTIONAL,
+
+...
+
+}
+
+SRBs-ToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SRBs-ToBeSetupMod-Item ::= SEQUENCE {
+
+sRBID SRBID,
+
+iE-Extensions ProtocolExtensionContainer { {
+SRBs-ToBeSetupMod-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+SRBs-ToBeSetupMod-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+SubscriberProfileIDforRFP ::= INTEGER (1..256, ...)
+
+-- T
+
+FiveGS-TAC ::= OCTET STRING (SIZE(3))
+
+TDD-Info ::= SEQUENCE {
+
+eUTRAFreqInfo EUTRAFreqInfo,
+
+transmission-Bandwidth Transmission-Bandwidth,
+
+iE-Extensions ProtocolExtensionContainer { {TDD-Info-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+TDD-Info-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+TransportLayerAddress ::= BIT STRING (SIZE(1..160,...))
+
+TransactionID ::= INTEGER (0..255,...)
+
+Transmission-Bandwidth ::= SEQUENCE {
+
+eUTRANRB EUTRA-Transmission-Bandwidth,
+
+iE-Extensions ProtocolExtensionContainer { {
+Transmission-Bandwidth-ExtIEs} } OPTIONAL,
+
+...
+
+}
+
+Transmission-Bandwidth-ExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+TransmissionActionIndicator ::= ENUMERATED {stop, ..., restart }
+
+TypeOfError ::= ENUMERATED {
+
+not-understood,
+
+missing,
+
+...
+
+}
+
+-- U
+
+UE-associatedLogicalW1-ConnectionItem ::= SEQUENCE {
+
+ngeNB-CU-UE-W1AP-ID NGENB-CU-UE-W1AP-ID OPTIONAL,
+
+ngeNB-DU-UE-W1AP-ID NGENB-DU-UE-W1AP-ID OPTIONAL,
+
+iE-Extensions ProtocolExtensionContainer { {
+UE-associatedLogicalW1-ConnectionItemExtIEs} } OPTIONAL,
+
+...
+
+}
+
+UE-associatedLogicalW1-ConnectionItemExtIEs W1AP-PROTOCOL-EXTENSION ::=
+{
+
+...
+
+}
+
+UEAssistanceInformation ::= OCTET STRING
+
+UE-CapabilityRAT-ContainerList::= OCTET STRING
+
+UEIdentityIndexValue ::= CHOICE {
+
+indexLength10 BIT STRING (SIZE (10)),
+
+choice-extension ProtocolIE-SingleContainer {
+{UEIdentityIndexValueChoice-ExtIEs} }
+
+}
+
+UEIdentityIndexValueChoice-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+ULUPTNLInformation-ToBeSetup-List ::= SEQUENCE
+(SIZE(1..maxnoofULUPTNLInformation)) OF
+ULUPTNLInformation-ToBeSetup-Item
+
+ULUPTNLInformation-ToBeSetup-Item ::=SEQUENCE {
+
+uLUPTNLInformation UPTransportLayerInformation,
+
+iE-Extensions ProtocolExtensionContainer { {
+ULUPTNLInformation-ToBeSetup-ItemExtIEs } } OPTIONAL,
+
+...
+
+}
+
+ULUPTNLInformation-ToBeSetup-ItemExtIEs W1AP-PROTOCOL-EXTENSION ::= {
+
+...
+
+}
+
+UPTransportLayerInformation ::= CHOICE {
+
+gTPTunnel GTPTunnel,
+
+choice-extension ProtocolIE-SingleContainer { {
+UPTransportLayerInformation-ExtIEs} }
+
+}
+
+UPTransportLayerInformation-ExtIEs W1AP-PROTOCOL-IES ::= {
+
+...
+
+}
+
+-- V
+
+-- W
+
+-- X
+
+-- Y
+
+-- Z
+
+END

@@ -1,0 +1,615 @@
+W1AP-PDU-Descriptions {
+
+itu-t (0) identified-organization (4) etsi (0) mobileDomain (0)
+
+ngran-access (22) modules (3) w1ap (3) version1 (1)
+w1ap-PDU-Descriptions (0)}
+
+DEFINITIONS AUTOMATIC TAGS ::=
+
+BEGIN
+
+-- **************************************************************
+
+--
+
+-- IE parameter types from other modules.
+
+--
+
+-- **************************************************************
+
+IMPORTS
+
+Criticality,
+
+ProcedureCode
+
+FROM W1AP-CommonDataTypes
+
+Reset,
+
+ResetAcknowledge,
+
+W1SetupRequest,
+
+W1SetupResponse,
+
+W1SetupFailure,
+
+NGENBDUConfigurationUpdate,
+
+NGENBDUConfigurationUpdateAcknowledge,
+
+NGENBDUConfigurationUpdateFailure,
+
+NGENBCUConfigurationUpdate,
+
+NGENBCUConfigurationUpdateAcknowledge,
+
+NGENBCUConfigurationUpdateFailure,
+
+UEContextSetupRequest,
+
+UEContextSetupResponse,
+
+UEContextSetupFailure,
+
+UEContextReleaseCommand,
+
+UEContextReleaseComplete,
+
+UEContextModificationRequest,
+
+UEContextModificationResponse,
+
+UEContextModificationFailure,
+
+UEContextModificationRequired,
+
+UEContextModificationConfirm,
+
+ErrorIndication,
+
+UEContextReleaseRequest,
+
+DLRRCMessageTransfer,
+
+ULRRCMessageTransfer,
+
+NGENBDUResourceCoordinationRequest,
+
+NGENBDUResourceCoordinationResponse,
+
+PrivateMessage,
+
+UEInactivityNotification,
+
+InitialULRRCMessageTransfer,
+
+Paging,
+
+Notify,
+
+WriteReplaceWarningRequest,
+
+WriteReplaceWarningResponse,
+
+PWSCancelRequest,
+
+PWSCancelResponse,
+
+PWSRestartIndication,
+
+PWSFailureIndication,
+
+NGENBDUStatusIndication,
+
+UEContextModificationRefuse
+
+FROM W1AP-PDU-Contents
+
+id-Reset,
+
+id-W1Setup,
+
+id-ngeNBDUConfigurationUpdate,
+
+id-ngeNBCUConfigurationUpdate,
+
+id-UEContextSetup,
+
+id-UEContextRelease,
+
+id-UEContextModification,
+
+id-UEContextModificationRequired,
+
+id-ErrorIndication,
+
+id-UEContextReleaseRequest,
+
+id-DLRRCMessageTransfer,
+
+id-ULRRCMessageTransfer,
+
+id-NGENBDUResourceCoordination,
+
+id-privateMessage,
+
+id-UEInactivityNotification,
+
+id-InitialULRRCMessageTransfer,
+
+id-Paging,
+
+id-Notify,
+
+id-WriteReplaceWarning,
+
+id-PWSCancel,
+
+id-PWSRestartIndication,
+
+id-PWSFailureIndication,
+
+id-NGENBDUStatusIndication
+
+FROM W1AP-Constants
+
+ProtocolIE-SingleContainer{},
+
+W1AP-PROTOCOL-IES
+
+FROM W1AP-Containers;
+
+-- **************************************************************
+
+--
+
+-- Interface Elementary Procedure Class
+
+--
+
+-- **************************************************************
+
+W1AP-ELEMENTARY-PROCEDURE ::= CLASS {
+
+&InitiatingMessage ,
+
+&SuccessfulOutcome OPTIONAL,
+
+&UnsuccessfulOutcome OPTIONAL,
+
+&procedureCode ProcedureCode UNIQUE,
+
+&criticality Criticality DEFAULT ignore
+
+}
+
+WITH SYNTAX {
+
+INITIATING MESSAGE &InitiatingMessage
+
+[SUCCESSFUL OUTCOME &SuccessfulOutcome]
+
+[UNSUCCESSFUL OUTCOME &UnsuccessfulOutcome]
+
+PROCEDURE CODE &procedureCode
+
+[CRITICALITY &criticality]
+
+}
+
+-- **************************************************************
+
+--
+
+-- Interface PDU Definition
+
+--
+
+-- **************************************************************
+
+W1AP-PDU ::= CHOICE {
+
+initiatingMessage InitiatingMessage,
+
+successfulOutcome SuccessfulOutcome,
+
+unsuccessfulOutcome UnsuccessfulOutcome
+
+}
+
+InitiatingMessage ::= SEQUENCE {
+
+procedureCode W1AP-ELEMENTARY-PROCEDURE.&procedureCode
+({W1AP-ELEMENTARY-PROCEDURES}),
+
+criticality W1AP-ELEMENTARY-PROCEDURE.&criticality
+({W1AP-ELEMENTARY-PROCEDURES}{@procedureCode}),
+
+value W1AP-ELEMENTARY-PROCEDURE.&InitiatingMessage
+({W1AP-ELEMENTARY-PROCEDURES}{@procedureCode})
+
+}
+
+SuccessfulOutcome ::= SEQUENCE {
+
+procedureCode W1AP-ELEMENTARY-PROCEDURE.&procedureCode
+({W1AP-ELEMENTARY-PROCEDURES}),
+
+criticality W1AP-ELEMENTARY-PROCEDURE.&criticality
+({W1AP-ELEMENTARY-PROCEDURES}{@procedureCode}),
+
+value W1AP-ELEMENTARY-PROCEDURE.&SuccessfulOutcome
+({W1AP-ELEMENTARY-PROCEDURES}{@procedureCode})
+
+}
+
+UnsuccessfulOutcome ::= SEQUENCE {
+
+procedureCode W1AP-ELEMENTARY-PROCEDURE.&procedureCode
+({W1AP-ELEMENTARY-PROCEDURES}),
+
+criticality W1AP-ELEMENTARY-PROCEDURE.&criticality
+({W1AP-ELEMENTARY-PROCEDURES}{@procedureCode}),
+
+value W1AP-ELEMENTARY-PROCEDURE.&UnsuccessfulOutcome
+({W1AP-ELEMENTARY-PROCEDURES}{@procedureCode})
+
+}
+
+-- **************************************************************
+
+--
+
+-- Interface Elementary Procedure List
+
+--
+
+-- **************************************************************
+
+W1AP-ELEMENTARY-PROCEDURES W1AP-ELEMENTARY-PROCEDURE ::= {
+
+W1AP-ELEMENTARY-PROCEDURES-CLASS-1 |
+
+W1AP-ELEMENTARY-PROCEDURES-CLASS-2,
+
+...
+
+}
+
+W1AP-ELEMENTARY-PROCEDURES-CLASS-1 W1AP-ELEMENTARY-PROCEDURE ::= {
+
+reset |
+
+w1Setup |
+
+ngeNBDUConfigurationUpdate |
+
+ngeNBCUConfigurationUpdate |
+
+uEContextSetup |
+
+uEContextRelease |
+
+uEContextModification |
+
+uEContextModificationRequired |
+
+writeReplaceWarning |
+
+pWSCancel |
+
+ngeNBDUResourceCoordination ,
+
+...
+
+}
+
+W1AP-ELEMENTARY-PROCEDURES-CLASS-2 W1AP-ELEMENTARY-PROCEDURE ::= {
+
+errorIndication |
+
+uEContextReleaseRequest |
+
+dLRRCMessageTransfer |
+
+uLRRCMessageTransfer |
+
+uEInactivityNotification |
+
+privateMessage |
+
+initialULRRCMessageTransfer |
+
+paging |
+
+notify |
+
+pWSRestartIndication |
+
+pWSFailureIndication |
+
+ngeNBDUStatusIndication ,
+
+...
+
+}
+
+-- **************************************************************
+
+--
+
+-- Interface Elementary Procedures
+
+--
+
+-- **************************************************************
+
+reset W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE Reset
+
+SUCCESSFUL OUTCOME ResetAcknowledge
+
+PROCEDURE CODE id-Reset
+
+CRITICALITY reject
+
+}
+
+w1Setup W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE W1SetupRequest
+
+SUCCESSFUL OUTCOME W1SetupResponse
+
+UNSUCCESSFUL OUTCOME W1SetupFailure
+
+PROCEDURE CODE id-W1Setup
+
+CRITICALITY reject
+
+}
+
+ngeNBDUConfigurationUpdate W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE NGENBDUConfigurationUpdate
+
+SUCCESSFUL OUTCOME NGENBDUConfigurationUpdateAcknowledge
+
+UNSUCCESSFUL OUTCOME NGENBDUConfigurationUpdateFailure
+
+PROCEDURE CODE id-ngeNBDUConfigurationUpdate
+
+CRITICALITY reject
+
+}
+
+ngeNBCUConfigurationUpdate W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE NGENBCUConfigurationUpdate
+
+SUCCESSFUL OUTCOME NGENBCUConfigurationUpdateAcknowledge
+
+UNSUCCESSFUL OUTCOME NGENBCUConfigurationUpdateFailure
+
+PROCEDURE CODE id-ngeNBCUConfigurationUpdate
+
+CRITICALITY reject
+
+}
+
+uEContextSetup W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE UEContextSetupRequest
+
+SUCCESSFUL OUTCOME UEContextSetupResponse
+
+UNSUCCESSFUL OUTCOME UEContextSetupFailure
+
+PROCEDURE CODE id-UEContextSetup
+
+CRITICALITY reject
+
+}
+
+uEContextRelease W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE UEContextReleaseCommand
+
+SUCCESSFUL OUTCOME UEContextReleaseComplete
+
+PROCEDURE CODE id-UEContextRelease
+
+CRITICALITY reject
+
+}
+
+uEContextModification W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE UEContextModificationRequest
+
+SUCCESSFUL OUTCOME UEContextModificationResponse
+
+UNSUCCESSFUL OUTCOME UEContextModificationFailure
+
+PROCEDURE CODE id-UEContextModification
+
+CRITICALITY reject
+
+}
+
+uEContextModificationRequired W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE UEContextModificationRequired
+
+SUCCESSFUL OUTCOME UEContextModificationConfirm
+
+UNSUCCESSFUL OUTCOME UEContextModificationRefuse
+
+PROCEDURE CODE id-UEContextModificationRequired
+
+CRITICALITY reject
+
+}
+
+writeReplaceWarning W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE WriteReplaceWarningRequest
+
+SUCCESSFUL OUTCOME WriteReplaceWarningResponse
+
+PROCEDURE CODE id-WriteReplaceWarning
+
+CRITICALITY reject
+
+}
+
+pWSCancel W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE PWSCancelRequest
+
+SUCCESSFUL OUTCOME PWSCancelResponse
+
+PROCEDURE CODE id-PWSCancel
+
+CRITICALITY reject
+
+}
+
+errorIndication W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE ErrorIndication
+
+PROCEDURE CODE id-ErrorIndication
+
+CRITICALITY ignore
+
+}
+
+uEContextReleaseRequest W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE UEContextReleaseRequest
+
+PROCEDURE CODE id-UEContextReleaseRequest
+
+CRITICALITY ignore
+
+}
+
+initialULRRCMessageTransfer W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE InitialULRRCMessageTransfer
+
+PROCEDURE CODE id-InitialULRRCMessageTransfer
+
+CRITICALITY ignore
+
+}
+
+dLRRCMessageTransfer W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE DLRRCMessageTransfer
+
+PROCEDURE CODE id-DLRRCMessageTransfer
+
+CRITICALITY ignore
+
+}
+
+uLRRCMessageTransfer W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE ULRRCMessageTransfer
+
+PROCEDURE CODE id-ULRRCMessageTransfer
+
+CRITICALITY ignore
+
+}
+
+uEInactivityNotification W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE UEInactivityNotification
+
+PROCEDURE CODE id-UEInactivityNotification
+
+CRITICALITY ignore
+
+}
+
+ngeNBDUResourceCoordination W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE NGENBDUResourceCoordinationRequest
+
+SUCCESSFUL OUTCOME NGENBDUResourceCoordinationResponse
+
+PROCEDURE CODE id-NGENBDUResourceCoordination
+
+CRITICALITY reject
+
+}
+
+privateMessage W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE PrivateMessage
+
+PROCEDURE CODE id-privateMessage
+
+CRITICALITY ignore
+
+}
+
+paging W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE Paging
+
+PROCEDURE CODE id-Paging
+
+CRITICALITY ignore
+
+}
+
+notify W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE Notify
+
+PROCEDURE CODE id-Notify
+
+CRITICALITY ignore
+
+}
+
+pWSRestartIndication W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE PWSRestartIndication
+
+PROCEDURE CODE id-PWSRestartIndication
+
+CRITICALITY ignore
+
+}
+
+pWSFailureIndication W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE PWSFailureIndication
+
+PROCEDURE CODE id-PWSFailureIndication
+
+CRITICALITY ignore
+
+}
+
+ngeNBDUStatusIndication W1AP-ELEMENTARY-PROCEDURE ::= {
+
+INITIATING MESSAGE NGENBDUStatusIndication
+
+PROCEDURE CODE id-NGENBDUStatusIndication
+
+CRITICALITY ignore
+
+}
+
+END
